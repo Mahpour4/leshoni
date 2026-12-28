@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-labelledby="title desc">
+  <title id="title">Ayil the ram</title>
+  <desc id="desc">A friendly cream-colored ram with curled brown horns.</desc>
+  <ellipse cx="91" cy="177" rx="56" ry="7" fill="#d9c99e" opacity=".55"/>
+  <path d="M56 55C41 26 19 29 18 49c-1 13 9 21 18 15 7-5 2-13-4-10-4 2-5-3-2-7 6-8 20-5 29 13M124 55c15-29 37-26 38-6 1 13-9 21-18 15-7-5-2-13 4-10 4 2 5-3 2-7-6-8-20-5-29 13" fill="none" stroke="#8f6038" stroke-width="10" stroke-linecap="round"/>
+  <path d="M56 55C41 26 19 29 18 49c-1 13 9 21 18 15M124 55c15-29 37-26 38-6 1 13-9 21-18 15" fill="none" stroke="#bf9861" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="4 7"/>
+  <path d="M58 62c-13-8-19-6-28 1-7 5-10 4-14 3 4 10 15 12 27 7m81-11c13-8 19-6 28 1 7 5 10 4 14 3-4 10-15 12-27 7" fill="#f2e8c9" stroke="#d4c393" stroke-width="2"/>
+  <path d="M56 62c8-12 21-18 34-18s26 6 34 18l7 31c3 17-11 30-41 30S46 110 49 93z" fill="#f2e8c9" stroke="#d2c28f" stroke-width="2.2"/>
+  <path d="M72 71c-7-8-18-5-18 3s8 10 16 6m38-9c7-8 18-5 18 3s-8 10-16 6" fill="#fffaf0" stroke="#d7c99c" stroke-width="1.5"/>
+  <ellipse cx="70" cy="79" rx="5.5" ry="8" fill="#fff"/>
+  <ellipse cx="110" cy="79" rx="5.5" ry="8" fill="#fff"/>
+  <ellipse cx="72" cy="80" rx="2.5" ry="4.3" fill="#28352e"/>
+  <ellipse cx="108" cy="80" rx="2.5" ry="4.3" fill="#28352e"/>
+  <circle cx="73" cy="78" r="1.1" fill="#fff"/>
+  <circle cx="109" cy="78" r="1.1" fill="#fff"/>
+  <path d="M82 88c4-3 12-3 16 0l8 13c-1 10-8 17-16 17s-15-7-16-17z" fill="#e6d9b5" stroke="#ccbb89" stroke-width="1.6"/>
+  <path d="M83 100c4-4 10-4 14 0-1 5-3 7-7 7s-6-2-7-7" fill="#765748"/>
+  <path d="M84 110c3 4 9 4 12 0" fill="none" stroke="#94745d" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M66 119c-16 2-27 16-25 34 2 16 18 21 50 21s48-5 50-21c2-18-9-32-25-34-8 8-15 11-25 11s-17-3-25-11" fill="#f0e5c4" stroke="#d0c08e" stroke-width="2"/>
+  <path d="M47 140c-9 0-15 8-12 16 3 6 11 7 17 2 4 6 13 7 18 1 6 6 15 6 20 1 6 5 14 5 20-1 6 6 15 5 19-1 7 4 15 2 17-5 3-8-3-15-12-15" fill="#f5ecd4" stroke="#d2c393" stroke-width="1.7"/>
+  <path d="M60 169v11h15v-11m30 0v11h15v-11" fill="#eee2c2" stroke="#cdbb8b" stroke-width="2"/>
+  <path d="M59 179h17v4H59zm30 0h17v4H89z" fill="#9a7046"/>
+  <path d="M40 143c-6 4-7 11-3 14 4 3 9 0 10-5m93-9c6 4 7 11 3 14-4 3-9 0-10-5" fill="#f0e5c4" stroke="#d0c08e" stroke-width="2"/>
+  <path d="M36 156l-4 5m7-5-1 7m108-7 4 5m-7-5 1 7" stroke="#8f6038" stroke-width="2" stroke-linecap="round"/>
+  <path d="M26 45l3-6m7-4 4-5m-14 16 6-1m122 0-3-6m-7-4-4-5m14 16-6-1" stroke="#f5e6c6" stroke-width="2" stroke-linecap="round"/>
+</svg>

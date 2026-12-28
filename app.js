@@ -1,0 +1,308 @@
+const courses = [
+  {
+    id: "aleph-beis", title: "Aleph-Beis", subtitle: "Meet your first Hebrew letters", icon: "א", tone: "yellow",
+    lesson: [
+      { prompt: "Which letter is Aleph?", term: "Aleph", options: ["א", "ב", "ד"], correct: 0, note: "א is Aleph, the first letter of the Hebrew alphabet." },
+      { prompt: "What is the name of this letter?", term: "ב", options: ["Aleph", "Bet", "Gimel"], correct: 1, note: "ב is Bet. With a dot inside it is usually a “b”; without the dot, it is often “v.”" },
+      { prompt: "Which letter makes the “sh” sound?", term: "“sh”", options: ["שׁ", "מ", "ר"], correct: 0, note: "שׁ is Shin, the letter that makes the “sh” sound." }
+    ]
+  },
+  {
+    id: "nikud", title: "Nikud", subtitle: "Hear the vowel sounds", icon: "◌", tone: "blue",
+    lesson: [
+      { prompt: "Which vowel sign gives אָ its “ah” sound?", term: "אָ", options: ["Kamatz", "Segol", "Chirik"], correct: 0, note: "The kamatz under א gives the “ah” sound in this word." },
+      { prompt: "Which vowel sign is under the מ in מֶלֶךְ?", term: "מֶ", options: ["Segol", "Kamatz", "Shuruk"], correct: 0, note: "The three-dot vowel is segol; here it sounds like “eh.”" },
+      { prompt: "What sound does the chirik usually make?", term: "חִירִיק", options: ["“ee”", "“ah”", "“oh”"], correct: 0, note: "Chirik is the small dot under a letter and usually makes an “ee” sound." }
+    ]
+  },
+  {
+    id: "keriah", title: "Keriah", subtitle: "Read Hebrew with confidence", icon: "א", tone: "green",
+    lesson: [
+      { prompt: "What does this word mean?", term: "מֶלֶךְ", options: ["A king", "A book", "A house"], correct: 0, note: "מֶלֶךְ (melekh) means “king.” Notice the segol vowel under the מ." },
+      { prompt: "Choose the Hebrew word for “father.”", term: "Father", options: ["בַּיִת", "אָב", "מֶלֶךְ"], correct: 1, note: "אָב (av) means “father.” The kamatz gives the אָ its “ah” sound." },
+      { prompt: "What does בַּיִת mean?", term: "בַּיִת", options: ["House", "Father", "King"], correct: 0, note: "בַּיִת (bayit) means “house.” You’ll meet this word often in Torah." }
+    ]
+  },
+  {
+    id: "dikduk", title: "Dikduk", subtitle: "Roots, patterns & how words work", icon: "✳", tone: "yellow",
+    lesson: [
+      { prompt: "What does שָׁמַרְתִּי mean?", term: "שָׁמַרְתִּי", options: ["I guarded", "He guards", "They guarded"], correct: 0, note: "The ending תִּי often marks “I” in a past-tense Hebrew verb." },
+      { prompt: "Which letters are the root of שָׁמַרְתִּי?", term: "שָׁמַרְתִּי", options: ["ש־מ־ר", "מ־ר־ת", "ש־ת־י"], correct: 0, note: "ש־מ־ר (sh-m-r) is the root, carrying the idea of guarding." },
+      { prompt: "In שָׁמַרְתִּי, what does the ending תִּי tell you?", term: "תִּי", options: ["I (past)", "You (future)", "They (plural)"], correct: 0, note: "A first-person past-tense verb commonly ends in תִּי: “I guarded.”" }
+    ]
+  },
+  {
+    id: "chumash", title: "Chumash & Rashi", subtitle: "Open up the words on the page", icon: "📜", tone: "blue",
+    lesson: [
+      { prompt: "What does וַיֹּאמֶר mean?", term: "וַיֹּאמֶר", options: ["And he said", "And he went", "And he saw"], correct: 0, note: "וַיֹּאמֶר (vayomer) means “and he said.” The וַי־ opening often tells a story in sequence." },
+      { prompt: "What does the phrase דִּבּוּר הַמַּתְחִיל refer to?", term: "דִּבּוּר הַמַּתְחִיל", options: ["The opening words of a Rashi", "A verse number", "A name for a root"], correct: 0, note: "Rashi quotes the words he is explaining; those quoted opening words are called the dibbur hamatchil." },
+      { prompt: "What does בְּרֵאשִׁית בָּרָא begin to tell us?", term: "בְּרֵאשִׁית בָּרָא", options: ["In the beginning, [God] created", "And he said to him", "The people went out"], correct: 0, note: "These are the opening words of Bereishit: “In the beginning [God] created…”" }
+    ]
+  },
+  {
+    id: "gemara", title: "Gemara Aramaic", subtitle: "Your first words of the sugya", icon: "📖", tone: "purple",
+    lesson: [
+      { prompt: "What does תָּנוּ רַבָּנַן mean?", term: "תָּנוּ רַבָּנַן", options: ["The Rabbis taught", "Come and see", "It is written"], correct: 0, note: "תָּנוּ רַבָּנַן (tanu rabbanan) introduces a teaching of the Sages: “The Rabbis taught.”" },
+      { prompt: "What does מַתְנִי׳ refer to on a Gemara page?", term: "מַתְנִי׳", options: ["The Mishnah", "A question", "A verse"], correct: 0, note: "מַתְנִי׳ is a common abbreviation for מַתְנִיתִין, “our Mishnah.”" },
+      { prompt: "Choose the meaning of הָכִי.", term: "הָכִי", options: ["Thus / so", "Where?", "A teacher"], correct: 0, note: "הָכִי (hakhi) means “thus” or “so” in the flow of a discussion." }
+    ]
+  },
+  {
+    id: "phrases", title: "Rashi & Gemara phrases", subtitle: "Make sense of the flow of a sugya", icon: "💬", tone: "rose",
+    lesson: [
+      { prompt: "What does מַאי טַעְמָא mean?", term: "מַאי טַעְמָא", options: ["What is the reason?", "From where?", "It is taught"], correct: 0, note: "מַאי טַעְמָא (mai ta’ama) asks: “What is the reason?”" },
+      { prompt: "What does שְׁמַע מִינָּה mean?", term: "שְׁמַע מִינָּה", options: ["Infer from this", "What did he say?", "Come and learn"], correct: 0, note: "שְׁמַע מִינָּה (shema minah) means “infer from this” or “learn from it.”" },
+      { prompt: "What does מְנָא הָנֵי מִילֵּי ask?", term: "מְנָא הָנֵי מִילֵּי", options: ["From where are these words [derived]?", "Who taught the Mishnah?", "What is the reason?"], correct: 0, note: "מְנָא הָנֵי מִילֵּי asks “From where are these words [derived]?”" }
+    ]
+  },
+  {
+    id: "onkelos", title: "Onkelos", subtitle: "Follow the Torah in its Aramaic translation", icon: "✡", tone: "teal",
+    lesson: [
+      { prompt: "In Onkelos, וַאֲמַר means…", term: "וַאֲמַר", options: ["And [he] said", "And [he] went", "And [he] saw"], correct: 0, note: "וַאֲמַר (va’amar) means “and [he] said”—a familiar Aramaic form." },
+      { prompt: "What does בְּרֵאשִׁית mean in the Torah text?", term: "בְּרֵאשִׁית", options: ["In the beginning", "The heavens", "The earth"], correct: 0, note: "בְּרֵאשִׁית (bereishit) means “in the beginning.” Onkelos often keeps familiar words alongside Aramaic." },
+      { prompt: "Which language is Onkelos written in?", term: "אוּנְקְלוֹס", options: ["Aramaic", "Greek", "Modern Hebrew"], correct: 0, note: "Targum Onkelos is the classic Aramaic translation of the Torah." }
+    ]
+  }
+];
+
+const wordBank = [
+  { hebrew: "מֶלֶךְ", transliteration: "melekh", meaning: "king · Keriah" },
+  { hebrew: "אָב", transliteration: "av", meaning: "father · Keriah" },
+  { hebrew: "בַּיִת", transliteration: "bayit", meaning: "house · Keriah" },
+  { hebrew: "שָׁמַרְתִּי", transliteration: "shamarti", meaning: "I guarded · Dikduk" },
+  { hebrew: "וַיֹּאמֶר", transliteration: "vayomer", meaning: "and he said · Chumash" },
+  { hebrew: "תָּנוּ רַבָּנַן", transliteration: "tanu rabbanan", meaning: "the Rabbis taught · Gemara" },
+  { hebrew: "מַאי טַעְמָא", transliteration: "mai ta’ama", meaning: "what is the reason? · Gemara" },
+  { hebrew: "שְׁמַע מִינָּה", transliteration: "shema minah", meaning: "infer from this · Gemara" }
+];
+
+const defaultState = { completed: [], xp: 120, streak: 3, todayXp: 0, lastVisit: "", unlockedThrough: 0, skipBasics: false };
+let state = loadState();
+let activeView = "home";
+let activeCourse = null;
+let questionIndex = 0;
+let selectedAnswer = null;
+let answered = false;
+let toastTimer;
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("leshoni-progress"));
+    return saved ? { ...defaultState, ...saved } : { ...defaultState };
+  } catch {
+    return { ...defaultState };
+  }
+}
+function saveState() { localStorage.setItem("leshoni-progress", JSON.stringify(state)); }
+function completedCount(id) { return state.completed.includes(id) ? 1 : 0; }
+function setActiveView(view) {
+  activeView = view;
+  activeCourse = null;
+  document.querySelectorAll(".nav-item[data-view]").forEach((el) => el.classList.toggle("active", el.dataset.view === view));
+  render();
+}
+function iconFor(id) { return courses.find((course) => course.id === id)?.icon || "✦"; }
+function renderHome() {
+  const completedLessons = state.completed.length;
+  const currentCourse = courses.find((course, index) => !state.completed.includes(course.id) && index <= state.unlockedThrough && (!state.skipBasics || index >= 2)) || courses[0];
+  const progressPercent = Math.min(100, Math.round((state.todayXp / 20) * 100));
+  const reviewCount = Math.min(8, 4 + completedLessons);
+  const completedExercises = Math.min(7, Math.floor(state.todayXp / 5));
+  document.getElementById("app-view").className = "view-wrap home-view";
+  return `
+    <div class="landing-layout">
+      <section class="landing-main">
+        <div class="opening-banner">Double limud <span>·</span> Opening week</div>
+        <button class="review-banner" data-view="words"><strong>${reviewCount} words ready for chazara</strong><span>Review words →</span></button>
+        <button class="skip-banner" data-action="skip-basics">I already read Hebrew — skip aleph-beis and nikud</button>
+        <div class="unit-heading"><div><span class="unit-kicker">UNIT ${courses.indexOf(currentCourse) + 1}</span><h2>${currentCourse.title}</h2><p>${currentCourse.subtitle}</p></div><button class="guide-button" data-action="guide">Guide</button></div>
+        <div class="path-map" aria-label="Course learning path">
+          ${courses.map((course, index) => {
+            const done = state.completed.includes(course.id);
+            const unlocked = index <= state.unlockedThrough || done;
+            const isCurrent = currentCourse.id === course.id;
+            const label = done ? "Complete" : isCurrent ? "Ready to learn" : unlocked ? course.subtitle : "Complete the lesson before this one to unlock";
+            return `<div class="path-stop ${unlocked ? "unlocked" : "locked"} ${done ? "done" : ""} ${isCurrent ? "current" : ""}">
+              <button class="path-node" ${unlocked ? `data-start="${course.id}"` : "disabled"} aria-label="${unlocked ? `Start ${course.title}` : `${course.title} locked`}">${done ? "✓" : unlocked ? (isCurrent ? "Go" : "→") : "🔒"}</button>
+              <div class="path-stop-label"><span>UNIT ${index + 1}</span><strong>${course.title}</strong><small>${label}</small></div>
+            </div>`;
+          }).join("")}
+          <div class="ayil-path-buddy"><img src="ayil.svg" alt="" /><span>I'm with you!<br /><strong>— Ayil</strong></span></div>
+        </div>
+      </section>
+      <aside class="dashboard-rail">
+        <div class="stats-pills"><div><span>🔥</span><strong>${state.streak}</strong></div><div><span>🪔</span><strong>${Math.max(1, Math.floor(state.xp / 10))}</strong></div><div><span>💎</span><strong>${state.xp}</strong></div><div><span>❤️</span><strong>5/5</strong></div></div>
+        <section class="dashboard-card quests-card">
+          <div class="rail-heading"><h2>Daily Quests</h2><button class="text-button" data-view="progress">VIEW ALL</button></div>
+          <div class="quest-row"><span class="quest-icon amber">ϟ</span><div class="quest-detail"><strong>Earn 20 XP</strong><div class="quest-progress"><span style="width:${progressPercent}%"></span></div></div><b>${state.todayXp} / 20</b><span class="quest-reward">▣</span></div>
+          <div class="quest-row"><span class="quest-icon cyan">◷</span><div class="quest-detail"><strong>Complete 7 exercises</strong><div class="quest-progress"><span style="width:${Math.round(completedExercises / 7 * 100)}%"></span></div></div><b>${completedExercises} / 7</b><span class="quest-reward muted">▣</span></div>
+          <div class="quest-row"><span class="quest-icon mint">⟳</span><div class="quest-detail"><strong>Review 5 chazara words</strong><div class="quest-progress"><span style="width:${Math.min(100, reviewCount / 5 * 100)}%"></span></div></div><b>${Math.min(5, reviewCount)} / 5</b><span class="quest-reward gold">▣</span></div>
+        </section>
+        <section class="dashboard-card today-card">
+          <h2>Today’s limud</h2><p>${state.todayXp ? "You’re building a beautiful daily habit." : "A lesson or chazara is ready for today."}</p>
+          <div class="today-note">${state.todayXp ? `${state.todayXp} XP earned today` : `${reviewCount} words ready for chazara`}</div>
+        </section>
+        <section class="dashboard-card league-card">
+          <div class="rail-heading"><h2>Leagues</h2><button class="text-button" data-view="leagues">VIEW ALL</button></div>
+          <p class="league-name">Zera דְּעַת · seat 1</p><span class="league-caption">${state.xp} gems this week</span>
+          <ol class="leaderboard-preview"><li class="you"><span>You · Ayil’s study group</span><b>${state.xp}</b></li><li><span>Shira L.</span><b>70</b></li><li><span>Ari M.</span><b>45</b></li><li><span>Noam R.</span><b>20</b></li></ol>
+        </section>
+      </aside>
+    </div>`;
+}
+function renderLesson() {
+  document.getElementById("app-view").className = "view-wrap lesson-view";
+  const question = activeCourse.lesson[questionIndex];
+  const count = activeCourse.lesson.length;
+  return `<div class="lesson-top"><button class="close-lesson" data-action="exit" aria-label="Exit lesson">×</button><div class="lesson-progress"><span style="width:${Math.round((questionIndex / count) * 100)}%"></span></div><span class="lesson-counter">${questionIndex + 1}/${count}</span></div>
+    <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}</p><div class="ayil-tip"><img src="ayil.svg" alt="" /><div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. Take another look.") : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
+      <div class="question-card"><p class="question-prompt">Choose the best answer</p><div class="question-term" lang="he" dir="rtl">${question.term}</div>
+        <div class="answer-list">${question.options.map((option, i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${option}</button>`).join("")}</div>
+        ${answered ? `<div class="feedback ${selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? "Correct! " : "Not quite. "}${question.note}</div>` : ""}
+        <div class="check-row"><button class="check-button" data-action="${answered ? "next" : "check"}" ${!answered && selectedAnswer === null ? "disabled" : ""}>${answered ? (questionIndex === count - 1 ? "Finish lesson" : "Continue") : "Check answer"}</button></div>
+      </div>
+    </section>`;
+}
+function renderWords() {
+  document.getElementById("app-view").className = "view-wrap";
+  return `<div class="welcome-row"><div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h1>Word bank</h1><p class="welcome-subtitle">Words and phrases from your learning path.</p></div><div class="goal-pill"><span>▤</span> ${wordBank.length} starter words</div></div>
+    <div class="simple-card"><div class="bank-list">${wordBank.map((word) => `<div class="bank-item"><div><div class="hebrew" lang="he" dir="rtl">${word.hebrew}</div><div class="word-translit">${word.transliteration}</div></div><div class="meaning">${word.meaning}</div></div>`).join("")}</div></div>
+    <div class="support-grid"><article class="support-card"><span>🔊</span><div><h3>Say it out loud</h3><p>Practice sounding out each word before checking its meaning.</p></div></article><article class="support-card"><span>✍️</span><div><h3>Look for the pattern</h3><p>Notice roots and endings as new words appear.</p></div></article><article class="support-card"><span>📖</span><div><h3>Meet it in context</h3><p>Words become easier when you find them on the page.</p></div></article></div>`;
+}
+function renderProgress() {
+  document.getElementById("app-view").className = "view-wrap";
+  return `<div class="welcome-row"><div><p class="eyebrow">EVERY WORD ADDS UP</p><h1>Your progress</h1><p class="welcome-subtitle">Keep showing up, and the page gets clearer.</p></div></div>
+    <div class="progress-tiles"><div class="progress-tile"><strong>${state.xp}</strong><span>Total XP earned</span></div><div class="progress-tile"><strong>${state.streak} 🔥</strong><span>Day streak</span></div><div class="progress-tile"><strong>${state.completed.length} / ${courses.length}</strong><span>Lessons complete</span></div></div>
+    <div class="simple-card"><h2 style="margin:0 0 16px;font-size:16px">Learning path</h2><div class="path-list">${courses.map((course, index) => {
+      const done = state.completed.includes(course.id);
+      const unlocked = index <= state.unlockedThrough || done;
+      return `<article class="path-card ${unlocked ? "" : "locked"}" ${unlocked ? `data-start="${course.id}" role="button" tabindex="0"` : ""}><div class="path-icon tone-${course.tone}">${course.icon}</div><div class="path-info"><h3>${course.title}</h3><p>${done ? "Lesson complete" : unlocked ? course.subtitle : "Complete the previous step to unlock"}</p></div><span class="path-arrow">${done ? "✓" : unlocked ? "›" : "🔒"}</span></article>`;
+    }).join("")}</div></div>`;
+}
+function renderLeagues() {
+  document.getElementById("app-view").className = "view-wrap";
+  return `<div class="welcome-row"><div><p class="eyebrow">LEARN A LITTLE, GROW TOGETHER</p><h1>Leagues</h1><p class="welcome-subtitle">A friendly study group to keep your learning going.</p></div></div>
+    <div class="simple-card"><h2 style="margin:0 0 5px;font-size:16px">Zera דְּעַת · Opening week</h2><p style="margin:0 0 17px;color:#829089;font-size:12px">Your weekly practice group</p><ol class="leaderboard-list"><li class="you"><span><b>1.</b> You · Ayil’s study group</span><strong>${state.xp} XP</strong></li><li><span><b>2.</b> Shira L.</span><strong>70 XP</strong></li><li><span><b>3.</b> Ari M.</span><strong>45 XP</strong></li><li><span><b>4.</b> Noam R.</span><strong>20 XP</strong></li></ol></div>`;
+}
+function renderProfile() {
+  document.getElementById("app-view").className = "view-wrap";
+  return `<div class="welcome-row"><div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h1>My profile</h1><p class="welcome-subtitle">Every little step counts.</p></div></div><div class="simple-card profile-card"><img src="ayil.svg" alt="" /><div><h2>Ayil’s study group</h2><p>Learning Torah Hebrew one word at a time</p></div></div>${renderProgress()}`;
+}
+function renderSettings() {
+  document.getElementById("app-view").className = "view-wrap";
+  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (nikud) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div>`;
+}
+function renderComplete() {
+  document.getElementById("app-view").className = "view-wrap";
+  return `<div class="lesson-content simple-card complete-card"><div class="complete-icon">🌟</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}. Every word you learn brings the page a little closer.</p><div class="earned-xp">✦ +20 XP</div><button class="check-button" data-action="home">Back to learning</button></div>`;
+}
+function render() {
+  const root = document.getElementById("app-view");
+  if (activeCourse) root.innerHTML = questionIndex >= activeCourse.lesson.length ? renderComplete() : renderLesson();
+  else if (activeView === "words") root.innerHTML = renderWords();
+  else if (activeView === "progress") root.innerHTML = renderProgress();
+  else if (activeView === "leagues") root.innerHTML = renderLeagues();
+  else if (activeView === "profile") root.innerHTML = renderProfile();
+  else if (activeView === "settings") root.innerHTML = renderSettings();
+  else root.innerHTML = renderHome();
+  document.getElementById("xp-count").textContent = state.xp;
+  document.getElementById("streak-count").textContent = state.streak;
+}
+function startLesson(id) {
+  const course = courses.find((item) => item.id === id);
+  if (!course) return;
+  const index = courses.indexOf(course);
+  if (index > state.unlockedThrough && !state.completed.includes(course.id)) {
+    showToast("Finish the previous lesson to unlock this one.");
+    return;
+  }
+  activeView = "home";
+  activeCourse = course;
+  questionIndex = 0;
+  selectedAnswer = null;
+  answered = false;
+  render();
+}
+function answerQuestion(answerIndex) {
+  if (answered) return;
+  selectedAnswer = answerIndex;
+  render();
+}
+function checkAnswer() {
+  if (selectedAnswer === null || answered) return;
+  answered = true;
+  if (selectedAnswer === activeCourse.lesson[questionIndex].correct) {
+    state.xp += 5;
+    state.todayXp += 5;
+    saveState();
+  }
+  render();
+}
+function nextQuestion() {
+  if (!answered) return;
+  questionIndex += 1;
+  selectedAnswer = null;
+  answered = false;
+  if (questionIndex >= activeCourse.lesson.length) {
+    if (!state.completed.includes(activeCourse.id)) state.completed.push(activeCourse.id);
+    state.unlockedThrough = Math.max(state.unlockedThrough, courses.indexOf(activeCourse) + 1);
+    state.xp += 5;
+    state.todayXp += 5;
+    const today = new Date().toISOString().slice(0, 10);
+    if (state.lastVisit !== today) {
+      if (state.lastVisit) {
+        const previous = new Date(`${state.lastVisit}T00:00:00Z`);
+        const current = new Date(`${today}T00:00:00Z`);
+        state.streak = Math.floor((current - previous) / 86400000) === 1 ? state.streak + 1 : 1;
+      } else state.streak = Math.max(state.streak, 1);
+      state.lastVisit = today;
+    }
+    saveState();
+  }
+  render();
+}
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+document.addEventListener("click", (event) => {
+  const target = event.target.closest("button, a[data-view], [data-start], .path-card");
+  if (!target) return;
+  if (target.dataset.view) { setActiveView(target.dataset.view); return; }
+  if (target.dataset.start) { startLesson(target.dataset.start); return; }
+  if (target.dataset.answer !== undefined) { answerQuestion(Number(target.dataset.answer)); return; }
+  if (target.dataset.action === "check") { checkAnswer(); return; }
+  if (target.dataset.action === "next") { nextQuestion(); return; }
+  if (target.dataset.action === "exit") { activeCourse = null; render(); return; }
+  if (target.dataset.action === "home") { activeCourse = null; setActiveView("home"); }
+  if (target.dataset.action === "skip-basics") {
+    state.skipBasics = true;
+    state.unlockedThrough = Math.max(state.unlockedThrough, 2);
+    saveState();
+    showToast("Welcome back! Your path now starts with Keriah. The basics are still here whenever you need them.");
+    render();
+    return;
+  }
+  if (target.dataset.action === "guide") {
+    showToast(`Ayil’s tip: ${currentGuideTip()}`);
+    return;
+  }
+  if (target.dataset.language) {
+    document.querySelectorAll(".language-option").forEach((button) => button.classList.toggle("selected", button === target));
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if ((event.key === "Enter" || event.key === " ") && event.target.classList.contains("path-card") && event.target.dataset.start) {
+    event.preventDefault();
+    startLesson(event.target.dataset.start);
+  }
+});
+render();
+
+function currentGuideTip() {
+  const course = courses.find((item, index) => !state.completed.includes(item.id) && index <= state.unlockedThrough && (!state.skipBasics || index >= 2)) || courses[0];
+  return course.id === "aleph-beis" ? "Letters are building blocks—say each one out loud." : "Take your time. Read it aloud, and trust what you know!";
+}

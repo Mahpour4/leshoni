@@ -1,11 +1,7 @@
 const courses = [
   {
     id: "aleph-beis", title: "Aleph-Beis", subtitle: "Meet your first Hebrew letters", icon: "א", tone: "yellow",
-    lesson: [
-      { prompt: "Which letter is Aleph?", term: "Aleph", options: ["א", "בּ", "ד"], correct: 0, note: "א is Aleph, the first letter of the Hebrew alphabet." },
-      { prompt: "What is the name of this letter?", term: "בּ", options: ["Aleph", "Bet", "Gimel"], correct: 1, note: "<span class='note-letter' lang='he'>בּ</span> is Bet. The dot inside gives it a “b” sound. Without the dot, <span class='note-letter' lang='he'>ב</span> is Vet and sounds like “v.”" },
-      { prompt: "Which letter makes the “sh” sound?", term: "“sh”", options: ["שׁ", "מ", "ר"], correct: 0, note: "שׁ is Shin, the letter that makes the “sh” sound." }
-    ]
+    levels: letterLevels, makeLesson: makeLetterQuestions
   },
   {
     id: "nikud", title: "Nikud", subtitle: "Hear the vowel sounds", icon: "◌", tone: "blue",
@@ -76,10 +72,14 @@ const wordBank = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema minah", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {} };
 let state = loadState();
 let activeView = "home";
 let activeCourse = null;
+// The questions being played, and which level they belong to (only units split into levels have one).
+let lesson = [];
+let activeLevel = null;
+let openUnit = null;
 let questionIndex = 0;
 // Questions still to be answered right. A missed one goes to the back and is asked again.
 let queue = [];
@@ -136,13 +136,10 @@ function recordLessonDay() {
   if (!state.lastVisit || daysBetween(state.lastVisit, today) !== 0) state.streak += 1;
   state.lastVisit = today;
 }
-function shuffleOptions() {
-  optionOrder = activeCourse.lesson[questionIndex].options.map((_, i) => i);
-  for (let i = optionOrder.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [optionOrder[i], optionOrder[j]] = [optionOrder[j], optionOrder[i]];
-  }
-}
+function shuffleOptions() { optionOrder = shuffled(lesson[questionIndex].options.map((_, i) => i)); }
+function levelsDone(course) { return state.levelsDone[course.id] || []; }
+function levelOpen(course, level) { return level === 0 || state.completed.includes(course.id) || levelsDone(course).includes(level - 1); }
+function nextLevel(course) { return course.levels.findIndex((_, i) => !levelsDone(course).includes(i)); }
 function completedCount(id) { return state.completed.includes(id) ? 1 : 0; }
 function setActiveView(view) {
   activeView = view;
@@ -190,7 +187,7 @@ function renderHome() {
             const done = state.completed.includes(course.id);
             const unlocked = index <= state.unlockedThrough || done;
             const isCurrent = currentCourse.id === course.id;
-            const label = done ? "Complete" : isCurrent ? "Ready to learn" : unlocked ? course.subtitle : "Complete the lesson before this one to unlock";
+            const label = done ? "Complete" : isCurrent ? (course.levels ? `Level ${nextLevel(course) + 1} of ${course.levels.length}` : "Ready to learn") : unlocked ? course.subtitle : "Complete the lesson before this one to unlock";
             return `<div class="path-stop ${unlocked ? "unlocked" : "locked"} ${done ? "done" : ""} ${isCurrent ? "current" : ""}">
               <button class="path-node" ${unlocked ? `data-start="${course.id}"` : "disabled"} aria-label="${unlocked ? `Start ${course.title}` : `${course.title} locked`}">${done ? "✓" : unlocked ? (isCurrent ? "Go" : "→") : "🔒"}</button>
               <div class="path-stop-label"><span>UNIT ${index + 1}</span><strong>${course.title}</strong><small>${label}</small></div>
@@ -300,12 +297,12 @@ function countCoins() {
 function showXp() { document.getElementById("xp-count").textContent = state.xp - pendingCoins; }
 function renderLesson() {
   document.getElementById("app-view").className = "view-wrap lesson-view";
-  const question = activeCourse.lesson[questionIndex];
-  const count = activeCourse.lesson.length;
+  const question = lesson[questionIndex];
+  const count = lesson.length;
   return `<div class="lesson-top"><button class="close-lesson" data-action="exit" aria-label="Exit lesson">×</button><div class="lesson-progress"><span style="width:${Math.round((correctCount / count) * 100)}%"></span></div><span class="lesson-counter">${count - queue.length + 1}/${count}</span></div>
-    <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}${missed.includes(questionIndex) && !(answered && selectedAnswer !== question.correct) ? ' <span class="retry-tag">Second look</span>' : ""}</p><div class="ayil-tip">${ayilHead(!answered ? "" : selectedAnswer === question.correct ? "cheering" : "worried")}<div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. We’ll come back to this one.") : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
+    <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}${activeLevel === null ? "" : ` · Level ${activeLevel + 1}`}${missed.includes(questionIndex) && !(answered && selectedAnswer !== question.correct) ? ' <span class="retry-tag">Second look</span>' : ""}</p><div class="ayil-tip">${ayilHead(!answered ? "" : selectedAnswer === question.correct ? "cheering" : "worried")}<div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. We’ll come back to this one.") : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
       <div class="question-card"><p class="question-prompt">Choose the best answer</p><div class="question-term" lang="he" dir="rtl">${question.term}</div>
-        <div class="answer-list">${optionOrder.map((i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${question.options[i]}${answered && correctCount === 1 && i === question.correct && selectedAnswer === i ? celebration(ANSWER_COINS) : ""}</button>`).join("")}</div>
+        <div class="answer-list ${question.letters ? "letter-answers" : ""}">${optionOrder.map((i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${question.options[i]}${answered && correctCount === 1 && i === question.correct && selectedAnswer === i ? celebration(ANSWER_COINS) : ""}</button>`).join("")}</div>
         ${answered ? `<div class="feedback ${selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? "Correct! " : "Not quite. "}${question.note}</div>` : ""}
         <div class="check-row">${lessonXp ? coinStack(lessonXp, answered && selectedAnswer === question.correct ? 1 : 0, correctCount === 1 ? 2.4 : .1) : ""}<button class="check-button" data-action="${answered ? "next" : "check"}" ${!answered && selectedAnswer === null ? "disabled" : ""}>${answered ? (queue.length === 1 && selectedAnswer === question.correct ? "Finish lesson" : "Continue") : "Check answer"}</button></div>
       </div>
@@ -340,17 +337,28 @@ function renderSettings() {
   document.getElementById("app-view").className = "view-wrap";
   return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (nikud) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div>`;
 }
+function renderLevels() {
+  document.getElementById("app-view").className = "view-wrap";
+  const next = nextLevel(openUnit);
+  return `<div class="welcome-row"><div><p class="eyebrow">CHOOSE A LEVEL</p><h1>${openUnit.title}</h1><p class="welcome-subtitle">Replay any level you’ve opened. The questions change each time.</p></div></div>
+    <div class="simple-card"><div class="path-list">${openUnit.levels.map((level, i) => {
+      const done = levelsDone(openUnit).includes(i);
+      const open = levelOpen(openUnit, i);
+      return `<article class="path-card ${open ? "" : "locked"} ${i === next ? "next-level" : ""}" ${open ? `data-start="${openUnit.id}" data-level="${i}" role="button" tabindex="0"` : ""}><div class="path-icon tone-${openUnit.tone}">${i + 1}</div><div class="path-info"><h3>${level.title}</h3><p class="level-letters" lang="he" dir="rtl">${level.letters.map((letter) => letter.ch).join(" ")}</p></div><span class="path-arrow">${done ? "✓" : open ? "›" : "🔒"}</span></article>`;
+    }).join("")}</div></div><button class="check-button quiet" data-action="home">Back to learning</button>`;
+}
 function renderComplete() {
   document.getElementById("app-view").className = "view-wrap";
-  const count = activeCourse.lesson.length;
+  const count = lesson.length;
   const firstTry = count - missed.length;
-  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><button class="check-button" data-action="home">Back to learning</button></div>`;
+  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div>${activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
 }
 function render() {
   refreshDay();
   if (!activeCourse) pendingCoins = 0;
   const root = document.getElementById("app-view");
-  if (activeCourse) root.innerHTML = questionIndex >= activeCourse.lesson.length ? renderComplete() : renderLesson();
+  if (activeCourse) root.innerHTML = questionIndex >= lesson.length ? renderComplete() : renderLesson();
+  else if (activeView === "levels") root.innerHTML = renderLevels();
   else if (activeView === "words") root.innerHTML = renderWords();
   else if (activeView === "progress") root.innerHTML = renderProgress();
   else if (activeView === "leagues") root.innerHTML = renderLeagues();
@@ -360,7 +368,7 @@ function render() {
   showXp();
   document.getElementById("streak-count").textContent = state.streak;
 }
-function startLesson(id) {
+function startLesson(id, level = null) {
   const course = courses.find((item) => item.id === id);
   if (!course) return;
   const index = courses.indexOf(course);
@@ -368,9 +376,22 @@ function startLesson(id) {
     showToast("Finish the previous lesson to unlock this one.");
     return;
   }
-  activeView = "home";
+  if (course.levels && (level === null || !levelOpen(course, level))) {
+    openUnit = course;
+    activeCourse = null;
+    activeView = "levels";
+    render();
+    window.scrollTo(0, 0);
+    return;
+  }
+  activeView = course.levels ? "levels" : "home";
+  openUnit = course;
   activeCourse = course;
-  queue = course.lesson.map((_, i) => i);
+  activeLevel = level;
+  lesson = course.makeLesson ? course.makeLesson(level) : course.lesson;
+  queue = lesson.map((_, i) => i);
+  // The first time through follows the teaching order; after that the order is mixed up.
+  if (state.completed.includes(course.id)) queue = shuffled(queue);
   missed = [];
   questionIndex = queue[0];
   selectedAnswer = null;
@@ -389,7 +410,7 @@ function answerQuestion(answerIndex) {
 function checkAnswer() {
   if (selectedAnswer === null || answered) return;
   answered = true;
-  if (selectedAnswer === activeCourse.lesson[questionIndex].correct) {
+  if (selectedAnswer === lesson[questionIndex].correct) {
     correctCount += 1;
     earnXp(ANSWER_COINS);
     state.todayExercises += 1;
@@ -399,21 +420,24 @@ function checkAnswer() {
 }
 function nextQuestion() {
   if (!answered) return;
-  const wasRight = selectedAnswer === activeCourse.lesson[questionIndex].correct;
+  const wasRight = selectedAnswer === lesson[questionIndex].correct;
   queue.shift();
   if (!wasRight) queue.push(questionIndex);
-  questionIndex = queue.length ? queue[0] : activeCourse.lesson.length;
+  questionIndex = queue.length ? queue[0] : lesson.length;
   selectedAnswer = null;
   answered = false;
-  if (questionIndex >= activeCourse.lesson.length) {
-    if (!state.completed.includes(activeCourse.id)) state.completed.push(activeCourse.id);
-    state.unlockedThrough = Math.max(state.unlockedThrough, courses.indexOf(activeCourse) + 1);
+  if (questionIndex >= lesson.length) {
+    if (activeLevel !== null) state.levelsDone[activeCourse.id] = [...new Set([...levelsDone(activeCourse), activeLevel])];
+    if (activeLevel === null || nextLevel(activeCourse) === -1) {
+      if (!state.completed.includes(activeCourse.id)) state.completed.push(activeCourse.id);
+      state.unlockedThrough = Math.max(state.unlockedThrough, courses.indexOf(activeCourse) + 1);
+    }
     earnXp(BONUS_COINS);
     recordLessonDay();
     saveState();
   } else shuffleOptions();
   render();
-  if (questionIndex >= activeCourse.lesson.length) countCoins();
+  if (questionIndex >= lesson.length) countCoins();
 }
 function showToast(message) {
   const toast = document.getElementById("toast");
@@ -440,7 +464,7 @@ document.addEventListener("click", (event) => {
 });
 function handleClick(target) {
   if (target.dataset.view) { setActiveView(target.dataset.view); return; }
-  if (target.dataset.start) { startLesson(target.dataset.start); return; }
+  if (target.dataset.start) { startLesson(target.dataset.start, target.dataset.level === undefined ? null : Number(target.dataset.level)); return; }
   if (target.dataset.answer !== undefined) { answerQuestion(Number(target.dataset.answer)); return; }
   if (target.dataset.action === "check") { checkAnswer(); return; }
   if (target.dataset.action === "next") { nextQuestion(); return; }
@@ -465,7 +489,7 @@ function handleClick(target) {
 document.addEventListener("keydown", (event) => {
   if ((event.key === "Enter" || event.key === " ") && event.target.classList.contains("path-card") && event.target.dataset.start) {
     event.preventDefault();
-    startLesson(event.target.dataset.start);
+    handleClick(event.target);
   }
 });
 ["ayil-heads.webp", "ayil-laugh.webp"].forEach((src) => { new Image().src = src; });

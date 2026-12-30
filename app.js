@@ -159,10 +159,18 @@ function leagueStandings() {
     { name: "Noam R.", xp: 20 }
   ].sort((a, b) => b.xp - a.xp);
 }
-// Ayil standing. Hovering or tapping swaps his head for the laughing one (see .ayil-figure in styles.css).
-function ayilFigure() {
-  return `<div class="ayil-figure"><img class="ayil-body" src="ayil.svg" alt="" /><img class="ayil-laugh" src="ayil-happy.svg" alt="" /></div>`;
-}
+// Ayil standing. Hovering or tapping plays his laugh once, all the way through (frames in ayil-laugh.webp).
+function ayilFigure() { return `<div class="ayil-figure"></div>`; }
+// Ayil's head: calm by default, "cheering" laughs and winks, "worried" for a missed answer (frames in ayil-heads.webp).
+function ayilHead(mood) { return `<div class="ayil-head ${mood}"></div>`; }
+document.addEventListener("pointerover", (event) => {
+  const area = event.target.closest(".ayil-path-buddy, .ayil-figure");
+  if (!area || area.contains(event.relatedTarget) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  (area.querySelector(".ayil-figure") || area).classList.add("laughing");
+});
+document.addEventListener("animationend", (event) => {
+  if (event.animationName === "ayil-frames") event.target.classList.remove("laughing");
+});
 function renderHome() {
   const completedLessons = state.completed.length;
   const currentCourse = courses.find((course, index) => !state.completed.includes(course.id) && index <= state.unlockedThrough && (!state.skipBasics || index >= 2)) || courses[0];
@@ -295,7 +303,7 @@ function renderLesson() {
   const question = activeCourse.lesson[questionIndex];
   const count = activeCourse.lesson.length;
   return `<div class="lesson-top"><button class="close-lesson" data-action="exit" aria-label="Exit lesson">×</button><div class="lesson-progress"><span style="width:${Math.round((correctCount / count) * 100)}%"></span></div><span class="lesson-counter">${count - queue.length + 1}/${count}</span></div>
-    <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}${missed.includes(questionIndex) && !(answered && selectedAnswer !== question.correct) ? ' <span class="retry-tag">Second look</span>' : ""}</p><div class="ayil-tip"><img src="${!answered ? "ayil-head.svg" : selectedAnswer === question.correct ? "ayil-happy.svg" : "ayil-worried.svg"}" alt="" /><div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. We’ll come back to this one.") : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
+    <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}${missed.includes(questionIndex) && !(answered && selectedAnswer !== question.correct) ? ' <span class="retry-tag">Second look</span>' : ""}</p><div class="ayil-tip">${ayilHead(!answered ? "" : selectedAnswer === question.correct ? "cheering" : "worried")}<div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. We’ll come back to this one.") : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
       <div class="question-card"><p class="question-prompt">Choose the best answer</p><div class="question-term" lang="he" dir="rtl">${question.term}</div>
         <div class="answer-list">${optionOrder.map((i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${question.options[i]}${answered && correctCount === 1 && i === question.correct && selectedAnswer === i ? celebration(ANSWER_COINS) : ""}</button>`).join("")}</div>
         ${answered ? `<div class="feedback ${selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? "Correct! " : "Not quite. "}${question.note}</div>` : ""}
@@ -336,7 +344,7 @@ function renderComplete() {
   document.getElementById("app-view").className = "view-wrap";
   const count = activeCourse.lesson.length;
   const firstTry = count - missed.length;
-  return `<div class="lesson-content simple-card complete-card"><div class="complete-top"><img class="complete-ayil" src="ayil-happy.svg" alt="" />${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><button class="check-button" data-action="home">Back to learning</button></div>`;
+  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><button class="check-button" data-action="home">Back to learning</button></div>`;
 }
 function render() {
   refreshDay();
@@ -460,7 +468,7 @@ document.addEventListener("keydown", (event) => {
     startLesson(event.target.dataset.start);
   }
 });
-["ayil-happy.svg", "ayil-worried.svg"].forEach((src) => { new Image().src = src; });
+["ayil-heads.webp", "ayil-laugh.webp"].forEach((src) => { new Image().src = src; });
 render();
 
 function currentGuideTip() {

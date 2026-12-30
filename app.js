@@ -2,8 +2,8 @@ const courses = [
   {
     id: "aleph-beis", title: "Aleph-Beis", subtitle: "Meet your first Hebrew letters", icon: "א", tone: "yellow",
     lesson: [
-      { prompt: "Which letter is Aleph?", term: "Aleph", options: ["א", "ב", "ד"], correct: 0, note: "א is Aleph, the first letter of the Hebrew alphabet." },
-      { prompt: "What is the name of this letter?", term: "ב", options: ["Aleph", "Bet", "Gimel"], correct: 1, note: "ב is Bet. With a dot inside it is usually a “b”; without the dot, it is often “v.”" },
+      { prompt: "Which letter is Aleph?", term: "Aleph", options: ["א", "בּ", "ד"], correct: 0, note: "א is Aleph, the first letter of the Hebrew alphabet." },
+      { prompt: "What is the name of this letter?", term: "בּ", options: ["Aleph", "Bet", "Gimel"], correct: 1, note: "<span class='note-letter' lang='he'>בּ</span> is Bet. The dot inside gives it a “b” sound. Without the dot, <span class='note-letter' lang='he'>ב</span> is Vet and sounds like “v.”" },
       { prompt: "Which letter makes the “sh” sound?", term: "“sh”", options: ["שׁ", "מ", "ר"], correct: 0, note: "שׁ is Shin, the letter that makes the “sh” sound." }
     ]
   },

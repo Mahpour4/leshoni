@@ -96,14 +96,36 @@ const ANSWER_COINS = 1;
 const BONUS_COINS = 5;
 // How a missed question is scored, by age. retry: coins for getting it right later. take: coins a wrong answer
 // removes from this lesson's stack. takeTotal: XP it also removes from the total earned before. Neither goes below zero.
-// Only the range is kept, and only on this device.
+// The age is kept only on this device. Learners from before exact ages have just a range (ageGroup) until they enter one.
 const ageGroups = [
   { id: "young", label: "Under 8", retry: 1, take: 0, takeTotal: 0, rule: "Wrong answers cost nothing, and a second try still earns the coin." },
   { id: "middle", label: "8 to 12", retry: 0, take: 0, takeTotal: 0, rule: "Getting it right the first time earns a coin. Second tries are for practice." },
   { id: "older", label: "13 or older", retry: 0, take: 1, takeTotal: 1, rule: "Getting it right the first time earns a coin. A wrong answer takes one off this lesson’s stack and 1 XP off your total." }
 ];
 function ageRule() { return ageGroups.find((group) => group.id === state.ageGroup) || ageGroups[0]; }
-function ageButtons() { return ageGroups.map((group) => `<button class="age-button ${group.id === state.ageGroup ? "selected" : ""}" data-age="${group.id}">${group.label}</button>`).join(""); }
+function groupForAge(age) { return age < 8 ? "young" : age < 13 ? "middle" : "older"; }
+function ageLabel() { return state.age ? `Age ${state.age}` : state.ageGroup ? `Age: ${ageRule().label}` : "Set your age"; }
+function ageForm(button) { return `<form class="age-form"><input class="age-input" name="age" type="number" inputmode="numeric" min="3" max="120" step="1" required aria-label="Age in years" placeholder="Age" value="${state.age || ""}" /><button class="check-button" type="submit">${button}</button></form>`; }
+function ageChip() { return `<button class="age-chip" data-action="change-age"><span class="age-chip-label">${ageLabel()}</span> <b>Change</b></button>`; }
+// Opens over the page, so a lesson in progress stays exactly as it was. The new age counts from the next answer.
+function openAgeDialog() {
+  const dialog = document.getElementById("age-dialog");
+  dialog.innerHTML = `<h2>Change your age</h2><p>Ayil uses this to make the coins fair for you. It stays on this device.</p>${ageForm("Save")}<button class="text-button" data-action="close-age">Cancel</button>`;
+  dialog.showModal();
+  dialog.querySelector(".age-input").select();
+}
+function saveAge(age) {
+  state.age = age;
+  state.ageGroup = groupForAge(age);
+  saveState();
+  document.getElementById("age-dialog").close();
+  const next = pendingStart;
+  pendingStart = null;
+  if (activeView === "age" && next) { startLesson(...next); return; }
+  if (activeCourse) document.querySelectorAll(".age-chip-label").forEach((label) => { label.textContent = ageLabel(); });
+  else render();
+  showToast(`Age saved: ${age}.`);
+}
 let pendingStart = null;
 let coinChange = 0;
 let lostCoins = 0;
@@ -342,6 +364,7 @@ function renderLesson() {
         ${answered ? `<div class="feedback ${selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? "Correct! " : "Not quite. "}${question.note}</div>` : ""}
         <div class="check-row">${lessonXp || coinChange < 0 ? coinStack(lessonXp, coinChange > 0 ? 1 : 0, celebrateNow ? 2.4 : .1, coinChange < 0) : ""}<button class="check-button" data-action="${answered ? "next" : "check"}" ${!answered && selectedAnswer === null ? "disabled" : ""}>${answered ? (queue.length === 1 && selectedAnswer === question.correct ? "Finish lesson" : "Continue") : "Check answer"}</button></div>
       </div>
+      <div class="lesson-age">${ageChip()}</div>
     </section>`;
 }
 function renderWords() {
@@ -367,15 +390,15 @@ function renderLeagues() {
 }
 function renderProfile() {
   document.getElementById("app-view").className = "view-wrap";
-  return `<div class="welcome-row"><div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h1>My profile</h1><p class="welcome-subtitle">Every little step counts.</p></div></div><div class="simple-card profile-card">${ayilFigure()}<div><h2>Ayil’s study group</h2><p>Learning Torah Hebrew one word at a time</p></div></div>${renderProgress()}`;
+  return `<div class="welcome-row"><div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h1>My profile</h1><p class="welcome-subtitle">Every little step counts.</p></div></div><div class="simple-card profile-card">${ayilFigure()}<div><h2>Ayil’s study group</h2><p>Learning Torah Hebrew one word at a time</p>${ageChip()}</div></div>${renderProgress()}`;
 }
 function renderSettings() {
   document.getElementById("app-view").className = "view-wrap";
-  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div><div class="age-buttons">${ageButtons()}</div></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (nikud) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div>`;
+  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? `${ageLabel()}. ${ageRule().rule}` : "Enter an age to set how coins work."}</span></div>${ageForm("Save")}</div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (nikud) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div>`;
 }
 function renderAge() {
   document.getElementById("app-view").className = "view-wrap";
-  return `<div class="lesson-content simple-card complete-card age-card">${ayilHead("")}<h1>How old are you?</h1><p>Ayil uses this to make the coins fair for you. It stays on this device, and you can change it in Settings.</p><div class="age-buttons">${ageButtons()}</div></div>`;
+  return `<div class="lesson-content simple-card complete-card age-card">${ayilHead("")}<h1>How old are you?</h1><p>Ayil uses this to make the coins fair for you. It stays on this device, and you can change it any time.</p>${ageForm("Continue")}</div>`;
 }
 function renderLevels() {
   document.getElementById("app-view").className = "view-wrap";
@@ -532,15 +555,8 @@ document.addEventListener("click", (event) => {
   }, PRESS_MS);
 });
 function handleClick(target) {
-  if (target.dataset.age) {
-    state.ageGroup = target.dataset.age;
-    saveState();
-    const next = pendingStart;
-    pendingStart = null;
-    if (activeView === "age" && next) startLesson(...next);
-    else render();
-    return;
-  }
+  if (target.dataset.action === "change-age") { openAgeDialog(); return; }
+  if (target.dataset.action === "close-age") { document.getElementById("age-dialog").close(); return; }
   if (target.dataset.view) { setActiveView(target.dataset.view); return; }
   if (target.dataset.start) { startLesson(target.dataset.start, target.dataset.level === undefined ? null : Number(target.dataset.level)); return; }
   if (target.dataset.answer !== undefined) { answerQuestion(Number(target.dataset.answer)); return; }
@@ -564,6 +580,11 @@ function handleClick(target) {
     document.querySelectorAll(".language-option").forEach((button) => button.classList.toggle("selected", button === target));
   }
 }
+document.addEventListener("submit", (event) => {
+  if (!event.target.matches(".age-form")) return;
+  event.preventDefault();
+  saveAge(Number(event.target.elements.age.value));
+});
 document.addEventListener("keydown", (event) => {
   if ((event.key === "Enter" || event.key === " ") && event.target.classList.contains("path-card") && event.target.dataset.start) {
     event.preventDefault();

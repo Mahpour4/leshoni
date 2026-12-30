@@ -246,7 +246,7 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
   .view-wrap { max-width: 1080px; padding: 30px 34px 60px; }
   .home-view { max-width: none; min-height: calc(100vh - 57px); padding: 0; background: linear-gradient(180deg, #ddf2f1 0, #eaf5ee 90px, #fff4e1 218px, #fff8ec 390px); }
   .landing-layout { display: grid; grid-template-columns: minmax(0, 1fr) 304px; min-height: calc(100vh - 57px); }
-  .landing-main { width: 100%; max-width: 875px; margin: 0 auto; padding: 12px 24px 54px; }
+  .landing-main { container: learning-path / inline-size; width: 100%; max-width: 875px; margin: 0 auto; padding: 12px 24px 54px; }
   .opening-banner, .review-banner, .skip-banner { width: 100%; min-height: 37px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 17px; font-size: 12px; font-weight: 800; }
   .opening-banner { margin-bottom: 11px; color: #125276; background: #ffe69d; }
   .opening-banner span { margin: 0 4px; }
@@ -275,8 +275,15 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
   .path-stop:nth-child(odd) .path-node { transform: translateX(13px); }
   .path-stop:nth-child(even) .path-node { transform: translateX(-13px); }
   .path-stop.done .path-stop-label small { color: #538266; }
-  .ayil-path-buddy { position: absolute; top: 258px; right: 3px; z-index: 1; display: grid; justify-items: center; gap: 3px; color: #155071; font-size: 9px; text-align: center; transform: translateX(55%); }
-  .ayil-path-buddy .ayil-figure { height: 86px; }
+  /* Ayil stands level with the third stop. Here he is as big as the gap between the lesson names allows. */
+  .ayil-path-buddy { position: absolute; top: 316px; right: 0; z-index: 1; display: grid; justify-items: center; gap: 4px; color: #155071; font-size: 11px; text-align: center; translate: 0 -50%; }
+  .ayil-path-buddy .ayil-figure { height: min(150px, calc((50cqi - 52px) * 1.458)); }
+  /* Enough room beside the lesson names: he moves out there and grows with the window, about a third of its height,
+     as long as he fits between the names and the right-hand cards (540px = half of both side columns, the names and a margin). */
+  @media (min-width: 1312px) {
+    .ayil-path-buddy { right: auto; left: calc(50% + 248px); font-size: clamp(12px, 1.6vh, 18px); }
+    .ayil-path-buddy .ayil-figure { height: min(max(150px, 32vh), calc((50vw - 540px) * 1.458)); }
+  }
   .ayil-path-buddy span { padding: 5px 8px; border-radius: 10px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
   .dashboard-rail { min-width: 0; padding: 14px 15px 25px; background: #fffdfa; border-left: 1px solid #eee8dd; }
   .stats-pills { display: flex; justify-content: space-between; gap: 4px; margin-bottom: 14px; padding: 8px 6px; border: 1px solid #f0ede7; border-radius: 28px; background: white; box-shadow: 0 2px 4px rgba(52,54,46,.08); }
@@ -356,7 +363,7 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
     .dashboard-rail { display: none; }
     .path-map { min-height: 540px; }
     .path-stop { min-height: 116px; }
-    .ayil-path-buddy { right: 1%; transform: none; }
+    .ayil-path-buddy { top: 296px; }
     .mobile-nav { position: fixed; z-index: 5; inset: auto 0 0; display: flex; justify-content: space-around; padding: 7px 10px max(7px, env(safe-area-inset-bottom)); }
     .mobile-nav .nav-item { display: grid; justify-items: center; gap: 2px; min-width: 66px; padding: 5px 10px; font-size: 9px; }
     .mobile-nav .nav-icon { font-size: 19px; }
@@ -376,9 +383,8 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
     .path-stop-label small { max-width: 120px; }
     .path-node { width: 62px; height: 62px; }
     .path-stop { grid-template-columns: minmax(0,1fr) 68px minmax(0,1fr); }
-    .ayil-path-buddy { top: 244px; right: 0; }
-    .ayil-path-buddy .ayil-figure { height: 68px; }
-    .ayil-path-buddy span { font-size: 8px; }
+    .ayil-path-buddy { font-size: 10px; }
+    .ayil-path-buddy .ayil-figure { height: min(130px, calc((50cqi - 52px) * 1.458)); }
 }
 
 /* Hebrew letters inside an explanation, large enough to see the dot. */

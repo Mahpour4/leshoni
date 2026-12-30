@@ -72,7 +72,7 @@ const wordBank = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema minah", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {} };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "" };
 let state = loadState();
 let activeView = "home";
 let activeCourse = null;
@@ -94,6 +94,20 @@ let pendingCoins = 0;
 // Every coin is 1 XP: one for each right answer, plus a bonus for completing the lesson.
 const ANSWER_COINS = 1;
 const BONUS_COINS = 5;
+// How a missed question is scored, by age. retry: coins for getting it right later. take: coins a wrong answer
+// removes from this lesson's stack (never below zero, and never from XP earned earlier).
+// Only the range is kept, and only on this device.
+const ageGroups = [
+  { id: "young", label: "Under 8", retry: 1, take: 0, rule: "Wrong answers cost nothing, and a second try still earns the coin." },
+  { id: "middle", label: "8 to 12", retry: 0, take: 0, rule: "Getting it right the first time earns a coin. Second tries are for practice." },
+  { id: "older", label: "13 or older", retry: 0, take: 1, rule: "Getting it right the first time earns a coin. A wrong answer takes one off this lesson’s stack." }
+];
+function ageRule() { return ageGroups.find((group) => group.id === state.ageGroup) || ageGroups[0]; }
+function ageButtons() { return ageGroups.map((group) => `<button class="age-button ${group.id === state.ageGroup ? "selected" : ""}" data-age="${group.id}">${group.label}</button>`).join(""); }
+let pendingStart = null;
+let coinChange = 0;
+let celebrated = false;
+let celebrateNow = false;
 let toastTimer;
 
 function loadState() {
@@ -129,6 +143,13 @@ function earnXp(amount) {
   state.todayXp += amount;
   lessonXp += amount;
   pendingCoins += amount;
+}
+function loseCoins(amount) {
+  refreshDay();
+  state.xp = Math.max(0, state.xp - amount);
+  state.todayXp = Math.max(0, state.todayXp - amount);
+  lessonXp -= amount;
+  pendingCoins = Math.max(0, pendingCoins - amount);
 }
 function recordLessonDay() {
   refreshDay();
@@ -244,13 +265,13 @@ function celebration(xp) {
   </span>`;
 }
 // A stack of coins seen from the side. The top `falling` coins drop in, starting after `delay` seconds.
-function coinStack(count, falling, delay) {
+function coinStack(count, falling, delay, losing = false) {
   const nudge = [0, 2, -1, 1, -2, 1, 0, -1];
-  const coins = Array.from({ length: count }, (_, i) => {
+  const coins = Array.from({ length: count + (losing ? 1 : 0) }, (_, i) => {
     const order = i - (count - falling);
-    return `<svg class="stack-coin ${order >= 0 ? "falling" : ""}" style="--i:${i};--n:${nudge[i % nudge.length]}px;--d:${(delay + Math.max(0, order) * .13).toFixed(2)}s" viewBox="0 0 60 30"><path d="M2 11V19A28 10 0 0 0 58 19V11Z" fill="#c67c1f" stroke="#8f5312" stroke-width="1.5"/><path d="M10 19V25M20 21V28M30 22V29M40 21V28M50 19V25" stroke="#f7c95c" stroke-width="2.2"/><ellipse cx="30" cy="11" rx="28" ry="10" fill="#f9c84f" stroke="#8f5312" stroke-width="1.5"/><ellipse cx="30" cy="11" rx="20" ry="6.6" fill="#27ad9c" stroke="#a8641a" stroke-width="1.2"/><path d="M15 9Q20 6 28 5.8" fill="none" stroke="#c9fff4" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+    return `<svg class="stack-coin ${i >= count ? "leaving" : order >= 0 ? "falling" : ""}" style="--i:${i};--n:${nudge[i % nudge.length]}px;--d:${(delay + Math.max(0, order) * .13).toFixed(2)}s" viewBox="0 0 60 30"><path d="M2 11V19A28 10 0 0 0 58 19V11Z" fill="#c67c1f" stroke="#8f5312" stroke-width="1.5"/><path d="M10 19V25M20 21V28M30 22V29M40 21V28M50 19V25" stroke="#f7c95c" stroke-width="2.2"/><ellipse cx="30" cy="11" rx="28" ry="10" fill="#f9c84f" stroke="#8f5312" stroke-width="1.5"/><ellipse cx="30" cy="11" rx="20" ry="6.6" fill="#27ad9c" stroke="#a8641a" stroke-width="1.2"/><path d="M15 9Q20 6 28 5.8" fill="none" stroke="#c9fff4" stroke-width="1.6" stroke-linecap="round"/></svg>`;
   }).join("");
-  return `<div class="coin-stack" style="--count:${count}" role="img" aria-label="${count} ${count === 1 ? "coin" : "coins"} collected">${coins}</div>`;
+  return `<div class="coin-stack" style="--count:${Math.max(1, count)}" role="img" aria-label="${count} ${count === 1 ? "coin" : "coins"} collected">${coins}</div>`;
 }
 // One smooth arc: up off the stack, round, and down into the XP counter. Speed eases in and out.
 function flightPath(dx, dy, i) {
@@ -300,11 +321,11 @@ function renderLesson() {
   const question = lesson[questionIndex];
   const count = lesson.length;
   return `<div class="lesson-top"><button class="close-lesson" data-action="exit" aria-label="Exit lesson">×</button><div class="lesson-progress"><span style="width:${Math.round((correctCount / count) * 100)}%"></span></div><span class="lesson-counter">${count - queue.length + 1}/${count}</span></div>
-    <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}${activeLevel === null ? "" : ` · Level ${activeLevel + 1}`}${missed.includes(questionIndex) && !(answered && selectedAnswer !== question.correct) ? ' <span class="retry-tag">Second look</span>' : ""}</p><div class="ayil-tip">${ayilHead(!answered ? "" : selectedAnswer === question.correct ? "cheering" : "worried")}<div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. We’ll come back to this one.") : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
+    <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}${activeLevel === null ? "" : ` · Level ${activeLevel + 1}`}${missed.includes(questionIndex) && !(answered && selectedAnswer !== question.correct) ? ' <span class="retry-tag">Second look</span>' : ""}</p><div class="ayil-tip">${ayilHead(!answered ? "" : selectedAnswer === question.correct ? "cheering" : "worried")}<div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. We’ll come back to this one." + (coinChange < 0 ? " That one cost a coin." : "")) : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
       <div class="question-card"><p class="question-prompt">Choose the best answer</p><div class="question-term" lang="he" dir="rtl">${question.term}</div>
-        <div class="answer-list ${question.letters ? "letter-answers" : ""}">${optionOrder.map((i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${question.options[i]}${answered && correctCount === 1 && i === question.correct && selectedAnswer === i ? celebration(ANSWER_COINS) : ""}</button>`).join("")}</div>
+        <div class="answer-list ${question.letters ? "letter-answers" : ""}">${optionOrder.map((i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${question.options[i]}${celebrateNow && i === question.correct ? celebration(ANSWER_COINS) : ""}</button>`).join("")}</div>
         ${answered ? `<div class="feedback ${selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? "Correct! " : "Not quite. "}${question.note}</div>` : ""}
-        <div class="check-row">${lessonXp ? coinStack(lessonXp, answered && selectedAnswer === question.correct ? 1 : 0, correctCount === 1 ? 2.4 : .1) : ""}<button class="check-button" data-action="${answered ? "next" : "check"}" ${!answered && selectedAnswer === null ? "disabled" : ""}>${answered ? (queue.length === 1 && selectedAnswer === question.correct ? "Finish lesson" : "Continue") : "Check answer"}</button></div>
+        <div class="check-row">${lessonXp || coinChange < 0 ? coinStack(lessonXp, coinChange > 0 ? 1 : 0, celebrateNow ? 2.4 : .1, coinChange < 0) : ""}<button class="check-button" data-action="${answered ? "next" : "check"}" ${!answered && selectedAnswer === null ? "disabled" : ""}>${answered ? (queue.length === 1 && selectedAnswer === question.correct ? "Finish lesson" : "Continue") : "Check answer"}</button></div>
       </div>
     </section>`;
 }
@@ -335,7 +356,11 @@ function renderProfile() {
 }
 function renderSettings() {
   document.getElementById("app-view").className = "view-wrap";
-  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (nikud) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div>`;
+  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div><div class="age-buttons">${ageButtons()}</div></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (nikud) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div>`;
+}
+function renderAge() {
+  document.getElementById("app-view").className = "view-wrap";
+  return `<div class="lesson-content simple-card complete-card age-card">${ayilHead("")}<h1>How old are you?</h1><p>Ayil uses this to make the coins fair for you. It stays on this device, and you can change it in Settings.</p><div class="age-buttons">${ageButtons()}</div></div>`;
 }
 function renderLevels() {
   document.getElementById("app-view").className = "view-wrap";
@@ -358,6 +383,7 @@ function render() {
   if (!activeCourse) pendingCoins = 0;
   const root = document.getElementById("app-view");
   if (activeCourse) root.innerHTML = questionIndex >= lesson.length ? renderComplete() : renderLesson();
+  else if (activeView === "age") root.innerHTML = renderAge();
   else if (activeView === "levels") root.innerHTML = renderLevels();
   else if (activeView === "words") root.innerHTML = renderWords();
   else if (activeView === "progress") root.innerHTML = renderProgress();
@@ -374,6 +400,14 @@ function startLesson(id, level = null) {
   const index = courses.indexOf(course);
   if (index > state.unlockedThrough && !state.completed.includes(course.id)) {
     showToast("Finish the previous lesson to unlock this one.");
+    return;
+  }
+  if (!state.ageGroup) {
+    pendingStart = [id, level];
+    activeCourse = null;
+    activeView = "age";
+    render();
+    window.scrollTo(0, 0);
     return;
   }
   if (course.levels && (level === null || !levelOpen(course, level))) {
@@ -396,8 +430,11 @@ function startLesson(id, level = null) {
   questionIndex = queue[0];
   selectedAnswer = null;
   answered = false;
+  coinChange = 0;
+  celebrateNow = false;
   correctCount = 0;
   lessonXp = 0;
+  celebrated = false;
   pendingCoins = 0;
   shuffleOptions();
   render();
@@ -412,10 +449,17 @@ function checkAnswer() {
   answered = true;
   if (selectedAnswer === lesson[questionIndex].correct) {
     correctCount += 1;
-    earnXp(ANSWER_COINS);
+    coinChange = missed.includes(questionIndex) ? ageRule().retry : ANSWER_COINS;
+    if (coinChange) earnXp(coinChange);
+    celebrateNow = coinChange > 0 && !celebrated;
+    if (celebrateNow) celebrated = true;
     state.todayExercises += 1;
-    saveState();
-  } else if (!missed.includes(questionIndex)) missed.push(questionIndex);
+  } else {
+    if (!missed.includes(questionIndex)) missed.push(questionIndex);
+    coinChange = -Math.min(ageRule().take, lessonXp);
+    if (coinChange) loseCoins(-coinChange);
+  }
+  saveState();
   render();
 }
 function nextQuestion() {
@@ -426,6 +470,8 @@ function nextQuestion() {
   questionIndex = queue.length ? queue[0] : lesson.length;
   selectedAnswer = null;
   answered = false;
+  coinChange = 0;
+  celebrateNow = false;
   if (questionIndex >= lesson.length) {
     if (activeLevel !== null) state.levelsDone[activeCourse.id] = [...new Set([...levelsDone(activeCourse), activeLevel])];
     if (activeLevel === null || nextLevel(activeCourse) === -1) {
@@ -463,6 +509,15 @@ document.addEventListener("click", (event) => {
   }, PRESS_MS);
 });
 function handleClick(target) {
+  if (target.dataset.age) {
+    state.ageGroup = target.dataset.age;
+    saveState();
+    const next = pendingStart;
+    pendingStart = null;
+    if (activeView === "age" && next) startLesson(...next);
+    else render();
+    return;
+  }
   if (target.dataset.view) { setActiveView(target.dataset.view); return; }
   if (target.dataset.start) { startLesson(target.dataset.start, target.dataset.level === undefined ? null : Number(target.dataset.level)); return; }
   if (target.dataset.answer !== undefined) { answerQuestion(Number(target.dataset.answer)); return; }

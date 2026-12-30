@@ -106,6 +106,7 @@ function ageRule() { return ageGroups.find((group) => group.id === state.ageGrou
 function ageButtons() { return ageGroups.map((group) => `<button class="age-button ${group.id === state.ageGroup ? "selected" : ""}" data-age="${group.id}">${group.label}</button>`).join(""); }
 let pendingStart = null;
 let coinChange = 0;
+let lostCoins = 0;
 let celebrated = false;
 let celebrateNow = false;
 let toastTimer;
@@ -149,6 +150,7 @@ function loseCoins(amount) {
   state.xp = Math.max(0, state.xp - amount);
   state.todayXp = Math.max(0, state.todayXp - amount);
   lessonXp -= amount;
+  lostCoins += amount;
   pendingCoins = Math.max(0, pendingCoins - amount);
 }
 function recordLessonDay() {
@@ -376,7 +378,7 @@ function renderComplete() {
   document.getElementById("app-view").className = "view-wrap";
   const count = lesson.length;
   const firstTry = count - missed.length;
-  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div>${activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
+  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="xp-math"><span>Right answers <b>+${lessonXp - BONUS_COINS + lostCoins}</b></span>${lostCoins ? `<span class="lost">${lostCoins === 1 ? "Mistake" : "Mistakes"} <b>−${lostCoins}</b></span>` : ""}<span>Finishing bonus <b>+${BONUS_COINS}</b></span></div><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div>${activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
 }
 function render() {
   refreshDay();
@@ -434,6 +436,7 @@ function startLesson(id, level = null) {
   celebrateNow = false;
   correctCount = 0;
   lessonXp = 0;
+  lostCoins = 0;
   celebrated = false;
   pendingCoins = 0;
   shuffleOptions();

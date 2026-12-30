@@ -145,7 +145,8 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
 .answer-option.selected { border: 2px solid #66a575; padding: 12px 13px; background: #f2f8f1; }
 .answer-option.correct { border-color: #65a772; background: #ecf7ed; color: #347247; }
 .answer-option.incorrect { border-color: #d78c81; background: #fff1ef; color: #a0463e; }
-.check-row { display: flex; justify-content: flex-end; margin-top: 16px; }
+.check-row { display: flex; align-items: flex-end; margin-top: 16px; }
+.check-row .check-button { margin-left: auto; }
 .check-button { min-width: 124px; padding: 12px 17px; border: 0; border-radius: 9px; background: var(--green); color: white; font-size: 12px; font-weight: 800; cursor: pointer; }
 .check-button:disabled { background: #dce5dc; color: #99a59a; cursor: not-allowed; }
 .feedback { margin-top: 13px; padding: 12px 14px; border-radius: 9px; font-size: 12px; line-height: 1.5; }
@@ -169,7 +170,7 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
 .complete-icon { margin-bottom: 12px; font-size: 48px; }
 .complete-card h1 { font-size: 26px; }
 .complete-card p { color: #829089; font-size: 13px; }
-.earned-xp { margin: 18px 0; color: #ae812d; font-size: 16px; font-weight: 800; }
+.earned-xp { width: max-content; margin-inline: auto !important; padding: 8px 18px; border-radius: 99px; background: #fff3cf; margin: 18px 0; color: #ae812d; font-size: 16px; font-weight: 800; }
 .toast { position: fixed; z-index: 7; left: 50%; bottom: 25px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 11px 16px; border-radius: 10px; color: white; background: #304c3f; font-size: 12px; box-shadow: 0 4px 15px rgba(0,0,0,.16); transition: .2s ease; }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 .mobile-nav { display: none; }
@@ -382,7 +383,8 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
 
 /* Hebrew letters inside an explanation, large enough to see the dot. */
 .note-letter { font-size: 1.9em; line-height: 1; font-weight: 700; }
-.complete-ayil { display: block; width: 150px; height: 112px; margin: 0 auto 14px; object-fit: contain; }
+.complete-top { display: flex; align-items: flex-end; justify-content: center; gap: 14px; margin-bottom: 14px; }
+.complete-ayil { display: block; width: 150px; height: 112px; object-fit: contain; }
 
 /* 3D buttons on the home page.
    --edge is the colour of the button's side, --depth is how thick it looks. */
@@ -427,6 +429,42 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
 .home-view .path-stop.unlocked .path-node:is(:active, .pressed) { --rise: 1px; padding-top: 2px; }
 .home-view .path-stop.unlocked .path-node:is(:active, .pressed)::before { translate: 0 3px; transition-duration: .06s; }
 .home-view .path-stop.done .path-node { font-size: 26px; }
+/* Right-answer celebration (see celebration() in app.js). --d is when each piece starts, --s its size. */
+.answer-option:has(.celebration) { position: relative; z-index: 2; animation: answer-glow 2.6s ease-out; }
+.celebration { position: absolute; inset: -25px -20px; pointer-events: none; animation: celebrate-out .5s 2.5s ease-in forwards; }
+.swirls { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.swirl { fill: none; stroke: #f2fff0; stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; animation: swirl-draw .7s var(--d) ease-out forwards; }
+.swirl.green { filter: drop-shadow(0 0 2px #5fe04f) drop-shadow(0 0 5px #62e34a) drop-shadow(0 0 9px #7bea5c); }
+.swirl.teal { filter: drop-shadow(0 0 2px #2fd6bf) drop-shadow(0 0 5px #35dcc6) drop-shadow(0 0 9px #6cebd9); }
+.spark { position: absolute; width: var(--s); height: var(--s); translate: -50% -50%; background: radial-gradient(circle, #f4ffd0 12%, #b9f064 45%, #7bd84a); clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%); scale: 0; animation: spark-pop .9s var(--d) ease-out forwards; }
+.spark.gold { background: #f6bd45; }
+.coin-pop { position: absolute; left: 64%; top: -88px; width: 108px; height: 112px; margin-left: -54px; animation: coin-rise .75s .25s cubic-bezier(.2,.9,.3,1) both; }
+.coin { position: absolute; inset: 0; animation: coin-spin .75s .25s ease-out both; }
+.coin svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.coin-text { font-family: "Arial Rounded MT Bold", "Baloo 2", system-ui, sans-serif; font-weight: 900; fill: #ffd766; stroke: #9a5a14; stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; }
+.coin-glow { position: absolute; inset: -24%; border-radius: 50%; background: radial-gradient(circle, rgba(255,210,105,.6) 45%, rgba(255,215,120,0) 70%); }
+.coin-lines { position: absolute; inset: -42%; width: 184%; height: 184%; fill: none; stroke: #eab765; stroke-width: 2.6; stroke-linecap: round; opacity: 0; animation: fade-in .3s .75s forwards; }
+.mini-coin { position: absolute; width: 20px; height: 15px; border: 2px solid #c47a1c; border-radius: 50%; background: linear-gradient(135deg, #ffe9a0, #f0ac35); box-shadow: 1px 2px 0 #a8641a; opacity: 0; animation: mini-fly .8s .7s cubic-bezier(.2,.9,.4,1) forwards; }
+.mini-coin.one { left: -14%; top: -8%; rotate: 35deg; --x: 50px; --y: 45px; }
+.mini-coin.two { left: 118%; top: 50%; rotate: -30deg; --x: -60px; --y: -5px; }
+.xp-float { position: absolute; left: 72%; top: -34px; white-space: nowrap; letter-spacing: 1px; font: 900 27px "Arial Rounded MT Bold", "Baloo 2", system-ui, sans-serif; color: #ffcf55; -webkit-text-stroke: 4px #a8641a; paint-order: stroke fill; opacity: 0; animation: xp-float .6s .85s cubic-bezier(.2,1.5,.4,1) forwards; }
+@keyframes swirl-draw { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 1; stroke-dashoffset: 0; } }
+@keyframes spark-pop { 0% { scale: 0; rotate: -60deg; } 45% { scale: 1.35; } 100% { scale: 1; rotate: 0deg; } }
+@keyframes coin-rise { 0% { transform: translateY(95px) scale(.2); opacity: 0; } 25% { opacity: 1; } 65% { transform: translateY(-16px) scale(1.1); } 100% { transform: none; opacity: 1; } }
+@keyframes coin-spin { 0% { transform: rotateY(-540deg); } 100% { transform: rotateY(0) rotate(-5deg); } }
+@keyframes mini-fly { 0% { transform: translate(var(--x), var(--y)) scale(.3); opacity: 0; } 30% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes xp-float { 0% { transform: translateY(30px) scale(.4); opacity: 0; } 100% { transform: rotate(-4deg); opacity: 1; } }
+@keyframes fade-in { to { opacity: 1; } }
+@keyframes celebrate-out { to { opacity: 0; visibility: hidden; } }
+@keyframes answer-glow { 0% { box-shadow: 0 3px 0 #65a772; } 25%, 80% { box-shadow: 0 3px 0 #65a772, 0 0 0 1px #8df06f, 0 0 16px 3px rgba(120,235,90,.75); } 100% { box-shadow: 0 3px 0 #65a772; } }
+/* The coin stack: --i is a coin's place from the bottom, --n nudges it sideways. */
+.coin-stack { position: relative; flex: none; width: 60px; height: calc(30px + (var(--count) - 1) * 9px); }
+.stack-coin { position: absolute; left: var(--n); bottom: calc(var(--i) * 9px); z-index: 1; width: 56px; height: 28px; overflow: visible; }
+.stack-coin.falling { animation: coin-drop .55s var(--d) both; }
+@keyframes coin-drop { 0% { transform: translateY(-150px) rotate(-25deg); opacity: 0; animation-timing-function: ease-in; } 20% { opacity: 1; } 60% { transform: none; animation-timing-function: ease-out; } 78% { transform: translateY(-9px) rotate(3deg); animation-timing-function: ease-in; } 100% { transform: none; opacity: 1; } }
+@media (max-width: 600px) { .coin-pop { scale: .78; } }
+@media (prefers-reduced-motion: reduce) { .celebration { display: none; } .stack-coin.falling { animation: none; } .answer-option:has(.celebration) { animation: none; } }
+
 /* Ayil laughs when hovered: his usual head is clipped off the body and the laughing head shown in its place. */
 .ayil-figure { position: relative; flex: none; aspect-ratio: 912 / 1398; cursor: pointer; transform-origin: 50% 100%; }
 .ayil-figure .ayil-body { display: block; width: 100%; height: 100%; }

@@ -81,6 +81,9 @@ let state = loadState();
 let activeView = "home";
 let activeCourse = null;
 let questionIndex = 0;
+// Questions still to be answered right. A missed one goes to the back and is asked again.
+let queue = [];
+let missed = [];
 let selectedAnswer = null;
 let answered = false;
 let optionOrder = [];
@@ -133,7 +136,6 @@ function recordLessonDay() {
   if (!state.lastVisit || daysBetween(state.lastVisit, today) !== 0) state.streak += 1;
   state.lastVisit = today;
 }
-function passMark() { return Math.ceil(activeCourse.lesson.length * 2 / 3); }
 function shuffleOptions() {
   optionOrder = activeCourse.lesson[questionIndex].options.map((_, i) => i);
   for (let i = optionOrder.length - 1; i > 0; i -= 1) {
@@ -211,7 +213,7 @@ function renderHome() {
 }
 // Light swirling round the right answer while a coin pops up. Shown for the first right answer of each lesson.
 function celebration(xp) {
-  const swirl = (tone, delay, d) => `<path class="swirl ${tone}" style="--d:${delay}s" pathLength="1" d="${d}"/>`;
+  const swirl = (tone, delay, d) => ["wide", "mid", "core"].map((layer) => `<path class="swirl ${tone} ${layer}" style="--d:${delay}s" pathLength="1" d="${d}"/>`).join("");
   const lines = [
     ["green", 0, "M95 118C50 130 4 128 4 108C4 72 70 38 130 31"],
     ["teal", .1, "M120 122C130 145 190 140 240 108C310 62 370 10 440 12C460 13 470 20 475 28"],
@@ -245,6 +247,21 @@ function coinStack(count, falling, delay) {
   }).join("");
   return `<div class="coin-stack" style="--count:${count}" role="img" aria-label="${count} ${count === 1 ? "coin" : "coins"} collected">${coins}</div>`;
 }
+// One smooth arc: up off the stack, round, and down into the XP counter. Speed eases in and out.
+function flightPath(dx, dy, i) {
+  const steps = 30;
+  const reach = 34 + (i % 3) * 12;
+  const lift = -95 - (i % 4) * 14;
+  return Array.from({ length: steps + 1 }, (_, step) => {
+    const time = step / steps;
+    const t = time * time * (3 - 2 * time);
+    const u = 1 - t;
+    const x = 3 * u * u * t * reach + 3 * u * t * t * (dx * .55 + reach) + t * t * t * dx;
+    const y = 3 * u * u * t * lift + 3 * u * t * t * lift + t * t * t * dy;
+    const size = 1 - .5 * t * t;
+    return { transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(Math.sin(t * Math.PI) * 16).toFixed(1)}deg) scale(${size.toFixed(3)})`, opacity: t > .9 ? Math.max(0, (1 - t) * 10) : 1 };
+  });
+}
 // At the end of a lesson the coins fly off the stack one by one and are counted as XP.
 function countCoins() {
   const tally = document.getElementById("coin-tally");
@@ -259,35 +276,30 @@ function countCoins() {
     const to = tally.getBoundingClientRect();
     const dx = to.left + to.width / 2 - from.left - from.width / 2;
     const dy = to.top + to.height / 2 - from.top - from.height / 2;
-    const side = i % 2 ? 1 : -1;
     coin.style.animation = "none";
     coin.style.zIndex = 5;
-    coin.animate([
-      { transform: "none", easing: "cubic-bezier(.2,.8,.4,1)" },
-      { transform: `translate(${side * (28 + i * 5)}px, ${-70 - (i % 3) * 22}px) rotate(${side * 200}deg)`, offset: .45, easing: "cubic-bezier(.6,0,.9,.6)" },
-      { transform: `translate(${dx}px, ${dy}px) rotate(${side * 360}deg) scale(.45)` }
-    ], { duration: 850, delay: i * 150, fill: "both" }).onfinish = () => {
+    coin.animate(flightPath(dx, dy, i), { duration: 1000, delay: i * 95, fill: "both" }).onfinish = () => {
       if (!coin.isConnected) return;
       coin.style.visibility = "hidden";
       counted += 1;
       pendingCoins = Math.max(0, pendingCoins - 1);
       tally.textContent = `+${counted} XP`;
-      tally.parentElement.animate([{ transform: "scale(1.22)" }, { transform: "none" }], { duration: 180 });
+      tally.parentElement.animate([{ transform: "scale(1)" }, { transform: "scale(1.1)", offset: .35 }, { transform: "scale(1)" }], { duration: 260, easing: "ease-in-out" });
       showXp();
     };
-  }), 900 + bonus * 130);
+  }), 1100 + bonus * 130);
 }
 function showXp() { document.getElementById("xp-count").textContent = state.xp - pendingCoins; }
 function renderLesson() {
   document.getElementById("app-view").className = "view-wrap lesson-view";
   const question = activeCourse.lesson[questionIndex];
   const count = activeCourse.lesson.length;
-  return `<div class="lesson-top"><button class="close-lesson" data-action="exit" aria-label="Exit lesson">×</button><div class="lesson-progress"><span style="width:${Math.round((questionIndex / count) * 100)}%"></span></div><span class="lesson-counter">${questionIndex + 1}/${count}</span></div>
-    <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}</p><div class="ayil-tip"><img src="${!answered ? "ayil-head.svg" : selectedAnswer === question.correct ? "ayil-happy.svg" : "ayil-worried.svg"}" alt="" /><div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. Take another look.") : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
+  return `<div class="lesson-top"><button class="close-lesson" data-action="exit" aria-label="Exit lesson">×</button><div class="lesson-progress"><span style="width:${Math.round((correctCount / count) * 100)}%"></span></div><span class="lesson-counter">${count - queue.length + 1}/${count}</span></div>
+    <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}${missed.includes(questionIndex) && !(answered && selectedAnswer !== question.correct) ? ' <span class="retry-tag">Second look</span>' : ""}</p><div class="ayil-tip"><img src="${!answered ? "ayil-head.svg" : selectedAnswer === question.correct ? "ayil-happy.svg" : "ayil-worried.svg"}" alt="" /><div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. We’ll come back to this one.") : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
       <div class="question-card"><p class="question-prompt">Choose the best answer</p><div class="question-term" lang="he" dir="rtl">${question.term}</div>
         <div class="answer-list">${optionOrder.map((i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${question.options[i]}${answered && correctCount === 1 && i === question.correct && selectedAnswer === i ? celebration(ANSWER_COINS) : ""}</button>`).join("")}</div>
         ${answered ? `<div class="feedback ${selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? "Correct! " : "Not quite. "}${question.note}</div>` : ""}
-        <div class="check-row">${lessonXp ? coinStack(lessonXp, answered && selectedAnswer === question.correct ? 1 : 0, correctCount === 1 ? 2.4 : .1) : ""}<button class="check-button" data-action="${answered ? "next" : "check"}" ${!answered && selectedAnswer === null ? "disabled" : ""}>${answered ? (questionIndex === count - 1 ? "Finish lesson" : "Continue") : "Check answer"}</button></div>
+        <div class="check-row">${lessonXp ? coinStack(lessonXp, answered && selectedAnswer === question.correct ? 1 : 0, correctCount === 1 ? 2.4 : .1) : ""}<button class="check-button" data-action="${answered ? "next" : "check"}" ${!answered && selectedAnswer === null ? "disabled" : ""}>${answered ? (queue.length === 1 && selectedAnswer === question.correct ? "Finish lesson" : "Continue") : "Check answer"}</button></div>
       </div>
     </section>`;
 }
@@ -323,8 +335,8 @@ function renderSettings() {
 function renderComplete() {
   document.getElementById("app-view").className = "view-wrap";
   const count = activeCourse.lesson.length;
-  const passed = correctCount >= passMark();
-  return `<div class="lesson-content simple-card complete-card"><div class="complete-top"><img class="complete-ayil" src="${passed ? "ayil-happy.svg" : "ayil-worried.svg"}" alt="" />${lessonXp ? coinStack(lessonXp, passed ? BONUS_COINS : 0, .3) : ""}</div><p class="lesson-label">${passed ? "LESSON COMPLETE" : "ALMOST THERE"}</p><h1>${passed ? "Look at you, learning!" : "Let’s try that once more"}</h1><p>You got ${correctCount} of ${count} right. ${passed ? `You finished ${activeCourse.title}.` : `Get ${passMark()} right to complete ${activeCourse.title}.`}</p><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div>${passed ? "" : `<button class="check-button" data-start="${activeCourse.id}">Try again</button> `}<button class="check-button" data-action="home">Back to learning</button></div>`;
+  const firstTry = count - missed.length;
+  return `<div class="lesson-content simple-card complete-card"><div class="complete-top"><img class="complete-ayil" src="ayil-happy.svg" alt="" />${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><button class="check-button" data-action="home">Back to learning</button></div>`;
 }
 function render() {
   refreshDay();
@@ -350,7 +362,9 @@ function startLesson(id) {
   }
   activeView = "home";
   activeCourse = course;
-  questionIndex = 0;
+  queue = course.lesson.map((_, i) => i);
+  missed = [];
+  questionIndex = queue[0];
   selectedAnswer = null;
   answered = false;
   correctCount = 0;
@@ -372,20 +386,21 @@ function checkAnswer() {
     earnXp(ANSWER_COINS);
     state.todayExercises += 1;
     saveState();
-  }
+  } else if (!missed.includes(questionIndex)) missed.push(questionIndex);
   render();
 }
 function nextQuestion() {
   if (!answered) return;
-  questionIndex += 1;
+  const wasRight = selectedAnswer === activeCourse.lesson[questionIndex].correct;
+  queue.shift();
+  if (!wasRight) queue.push(questionIndex);
+  questionIndex = queue.length ? queue[0] : activeCourse.lesson.length;
   selectedAnswer = null;
   answered = false;
   if (questionIndex >= activeCourse.lesson.length) {
-    if (correctCount >= passMark()) {
-      if (!state.completed.includes(activeCourse.id)) state.completed.push(activeCourse.id);
-      state.unlockedThrough = Math.max(state.unlockedThrough, courses.indexOf(activeCourse) + 1);
-      earnXp(BONUS_COINS);
-    }
+    if (!state.completed.includes(activeCourse.id)) state.completed.push(activeCourse.id);
+    state.unlockedThrough = Math.max(state.unlockedThrough, courses.indexOf(activeCourse) + 1);
+    earnXp(BONUS_COINS);
     recordLessonDay();
     saveState();
   } else shuffleOptions();

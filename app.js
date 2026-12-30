@@ -76,13 +76,16 @@ const wordBank = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema minah", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 120, streak: 3, todayXp: 0, lastVisit: "", unlockedThrough: 0, skipBasics: false };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false };
 let state = loadState();
 let activeView = "home";
 let activeCourse = null;
 let questionIndex = 0;
 let selectedAnswer = null;
 let answered = false;
+let optionOrder = [];
+let correctCount = 0;
+let lessonXp = 0;
 let toastTimer;
 
 function loadState() {
@@ -94,6 +97,43 @@ function loadState() {
   }
 }
 function saveState() { localStorage.setItem("leshoni-progress", JSON.stringify(state)); }
+// Dates use the learner's own clock, so a day ends at their midnight.
+function localDate() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+}
+function daysBetween(from, to) {
+  return Math.round((new Date(`${to}T00:00:00Z`) - new Date(`${from}T00:00:00Z`)) / 86400000);
+}
+// Clears today's XP on a new day and ends the streak after a missed day.
+function refreshDay() {
+  const today = localDate();
+  if (state.todayDate !== today) {
+    state.todayXp = 0;
+    state.todayDate = today;
+  }
+  if (!state.lastVisit || daysBetween(state.lastVisit, today) > 1) state.streak = 0;
+}
+function earnXp(amount) {
+  refreshDay();
+  state.xp += amount;
+  state.todayXp += amount;
+  lessonXp += amount;
+}
+function recordLessonDay() {
+  refreshDay();
+  const today = localDate();
+  if (!state.lastVisit || daysBetween(state.lastVisit, today) !== 0) state.streak += 1;
+  state.lastVisit = today;
+}
+function passMark() { return Math.ceil(activeCourse.lesson.length * 2 / 3); }
+function shuffleOptions() {
+  optionOrder = activeCourse.lesson[questionIndex].options.map((_, i) => i);
+  for (let i = optionOrder.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [optionOrder[i], optionOrder[j]] = [optionOrder[j], optionOrder[i]];
+  }
+}
 function completedCount(id) { return state.completed.includes(id) ? 1 : 0; }
 function setActiveView(view) {
   activeView = view;
@@ -102,6 +142,14 @@ function setActiveView(view) {
   render();
 }
 function iconFor(id) { return courses.find((course) => course.id === id)?.icon || "✦"; }
+function leagueStandings() {
+  return [
+    { name: "You · Ayil’s study group", xp: state.xp, you: true },
+    { name: "Shira L.", xp: 70 },
+    { name: "Ari M.", xp: 45 },
+    { name: "Noam R.", xp: 20 }
+  ].sort((a, b) => b.xp - a.xp);
+}
 function renderHome() {
   const completedLessons = state.completed.length;
   const currentCourse = courses.find((course, index) => !state.completed.includes(course.id) && index <= state.unlockedThrough && (!state.skipBasics || index >= 2)) || courses[0];
@@ -144,8 +192,8 @@ function renderHome() {
         </section>
         <section class="dashboard-card league-card">
           <div class="rail-heading"><h2>Leagues</h2><button class="text-button" data-view="leagues">VIEW ALL</button></div>
-          <p class="league-name">Zera דְּעַת · seat 1</p><span class="league-caption">${state.xp} gems this week</span>
-          <ol class="leaderboard-preview"><li class="you"><span>You · Ayil’s study group</span><b>${state.xp}</b></li><li><span>Shira L.</span><b>70</b></li><li><span>Ari M.</span><b>45</b></li><li><span>Noam R.</span><b>20</b></li></ol>
+          <p class="league-name">Zera דְּעַת · seat ${leagueStandings().findIndex((row) => row.you) + 1}</p><span class="league-caption">${state.xp} gems this week</span>
+          <ol class="leaderboard-preview">${leagueStandings().map((row) => `<li class="${row.you ? "you" : ""}"><span>${row.name}</span><b>${row.xp}</b></li>`).join("")}</ol>
         </section>
       </aside>
     </div>`;
@@ -155,9 +203,9 @@ function renderLesson() {
   const question = activeCourse.lesson[questionIndex];
   const count = activeCourse.lesson.length;
   return `<div class="lesson-top"><button class="close-lesson" data-action="exit" aria-label="Exit lesson">×</button><div class="lesson-progress"><span style="width:${Math.round((questionIndex / count) * 100)}%"></span></div><span class="lesson-counter">${questionIndex + 1}/${count}</span></div>
-    <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}</p><div class="ayil-tip"><img src="ayil.svg" alt="" /><div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. Take another look.") : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
+    <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}</p><div class="ayil-tip"><img src="${!answered ? "ayil-head.svg" : selectedAnswer === question.correct ? "ayil-happy.svg" : "ayil-worried.svg"}" alt="" /><div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. Take another look.") : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
       <div class="question-card"><p class="question-prompt">Choose the best answer</p><div class="question-term" lang="he" dir="rtl">${question.term}</div>
-        <div class="answer-list">${question.options.map((option, i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${option}</button>`).join("")}</div>
+        <div class="answer-list">${optionOrder.map((i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${question.options[i]}</button>`).join("")}</div>
         ${answered ? `<div class="feedback ${selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? "Correct! " : "Not quite. "}${question.note}</div>` : ""}
         <div class="check-row"><button class="check-button" data-action="${answered ? "next" : "check"}" ${!answered && selectedAnswer === null ? "disabled" : ""}>${answered ? (questionIndex === count - 1 ? "Finish lesson" : "Continue") : "Check answer"}</button></div>
       </div>
@@ -182,7 +230,7 @@ function renderProgress() {
 function renderLeagues() {
   document.getElementById("app-view").className = "view-wrap";
   return `<div class="welcome-row"><div><p class="eyebrow">LEARN A LITTLE, GROW TOGETHER</p><h1>Leagues</h1><p class="welcome-subtitle">A friendly study group to keep your learning going.</p></div></div>
-    <div class="simple-card"><h2 style="margin:0 0 5px;font-size:16px">Zera דְּעַת · Opening week</h2><p style="margin:0 0 17px;color:#829089;font-size:12px">Your weekly practice group</p><ol class="leaderboard-list"><li class="you"><span><b>1.</b> You · Ayil’s study group</span><strong>${state.xp} XP</strong></li><li><span><b>2.</b> Shira L.</span><strong>70 XP</strong></li><li><span><b>3.</b> Ari M.</span><strong>45 XP</strong></li><li><span><b>4.</b> Noam R.</span><strong>20 XP</strong></li></ol></div>`;
+    <div class="simple-card"><h2 style="margin:0 0 5px;font-size:16px">Zera דְּעַת · Opening week</h2><p style="margin:0 0 17px;color:#829089;font-size:12px">Your weekly practice group</p><ol class="leaderboard-list">${leagueStandings().map((row, i) => `<li class="${row.you ? "you" : ""}"><span><b>${i + 1}.</b> ${row.name}</span><strong>${row.xp} XP</strong></li>`).join("")}</ol></div>`;
 }
 function renderProfile() {
   document.getElementById("app-view").className = "view-wrap";
@@ -194,9 +242,12 @@ function renderSettings() {
 }
 function renderComplete() {
   document.getElementById("app-view").className = "view-wrap";
-  return `<div class="lesson-content simple-card complete-card"><div class="complete-icon">🌟</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}. Every word you learn brings the page a little closer.</p><div class="earned-xp">✦ +20 XP</div><button class="check-button" data-action="home">Back to learning</button></div>`;
+  const count = activeCourse.lesson.length;
+  const passed = correctCount >= passMark();
+  return `<div class="lesson-content simple-card complete-card"><img class="complete-ayil" src="${passed ? "ayil-happy.svg" : "ayil-worried.svg"}" alt="" /><p class="lesson-label">${passed ? "LESSON COMPLETE" : "ALMOST THERE"}</p><h1>${passed ? "Look at you, learning!" : "Let’s try that once more"}</h1><p>You got ${correctCount} of ${count} right. ${passed ? `You finished ${activeCourse.title}.` : `Get ${passMark()} right to complete ${activeCourse.title}.`}</p><div class="earned-xp">✦ +${lessonXp} XP</div>${passed ? "" : `<button class="check-button" data-start="${activeCourse.id}">Try again</button> `}<button class="check-button" data-action="home">Back to learning</button></div>`;
 }
 function render() {
+  refreshDay();
   const root = document.getElementById("app-view");
   if (activeCourse) root.innerHTML = questionIndex >= activeCourse.lesson.length ? renderComplete() : renderLesson();
   else if (activeView === "words") root.innerHTML = renderWords();
@@ -221,6 +272,9 @@ function startLesson(id) {
   questionIndex = 0;
   selectedAnswer = null;
   answered = false;
+  correctCount = 0;
+  lessonXp = 0;
+  shuffleOptions();
   render();
 }
 function answerQuestion(answerIndex) {
@@ -232,8 +286,8 @@ function checkAnswer() {
   if (selectedAnswer === null || answered) return;
   answered = true;
   if (selectedAnswer === activeCourse.lesson[questionIndex].correct) {
-    state.xp += 5;
-    state.todayXp += 5;
+    correctCount += 1;
+    earnXp(5);
     saveState();
   }
   render();
@@ -244,21 +298,14 @@ function nextQuestion() {
   selectedAnswer = null;
   answered = false;
   if (questionIndex >= activeCourse.lesson.length) {
-    if (!state.completed.includes(activeCourse.id)) state.completed.push(activeCourse.id);
-    state.unlockedThrough = Math.max(state.unlockedThrough, courses.indexOf(activeCourse) + 1);
-    state.xp += 5;
-    state.todayXp += 5;
-    const today = new Date().toISOString().slice(0, 10);
-    if (state.lastVisit !== today) {
-      if (state.lastVisit) {
-        const previous = new Date(`${state.lastVisit}T00:00:00Z`);
-        const current = new Date(`${today}T00:00:00Z`);
-        state.streak = Math.floor((current - previous) / 86400000) === 1 ? state.streak + 1 : 1;
-      } else state.streak = Math.max(state.streak, 1);
-      state.lastVisit = today;
+    if (correctCount >= passMark()) {
+      if (!state.completed.includes(activeCourse.id)) state.completed.push(activeCourse.id);
+      state.unlockedThrough = Math.max(state.unlockedThrough, courses.indexOf(activeCourse) + 1);
+      earnXp(5);
     }
+    recordLessonDay();
     saveState();
-  }
+  } else shuffleOptions();
   render();
 }
 function showToast(message) {
@@ -268,9 +315,23 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
 }
+// Home page buttons finish their press animation before the page changes.
+const PRESS_MS = 130;
 document.addEventListener("click", (event) => {
   const target = event.target.closest("button, a[data-view], [data-start], .path-card");
   if (!target) return;
+  const animated = target.matches(".path-node, .review-banner, .skip-banner, .guide-button");
+  if (!animated || matchMedia("(prefers-reduced-motion: reduce)").matches) { handleClick(target); return; }
+  if (target.classList.contains("pressed")) return;
+  target.classList.remove("released");
+  target.classList.add("pressed");
+  setTimeout(() => {
+    target.classList.remove("pressed");
+    target.classList.add("released");
+    if (target.isConnected) handleClick(target);
+  }, PRESS_MS);
+});
+function handleClick(target) {
   if (target.dataset.view) { setActiveView(target.dataset.view); return; }
   if (target.dataset.start) { startLesson(target.dataset.start); return; }
   if (target.dataset.answer !== undefined) { answerQuestion(Number(target.dataset.answer)); return; }
@@ -293,13 +354,14 @@ document.addEventListener("click", (event) => {
   if (target.dataset.language) {
     document.querySelectorAll(".language-option").forEach((button) => button.classList.toggle("selected", button === target));
   }
-});
+}
 document.addEventListener("keydown", (event) => {
   if ((event.key === "Enter" || event.key === " ") && event.target.classList.contains("path-card") && event.target.dataset.start) {
     event.preventDefault();
     startLesson(event.target.dataset.start);
   }
 });
+["ayil-happy.svg", "ayil-worried.svg"].forEach((src) => { new Image().src = src; });
 render();
 
 function currentGuideTip() {

@@ -262,7 +262,6 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
   .path-map::before { position: absolute; content: ""; left: 50%; top: 37px; bottom: 40px; border-left: 4px dotted #18a69b; transform: translateX(-50%); }
   .path-stop { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) 74px minmax(0,1fr); align-items: center; min-height: 92px; }
   .path-node { grid-column: 2; grid-row: 1; justify-self: center; width: 70px; height: 70px; display: grid; place-items: center; border: 0; border-radius: 50%; color: #fff; background: #18a69b; box-shadow: 0 5px 0 #096764; font-size: 13px; font-weight: 800; cursor: pointer; }
-  .path-node:hover:not(:disabled) { transform: translateY(-2px); }
   .path-stop.locked .path-node { color: #b58211; background: #f4e5c4; box-shadow: 0 4px 0 #d9c69e; font-size: 17px; cursor: not-allowed; }
   .path-stop.done .path-node { font-size: 24px; }
   .path-stop-label { grid-column: 1; grid-row: 1; display: grid; gap: 3px; padding: 0 10px; text-align: right; }
@@ -272,8 +271,6 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
   .path-stop-label small { color: #7c837d; font-size: 9px; line-height: 1.35; }
   .path-stop:nth-child(odd) .path-node { transform: translateX(13px); }
   .path-stop:nth-child(even) .path-node { transform: translateX(-13px); }
-  .path-stop:nth-child(odd) .path-node:hover:not(:disabled) { transform: translate(13px,-2px); }
-  .path-stop:nth-child(even) .path-node:hover:not(:disabled) { transform: translate(-13px,-2px); }
   .path-stop.done .path-stop-label small { color: #538266; }
   .ayil-path-buddy { position: absolute; top: 224px; right: 3px; z-index: 1; display: grid; justify-items: center; gap: 3px; color: #155071; font-size: 9px; text-align: center; transform: translateX(55%); }
   .ayil-path-buddy img { width: 72px; height: 80px; object-fit: contain; }
@@ -379,4 +376,37 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
     .ayil-path-buddy { top: 235px; right: 0; }
     .ayil-path-buddy img { width: 56px; height: 62px; }
     .ayil-path-buddy span { font-size: 8px; }
+}
+
+.complete-ayil { display: block; width: 150px; height: 112px; margin: 0 auto 14px; object-fit: contain; }
+
+/* 3D buttons on the home page.
+   --edge is the colour of the button's side, --depth is how thick it looks. */
+.home-view .path-node, .home-view .review-banner, .home-view .skip-banner, .home-view .guide-button {
+  --edge: #d8cba9; --depth: 5px; --shade: rgba(60,50,30,.24);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 var(--depth) 0 var(--edge), 0 calc(var(--depth) + 2px) 5px rgba(60,50,30,.12);
+  transition: translate .16s ease-out, box-shadow .16s ease-out, filter .16s ease-out;
+}
+.home-view .path-node { --edge: #096764; --depth: 7px; background-image: radial-gradient(circle at 35% 25%, rgba(255,255,255,.32), transparent 60%); }
+.home-view .path-stop.locked .path-node { --edge: #d9c69e; --depth: 5px; }
+.home-view .review-banner { --edge: #cfe0e2; margin-bottom: 15px; }
+.home-view .skip-banner { --edge: #f0dfb8; margin-bottom: 23px; }
+.home-view .guide-button { --edge: #0a3450; --depth: 4px; }
+@media (hover: hover) {
+  .home-view :is(.path-node, .review-banner, .skip-banner, .guide-button):hover:not(:disabled) {
+    translate: 0 -3px; filter: brightness(1.04);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 calc(var(--depth) + 3px) 0 var(--edge), 0 calc(var(--depth) + 11px) 18px var(--shade);
+  }
+  .sidebar .nav-item:hover { translate: 0 -1px; box-shadow: 0 3px 0 #eadfc6, 0 7px 12px rgba(60,50,30,.12); }
+}
+.home-view :is(.path-node, .review-banner, .skip-banner, .guide-button):is(:active, .pressed):not(:disabled) {
+  translate: 0 var(--depth); filter: brightness(.97); transition-duration: .06s;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.16), 0 0 0 var(--edge), 0 1px 2px var(--shade);
+}
+.sidebar .nav-item { transition: translate .14s ease-out, box-shadow .14s ease-out, background .14s; }
+.sidebar .nav-item:active { translate: 0 2px; box-shadow: none; }
+.home-view .released { animation: button-bounce .32s ease-out; }
+@keyframes button-bounce { 0% { translate: 0 var(--depth); } 45% { translate: 0 -4px; } 75% { translate: 0 1px; } 100% { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .home-view button, .sidebar .nav-item { transition: none; animation: none !important; }
 }

@@ -150,6 +150,10 @@ function leagueStandings() {
     { name: "Noam R.", xp: 20 }
   ].sort((a, b) => b.xp - a.xp);
 }
+// Ayil standing. Hovering or tapping swaps his head for the laughing one (see .ayil-figure in styles.css).
+function ayilFigure() {
+  return `<div class="ayil-figure"><img class="ayil-body" src="ayil.svg" alt="" /><img class="ayil-laugh" src="ayil-happy.svg" alt="" /></div>`;
+}
 function renderHome() {
   const completedLessons = state.completed.length;
   const currentCourse = courses.find((course, index) => !state.completed.includes(course.id) && index <= state.unlockedThrough && (!state.skipBasics || index >= 2)) || courses[0];
@@ -175,7 +179,7 @@ function renderHome() {
               <div class="path-stop-label"><span>UNIT ${index + 1}</span><strong>${course.title}</strong><small>${label}</small></div>
             </div>`;
           }).join("")}
-          <div class="ayil-path-buddy"><img src="ayil.svg" alt="" /><span>I'm with you!<br /><strong>— Ayil</strong></span></div>
+          <div class="ayil-path-buddy">${ayilFigure()}<span>I'm with you!<br /><strong>— Ayil</strong></span></div>
         </div>
       </section>
       <aside class="dashboard-rail">
@@ -234,7 +238,7 @@ function renderLeagues() {
 }
 function renderProfile() {
   document.getElementById("app-view").className = "view-wrap";
-  return `<div class="welcome-row"><div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h1>My profile</h1><p class="welcome-subtitle">Every little step counts.</p></div></div><div class="simple-card profile-card"><img src="ayil.svg" alt="" /><div><h2>Ayil’s study group</h2><p>Learning Torah Hebrew one word at a time</p></div></div>${renderProgress()}`;
+  return `<div class="welcome-row"><div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h1>My profile</h1><p class="welcome-subtitle">Every little step counts.</p></div></div><div class="simple-card profile-card">${ayilFigure()}<div><h2>Ayil’s study group</h2><p>Learning Torah Hebrew one word at a time</p></div></div>${renderProgress()}`;
 }
 function renderSettings() {
   document.getElementById("app-view").className = "view-wrap";

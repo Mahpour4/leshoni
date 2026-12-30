@@ -485,6 +485,11 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
 .xp-math { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 16px; }
 .xp-math span { padding: 6px 11px; border-radius: 99px; background: #e9f6f0; color: #2b6a5c; font-size: 12px; }
 .xp-math .lost { background: #fff1ef; color: #a0463e; }
+.total-line { margin: -4px 0 18px; }
+.total-line b { color: #a0463e; }
+.total-line strong { color: #2b6a5c; }
+/* Keep the streak and XP counter in view during lessons on wide screens too. */
+.main-content:has(.lesson-content) .top-stats { display: flex; margin-left: auto; }
 /* The coin stack: --i is a coin's place from the bottom, --n nudges it sideways. */
 .coin-stack { position: relative; flex: none; width: 60px; height: calc(30px + (var(--count) - 1) * 9px); }
 .stack-coin { position: absolute; left: var(--n); bottom: calc(var(--i) * 9px); z-index: 1; width: 56px; height: 28px; overflow: visible; }

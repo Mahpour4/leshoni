@@ -95,18 +95,21 @@ let pendingCoins = 0;
 const ANSWER_COINS = 1;
 const BONUS_COINS = 5;
 // How a missed question is scored, by age. retry: coins for getting it right later. take: coins a wrong answer
-// removes from this lesson's stack (never below zero, and never from XP earned earlier).
+// removes from this lesson's stack. takeTotal: XP it also removes from the total earned before. Neither goes below zero.
 // Only the range is kept, and only on this device.
 const ageGroups = [
-  { id: "young", label: "Under 8", retry: 1, take: 0, rule: "Wrong answers cost nothing, and a second try still earns the coin." },
-  { id: "middle", label: "8 to 12", retry: 0, take: 0, rule: "Getting it right the first time earns a coin. Second tries are for practice." },
-  { id: "older", label: "13 or older", retry: 0, take: 1, rule: "Getting it right the first time earns a coin. A wrong answer takes one off this lesson’s stack." }
+  { id: "young", label: "Under 8", retry: 1, take: 0, takeTotal: 0, rule: "Wrong answers cost nothing, and a second try still earns the coin." },
+  { id: "middle", label: "8 to 12", retry: 0, take: 0, takeTotal: 0, rule: "Getting it right the first time earns a coin. Second tries are for practice." },
+  { id: "older", label: "13 or older", retry: 0, take: 1, takeTotal: 1, rule: "Getting it right the first time earns a coin. A wrong answer takes one off this lesson’s stack and 1 XP off your total." }
 ];
 function ageRule() { return ageGroups.find((group) => group.id === state.ageGroup) || ageGroups[0]; }
 function ageButtons() { return ageGroups.map((group) => `<button class="age-button ${group.id === state.ageGroup ? "selected" : ""}" data-age="${group.id}">${group.label}</button>`).join(""); }
 let pendingStart = null;
 let coinChange = 0;
 let lostCoins = 0;
+// XP taken from the total by the last answer, and by the whole lesson.
+let totalChange = 0;
+let lostTotal = 0;
 let celebrated = false;
 let celebrateNow = false;
 let toastTimer;
@@ -144,6 +147,16 @@ function earnXp(amount) {
   state.todayXp += amount;
   lessonXp += amount;
   pendingCoins += amount;
+}
+function costNote() {
+  if (coinChange < 0 && totalChange) return ` That one cost a coin, and ${totalChange} XP from your total.`;
+  if (coinChange < 0) return " That one cost a coin.";
+  return totalChange ? ` That one cost ${totalChange} XP from your total.` : "";
+}
+function flashXpLoss() {
+  const stat = document.querySelector(".xp-stat");
+  if (!totalChange || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  stat.animate([{ color: "#d0453a", transform: "scale(1.35)" }, { color: "#d0453a", transform: "scale(1)", offset: .6 }, { transform: "none" }], { duration: 1100, easing: "ease-out" });
 }
 function loseCoins(amount) {
   refreshDay();
@@ -323,7 +336,7 @@ function renderLesson() {
   const question = lesson[questionIndex];
   const count = lesson.length;
   return `<div class="lesson-top"><button class="close-lesson" data-action="exit" aria-label="Exit lesson">×</button><div class="lesson-progress"><span style="width:${Math.round((correctCount / count) * 100)}%"></span></div><span class="lesson-counter">${count - queue.length + 1}/${count}</span></div>
-    <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}${activeLevel === null ? "" : ` · Level ${activeLevel + 1}`}${missed.includes(questionIndex) && !(answered && selectedAnswer !== question.correct) ? ' <span class="retry-tag">Second look</span>' : ""}</p><div class="ayil-tip">${ayilHead(!answered ? "" : selectedAnswer === question.correct ? "cheering" : "worried")}<div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. We’ll come back to this one." + (coinChange < 0 ? " That one cost a coin." : "")) : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
+    <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}${activeLevel === null ? "" : ` · Level ${activeLevel + 1}`}${missed.includes(questionIndex) && !(answered && selectedAnswer !== question.correct) ? ' <span class="retry-tag">Second look</span>' : ""}</p><div class="ayil-tip">${ayilHead(!answered ? "" : selectedAnswer === question.correct ? "cheering" : "worried")}<div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. We’ll come back to this one." + costNote()) : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
       <div class="question-card"><p class="question-prompt">Choose the best answer</p><div class="question-term" lang="he" dir="rtl">${question.term}</div>
         <div class="answer-list ${question.letters ? "letter-answers" : ""}">${optionOrder.map((i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${question.options[i]}${celebrateNow && i === question.correct ? celebration(ANSWER_COINS) : ""}</button>`).join("")}</div>
         ${answered ? `<div class="feedback ${selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? "Correct! " : "Not quite. "}${question.note}</div>` : ""}
@@ -378,7 +391,7 @@ function renderComplete() {
   document.getElementById("app-view").className = "view-wrap";
   const count = lesson.length;
   const firstTry = count - missed.length;
-  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="xp-math"><span>Right answers <b>+${lessonXp - BONUS_COINS + lostCoins}</b></span>${lostCoins ? `<span class="lost">${lostCoins === 1 ? "Mistake" : "Mistakes"} <b>−${lostCoins}</b></span>` : ""}<span>Finishing bonus <b>+${BONUS_COINS}</b></span></div><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div>${activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
+  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="xp-math"><span>Right answers <b>+${lessonXp - BONUS_COINS + lostCoins}</b></span>${lostCoins ? `<span class="lost">${lostCoins === 1 ? "Mistake" : "Mistakes"} <b>−${lostCoins}</b></span>` : ""}<span>Finishing bonus <b>+${BONUS_COINS}</b></span></div><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><p class="total-line">${lostTotal ? `<b>−${lostTotal} XP</b> taken from your total for mistakes. ` : ""}Your total is now <strong>${state.xp} XP</strong>.</p>${activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
 }
 function render() {
   refreshDay();
@@ -433,10 +446,12 @@ function startLesson(id, level = null) {
   selectedAnswer = null;
   answered = false;
   coinChange = 0;
+  totalChange = 0;
   celebrateNow = false;
   correctCount = 0;
   lessonXp = 0;
   lostCoins = 0;
+  lostTotal = 0;
   celebrated = false;
   pendingCoins = 0;
   shuffleOptions();
@@ -461,9 +476,13 @@ function checkAnswer() {
     if (!missed.includes(questionIndex)) missed.push(questionIndex);
     coinChange = -Math.min(ageRule().take, lessonXp);
     if (coinChange) loseCoins(-coinChange);
+    totalChange = Math.min(ageRule().takeTotal, Math.max(0, state.xp - lessonXp));
+    state.xp -= totalChange;
+    lostTotal += totalChange;
   }
   saveState();
   render();
+  flashXpLoss();
 }
 function nextQuestion() {
   if (!answered) return;
@@ -474,6 +493,7 @@ function nextQuestion() {
   selectedAnswer = null;
   answered = false;
   coinChange = 0;
+  totalChange = 0;
   celebrateNow = false;
   if (questionIndex >= lesson.length) {
     if (activeLevel !== null) state.levelsDone[activeCourse.id] = [...new Set([...levelsDone(activeCourse), activeLevel])];

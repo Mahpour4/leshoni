@@ -643,4 +643,4 @@ body:not([data-wording="standard"]) .lesson-view .question-term { font-size: 58p
 .settings-card .language-option { padding: 8px 14px; font-size: 13px; }
 .language-option:disabled { opacity: .5; cursor: not-allowed; }
 /* On a computer the top bar only holds the lesson counters, so it is hidden when there is no lesson. */
-@media (min-width: 901px) { .main-content:not(:has(.lesson-content)) > .topbar { display: none; } }
+@media (min-width: 761px) { .main-content:not(:has(.lesson-content)) > .topbar { display: none; } }

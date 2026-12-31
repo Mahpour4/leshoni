@@ -31,12 +31,8 @@ const courseText = [
     ]
   },
   {
-    id: "gemara", title: "Gemara Aramaic", subtitle: "Your first words of the sugya", icon: "📖", tone: "purple",
-    lesson: [
-      { prompt: "What does תָּנוּ רַבָּנַן mean?", term: "תָּנוּ רַבָּנַן", options: ["The Rabbis taught", "Come and see", "It is written"], correct: 0, note: "תָּנוּ רַבָּנַן ({tanu rabbanan|tonu rabbonan||tonu rabbonan}) introduces a teaching of the Sages: “The Rabbis taught.”" },
-      { prompt: "What does מַתְנִי׳ refer to on a Gemara page?", term: "מַתְנִי׳", options: ["The Mishnah", "A question", "A verse"], correct: 0, note: "מַתְנִי׳ is a common abbreviation for מַתְנִיתִין, “our Mishnah.”" },
-      { prompt: "Choose the meaning of הָכִי.", term: "הָכִי", options: ["Thus / so", "Where?", "A teacher"], correct: 0, note: "הָכִי ({hakhi|hochi||hokhi}) means “thus” or “so” in the flow of a discussion." }
-    ]
+    id: "gemara", title: "Gemara Aramaic", subtitle: "Learn the words of the sugya", icon: "📖", tone: "purple",
+    levels: gemaraLevels, makeLesson: makeGemaraQuestions
   },
   {
     id: "phrases", title: "Rashi & Gemara phrases", subtitle: "Make sense of the flow of a sugya", icon: "💬", tone: "rose",
@@ -67,7 +63,7 @@ const wordText = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema {minah|minoh||minnoh}", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, teacherCode: "" };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, gemaraSeen: {}, teacherCode: "" };
 let state = loadState();
 // The order here is the order of the choices inside {a|b|c|d}.
 const pronunciations = ["standard", "ashkenaz", "sephardi", "teimani"];
@@ -214,7 +210,12 @@ function recordLessonDay() {
   if (!state.lastVisit || daysBetween(state.lastVisit, today) !== 0) state.streak += 1;
   state.lastVisit = today;
 }
-function shuffleOptions() { optionOrder = shuffled(lesson[questionIndex].options.map((_, i) => i)); }
+function shuffleOptions() {
+  const question = lesson[questionIndex];
+  optionOrder = shuffled(question.options.map((_, i) => i));
+  if (question.fixed) optionOrder.sort((a, b) => (question.options[a] < question.options[b] ? 1 : -1)); // “True” always comes first.
+  startGame();
+}
 // Keriah has different words for different grades, so each set of words keeps its own progress.
 function progressKey(course) { return course.id === "keriah" ? `keriah-${keriahSet()}` : course.id; }
 function levelsDone(course) { return state.levelsDone[progressKey(course)] || []; }
@@ -480,8 +481,8 @@ function renderLesson() {
   const count = lesson.length;
   return `<div class="lesson-top"><button class="close-lesson" data-action="exit" aria-label="Exit lesson">×</button><div class="lesson-progress"><span style="width:${Math.round((correctCount / count) * 100)}%"></span></div><span class="lesson-counter">${count - queue.length + 1}/${count}</span></div>
     <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}${activeLevel === null ? "" : ` · Level ${activeLevel + 1}`}${missed.includes(questionIndex) && !(answered && selectedAnswer !== question.correct) ? ' <span class="retry-tag">Second look</span>' : ""}</p><div class="ayil-tip">${ayilHead(!answered ? "" : selectedAnswer === question.correct ? "cheering" : "worried")}<div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. We’ll come back to this one." + costNote()) : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
-      <div class="question-card"><p class="question-prompt">Choose the best answer</p><div class="question-term" lang="he" dir="rtl">${question.term}</div>
-        <div class="answer-list ${question.letters ? "letter-answers" : ""}">${optionOrder.map((i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${question.options[i]}${celebrateNow && i === question.correct ? celebration(ANSWER_COINS) : ""}</button>`).join("")}</div>
+      <div class="question-card"><p class="question-prompt">${question.cue ? `<span class="question-cue">${question.cue}</span>` : "Choose the best answer"}</p>${question.term ? `<div class="question-term" lang="he" dir="rtl">${question.term}</div>` : ""}
+        ${question.kind ? gameBoard(question) : `<div class="answer-list ${question.letters ? "letter-answers" : ""}">${optionOrder.map((i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${question.options[i]}${celebrateNow && i === question.correct ? celebration(ANSWER_COINS) : ""}</button>`).join("")}</div>`}
         ${answered ? `<div class="feedback ${selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? "Correct! " : "Not quite. "}${question.note}</div>` : ""}
         <div class="check-row">${lessonXp || coinChange < 0 ? coinStack(lessonXp, coinChange > 0 ? 1 : 0, celebrateNow ? 2.4 : .1, coinChange < 0) : ""}<button class="check-button" data-action="${answered ? "next" : "check"}" ${!answered && selectedAnswer === null ? "disabled" : ""}>${answered ? (queue.length === 1 && selectedAnswer === question.correct ? "Finish lesson" : "Continue") : "Check answer"}</button></div>
       </div>
@@ -536,8 +537,9 @@ function renderLevels() {
     </div>`;
   });
   return `<section class="landing-main">
-    <div class="unit-heading levels-heading"><div><span class="unit-kicker">CHOOSE A LEVEL</span><h2>${openUnit.title}</h2><p>${openUnit.id === "keriah" ? "Read out loud with your teacher." : openUnit.id === "dikduk" ? "Learn a rule, then practice it on words from the Torah." : "The questions change each time you play."}</p>${openUnit.id === "keriah" ? gradeChip() : ""}</div><button class="guide-button" data-action="home">Back</button></div>
+    <div class="unit-heading levels-heading"><div><span class="unit-kicker">CHOOSE A LEVEL</span><h2>${openUnit.title}</h2><p>${openUnit.id === "keriah" ? "Read out loud with your teacher." : openUnit.id === "dikduk" ? "Learn a rule, then practice it on words from the Torah." : openUnit.id === "gemara" ? "Every lesson has new words and ten kinds of questions." : "The questions change each time you play."}</p>${openUnit.id === "keriah" ? gradeChip() : ""}</div><button class="guide-button" data-action="home">Back</button></div>
     <div class="path-map" aria-label="${openUnit.title} levels">${stops.join("")}<div class="ayil-path-buddy">${ayilFigure()}<span>I'm with you!<br /><strong>— Ayil</strong></span></div></div>
+    ${openUnit.id === "gemara" ? `<p class="word-credit">Gemara words vocalized by Dicta: The Israel Center for Text Analysis (www.dicta.org.il), CC BY-SA</p>` : ""}
   </section>`;
 }
 function renderComplete() {
@@ -737,7 +739,7 @@ function handleClick(target) {
   }
   if (target.dataset.action === "change-age") { openAgeDialog(); return; }
   if (target.dataset.action === "close-age") { document.getElementById("age-dialog").close(); return; }
-  if (handleHistoryClick(target) || handleGridClick(target) || handleKeriahClick(target) || handleDikdukClick(target)) return;
+  if (handleHistoryClick(target) || handleGridClick(target) || handleKeriahClick(target) || handleDikdukClick(target) || handleGameClick(target)) return;
   if (target.dataset.view) { setActiveView(target.dataset.view); return; }
   if (target.dataset.start) { startLesson(target.dataset.start, target.dataset.level === undefined ? null : Number(target.dataset.level)); return; }
   if (target.dataset.answer !== undefined) { answerQuestion(Number(target.dataset.answer)); return; }

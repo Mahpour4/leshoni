@@ -1,9 +1,14 @@
-// The Modern Hebrew dictionary: 10205 words, the most common first in each grade, and the tenses of 927 verbs.
+// The Modern Hebrew dictionary: 16467 words, the most common first in each grade, and the tenses of 927 verbs.
 // Words, meanings and forms: Wiktionary contributors (en.wiktionary.org), through Vuizur/Wiktionary-Dictionaries, open-dsl-dict/wiktionary-dict
 // and UniMorph (unimorph/heb), CC BY-SA 3.0. How common a word is: hermitdave/FrequencyWords, from OpenSubtitles, CC BY-SA 4.0.
+// More words and meanings, through the Open Multilingual Wordnet:
+// Hebrew WordNet Copyright 2007 by Noam Ordan and Shuly Wintner. All rights reserved. The full notice is in WORDNET-LICENSE.txt.
+// WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved. The full notice is in WORDNET-LICENSE.txt.
+// Words marked "in Tanach": Translators Brief lexicon of Extended Strongs for Hebrew, STEPBible.org, Tyndale House Cambridge, CC BY 4.0, shortened.
+// About 1,800 words with nekudos and meanings, and the passive verbs and adjectives, were written for Leshoni.
 // Changed for Leshoni: chosen, filtered for school, shortened and sorted by grade. This file is shared under CC BY-SA 4.0.
 // spelling | with nekudos (more than one when Wiktionary does not say which) | how it sounds, when there are no nekudos |
-// kind (n noun, v verb, a adjective, d adverb, x phrase, p small word, u number, g place or date) | grade (0 kindergarten to c twelfth) | meanings | other forms, or the verb's line in verbForms
+// kind (n noun, v verb, a adjective, d adverb, x phrase, p small word, u number, g place or date) | grade (0 kindergarten to c twelfth, d college) | meanings | other forms, or the verb's line in verbForms
 const dictionaryText = `אני|אֲנִי||n|0|I|
 שלך|שֶׁלְּךָ||n|0|yours|
 היה|הָיָה||v|0|to be; to happen, take place, occur|0
@@ -900,7 +905,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 סמכות|סַמְכוּת||n|4|authority; power of attorney|
 אוטו|אוֹטוֹ||n|4|car|
 טכנולוגיה|טֶכְנוֹלוֹגְיָה||n|4|technology|טֶכְנוֹלוֹגְיוֹת
-רום|רוֹם||n|4|height, altitude, level; rum|רוֹמִים
+רום|רוֹם||n|4|height, level|רוֹמִים
 מוכנות|מוּכָנוּת||n|4|readiness, preparedness|
 כישלון|כִּשָּׁלוֹן||n|4|failure|
 הונאה|הוֹנָאָה||n|4|fraud, deception|הוֹנָאוֹת
@@ -1525,7 +1530,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 בינלאומי|בֵּינְלְאֻמִּי||a|5|International|
 התאמץ|הִתְאַמֵּץ||v|5|to make an effort|229
 אליפות|אַלִּיפוּת||n|5|championship|
-גמד|גַּמָּד||n|5|dwarf; midget; gnome|גַּמָּדִים
+גמד|גַּמָּד||n|5|dwarf, gnome|גַּמָּדִים
 מתסכל|מְתַסְכֵּל||a|5|frustrating|
 גיוס|גִּיּוּס||n|5|enlistment|
 מתכון|מַתְכּוֹן||n|5|recipe; prescription|מַתְכּוֹנִים
@@ -1949,7 +1954,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 מהימן|מְהֵימָן||a|6|dependable; fiducial|
 מוסך|מוּסָךְ||n|6|garage; hangar|
 לימוזינה|לִימוֹזִינָה||n|6|limousine|לִימוֹזִינוֹת
-תוכי|תֻּכִּי||n|6|peacocks; monkeys, baboons; parrot|תֻּכִּים
+תוכי|תֻּכִּי||n|6|parrot; in Tanach: peacock|תֻּכִּים
 סוללה|סוֹלְלָה||n|6|battery; embankment, dike; rampart, mound|סוֹלְלוֹת
 בקתה|בִּקְתָּה||n|6|hut|
 גיזען|גִּזְעָן||n|6|racist|גִּזְעָנִים
@@ -2080,7 +2085,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 עייפות|עַיֵפוּת||n|7|fatigue|
 ציפורן|צִפֹּרֶן||n|7|nail, fingernail, toenail; pen, nib; dianthus, carnation|צִפֹּרְנַיִם
 אינטנסיבי|אִינְטֶנְסִיבִי||a|7|Intensive|
-עקום|עָקוּם||a|7|crooked; perverted; twisted|
+עקום|עָקוּם||a|7|crooked, twisted|
 אוקיינוס|אוֹקְיָנוֹס||n|7|ocean|אוֹקְיְנוֹסִים
 ספסל|סַפְסָל||n|7|bench|סַפְסָלִים
 איחור|אִחוּר||n|7|delay|אִחוּרִים
@@ -2207,9 +2212,9 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 עדינות|עֲדִינוּת||n|7|delicacy, tactfulness|
 ביטחוני|בִּטְחוֹנִי||a|7|security, security-related|בִּטְחוֹנִיָּה,בִּטְחוֹנִיִּים,בִּטְחוֹנִיּוֹת
 כיתר|כִּתֵּר||v|7|to encircle|301
-ננס|נַנָּס||n|7|midget, dwarf|נַנָּסִים
+ננס|נַנָּס||n|7|dwarf|נַנָּסִים
 אוגר|אוֹגֵר||n|7|collector, hoarder; hamster|אוֹגְרִים
-גילגול|גִּלְגּוּל||n|7|the act of rolling; the preparation of a cigarette or a joint by folding paper|גִּילְגּוּלִים
+גילגול|גִּלְגּוּל||n|7|rolling, turning|גִּילְגּוּלִים
 מחבואים|מַחֲבוֹאִים||n|7|hide and seek|
 אירו|אֵירוֹ||n|7|euro|
 יואן|יְוֵּאן||n|7|yuan|
@@ -2309,7 +2314,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 פיר|פִּיר||n|7|shaft, pit|פִּירִים
 אלחוטי|אַלְחוּטִי||a|7|cordless, wireless; wireless|אַלְחוּטִית,,
 חנונית|חְנוּנִית||n|7|female nerd|
-רדוד|רָדוּד||a|7|shallow; used figuratively|רְדוּדָה,רְדוּדִים,רְדוּדוֹת
+רדוד|רָדוּד||a|7|shallow|רְדוּדָה,רְדוּדִים,רְדוּדוֹת
 נדנדה|נַדְנֵדָה||n|7|swing; seesaw|
 הגשה|הַגָּשָׁה||n|7|presentation, serving|
 השוואה|הַשְׁוָאָה||n|7|comparison|
@@ -2326,7 +2331,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 מהפך|מַהְפָּךְ||n|7|revolution, dramatic change; turnover, upset|מַהְפָּכִים
 רדיוס|רַדְיוּס||n|7|radius|רַדְיוּסִים
 סירוב|סֵרוּב||n|7|refusal; rejection|
-הנגאובר|הֶנְגְּאוֹבֶר||n|7|hangover|
 חניון|חַנְיוֹן||n|7|parking lot|חַנְיוֹנִים
 ויטמין|וִיטָמִין||n|7|vitamin|וִיטָמִינִים
 בהמה|בְּהֵמָה||n|7|beast, animal, livestock; beast, a person who behaves in an uncivilized manner|בְּהֵמוֹת
@@ -2343,7 +2347,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 הקפאה|הַקְפָּאָה||n|7|freeze, a freezing; freeze, a freezing, a halt, a moratorium|
 אוחד|אֻחַד||v|7|to be united|311
 סיבוך|סִבּוּךְ||n|7|complication|סִבּוּכִים
-שלפוחית|שַׁלְפּוּחִית||n|7|blister; vesicle, bladder, sac|שַׁלְפּוּחִיּוֹת
+שלפוחית|שַׁלְפּוּחִית||n|7|blister, sac|שַׁלְפּוּחִיּוֹת
 מצנח|מַצְנֵחַ||n|7|parachute|
 התגלח|הִתְגַּלֵּחַ||v|7|to shave|312
 פנינה|פְּנִינָה||n|7|pearl|פְּנִינִים
@@ -2414,7 +2418,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 פונדק|פּוּנְדָק||n|7|inn|פּוּנְדָקִים
 תמנון|תְּמָנוּן||n|7|octopus|תְּמָנוּנִים
 אינסוף|אֵינְסוֹף||n|7|Infinity; Infinity, the infinite|
-קופידון|קוּפִּידוֹן||n|7|cupid|
 מחזמר|מַחֲזֶמֶר||n|7|musical|מַחֲזְמֵרִים
 תעשייה|תַּעֲשִׂיָּה||n|7|industry|
 מפל|מַפָּל||n|7|waterfall|מַפָּלִים
@@ -2610,7 +2613,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 הומה|הוֹמֶה||a|8|noisy; busy|
 עפעף|עַפְעַף||n|8|eyelid|עַפְעַפַּיִם
 עיט|עַיִט||n|8|eagle|עֵיטִים
-מגדר|מִגְדָּר||n|8|gender|
+מגדר|מִגְדָּר||n|8|gender (in grammar)|
 גופרית|גָּפְרִית||n|8|sulfur, sulphur|
 זב|זָב||v|8|to drip, trickle, dribble|337
 מעך|מָעַךְ||v|8|to crush|338
@@ -2637,7 +2640,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 שמנוני|שַׁמְנוּנִי||a|8|unctuous, oily|
 קטגוריה|קָטֵגוֹרְיָה||n|8|category; persecution|
 סורי|סוּרִי||a|8|syrian|
-דילדו|דִּילְדוֹ||n|8|dildo|
 סינר|סִינָר||n|8|apron|
 גינון|גִּנּוּן||n|8|gardening, horticulture|
 מקלדת|מִקְלֶדֶת||n|8|a computer keyboard|מִקְלָדוֹת
@@ -3298,7 +3300,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 תן|תַּן/תֵּן||n|9|jackal|
 כלום||k'lum|p|9|anything|
 מקום||makóm|n|9|place|
-כזה||kazé|d|9|used other than figuratively or idiomatically; such|
+כזה||kazé|d|9|such|
 כזה||kazé|p|9|like|
 לקח|לָקַח||v|9|to take|404
 אוכל|אֹֽכֶל/אֹכֶל/אֻכָּל/אוֹכֵל||n|9|food|
@@ -3377,12 +3379,11 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 זכר|זָכַר||v|9|to remember|412
 הגיע|הִגִּיעַ||v|9|to arrive, to get, to reach; to be deserved, to serve someone right|413
 מקווה|מִקְוֶה||n|9|mikveh|מִקְווֹת
-המקום|הַמָּקוֹם||n|9|used other than figuratively or idiomatically|
 ידה|יָדָה||v|9|to throw, cast; to worship; to revere|414
 איש||'ish|n|9|man, adult male human being; husband, a male spouse; man, dude, used as a term of address|
 איש||'ish|p|9|anyone|
 חושב|חֻשַּׁב||v|9|to be calculated|415
-כאשר|כַּאֲשֶׁר||p|9|when, as, at the time that; used other than figuratively or idiomatically|
+כאשר|כַּאֲשֶׁר||p|9|when, as, at the time that|
 היינו|הָיִינוּ||p|9|that is, which means, in other words|
 לבד|לְבַד/לֶבֶד||d|9|alone, apart, not together, on one's own; alone, sole, only|
 לבד|לְבַד/לֶבֶד||n|9|felt|
@@ -3439,7 +3440,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 הפסיק|הִפְסִיק||v|9|to stop, to cease, to desist, to terminate|423
 סוג|סֻוַּג/סִוֵּג||n|9|sort; genus|
 העיר|הֵעִיר||v|9|to wake, awaken, wake up; to comment, to remark|424
-שיהיה|שֶׁיִּהְיֶה||x|9|yeah right, whatever; non-idiomatic uses, see ש־ and יהיה < היה|
+שיהיה|שֶׁיִּהְיֶה||x|9|yeah right, whatever|
 לפעמים|לִפְעָמִים||d|9|sometimes, at times, every so often, occasionally|
 כפי|כְּפִי||p|9|according to; in the manner of, as|
 למען|לְמַעַן||p|9|for the sake of; with the intent or purpose of|
@@ -3863,7 +3864,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 הגביר|הִגְבִּיר||v|9|to strengthen; to increase|503
 התגעגע|הִתְגַּעְגֵּעַ||v|9|to miss, to long for|504
 עתה|עַתָּה||d|9|now|
-שלם|שָׁלֵם/שָׁלַם||a|9|complete, intact|
+שלם|שָׁלֵם/שָׁלַם||a|9|to be safe; to be completed|
 ערך|עֲרֹךְ/עֵרֶךְ||n|9|value; entry|
 נעשה|נַעֲשָׂה||v|9|to be done, performed, executed; to be made, created, brought into being; to become, turn into|505
 יוקר|יֹקֶר||n|9|costliness|
@@ -4198,7 +4199,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 טען|טָעַן||v|9|to load; to charge; to claim, assert, maintain, argue|568
 כלא|כָּלָא/כֶּלֶא||n|9|prison, a jail|
 כלא|כָּלָא/כֶּלֶא||v|9|to jail, to lock up, to hold prisoner|
-פוצץ|פּוֹצֵץ||v|9|to blow up, make explode; often used figuratively|569
+פוצץ|פּוֹצֵץ||v|9|to blow up, make explode|569
 חיל|חַיָּל/חַיִל||n|9|corps; army; valiance, valor, virtue|
 חש|חָשׁ||v|9|to sense, to feel; to have a high sense of self, to overestimate one's worth|
 בוגד|בּוֹגֵד||n|9|traitor|
@@ -4269,7 +4270,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 נגלה|נִגְלָה||v|9|to become visible, be revealed; to appear; to become known, be publicized, be exposed|581
 להימנע||lehimana'|v|9|to abstain|
 חוט||khut|n|9|string, thread, yarn, or wire; cable|
-בגדול|בְּגָדוֹל||d|9|by and large, for the most part; used other than figuratively or idiomatically|
+בגדול|בְּגָדוֹל||d|9|by and large, for the most part|
 לבנה|לְבֵנָה/לִבְנֶה/לְבָנָה/לַבָּנֶה||n|9|moon; brick; styrax|
 הורה|הוֹרֶה/הוֹרֵה||n|9|parent; hora|
 משתנה|מִשְׁתָּנָה/מִשְׁתַּנָּה/מִשְׁתַּנֶּה||a|9|variable|
@@ -4393,7 +4394,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 במאי|בַּמַּאי||n|9|director|בַּמָּאִים
 נייד||nayád|a|9|mobile; portable|
 נייד||nayád|n|9|mobile phone, cell phone; laptop computer|
-שמפניה|שַׁמְפַּנְיָה||n|9|champagne|שַׁמְפַּנְיוֹת
 הודו||hódu|g|9|India|
 הודו||hódu|n|9|turkey|
 מיקום||mikúm|n|9|placement; situation|
@@ -4589,7 +4589,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 לינה|לִינָה||n|9|stay, as in a hotel|
 בריאה|בְּרִיאָה||n|9|creation, the act of creation|
 נשרף|נִשְׂרַף||v|9|to burn, to be burned|634
-התפוצץ|הִתְפּוֹצֵץ||v|9|to explode, to blow up, to detonate; often used figuratively|635
+התפוצץ|הִתְפּוֹצֵץ||v|9|to explode, to blow up, to detonate|635
 הזיק|הִזִּיק||v|9|to damage, to do damage, to hurt|636
 מקלט|מִקְלָט/מַקְלֵט||n|9|asylum, a refuge, a shelter; a bomb shelter; receiver|
 נער|נָעַר||v|9|to bray|637
@@ -4796,7 +4796,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 נכס|נֶכֶס/נָכַס||v|9|to buy property|
 אקראי|אַקְרָאִי/אַקְרַאי||n|9|chance, coincidence|
 אקראי|אַקְרָאִי/אַקְרַאי||a|9|random|
-תרנגול|תַּרְנְגוֹל||n|9|chicken, either male or of unspecified gender|תַּרְנְגוֹלִים
+תרנגול|תַּרְנְגוֹל||n|9|rooster, chicken|תַּרְנְגוֹלִים
 דגל|דֶּגֶל/דִּגֵּל||n|9|flag|
 טניס|טֶנִּיס/טֵנִיס|ténis|n|9|tennis|
 חילוץ||ħi'lutz|v|9|to rescue|
@@ -4902,7 +4902,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 בז|בַּז||n|9|booty, spoils; falcon|בָּזוֹת
 קליע||kalia|n|9|projectile|
 שרת|שָׁרָת/שֵׁרֵת||n|9|janitor; server|
-שלם|שִׁלֵּם||v|9|to be safe; figuratively to be completed|682
+שלם|שִׁלֵּם||v|9|to be safe; to be completed|682
 גרסה||girsá|n|9|release|
 זמר|זָמַר/זַמָּר/זֶמֶר||n|9|singer; song, singing, especially traditional and popular Hebrew songs|
 אביב||avív|n|a|spring, the season before summer and after winter; early stage of ripening, especially of grains; also, the offering of the first fruits|
@@ -5108,7 +5108,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 התחמם|הִתְחַמֵּם||v|a|to warm or heat up, become warm or hot|709
 חיסון|חִסּוּן||n|a|vaccine, a vaccination, an immunization|חִסּוּנִים
 אינדיאני||indiáni|a|a|Indian|
-ויצא|וְיָצָא/וַיֵּצֵא||v|a|used other than figuratively or idiomatically|
 העניק|הֶעֱנִיק||v|a|to award|
 משובח||meshubáḥ|a|a|fine|
 תלמידה|תַּלְמִידָה||n|a|student, pupil, disciple, a schoolgirl|תַּלְמִידוֹת
@@ -5349,7 +5348,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 רועה|רֹעֶה/רוֹעָה|ro'e|n|a|shepherd|
 תצהיר||tatzhir|n|a|affidavit|
 דרישה||d'rishá|n|a|demand|
-צלע|צֵלׇע/צְלַע||n|a|rib, literally or figuratively; edge|
+צלע|צֵלׇע/צְלַע||n|a|rib; edge, side|
 טלפן|טִלְפֵן||v|a|to telephone, to phone, to call|739
 דש|דָּשׁ||v|a|to tread out, to thresh|740
 רחץ|רָחַץ||v|a|to wash, to clean by washing, as an object or a body part|741
@@ -5396,9 +5395,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 הכחשה||hakhkhasha|n|a|denial|
 הסגיר|הִסְגִּיר||v|a|to turn in; to extradite; to give away|
 פאר|פֵּאֵר/פְּאֵר||n|a|magnificence, gorgeousness, splendor|
-ליקר||líker|n|a|liqueur|
 קינא|קִנֵּא||v|a|to be jealous, to envy; to protect zealously|746
-וודו||vúdu|n|a|voodoo|
 גיר|גִּיֵּר/גִּיר||n|a|lime, calcite; a piece of chalk|
 גייר|גִּיֵּר||v|a|to convert to Judaism|
 גלה|גָּלָה/גֻּלָּה/גִּלָּה||v|a|to go into exile|
@@ -5524,7 +5521,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 מקביל||makbíl|n|a|parallel, a parallel line; counterpart|
 נועד|נוֹעַד||v|a|to be intended, destined, designated for|
 גוץ||guts|a|a|pudgy; squat, dumpy|
-כור|כּוֹר||n|a|a furnace for melting metals; used figuratively; a biblical measure of weight equal to 10 ephah|כּוֹרִים
+כור|כּוֹר||n|a|furnace; a measure in Tanach|כּוֹרִים
 סמוראי||samorai|n|a|samurai|
 קלפי||kalpae, kalpi|n|a|ballot box|
 בירך|בָּרוּךְ/בֵּרַךְ/יְבָרֵךְ/בֹּרַךְ/בָּרְכוּ/בָּרְכִי/בָּרֵךְ/בֵּרְכוּ/בֵּרֵךְ||v|a|to bless; to curse|
@@ -5577,7 +5574,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 כוורת|כַּוֶּרֶת/כַּוָּרוֹת|kavéret|n|a|beehive|
 חדרה|חֲדֵרָה/חָדְרָה||g|a|Hadera|
 רדיואקטיבי||radioaktivi|a|a|radioactive|
-מנזר|מִנְזָר||n|a|monastery, a convent, an abbey|מִנְזָרִים
 נחלש|נֶחְלַשׁ||v|a|to weaken, decline|
 מאזן||ma'azán|n|a|balance|
 משיח||mashíakh|a|a|anointed|
@@ -5654,7 +5650,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 הוזכר|הֻזְכַּר||v|a|to be recalled, to be mentioned|776
 מלוכה|מְלוּכָה||n|a|something ruled, that is, a realm; royalty, the property of being a king or a queen, etc|מְלוּכוֹת
 מארחים||mearkhím|n|a|host|
-ינק|יָנַק||v|a|to suckle, to nurse, to breastfeed|777
+ינק|יָנַק||v|a|to suck, to nurse|777
 התיישב|הִתְיַשֵּׁב||v|a|to sit down; to settle, inhabit|
 ראות|רְאוֹת/רְאוּת||n|a|visibility; view; view, vision|
 הקליט|הִקְלִיט||v|a|to record, to tape|
@@ -5870,8 +5866,8 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 להחשיך||lehakhshykh|v|a|to darken|
 דקל|דָּקֶל/דֶּקֶל||n|a|palm tree; date; dachshund|
 אזל|אָזַל||v|a|to be used up, be exhausted, be gone, evaporated|800
-נגה|נְגַהּ/נִגַּהּ/נֹגַהּ||n|a|shine, shimmer, light|
-נגה|נְגַהּ/נִגַּהּ/נֹגַהּ||g|a|Venus; One of the sons of David|
+נגה|נְגַהּ/נִגַּהּ/נֹגַהּ||n|a|Venus|
+נגה|נְגַהּ/נִגַּהּ/נֹגַהּ||g|a|Venus|
 קשב|קֶשֶׁב/קַשָּׁב||n|a|attentiveness; monitor|
 סוריה|סוּרְיָה||g|a|Syria; Any of several formerly similarly situated territories|
 רעננה|רַעֲנַנָּה||g|a|Ra'anana|
@@ -5969,7 +5965,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 ריכז|רִכֵּז||v|a|to concentrate|
 בקירוב||be'qiruv|d|a|approximately|
 בקירוב||be'qiruv|p|a|circa|
-צלע|צָלַע||v|a|to limp|805
+צלע|צָלַע||v|a|rib; edge, side|805
 ישראלי||yisr'elí|a|a|Israeli; Israelite|
 ישראלי||yisr'elí|n|a|a Israeli; a Israelite|
 נפוץ||nafóts|v|a|to be disseminated; to scatter, be scattered|
@@ -6197,7 +6193,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 נור||nur|n|a|shining fire; light|
 פירק|פֵּירֵק||v|a|to dismantle, to take apart; to beat up|
 משחתת||mashkhetet|n|a|destroyer|
-נגה|נָגַהּ||v|a|to shine, to radiate light|820
+נגה|נָגַהּ||v|a|Venus|820
 אטם||atám|v|a|to seal|
 ערק|עֲרֹק/עַרַק||n|a|arak|
 דלתון||daltón|n|a|kite|
@@ -6256,7 +6252,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 אוזכר|אֻזְכַּר||v|a|to be referenced, to be referd to, to be quoted|841
 נכלל|נִכְלַל||v|a|to be included|
 חונך|חֻנַּךְ||v|a|to be educated|842
-רופד|רֻפַּד||v|a|to be upholster, to be padded; to be surrounded or enveloped with love and affection|843
+רופד|רֻפַּד||v|a|to be upholstered, to be padded|843
 הוקלט|הֻקְלַט||v|a|to be recorded, taped|
 נוסד|נוֹסַד||v|a|to be founded or established|
 הוטב|הוּטַב||v|a|to be improved|844
@@ -6274,7 +6270,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 ביכר|בִּכֵּר||v|a|to give birth for the first time; to designate a specific child the firstborn; to ripen|856
 כיזב|כִּזֵּב||v|a|to lie, to deceive; to fail|857
 התקומם|הִתְקוֹמֵם||v|a|to revolt, to rebel, to rise up; to protest, to oppose, to object|858
-ריפד|רִפֵּד||v|a|to upholster, to pad; to surround or envelop with love and affection|859
+ריפד|רִפֵּד||v|a|to upholster, to pad|859
 חוקק|חוֹקֵק||v|a|to legislate; to engrave, etch; to ingrain, imprint|860
 גד|גַּד/גָּד|gad|n|a|luck; coriander|
 ד'||dh|u|a|4, four, 4th, fourth|
@@ -6631,7 +6627,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 גלעד|גַּלְעֵד/גִּלְעָד||g|a|Gilead, a region east of the Jordan river|
 גמבה|גַּמְבָּה||n|a|bell pepper, sweet pepper|גַּמְבּוֹת
 גמדי|גַּמָּדִי||a|a|dwarf, tiny|גַּמָּדִית,גַּמָּדִים,גַּמָּדִיּוֹת
-גמדת|גַּמֶּדֶת||n|a|female dwarf; female midget; female gnome|גַּמָּדוֹת
+גמדת|גַּמֶּדֶת||n|a|dwarf, gnome|גַּמָּדוֹת
 גמלת|גַּמֶּלֶת||n|a|camel train|
 גנוז|גָּנוּז||a|a|hidden|גְּנוּזָה,גְּנוּזִים,גְּנוּזוֹת
 גננת|גַּנֶּנֶת||n|a|gardener; a kindergarten teacher|גַּנָּנִים
@@ -6752,7 +6748,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 כותי|כּוּתִי||n|b|cuthean, a member of the sect of Samaritans|
 כותל|כֹּתֶל||n|b|wall|כְּתָלִים
 כזבן|כַּזְבָן||n|b|habitual liar|
-כזית|כַּזַּיִת/כְּזַיִת||d|b|used other than figuratively or idiomatically; little, small amount, small portion|
+כזית|כַּזַּיִת/כְּזַיִת||d|b|an olive’s size; a small amount|
 כייס|כַּיָּס/כִּיֵּס||n|b|pickpocket|
 כייס|כַּיָּס/כִּיֵּס||v|b|to pickpocket|
 כיכב|כִּכֵּב||v|b|to star|
@@ -7470,7 +7466,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 ירקרק|יְרַקְרַק||a|b|greenish|יְרַקְרַקָּה,יְרַקְרַקִּים,יְרַקְרַקּוֹת
 כאוטי|כָּאוֹטִי||a|b|chaotic|כָּאוֹטִית,כָּאוֹטִים,כָּאוֹטִיּוֹת
 כהונה|כְּהֻנָּה||n|b|a senior position or service in such a position; priests as a collective, priesthood|
-כוהנת|כֹּהֶנֶת||n|b|wife or daughter of a cohen|כֹּהֲנוֹת
 כוזרי|כּוּזָרִי||n|b|khazar|כּוּזָרִים
 כומתה|כֻּמְתָּה||n|b|beret|
 כוסמת|כֻּסֶּמֶת||n|b|spelt; buckwheat|
@@ -7512,7 +7507,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 מגרפה|מַגְרֵפָה||n|b|rake|
 מדחום|מַדְחֹם||n|b|thermometer|מַדְחֻמִּים
 מדשאה|מִדְשָׁאָה||n|b|lawn, grass plot|
-מה יש|מַה יֵּשׁ||x|b|What's the matter?; used other than figuratively or idiomatically|
+מה יש|מַה יֵּשׁ||x|b|What's the matter?|
 מהפכן|מַהְפְּכָן||n|b|revolutionary, revolutionist|
 מזווה|מְזָוֶה||n|b|larder, pantry|
 מזוזה|מְזוּזָה||n|b|doorpost, a doorjamb; mezuzah|מְזוּזוֹת
@@ -7616,7 +7611,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 עזובה|עֲזוּבָה||n|b|dereliction|
 עירוב|עֵרוּב||n|b|eiruv; mixture|עֵרוּבִים
 עירית|עִירִית||n|b|chive; asphodel|
-על יד||al yad|p|b|beside, near; used other than figuratively or idiomatically|
+על יד||al yad|p|b|beside, near|
 על פי||al pi|x|b|according to|
 עלווה|עַלְוָה||n|b|foliage|
 עמילן|עֲמִילָן||n|b|starch|
@@ -7815,7 +7810,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 התבהר||hitbahér|v|b|to clear|
 קופיץ||kufitz|n|b|cleaver|
 קליקה||klíka|n|b|clique|
-קוניק||konyak|n|b|cognac|
 שתופי||shitûphi|a|b|collective; cooperative|
 החמיא||hekhmí|v|b|to compliment; to flatter|
 מחשוב||mikhshuv|n|b|computerization|
@@ -8279,7 +8273,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 קרדיגן|קַרְדִּיגָן||n|b|cardigan|
 קרוסלה|קָרוּסֶלָה||n|b|carousel|
 קרירות|קְרִירוּת||n|b|coldness|
-קתדרלה|קָתֶדְרָלָה||n|b|cathedral|קָתֶדְרָלוֹת
 רדיקלי|רָדִיקָלִי||a|b|radical|רָדִיקָלִית,רָדִיקָלִים,רָדִיקָלִיּוֹת
 רהיטות|רְהִיטוּת||n|b|fluency; clarity, clearness|
 רוגטקה|רוּגַטְקָה||n|b|slingshot; catapult|רוּגַטְקוֹת
@@ -8355,7 +8348,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 מעמדות||ma'amadot|n|b|class|
 גמלוני|גַּמְלוֹנִי||a|b|clumsy|
 חוף ים|חוֹף יָם||n|b|coast|
-קוקטיל|קוֹקְטֵיל||n|b|cocktail|
 מחותנת||mekhutenet; mechuteynesteh|n|b|co-mother-in-law|
 קשירות||kshirút|n|b|connectedness|
 התייעץ||hitya'étz|v|b|to consult|
@@ -8576,7 +8568,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 חטף פתח||khatáf patákh|n|c|the Hebrew diacritical mark khataf patakh|
 חטף קמץ||khatáf kamáts|n|c|the Hebrew diacritical mark khataf kamats|
 חלמונית|חֶלְמוֹנִית||n|c|sternbergia plant|
-חמרמורת|חֲמַרְמֹרֶת||n|c|hangover|חֲמַרְמֹרֶוֹת
 חנוכייה|חֲנֻכִּיָּה||n|c|hanukkiah|חֲנֻכִּיּוֹת
 חסר בית||khasár báyit|n|c|a homeless person|
 חשמונאי|חַשְׁמוֹנָאִי/חַשְׁמוֹנַאי|khashmonái|n|c|a Hasmonean|
@@ -8850,7 +8841,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 פסיביזם||passivisem|n|c|passivism|
 קורע לב||koréa lev|a|c|pathetic|
 פטריארך||patriárkh|n|c|patriarch|
-פדרסטיה|פֶּדֶרַסְטְיָה||n|c|pederasty|
 פיראניה||pirana|n|c|piranha|
 משאל עם||mish'ál 'ám|n|c|plebiscite; referendum|
 דמי כיס||dmei kis|n|c|pocket money|
@@ -8936,7 +8926,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 בית עולם||bét olám|n|c|graveyard|
 בכל אופן||bekhol ófen|d|c|Anyway/-wise, at any rate|
 במו ידיו|בְּמוֹ יָדָיו||x|c|with one's own hands, by oneself|
-בן ישראל||ben yisraél|n|c|a native-born Jew, particularly one who is not a Levite or a Cohen; used other than figuratively or idiomatically|
+בן ישראל||ben yisraél|n|c|a native-born Jew, particularly one who is not a Levite or a Cohen|
 בצק עלים||b'tzék alím|n|c|puff pastry, puff paste|
 בצק פריך||batsék paríkh|n|c|short pastry|
 בר מצווה||bar mitsvá|n|c|a bar mitzvah|
@@ -9258,7 +9248,7 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 בית מרקחת||béit-mirkákhat|n|c|pharmacy, a drugstore|
 בית שימוש||beit shimúsh|n|c|toilet, lavatory|
 בן אחר בן||ben akhar ben|a|c|direct patrilineal descent|
-בני ישראל|בְּנֵי יִשְׂרָאֵל||n|c|the Children of Israel, Israelites, Jews; used other than figuratively or idiomatically|
+בני ישראל|בְּנֵי יִשְׂרָאֵל||n|c|the Children of Israel, Israelites, Jews|
 בנק מרכזי||bank merkazí|n|c|central bank|
 בסדר גמור||b'séder gamúr|a|c|totally fine, ok, alright|
 בצק שמרים||b'tsek shmarím|n|c|a yeast-raised dough|
@@ -9548,7 +9538,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 אולטימטיבי|אוּלְטִימָטִיבִי||a|c|ultimate; best, most fitting|אוּלְטִימָטִיבִית,אוּלְטִימָטִיבִים,אוּלְטִימָטִיבִיּוֹת
 אורגניזציה|אוֹרְגָּנִיזַצְיָה||n|c|organisation|
 אזור שירות||ezór sheirút|n|c|rest area|
-אחרי החגים||akharéi hakhagím|d|c|used other than figuratively or idiomatically; after a delay|
 אטימולוגיה|אֵטִימוֹלוֹגְיָה||n|c|etymology|אֵטִימוֹלוֹגְיוֹת
 אלת המסטיק||elat haMástik|n|c|mastic|
 אמונה תפלה|אֱמוּנָה תְּפֵלָה||n|c|superstition|
@@ -9916,7 +9905,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 שגעון גדלות|שִׁגְעוֹן גַּדְלוּת||n|c|megalomania|
 משטרה צבאית|מִשְׁטָרָה צְבָאִית||n|c|military police|
 מים מינרלים||máyim minerálim|n|c|mineral water|
-בקבוק תבערה|בַּקְבּוּק תַּבְעֵרָה||n|c|molotov cocktail|
 צבי אמריקני||tsvi amrikani|n|c|moose|
 מצעד להיטים||mitsʿād lehitim|n|c|music chart; record chart|
 תשעים-ושמנה||tiším və-šmoná|u|c|ninety-eight|
@@ -9991,7 +9979,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 גיל ההתבגרות||gíl hahitbagrút|n|c|adolescence|
 דרום אמריקני||d'róm-amerikáni|a|c|south American|
 הוכיח בשלילה|הוֹכִיחַ בִּשְׁלִילָה||v|c|to prove by contradiction|
-הלבשה תחתונה|הַלְבָּשָׁה תַּחְתּוֹנָה||n|c|undergarments|
 חבר אוריינות||chavér orianút|n|c|erudite|
 טלפון סלולרי||télefon selulári|n|c|cell phone; mobile phone|
 מברשת שיניים||mivréshet shináyim|n|c|toothbrush|
@@ -10070,7 +10057,6 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 היסטוריוגרפיה|הִיסְטוֹרְיוֹגְרַפְיָה||n|c|historiography|
 זיקוקי די-נור|ֵזִיקּוּקֵי דִּי-נוּר||n|c|firework|
 טמן ראשו בחול||tamán roshó bakhól|x|c|to bury one's head in the sand|
-יום דוד הקדוש||yom davíd ha-kadósh|n|c|saint David's Day|
 יום הולדת שמח||yom huledet sameakh|x|c|happy birthday|
 לעיתים קרובות||le'itím krovót|d|c|frequently, often|
 לעיתים רחוקות||le'itím rekhokót|d|c|seldom|
@@ -10208,7 +10194,6288 @@ const dictionaryText = `אני|אֲנִי||n|0|I|
 כף|כַּף||n|2|spoon, tablespoon|כַּפּוֹת
 מתחת|מִתַּחַת||p|1|under, below|
 תחת|תַּחַת||p|3|under; instead of|
-יש ל|יֵשׁ לְ||p|1|to have|`;
+יש ל|יֵשׁ לְ||p|1|to have|
+טוב|טוֹב||d|8|well, good|
+טוב|טוֹב||a|8|good; well-behaved, well behaved; successful|
+אין|אַיִן||d|8|none|
+נכון|נָכוֹן||d|8|true, admittedly; correctly, right|
+מאוד|מְאוֹד||d|8|very, really; greatly|
+מישהו|מִישֶׁהוּ||n|8|person, individual|
+אפילו|אֲפִלּוּ||d|8|even, yet|
+מדבר|מְדַבֵּר||v|8|to speak, talk|
+לשם|לְשֵׁם||p|d|for the sake of|
+לשם|לְשָׁם||d|8|there, thither|
+בי|בַּי||n|8|adieu, adios|
+נוכל|נוֹכֵל||n|8|rogue, knave|
+מקווה|מְקֻוֶּה||a|8|hoped|
+היינו|הַיְנוּ||d|8|namely, viz.|
+אתמול|אֶתְמוֹל||n|8|yesterday|
+מושג|מֻשָּׂג||a|8|obtained, procured|
+בעוד|בְּעוֹד||d|8|concurrently, at the same time|
+חזק|חָזָק||d|8|forcefully|
+נורא|נוֹרָא||d|8|very, really|
+להתראות|לְהִתְרָאוֹת||n|8|adieu, adios|
+יוצא|יוֹצֵא||a|8|outbound, outward|
+הבאה|הֲבָאָה||n|8|bringing|
+חי|חַי||n|8|organism, being|
+עניין|עִנְיֵן||v|8|to interest; to matter to, interest|
+חסר|חָסַר||v|8|to be missing|
+עבר|עָבָר||n|8|past, past tense; criminal record, record; past, past times|
+במקרה|בְּמִקְרֶה||d|8|in case, just in case|
+נוסף|נוֹסַף||v|8|to be added|
+רצח|רֶצַח||n|8|murder, slaying|
+רצח|רָצַח||v|8|to murder|
+מעבר|מָעֳבָר||a|8|transmitted, transferred|
+תוך|תִּוֵּךְ||v|8|to mediate|
+רוח|רָוַח||v|8|to be widespread|
+מוצא|מוֹצָא||n|8|beginning, origin|
+רחוק|רִחוּק||n|8|distance|
+רחוק|רָחוֹק||a|8|distant, remote|
+נעלם|נֶעְלָם||n|d|unknown (in math)|
+ייתכן|יִתָּכֵן||d|8|possibly, perchance|
+בעצם|בְּעֶצֶם||d|8|in fact, in point of fact|
+מכם|מַכָּ"ם||n|8|radar, microwave radar|
+צעיר|צָעִיר||a|8|new, young; young, immature; youthful, vernal|
+הקטנה|הַקְטָנָה||n|8|diminutive|
+מתאים|מַתְאִים||a|8|proper, right; suitable, suited|
+מדובר|מְדֻבָּר||a|8|spoken|
+גאה|גֵּאֶה||a|8|gallant, lofty; proud|
+עובר|עוֹבֵר||a|8|ephemeral, passing|
+השאלה|הַשְׁאָלָה||n|8|lending, loaning; metaphor|
+במהלך|בְּמַהֲלַךְ||p|d|during|
+זוג|זִוֵּג||v|8|to pair, to match|
+מלאה|מַלְאֶה||a|8|exhausting, tiring|
+כלי|כֵּלִי||a|8|instrumental|
+סביב|סָבִיב||d|8|round, around|
+המטרה|הַמְטָרָה||n|8|making rain, showering|
+עסק|עָסַק||v|8|to deal with, to engage in|
+רצינית|רְצִינִית||d|8|seriously, somberly, soberly|
+ידוע|יָדוּעַ||a|8|long-familiar, well-known; celebrated, famed|
+יחסים|יְחָסִים||n|8|relations, dealings; relationship|
+העסק|הָעֳסַק||v|8|to be employed|
+מוכרח|מֻכְרָח||a|8|forced, made|
+באמצעות|בְּאֶמְצָעוּת||p|d|by means of|
+פשע|פֶּשַׁע||n|8|crime, offense; crime|
+הגבר|הֶגְבֵּר||n|8|amplification|
+טיפשי|טִפְּשִׁי||a|8|stupid; foolish|
+לאורך|לְאֹרֶךְ||p|d|along|
+אישית|אִישִׁית||d|8|personally, in person; personally|
+מבחינה|מִבְּחִינָה||d|8|in one respect|
+כבד|כָּבֵד||a|8|heavy|
+אתי|אֶתִי||a|d|ethical|
+הזין|הֵזִין||v|8|to nourish; to enter data|
+הקפה|הַקָּפָה||n|8|surrounding|
+המלכה|הַמְלָכָה||n|8|coronation, enthronement|
+תשאל|תִּשְׁאֵל||v|8|to question|
+מופתע|מֻפְתָּע||a|8|surprised|
+נפגע|נִפְגָּע||n|8|casualty, injured party|
+לאור|לְאוֹר||p|d|in light of|
+מהלך|מַהֲלָךְ||n|8|gear, gear mechanism; course, line|
+מחשב|מִחְשֵׁב||v|8|to computerize|
+אחרון|אַחֲרוֹן||a|8|up-to-date, cutting-edge; last|
+גשם|גֶּשֶׁם||n|8|rain, pelting; rain, rainfall|
+מרכז|מִרְכֵּז||v|8|to centralize; to center, centre|
+עוזרת|עוֹזֶרֶת||n|8|charwoman, char|
+צעירים|צְעִירִים||n|8|young, youth|
+ראשית|רֵאשִׁית||d|d|first of all|
+רעות|רֵעוּת||n|8|friendship, friendly relationship|
+העליון|הָעֶלְיוֹן||a|8|topmost, uppermost|
+לבסוף|לְבַסּוֹף||d|d|finally|
+מטופש|מְטֻפָּשׁ||a|8|foolish|
+דגים|דָּגִים||n|8|Pisces, of the zodiac|
+נרצח|נִרְצַח||v|8|to be murdered|
+בדבר|בִּדְבַר||p|d|concerning|
+מרגש|מְרַגֵּשׁ||a|8|exciting|
+מטריד|מַטְרִיד||a|8|troublesome|
+פרט|פֵּרֵט||v|8|to detail, to specify|
+כנגד|כְּנֶגֶד||p|8|against, opposite|
+הקשה|הַקָּשָׁה||n|8|beating, striking|
+כנס|כֶּנֶס||n|8|conference, group discussion; conference|
+בכוונה|בְּכַוָּנָה||d|8|intentionally, deliberately|
+ענקית|עֲנָקִית||d|8|enormously, hugely|
+בכוח|בְּכֹחַ||d|8|forcefully|
+חשמל|חִשְׁמֵל||v|8|to electrify|
+חתיכה|חֲתִיכָה||n|8|piece, chunk; item; large piece, large hunk|
+הפצצה|הַפְצָצָה||n|8|bombing, bombardment|
+חינם|חִנָּם||a|8|complimentary, costless|
+ברט|בֶּרֶט||n|8|beret|
+הכלא|הֶכְלֵא||n|8|hybrid|
+הנשמה|הַנְשָׁמָה||n|8|artificial respiration|
+השראה|הַשְׁרָאָה||n|8|inspiration|
+נותר|נוֹתָר||a|8|leftover, left over|
+מבאס|מְבֹאָס||a|8|disappointed, bummed|
+הגורל|הַגּוֹרָל||n|8|destiny, fate|
+התיקים|הִתְקַיֵּם||v|8|to happen, hap; to exist, survive|
+משתנה|מִשְׁתַּנֶּה||n|d|variable|
+רשמית|רִשְׁמִית||d|8|officially, formally|
+מעצבן|מְעַצְבֵּן||a|8|annoying, bothersome|
+בלגן|בִּלְגֵּן||v|8|to mess, mess up|
+העלמה|הַעֲלָמָה||n|8|making disappear|
+פלילי|פְּלִילִי||a|d|criminal|
+בזבוז|בִּזְבּוּז||n|8|wasting|
+האשמה|הַאֲשָׁמָה||n|8|blame, rap|
+בשורה|בְּשׂוֹרָה||n|8|bringing good news|
+מקצועי|מִקְצוֹעִי||a|8|vocational|
+ננסי|נַנָּסִי||a|8|dwarfish|
+בד|בַּד||n|8|fabric, cloth|
+סטר|סָטַר||v|8|to slap|
+משער|מְשַׁעֵר||v|8|to suppose (he supposes)|
+תקף|תַּקֵּף||a|d|valid|
+נעדר|נֶעֱדָר||a|8|missing|
+לרוב|לְרֹב||d|d|mostly, usually|
+נגדי|נֶגְדִּי||a|8|antagonistic, counter|
+מטפלת|מְטַפֶּלֶת||n|8|nanny, nursemaid|
+אחראית|אַחְרָאִית||d|8|responsibly|
+שנית|שֵׁנִית||d|8|second, secondly|
+לפתע|לְפֶתַע||d|8|suddenly, all of a sudden; on the spur of the moment, suddenly|
+הישרדות|הִשָּׂרְדוּת||n|8|survival|
+מאמן|מְאַמֵּן||n|8|trainer|
+מאמן|מָאֳמָן||a|8|believed|
+נוראית|נוֹרָאִית||d|8|terribly, horribly, awfully|
+חמים|חָמִים||a|8|warm, cozy|
+נקבה|נְקֵבָה||n|8|feminine|
+חצות|חֲצוֹת||n|8|midnight|
+בעת|בַּעַת||n|8|phobia, phobic disorder|
+נאלץ|נֶאֱלַץ||v|8|to be forced to|
+כושר|כֹּשֶׁר||n|8|ability, power|
+מכוסה|מְכֻסֶּה||a|8|covered, hidden|
+חליפה|חֲלִיפָה||n|8|suit, suit of clothes; substitute, replacement|
+מהווה|מְהֻוֶּה||a|8|constituted|
+קטלני|קַטְלָנִי||a|8|Killer, deadly, fatal; Killer, awesome, cool|
+מבוסס|מְבֻסָּס||a|d|based, well-founded|
+חטף|חָטַף||v|8|to grab; to kidnap|
+מתאר|מְתֹאָר||a|8|described|
+מסודר|מְסֻדָּר||a|8|tidy|
+כראוי|כָּרָאוּי||d|8|properly, decently|
+תקנה|תַּקָּנָה||n|d|regulation|
+מכובד|מְכֻבָּד||a|8|honorable|
+חמצן|חִמְצֵן||v|8|to oxidize|
+בהתאם|בְּהֶתְאֵם||d|d|accordingly|
+אפשרית|אֶפְשָׁרִית||d|8|possibly|
+נואש|נוֹאַשׁ||v|8|to despair|
+חובה|חוֹבָה||a|8|must|
+טהור|טִהוּר||n|8|purification|
+קרי|קְרֵי||d|d|that is, meaning|
+הקבלה|הַקְבָּלָה||n|8|paralleling|
+הכלה|הֲכָלָה||n|8|containing|
+פרטית|פְּרָטִית||d|8|privately, personally|
+הצדק|הֶצְדֵּק||n|8|justification|
+הפסק|הֶפְסֵק||n|8|break, interruption; rest|
+מספק|מְסַפֵּק||a|8|satisfactory, acceptable|
+מוזמן|מֻזְמָן||a|8|invited, ordered|
+פרטיות|פְּרָטִיּוּת||n|8|privateness, personality|
+מיידית|מִיָּדִית||d|8|immediately, instantly|
+אתגר|אִתְגֵּר||v|8|to challenge|
+מעשי|מַעֲשִׂי||a|8|hardheaded, hard-nosed|
+נתון|נָתוּן||a|8|given|
+רשאי|רַשַּׁאי||a|8|allowed, entitled|
+בפועל|בְּפֹעַל||d|8|in fact, in point of fact|
+החלה|הֶחָלָה||n|8|enforcing|
+בחילה|בְּחִילָה||n|8|nausea; nausea, sickness|
+האפל|הָאֳפַל||v|8|to be overshadowed|
+גוון|גִּוֵּן||v|8|to vary, to diversify|
+הפרה|הֲפָרָה||n|d|violation|
+מפוטר|מְפֻטָּר||a|8|discharged, dismissed|
+מזומן|מְזֻמָּן||a|8|summoned, invited|
+לפנים|לְפָנִים||d|8|once, formerly|
+תוקף|תֹּקֶף||n|d|validity, force|
+מתוח|מָתוּחַ||a|8|tense, tight|
+תזכיר|תַּזְכִּיר||n|8|memo, memorandum|
+משעשע|מְשַׁעֲשֵׁעַ||a|8|entertaining|
+הלם|הָלַם||v|8|to suit; to strike|
+אזכור|אִזְכּוּר||n|8|citation, cite|
+דום|דֹּם||d|8|mutely, wordlessly|
+נודע|נוֹדָע||a|8|long-familiar, well-known|
+שמץ|שֶׁמֶץ||n|8|a trace, a hint|
+מלאי|מְלַאי||n|8|store, stock|
+נחוץ|נָחוּץ||a|8|necessary|
+מונח|מוּנָח||a|8|supposed, assumed|
+ביצוע|בִּצּוּעַ||n|8|performance, execution; execution, implementation|
+תחליף|תַּחֲלִיף||n|8|substitute|
+פרסום|פִּרְסוּם||n|8|publication, publishing; issue, publication; publication|
+צמוד|צָמוּד||a|8|attached, close|
+פוקר|פוֹקֶר||n|8|poker|
+רווח|רֻוַּח||v|8|to be spaced|
+מוגזם|מֻגְזָם||a|d|exaggerated|
+מושב|מוּשָׁב||a|8|seated|
+סדרתי|סִדְרָתִי||a|8|serial|
+הרוג|הָרוּג||n|8|casualty|
+אליבי|אָלִיבִּי||n|8|alibi|
+פוסטר|פּוֹסְטֶר||n|8|poster, posting|
+הדאגה|הַדְאָגָה||n|8|worrying, concerning|
+מציל|מַצִּיל||n|8|lifeguard, lifesaver|
+מזומנים|מְזֻמָּנִים||n|8|cash, immediate payment; cash, hard cash|
+פדרלי|פֶדֶרָלִי||a|8|federal|
+חיוני|חִיּוּנִי||a|8|essential, indispensable|
+מוטרד|מֻטְרָד||a|8|troubled, bothered|
+חלקית|חֶלְקִית||d|8|partially|
+דפוס|דְּפוּס||n|8|pattern; print, printing|
+מריחה|מְרִיחָה||n|8|smearing|
+הלוויה|הַלְוָיָה||n|8|funeral|
+חטיפה|חֲטִיפָה||n|8|interception; kidnapping, snatch; highjacking, hijacking|
+פתטי|פָּתֶטִי||a|8|pathetic|
+תואם|תּוֹאֵם||a|8|matching, compatible|
+ממילא|מִמֵּילָא||d|d|anyway, automatically|
+חיובית|חִיּוּבִית||d|8|positively, affirmatively|
+שובך|שׁוֹבָךְ||n|8|birdhouse|
+נמרץ|נִמְרָץ||a|8|energetic, vigorous|
+קווי|קַוִּי||a|8|linear|
+הסערה|הַסְעָרָה||n|8|stirring up|
+ספציפי|סְפֵּצִיפִי||a|8|specific|
+בנפרד|בְּנִפְרָד||d|8|individually, separately|
+חריג|חָרִיג||a|8|exceptional|
+מכנה|מְכַנֶּה||n|d|denominator|
+מבוקש|מְבֻקָּשׁ||a|8|requested|
+מצבה|מַצֵּבָה||n|8|gravestone, headstone|
+מנוול|מְנֻוָּל||a|8|vile, scoundrel|
+אישום|אִשּׁוּם||n|8|charge, accusation|
+מוקדש|מֻקְדָּשׁ||a|8|devoted|
+נדרש|נִדְרַשׁ||v|8|to be required|
+הצבעה|הַצְבָּעָה||n|8|pointing at|
+אדיב|אָדִיב||a|8|polite, courteous|
+הגהה|הַגָּהָה||n|d|proofreading|
+מצער|מְצַעֵר||a|8|regrettable, too bad|
+הסדרה|הַסְדָּרָה||n|8|regulation, regulating; settling, subsiding|
+ריצה|רִיצָה||n|8|run, running|
+אדמירל|אַדְמִירָל||n|8|admiral|
+נטוש|נָטוּשׁ||a|8|abandoned|
+חשיבה|חֲשִׁיבָה||n|d|thinking|
+תמים|תָּמִים||a|8|innocent, naive|
+מלחיץ|מַלְחִיץ||a|8|stressful|
+חובש|חוֹבֵשׁ||n|8|medic|
+מהומה|מְהוּמָה||n|8|commotion, din; agitation, excitement|
+מערבה|מַעֲרָבָה||d|8|westward, westwards|
+תהייה|תְּהִיָּה||n|8|wondering|
+טעימה|טְעִימָה||n|8|tasting|
+צבאית|צְבָאִית||d|8|militarily|
+לשווא|לַשָּׁוְא||d|8|vainly, in vain|
+מאמר|מָאֳמָר||a|8|gone up, climbed|
+נכה|נָכֶה||a|8|disabled, handicapped|
+משפטית|מִשְׁפָּטִית||d|8|legally, judicially|
+סופית|סוֹפִית||d|8|finally, terminally, finitely|
+השתבש|הִשְׁתַּבֵּשׁ||v|8|to go wrong|
+בעלים|בְּעָלִים||n|8|owner, proprietor|
+הרגעה|הַרְגָּעָה||n|8|calming down|
+אובססיבי|אוֹבְּסֶסִיבִי||a|8|obsessive|
+מצווה|מְצֻוֶּה||a|8|duty-bound, obliged|
+שלילית|שְׁלִילִית||d|8|negatively|
+הליך|הֲלִיךְ||n|8|procedure; proceeding, legal proceeding|
+אכזרית|אַכְזָרִית||d|8|cruelly|
+לוואי|לְוַאי||n|8|side, accompaniment|
+חצוף|חָצוּף||a|8|brash, cheeky; fresh, impertinent; extraneous, immaterial|
+ילדון|יַלְדּוֹן||n|8|toddler, yearling|
+משטרתי|מִשְׁטַרְתִּי||a|8|of the police|
+קיט|קִיט||n|8|kit, outfit|
+הכנסה|הַכְנָסָה||n|8|insertion, introduction; income; tax income, taxation|
+התרבות|הִתְרַבּוּת||n|8|proliferating|
+בריחה|בְּרִיחָה||n|8|running away|
+שוטה|שֻׁטָּה||v|8|to be ridiculed, roasted|
+קאובוי|קָאוּבּוֹי||n|8|cowboy, cowpuncher|
+נציג|נָצִיג||n|8|delegate|
+מושחת|מֻשְׁחָת||a|d|corrupt|
+חשאי|חֲשָׁאִי||a|8|secret|
+רוצחת|רוֹצַחַת||n|8|murderess|
+מלווה|מְלֻוֶּה||a|8|accompanied|
+מזרחה|מִזְרָחָה||d|8|eastward, eastwards|
+פוליטית|פּוֹלִיטִית||d|8|politically|
+משדר|מַשְׁדֵּר||n|8|transmitter, sender|
+מתחזה|מִתְחַזֶּה||n|8|imposter, impostor|
+תעלול|תַּעֲלוּל||n|8|mischief, mischief-making|
+הסתלק|הִסְתַּלֵּק||v|8|to go away, to clear off|
+העמדה|הַעֲמָדָה||n|8|erecting|
+מקסיקני|מֶקְסִיקָנִי||a|8|Mexican|
+טבעית|טִבְעִית||d|8|naturally|
+מפואר|מְפֹאָר||a|8|magnificent, splendid|
+החזרה|הַחְזָרָה||n|8|returning|
+פתיחה|פְּתִיחָה||n|8|introduction; foreword, preface; overture|
+מוזרות|מוּזָרוּת||n|8|strangeness, oddness, bizarreness|
+חברתית|חֶבְרָתִית||d|8|socially|
+המחזה|הַמְחָזָה||n|8|dramatization|
+חשש|חֲשָׁשׁ||n|8|apprehension, apprehensiveness; concern, care|
+משפיל|מַשְׁפִּיל||a|8|demeaning, humbling|
+נסער|נִסְעָר||a|8|agitated, stormy|
+חליפות|חֲלִיפוֹת||d|8|alternately|
+שמא|שֶׁמָּא||p|8|perhaps, lest|
+מיוחדות|מְיֻחָדוּת||n|8|singularity, uniqueness|
+צלף|צָלַף||v|8|to snipe|
+ערמומי|עַרְמוּמִי||a|8|crafty, cunning|
+חשבוני|חֶשְׁבּוֹנִי||a|8|arithmetical, arithmetic|
+לטקס|לַטְקֶס||n|8|potato pancake, latke|
+שגרתי|שִׁגְרָתִי||a|8|routine|
+רנטגן|רֶנְטְגֶּן||n|8|X-ray|
+קומיקס|קוֹמִיקְס||n|8|comics|
+קלוש|קָלוּשׁ||a|8|faint, slim|
+תזמון|תִּזְמוּן||n|8|timing|
+נלהב|נִלְהָב||a|8|enthusiastic|
+חבטה|חֲבָטָה||n|8|thump, thumping|
+מעליב|מַעֲלִיב||a|8|insulting|
+הצמיד|הִצְמִיד||v|8|to attach, to press together|
+רציניות|רְצִינִיּוּת||n|8|seriousness, somberness, soberness|
+פרא|פֶּרֶא||n|8|wild person, wildness|
+מתוחכם|מְתֻחְכָּם||a|8|sophisticated|
+ברורות|בְּרוּרוּת||n|8|clearness|
+האפלה|הַאֲפָלָה||n|8|overshadowing|
+משמח|מְשַׂמֵּחַ||a|8|glad|
+הקלטה|הַקְלָטָה||n|8|recording, taping|
+הוצאה|הוֹצָאָה||n|8|consumption, using up; expending, expenditure; publisher, publishing house|
+מורשה|מֻרְשֶׁה||a|8|empowered, sceptered|
+סריקה|סְרִיקָה||n|8|search, hunt|
+שיגור|שִׁגּוּר||n|8|launching|
+יוגה|יוֹגָה||n|8|yoga|
+השגחה|הַשְׁגָּחָה||n|8|supervision, supervising|
+מותש|מֻתָּשׁ||a|8|exhausted, dog-tired|
+נפלאות|נִפְלָאוּת||n|8|wonderfulness, excellence, greatness|
+איגוד|אִגּוּד||n|8|union, labor union|
+מרגיז|מַרְגִּיז||a|8|annoying, bothersome|
+סחיטה|סְחִיטָה||n|8|blackmail|
+הרעה|הֲרָעָה||n|8|worsening|
+מעוות|מְעֻוָּת||a|8|deformed, distorted|
+חלקלק|חֲלַקְלַק||a|8|slippery|
+קרוס|קָרוּס||a|8|collapsed|
+חותר|חוֹתֵר||n|8|rower; one who undermines|
+מוסכם|מֻסְכָּם||a|d|agreed|
+מעורפל|מְעֻרְפָּל||a|8|brumous, foggy; undefined, vague|
+תרנגולת|תַּרְנְגֹלֶת||n|8|hen, biddy|
+הקרבה|הַקְרָבָה||n|8|sacrificing|
+מוטל|מֻטָּל||a|8|lying, placed; imposed|
+פסיכיאטר|פְּסִיכִיאָטֶר||n|8|psychiatrist|
+סבלני|סַבְלָנִי||a|8|patient|
+נחשף|נֶחְשַׂף||v|8|to be exposed|
+חיסול|חִסּוּל||n|8|elimination, liquidation|
+נשר|נָשַׁר||v|8|to fall out|
+משגיח|מַשְׁגִּיחַ||n|8|invigilator|
+הפלה|הַפָּלָה||n|8|dropping|
+פורט|פֹּרַט||v|8|to be detailed, specified|
+בחשאי|בַּחֲשַׁאי||d|8|secretly, in secret|
+הודאה|הוֹדָאָה||n|8|admission, confession|
+מארה|מְאֵרָה||n|8|curse, curse word|
+מבולגן|מְבֻלְגָּן||a|8|messed, messed up|
+התפרצות|הִתְפָּרְצוּת||n|8|outburst, tumultuous disturbance; housebreaking, break-in; effusion, gush|
+רעיל|רָעִיל||a|8|poisonous, toxic|
+תכנון|תִּכְנוּן||n|8|planning, intending|
+דרמטית|דְּרָמָטִית||d|8|dramatically|
+חשוף|חָשׂוּף||a|8|exposed, uncovered; exposed, open|
+עיסוי|עִסּוּי||n|8|massage|
+נועז|נוֹעָז||a|8|daring, bold|
+גרועות|גְּרוּעוּת||n|8|badness|
+מטווח|מִטְוָח||n|8|shooting range|
+ציבורית|צִבּוּרִית||d|8|publicly|
+חותמת|חוֹתֶמֶת||n|8|stamp, seal|
+קוריאה|קוֹרֵיאָה||g|8|Korea|
+דחיפה|דְּחִיפָה||n|8|pushing|
+לחש|לַחַשׁ||n|8|whisper, whispering|
+שעבד|שִׁעְבֵּד||v|8|to enslave, to mortgage|
+מוסרית|מוּסָרִית||d|8|ethically|
+פסטיבל|פֶסְטִיבָל||n|8|festival, fete; festival|
+העלאה|הַעֲלָאָה||n|8|lift, raise; raise, rise|
+מלהיב|מַלְהִיב||a|8|exciting|
+עידוד|עִדּוּד||n|8|boost, encouragement; encouragement|
+שובב|שׁוֹבָב||a|8|mischievous|
+סירת|סַיֶּרֶת||n|8|cruiser|
+כימי|כִּימִי||a|d|chemical|
+עצלן|עַצְלָן||a|8|faineant, indolent|
+ממוקד|מְמֻקָּד||a|8|focused, focalized|
+אזיקים|אֲזִקִּים||n|8|handcuff, cuff|
+טרף|טָרַף||v|8|to murder, devour; to beat, scramble, or shuffle|
+התעמלות|הִתְעַמְּלוּת||n|8|gymnastics, gymnastic exercise; exercise, exercising|
+מריבה|מְרִיבָה||n|8|quarrel, wrangle|
+הפעלה|הַפְעָלָה||n|8|activating|
+מאורגן|מְאֻרְגָּן||a|8|organized|
+פרנואיד|פָּרָנוֹאִיד||n|8|paranoid person|
+בוטה|בּוֹטֶה||a|8|blunt, coarse|
+זכאי|זַכַּאי||a|d|innocent; entitled|
+הרמה|הֲרָמָה||n|8|lift, raise|
+החייאה|הַחְיָאָה||n|8|resuscitation|
+מעצב|מָעֳצָב||a|8|saddened|
+מוסמך|מֻסְמָךְ||a|8|qualified, certified|
+פיקניק|פִּיקְנִיק||n|8|picnic|
+כהלכה|כַּהֲלָכָה||d|8|properly, decently; by rights, properly|
+מוטעה|מֻטְעֶה||a|8|false, mistaken; misguided, mistaken|
+מנוסה|מְנוּסָה||n|8|escape, flight|
+טיפוסי|טִפּוּסִי||a|8|distinctive, typical; typical|
+בתחילה|בַּתְּחִלָּה||d|8|initially, ab initio|
+גמילה|גְּמִילָה||n|8|weaning|
+רכיבה|רְכִיבָה||n|8|riding, horseback riding|
+הריגה|הֲרִיגָה||n|8|killing|
+חנק|חֶנֶק||n|8|suffocation, asphyxiation|
+מינוס|מִינוּס||a|8|minus|
+מופעל|מֻפְעָל||a|8|activated|
+כהוגן|כַּהֹגֶן||d|8|properly, decently|
+מבודד|מְבוֹדֵד||n|8|insulating material, insulant|
+סטרואידים|סְטֵרוֹאִידִים||n|8|steroids|
+בלט|בָּלַט||v|8|to stick out, protrude|
+מניעה|מְנִיעָה||n|8|prevention, bar|
+הרדמה|הַרְדָּמָה||n|d|anesthesia|
+חשק|חָשַׁק||v|8|to desire, to want|
+עתיקות|עַתִּיקוּת||n|8|antiquity, oldness, ancientness|
+במקצת|בְּמִקְצָת||d|8|slightly, somewhat|
+תרוץ|תֵּרוּץ||n|8|excuse, alibi|
+כפרי|כַּפְרִי||a|d|rural|
+פטפוט|פִּטְפּוּט||n|8|chatter|
+מתנקש|מִתְנַקֵּשׁ||n|8|assassin|
+אזרחית|אֶזְרָחִית||d|8|civilly|
+נעילה|נְעִילָה||n|8|locking, lockup|
+בלוק|בְּלוֹק||n|8|block|
+גנטי|גֶּנֶטִי||a|8|genetic|
+סלולרי|סֶלוּלָרִי||a|8|cellular|
+החזקה|הַחְזָקָה||n|8|retention, keeping|
+כלכלית|כַּלְכָּלִית||d|8|economically|
+הבזק|הֶבְזֵק||n|8|flash|
+מבוהל|מְבֹהָל||a|8|frightened, alarmed|
+מלוא|מְלוֹא||n|8|the full amount|
+הסתבך|הִסְתַּבֵּךְ||v|8|to get tangled, to get complicated|
+אחסון|אַחְסוּן||n|8|storage|
+פנקייק|פַּנְקֵייק||n|8|pancake|
+מיסטי|מִיסְטִי||a|8|mystical|
+עיכוב|עִכּוּב||n|8|delay, holdup; delay, hold|
+לחיצה|לְחִיצָה||n|8|pressing|
+קריאות|קְרִיאוּת||n|8|legibility, readability|
+נין|נִין||n|8|great-grandchild|
+נגוע|נָגוּעַ||a|8|infected, tainted|
+ביולוגי|בִּיּוֹלוֹגִי||a|d|biological|
+פחית|פַּחִית||n|8|can, tin|
+הכשרה|הַכְשָׁרָה||n|d|training|
+מרהיב|מַרְהִיב||a|8|spectacular|
+עקשנית|עַקְשָׁנִית||d|8|obstinately, persistently, stubbornly|
+דיקן|דַּיְקָן||a|8|punctual, precise|
+מיומן|מְיֻמָּן||a|8|skilled|
+המעטה|הַמְעָטָה||n|8|doing less, reducing|
+קיימות|קַיָּמוּת||n|d|sustainability|
+חדירה|חֲדִירָה||n|8|permeation, pervasion|
+חסום|חָסוּם||a|8|blocked|
+החלקה|הַחְלָקָה||n|8|slipping|
+מדור|מָדוֹר||n|8|compartment|
+רביעית|רְבִיעִית||d|8|fourthly|
+מוערך|מֹעֳרָךְ||a|8|estimated, appreciated|
+מסחר|מִסְחֵר||v|8|to commercialize|
+נהפך|נֶהְפַּךְ||v|8|to become, turn|
+מלאכותית|מְלָאכוּתִית||d|8|artificially|
+הטרחה|הַטְרָחָה||n|8|troubling|
+שלל|שָׁלָל||n|8|loot, booty|
+נימוס|נִמּוּס||n|8|politeness, manners|
+קיצונית|קִיצוֹנִית||d|8|extremely|
+מתבגר|מִתְבַּגֵּר||n|8|adolescent, teenager|
+הקש|הֶקֵּשׁ||n|8|syllogism|
+יוקרתי|יֻקְרָתִי||a|8|prestigious|
+מיומנות|מְיֻמָּנוּת||n|d|skill|
+לגימה|לְגִימָה||n|8|sip|
+העשיר|הֶעֱשִׁיר||v|8|to enrich|
+מקדמה|מִקְדָּמָה||n|8|advance, cash advance|
+אילולא|אִלּוּלֵא||p|d|if not for|
+תנומה|תְּנוּמָה||n|8|sleeping|
+פלסטי|פְּלַסְטִי||a|8|plastic|
+רגילות|רְגִילוּת||n|8|regularity, usualness|
+פסיכולוגי|פְּסִיכוֹלוֹגִי||a|d|psychological|
+ערום|עֵרוֹם||a|8|bare|
+חצה|חָצָה||v|8|to halve|
+חימום|חִמּוּם||n|8|warm-up, tune-up|
+רדוף|רָדוּף||a|8|haunted, pursued|
+הרחקה|הַרְחָקָה||n|8|making more distant|
+גנגסטר|גַּנְגְסְטֶר||n|8|gangster|
+מחריד|מַחֲרִיד||a|8|horrifying|
+פסטה|פַּסְטָה||n|8|pasta|
+תיגר|תִּגָּר||n|8|challenge|
+ידנית|יְדָנִית||d|8|manually|
+מותך|מֻתָּךְ||a|8|molten, liquefied|
+חריגה|חֲרִיגָה||n|8|exceeding, deviating|
+מנוצח|מְנֻצָּח||a|8|won, beaten|
+ספציפית|סְפֶּצִיפִית||d|8|specifically|
+מינימום|מִינִימוּם||n|8|minimum|
+נדירות|נְדִירוּת||n|8|rareness, uncommonness, unusualness|
+מטיף|מַטִּיף||n|8|preacher, preacher man|
+נמס|נָמֵס||a|8|liquescent, melting|
+אומת|אֻמַּת||v|8|to be verified|
+מקולל|מְקֻלָּל||a|8|cursed, curst; accursed, accurst|
+משותק|מְשֻׁתָּק||a|8|paralysed|
+מרווח|מִרְוָח||n|8|space|
+מרווח|מְרֻוָּח||a|8|spaced|
+תחזוקה|תַּחְזוּקָה||n|8|care, maintenance|
+מטפס|מְטַפֵּס||n|8|creeper, tree creeper; vine; creeper|
+תקליט|תַּקְלִיט||n|8|record, disc|
+משמע|מַשְׁמַע||n|d|meaning, sense|
+נוצץ|נוֹצֵץ||a|8|aglitter, coruscant|
+מצטיין|מִצְטַיֵּן||a|8|excellent, outstanding|
+מוחזק|מֻחְזָק||a|8|held|
+כידוע|כַּיָּדוּעַ||d|d|as is known|
+נורמה|נוֹרְמָה||n|d|norm|
+נזלת|נַזֶּלֶת||n|8|snot|
+מובטח|מֻבְטָח||a|8|promised|
+אחיזה|אֲחִיזָה||n|8|clasp, clench; appreciation, grasp|
+אימהות|אִמָּהוּת||n|8|motherhood, maternity|
+תדר|תֶּדֶר||n|8|frequency, frequence|
+אחדים|אֲחָדִים||a|8|several|
+עקרב|עַקְרָב||n|8|scorpion|
+מטושטש|מְטֻשְׁטָשׁ||a|8|dazed, stunned; bleary, blurred|
+מפוקפק|מְפֻקְפָּק||a|8|doubtful, questionable|
+מורשת|מוֹרֶשֶׁת||n|d|heritage|
+דליפה|דְּלִיפָה||n|8|escape, leak|
+תצוגה|תְּצוּגָה||n|8|display|
+מסומן|מְסֻמָּן||a|8|marked, indicated|
+ממוקם|מְמֻקָּם||a|8|located, placed|
+התנקשות|הִתְנַקְּשׁוּת||n|8|an assassination attempt; assassination|
+כפליים|כִּפְלַיִם||d|8|double|
+לאות|לֵאוּת||n|8|fatigue, weariness|
+הרף|הֶרֶף||n|8|pause, stop|
+היסטורית|הִיסְטוֹרִית||d|8|historically|
+בסיסית|בְּסִיסִית||d|8|basically|
+מקושר|מְקֻשָּׁר||a|8|connected, tied|
+ביניים|בֵּינַיִם||a|8|intermediate; interim|
+זועם|זוֹעֵם||a|8|angered, enraged|
+רוחנית|רוּחָנִית||d|8|spiritually|
+געש|גַּעַשׁ||n|8|eruption|
+נבחן|נִבְחַן||v|8|to be tested|
+געש|גָּעַשׁ||v|8|to storm, to rage|
+שיקום|שִׁקּוּם||n|d|rehabilitation|
+התר|הֶתֵּר||n|8|license, permission|
+מחודש|מְחֻדָּשׁ||a|8|renewed|
+מוצף|מוּצָף||a|8|flooded|
+הרצאה|הַרְצָאָה||n|d|lecture|
+חפירה|חֲפִירָה||n|8|digging|
+במקביל|בְּמַקְבִּיל||d|8|simultaneously, at the same time|
+נכבד|נִכְבָּד||a|8|goodly, goodish|
+הטריד|הִטְרִיד||v|8|to bother, to harass|
+מסתורין|מִסְתּוֹרִין||n|8|mystery, enigma|
+נרחב|נִרְחָב||a|8|extensive, wide|
+השמדה|הַשְׁמָדָה||n|8|destroying|
+לצמיתות|לִצְמִיתוּת||d|8|permanently, forever|
+החמיר|הֶחְמִיר||v|8|to get worse; to be strict|
+פיצוי|פִּצּוּי||n|8|compensating|
+מעסיק|מַעֲסִיק||n|8|employer|
+מובטל|מֻבְטָל||n|d|unemployed person|
+תרמיל|תַּרְמִיל||n|8|backpack, satchel; pod|
+לילית|לֵילִית||d|8|nocturnally|
+גזעי|גִּזְעִי||a|8|purebred; racial|
+זיק|זִיק||n|8|spark|
+גבורה|גְּבוּרָה||n|8|heroism, gallantry|
+מטרד|מִטְרָד||n|8|annoyance, bother|
+תרסיס|תַּרְסִיס||n|8|spray|
+נגיש|נָגִישׁ||a|8|accessible|
+התעסק|הִתְעַסֵּק||v|8|to deal with, to be busy with|
+כבשה|כִּבְשָׂה||n|8|ewe; Ewe|
+סאונד|סָאוּנְד||n|8|sound|
+טעימות|טְעִימוּת||n|8|tastiness|
+כבול|כָּבוּל||a|8|chained, enchained|
+הפקה|הֲפָקָה||n|8|producing|
+סוער|סוֹעֵר||a|8|stormy|
+מחוספס|מְחֻסְפָּס||a|8|rough|
+בדוי|בָּדוּי||a|8|fabricated, fancied|
+גינה|גִּנָּה||n|8|garden|
+הילוך|הִלּוּךְ||n|8|gear; walking|
+הבחנה|הַבְחָנָה||n|d|distinction, diagnosis|
+התמחות|הִתְמַחוּת||n|8|specialization, internship|
+השפלה|הַשְׁפָּלָה||n|8|humiliation, abasement; chagrin, humiliation; humiliation|
+ארגן|אִרְגֵּן||v|8|to organize|
+מסחרית|מִסְחָרִית||d|8|commercially|
+נובמבר|נוֹבֶמְבֶּר||g|8|November|
+בקפידה|בִּקְפִידָה||d|8|carefully, strictly|
+מוצג|מֻצָּג||n|8|display, exhibit|
+מוצג|מֻצָּג||a|8|performed, shown|
+ספטמבר|סֶפְּטֶמְבֶּר||g|8|September|
+במדויק|בִּמְדֻיָּק||d|8|precisely, incisively|
+רבב|רְבָב||n|8|mark, stigma|
+רופף|רוֹפֵף||a|8|loose, shaky|
+אוקטובר|אוֹקְטוֹבֶּר||g|8|October|
+ניידות|נַיָּדוּת||n|8|mobility|
+בנקאי|בַּנְקַאי||n|8|banker|
+מכונאי|מְכוֹנַאי||n|8|mechanic|
+מאומן|מְאֻמָּן||a|8|trained|
+מגושם|מְגֻשָּׁם||a|8|clumsy|
+קלסי|קְלָסִי||a|8|classic|
+נתיחה|נְתִיחָה||n|8|dissection|
+דונג|דּוֹנַג||n|8|wax|
+מכוכב|מְכֻכָּב||a|8|starred|
+מעודכן|מְעֻדְכָּן||a|8|up to date|
+מימן|מִמֵּן||v|8|to finance|
+מוצדק|מֻצְדָּק||a|8|justified|
+מעיף|מְעַיֵּף||a|8|exhausting, tiring|
+הלהבה|הַלְהָבָה||n|8|exciting|
+נדוש|נָדוֹשׁ||a|8|banal, commonplace; bromidic, corny|
+מצופה|מְצֻפֶּה||a|8|expected|
+פסילה|פְּסִילָה||n|8|disqualification|
+תרחיש|תַּרְחִישׁ||n|8|scenario|
+גדוד|גְּדוּד||n|d|battalion|
+מסיע|מְסַיֵּעַ||a|8|collateral, confirmative|
+חמודות|חֲמוּדוּת||n|8|cuteness, sweetness|
+מרובה|מְרֻבֶּה||a|8|numerous, legion|
+טרום|טְרוֹם||p|8|pre-|
+קמילה|קְמִילָה||n|8|wilt, wilting; atrophy, withering|
+מעופף|מְעוֹפֵף||a|8|flying|
+דינוזאור|דִּינוֹזָאוּר||n|8|dinosaur|
+יאה|יָאֶה||a|8|becoming, comely|
+מנוגד|מְנֻגָּד||a|d|opposed|
+קליל|קְלִיל||a|8|light, airy|
+שאיפה|שְׁאִיפָה||n|8|ambition, aspiration|
+התחמקות|הִתְחַמְּקוּת||n|8|evasion, escape|
+התלהבות|הִתְלַהֲבוּת||n|8|exuberance, enthusiasm; enthusiasm|
+מתוקות|מְתוּקוּת||n|8|sweetness|
+פשיטה|פְּשִׁיטָה||n|8|raid; foray, raid|
+קנוניה|קְנוּנְיָה||n|8|conspiracy|
+פולש|פּוֹלֵשׁ||n|8|invader, encroacher|
+נוראיות|נוֹרָאִיּוּת||n|8|terribleness, awfulness|
+קמע|קָמֵעַ||n|8|amulet, talisman|
+לנוכח|לְנֹכַח||p|d|in view of|
+מצגת|מַצֶּגֶת||n|8|slide presentation|
+תגמול|תַּגְמוּל||n|d|reward|
+מילולי|מִלּוּלִי||a|8|verbal, literal|
+מסה|מַסָּה||n|8|essay|
+מאוזן|מְאֻזָּן||a|8|levelled, balanced|
+בהדרגה|בְּהַדְרָגָה||d|d|gradually|
+הרזה|הִרְזָה||v|8|to reduce, melt off|
+סטודיו|סְטוּדְיוֹ||n|8|studio|
+מפותח|מְפֻתָּח||a|8|developed|
+פתע|פֶּתַע||n|8|suddenness; suddenly|
+החלמה|הַחְלָמָה||n|8|recovery, retrieval; convalescence, recuperation|
+קישוט|קִשּׁוּט||n|8|decoration; decoration, ornament|
+נצור|נָצוּר||a|8|besieged|
+חרפה|חֶרְפָּה||n|8|shame, disgrace|
+מילימטר|מִילִימֶטֶר||n|8|millimeter|
+ניחוח|נִיחוֹחַ||n|8|aroma, fragrance|
+מורד|מוּרָד||a|8|taken down, brought down|
+טקטי|טַקְטִי||a|8|tactical|
+רשלנות|רַשְׁלָנוּת||n|8|negligence, carelessness; negligence, neglect|
+מארחת|מְאָרַחַת||n|8|hostess|
+הרחבה|הַרְחָבָה||n|8|widening, broadening|
+מאכל|מָאֳכָל||a|8|fed|
+מקדם|מְקַדֵּם||n|8|coefficient|
+מתחם|מִתְחָם||n|8|compound, range|
+העשרה|הַעֲשָׁרָה||n|8|enriching|
+רגשני|רִגְשָׁנִי||a|8|emotional, sentimental|
+שיבוש|שִׁבּוּשׁ||n|8|disrupting|
+חזותי|חֲזוּתִי||a|8|visual|
+גרום|גָּרוּם||a|8|scraggy, boney|
+בגלוי|בְּגָּלוּי||d|8|openly|
+לקוי|לָקוּי||a|8|defective|
+דתית|דָּתִית||d|8|religiously|
+מחולל|מְחֻלָּל||a|8|desecrated, violated|
+רקמה|רִקְמָה||n|d|tissue; embroidery|
+חפשי|חָפְשִׁי||d|8|freely|
+כושל|כּוֹשֵׁל||a|8|faltering|
+חורג|חוֹרֵג||a|8|step- (in a family); exceeding|
+ערכים|עֲרָכִים||n|8|values|
+הזיה|הֲזָיָה||n|8|hallucination|
+מרפסת|מִרְפֶּסֶת||n|8|balcony|
+מגבר|מַגְבֵּר||n|8|amplifier|
+פופולרית|פּוֹפּוּלָרִית||d|8|popularly|
+מערבולת|מְעַרְבֹּלֶת||n|8|whirlpool|
+מאוים|מְאֻיָּם||a|8|threatened|
+מרושל|מְרֻשָּׁל||a|8|sloppy|
+טקסי|טִקְסִי||a|8|ceremonial|
+האמנה|הַאֲמָנָה||n|8|believing|
+בכעס|בְּכַעַס||d|8|angrily|
+גלולה|גְּלוּלָה||n|9|pill, lozenge; pill; pill, birth control pill|
+יזם|יָזַם||v|9|to initiate|
+החכמה|הַחְכָּמָה||n|9|becoming wise|
+מעשר|מָעֳשָׁר||a|9|enriched|
+חולנית|חוֹלָנִית||d|9|morbidly|
+נאסר|נֶאֱסַר||v|9|to be forbidden, to be arrested|
+פלורה|פְלוֹרָה||n|9|vegetation, flora|
+מוצב|מֻצָּב||a|9|positioned|
+קרוע|קָרוּעַ||a|9|exhausted, dog-tired|
+טכנולוגית|טֶכְנוֹלוֹגִית||d|9|technologically|
+כינה|כִּנָּה||v|9|to call, to name|
+פסיכוטי|פְּסִיכוֹטִי||a|9|psychotic|
+מיליגרם|מִילִיגְרַם||n|9|milligram|
+צדדי|צְדָדִי||a|9|side|
+מענק|מַעֲנָק||n|d|grant|
+מענק|מָעֳנָק||a|9|awarded|
+מורעל|מֻרְעָל||a|9|poisoned|
+דולף|דּוֹלֵף||a|9|leaking|
+תפעל|תִּפְעֵל||v|9|to operate|
+מבוכה|מְבֻכֶּה||a|9|lamented|
+מדגם|מִדְגָּם||n|d|sample|
+במלואו|בִּמְלוֹאוֹ||d|d|in full|
+מצויד|מְצֻיָּד||a|9|equipped|
+דיסקרטי|דִּיסְקְרֶטִי||a|9|discreet|
+נערך|נֶעֱרַךְ||v|9|to be held, to take place|
+היסוס|הִסּוּס||n|9|reluctance, hesitancy; hesitation, vacillation|
+עמלה|עַמְלָה||n|9|commission|
+מיקוח|מִקּוּחַ||n|9|bargaining|
+נפיחות|נְפִיחוּת||n|9|swelling, puffiness|
+מהודר|מְהֻדָּר||a|9|elegant, fancy|
+נשיר|נָשִׁיר||a|9|deciduous|
+פער|פַּעַר||n|9|gap|
+לסירוגין|לְסֵרוּגִין||d|9|alternately, off and on|
+מושעה|מֻשְׁעֶה||a|9|suspended|
+שאיבה|שְׁאִיבָה||n|9|pumping|
+מאוס|מָאוּס||a|9|disgusting|
+מגובה|מְגֻבֶּה||a|9|collected|
+פילוסופיה|פִילוֹסוֹפְיָה||n|d|philosophy|
+ארנבת|אַרְנֶבֶת||n|9|hare|
+תמרון|תִּמְרוּן||n|9|maneuver|
+אי-הבנה|אִי-הֲבָנָה||n|9|misunderstanding|
+ריתוק|רִתּוּק||n|9|confinement; spellbinding|
+אנונימית|אָנוֹנִימִית||d|9|anonymously|
+שפך|שֶׁפֶךְ||n|d|estuary, river mouth|
+חיצונית|חִיצוֹנִית||d|9|externally|
+מפציר|מַפְצִיר||a|9|urging|
+נצמד|נִצְמַד||v|9|to cling to|
+קהה|קֵהֶה||a|9|blunt, dull|
+קהילתי|קְהִלָּתִי||a|9|communal|
+גרירה|גְּרִירָה||n|9|tow, towage|
+מגונה|מְגֻנֶּה||a|9|blameworthy, blamable|
+נחרץ|נֶחְרָץ||a|9|decisive, resolute|
+התאמת|הִתְאַמֵּת||v|9|to be confirmed as true|
+ניתוק|נִתּוּק||n|9|disconnection|
+בפרט|בִּפְרָט||d|d|in particular|
+מעצמה|מַעֲצָמָה||n|9|world power|
+ישע|יֵשַׁע||n|9|salvation|
+היפותטי|הִיפּוֹתֶטִי||a|9|hypothetical|
+מהדורה|מַהֲדוּרָה||n|d|edition|
+מעטפת|מַעֲטֶפֶת||n|9|envelope, outer layer|
+פתאומית|פִּתְאוֹמִית||d|9|suddenly|
+מנודה|מְנֻדֶּה||a|9|excluded|
+גלויות|גְּלוּיוֹת||d|9|openly|
+גנרטור|גֵּנֵרָטוֹר||n|9|generator|
+נמוכות|נְמוּכוּת||n|9|lowness, shortness|
+התחמק|הִתְחַמֵּק||v|9|to evade, to slip away|
+שיפוץ|שִׁפּוּץ||n|9|renovation|
+בעיצומו|בְּעִצּוּמוֹ||d|9|at its height, in the middle|
+מורם|מוּרָם||a|9|picked up, raised|
+הקריב|הִקְרִיב||v|9|to sacrifice|
+תעשייתי|תַּעֲשִׂיָּתִי||a|9|industrial|
+נשען|נִשְׁעַן||v|9|to lean on|
+שרברב|שְׁרַבְרָב||n|9|plumber, pipe fitter|
+שסתום|שַׁסְתּוֹם||n|9|valve|
+קונדס|קוֹנְדֵּס||n|9|prankster, mischief|
+תוצר|תּוֹצָר||n|9|product, output|
+טקטיקה|טַקְטִיקָה||n|9|tactics|
+נציב|נְצִיב||n|9|commissioner, governor|
+נקלע|נִקְלַע||v|9|to happen upon, to get caught in|
+פנסיה|פֶּנְסְיָה||n|9|pension|
+קטטה|קְטָטָה||n|9|brawl|
+לאומנות|לְאֻמָּנוּת||n|d|nationalism|
+מבוזבז|מְבֻזְבָּז||a|9|wasted|
+קפדן|קַפְּדָן||a|9|strict, meticulous|
+לפיכך|לְפִיכָךְ||d|9|therefore, accordingly|
+פעוט|פָּעוֹט||n|9|toddler, yearling|
+טמון|טָמוּן||a|9|hidden, buried|
+ראשונית|רִאשׁוֹנִית||d|9|primarily, firstly|
+מסווה|מַסְוֶה||n|9|mask, disguise|
+מסווה|מֻסְוֶה||a|9|camouflaged|
+שופע|שׁוֹפֵעַ||a|9|abundant|
+הולוגרמה|הוֹלוֹגְרָמָה||n|9|hologram|
+החלשה|הַחְלָשָׁה||n|9|weakening|
+מצחיקות|מַצְחִיקוּת||n|9|funniness, humorousness, stupidity|
+אוכף|אֻכַּף||v|9|to be enforced|
+ספונטני|סְפּוֹנְטָנִי||a|9|spontaneous|
+פריך|פָּרִיךְ||a|9|crumbly, friable|
+מרכזית|מֶרְכָּזִית||d|9|centrally|
+סטטי|סְטָטִי||a|9|static|
+בדימוס|בְּדִימוֹס||a|9|retired|
+מוחץ|מוֹחֵץ||a|9|crushing, devastating|
+השתקפות|הִשְׁתַּקְּפוּת||n|9|reflection, reflexion|
+מבועת|מְבֹעָת||a|9|terrified|
+חטוף|חָטוּף||a|9|casual, cursory|
+להלן|לְהַלָּן||d|9|below, as follows|
+משומר|מְשֻׁמָּר||a|9|preserved, conserved|
+ממונה|מְמֻנֶּה||a|9|appointed|
+קילוגרם|קִילוֹגְרַם||n|9|kilogram|
+ממורמר|מְמֻרְמָר||a|9|bitter, resentful|
+תוקפני|תּוֹקְפָּנִי||a|d|aggressive|
+שטיפה|שְׁטִיפָה||n|9|washing|
+סמלי|סַמְלִי||a|d|symbolic|
+התזה|הַתָּזָה||n|9|spraying, splash|
+התהפך|הִתְהַפֵּךְ||v|9|to roll over; to overturn, turn over|
+התחממות|הִתְחַמְּמוּת||n|9|warming or heat up|
+התאוששות|הִתְאוֹשְׁשׁוּת||n|9|recovery|
+מפונק|מְפֻנָּק||a|9|spoiled, pampered|
+נגזר|נִגְזַר||v|9|to be derived; to be cut|
+הרמוני|הַרְמוֹנִי||a|d|harmonious|
+דיפלומטית|דִיפְּלוֹמָטִית||d|9|diplomatically, tactfully|
+סקירה|סְקִירָה||n|9|survey, study; view, survey; sketch, survey|
+מרדים|מַרְדִּים||n|9|anesthesiologist, anesthetist|
+בידה|בִּידֶה||n|9|bidet|
+מגשר|מְגַשֵּׁר||n|d|mediator|
+הפוגה|הֲפוּגָה||n|9|respite, recess|
+מסוחרר|מְסֻחְרָר||a|9|dizzy, giddy|
+מאזן|מָאֳזָן||a|9|listened|
+גא|גֵּא||a|9|proud|
+תחקיר|תַּחְקִיר||n|9|debriefing|
+קריטית|קְרִיטִית||d|9|critically|
+סוציופת|סוֹצְיוֹפָּת||n|9|sociopath|
+מקודש|מְקֻדָּשׁ||a|9|sanctified|
+משכיל|מַשְׂכִּיל||a|9|educated, enlightened|
+אגדי|אַגָּדִי||a|9|fabled, legendary|
+הפרשה|הַפְרָשָׁה||n|9|secreting, separating|
+מובס|מוּבָס||a|9|defeated|
+הרשאה|הַרְשָׁאָה||n|9|authorization, permission|
+קליט|קָלִיט||a|9|catchy|
+מושפל|מֻשְׁפָּל||a|9|humiliated|
+תרבותי|תַּרְבּוּתִי||a|d|cultural|
+נרדף|נִרְדָּף||a|9|downtrodden; pursued|
+אוורור|אִוְרוּר||n|9|ventilation|
+בבל|בָּבֶל||g|9|Babylon|
+מתאבק|מִתְאַבֵּק||n|9|wrestler, grappler|
+בשעתיים|בִּשְׁעָתַיִם||d|9|in two hours|
+מלכותית|מַלְכוּתִית||d|9|royally, majestically|
+כפולות|כְּפוּלוּת||n|9|duality|
+מצמרר|מְצַמְרֵר||a|9|chilling|
+משולב|מְשֻׁלָּב||a|9|combined, integrated|
+פיצול|פִּצּוּל||n|9|split|
+מבחיל|מַבְחִיל||a|9|nauseating|
+משקפת|מִשְׁקֶפֶת||n|9|binoculars, field glasses|
+לולאה|לוּלָאָה||n|9|buttonhole, button hole; cringle, eyelet|
+מעטה|מַעֲטֶה||n|9|blanket, mantle|
+מועט|מֻעָט||a|9|little, scant|
+גוזל|גּוֹזָל||n|9|young bird|
+פיננסי|פִינַנְסִי||a|9|fiscal, financial|
+מזדמן|מִזְדַּמֵּן||a|9|occasional, chance|
+בזעם|בְּזַעַם||d|9|angrily|
+מסופק|מְסֻפָּק||a|9|provided, supplied|
+אחורנית|אֲחוֹרַנִּית||d|9|backward|
+פינוק|פִּנּוּק||n|9|treat, pampering|
+מוזיקלי|מוּזִיקָלִי||a|9|musical|
+חוואי|חַוַּאי||n|9|farmer, rancher|
+אדיש|אָדִישׁ||a|9|apathetic, indifferent|
+בררן|בַּרְרָן||a|9|choosy, choosey|
+חליפין|חֲלִיפִין||n|9|exchange, barter|
+מופרז|מֻפְרָז||a|d|excessive|
+שפוך|שָׁפוּךְ||a|9|exhausted, dog-tired|
+כביר|כַּבִּיר||a|9|mighty, tremendous|
+מתייפח|מִתְיַפֵּחַ||a|9|sobbing|
+החמישים|הַחֲמִשִּׁים||a|9|fiftieth, 50th|
+קבוצתית|קְבוּצָתִית||d|9|collectively|
+אלגוריתם|אַלְגּוֹרִיתְם||n|d|algorithm|
+ניקוז|נִקּוּז||n|9|drainage|
+מעושן|מְעֻשָּׁן||a|9|smoked, smoke-cured|
+יגע|יָגֵעַ||a|9|aweary, weary|
+קוויאר|קָוְיָאר||n|9|caviar|
+משודר|מְשֻׁדָּר||a|9|broadcast|
+עמיד|עָמִיד||a|9|durable, resistant|
+נזקק|נִזְקָק||a|9|needy|
+מאוורר|מְאֻוְרָר||a|9|ventilated|
+סדיר|סָדִיר||a|9|regular|
+מעורבב|מְעֹרְבָּב||a|9|mixed|
+משומש|מְשֻׁמָּשׁ||a|9|used, second-hand|
+פורע|פּוֹרֵעַ||n|9|rioter|
+השתלה|הַשְׁתָּלָה||n|9|planting|
+בוהק|בּוֹהֵק||a|9|gleaming|
+אסטרטגי|אָסְטְרָטֶגִי||a|d|strategic|
+עיטור|עִטּוּר||n|9|decoration; ornamentation, embellishment; decoration, ornament|
+מבוקר|מְבֻקָּר||a|9|visited, inspected|
+טורבו|טוּרְבּוֹ||n|9|turbo|
+צניחה|צְנִיחָה||n|9|drop, fall|
+כבידה|כְּבִידָה||n|9|gravity, gravitation|
+אחיד|אָחִיד||a|9|consistent, uniform; uniform, unvarying|
+חקיין|חַקְיָן||n|9|imitator, impersonator|
+חקיין|חִקְיֵן||v|9|to mimic|
+הטבלה|הַטְבָּלָה||n|9|dipping, immersing|
+זכייה|זְכִיָּה||n|9|winning|
+מוגש|מֻגָּשׁ||a|9|served, submitted|
+גלריה|גָּלֶרְיָה||n|9|gallery|
+דחק|דְּחָק||n|9|pressure, stress|
+דחק|דָּחַק||v|9|to push, to press|
+הערכות|הֵעָרְכוּת||n|9|preparation, deployment|
+השתתפות|הִשְׁתַּתְּפוּת||n|9|engagement, participation|
+נפסק|נִפְסַק||v|9|to discontinue|
+שברירי|שַׁבְרִירִי||a|9|fragile|
+הנהלה|הַנְהָלָה||n|9|management, direction; management|
+תנוחה|תְּנוּחָה||n|9|position, posture|
+מותאם|מֻתְאָם||a|9|adapted, adjusted|
+מחושב|מְחֻשָּׁב||a|9|calculating, calculative|
+הסתבר|הִסְתַּבֵּר||v|9|to turn out|
+ארצית|אַרְצִית||d|9|nationally|
+השלמה|הַשְׁלָמָה||n|9|completion, culmination|
+פטנט|פָּטֶנְט||n|9|patent|
+שכיח|שָׁכִיחַ||a|9|common, frequent|
+פטפטן|פַּטְפְּטָן||n|9|talkative person|
+תערוכה|תַּעֲרוּכָה||n|9|exhibition; exhibition, exposition|
+אשף|אַשָּׁף||n|9|expert, wizard|
+מחזר|מִחְזֵר||v|9|to recycle|
+מצומצם|מְצֻמְצָם||a|9|reduced, limited|
+אילץ|אִלֵּץ||v|9|to coerce, hale|
+ממולא|מְמֻלָּא||a|9|filled up|
+אינסופית|אֵינְסוֹפִית||d|9|infinitely, unendingly|
+תשוש|תָּשׁוּשׁ||a|9|exhausted|
+הקנה|הִקְנָה||v|9|to impart, to transfer ownership|
+פיתה|פִּתָּה||v|9|to tempt, to persuade|
+זרימה|זְרִימָה||n|9|inflow, influx|
+שהייה|שְׁהִיָּה||n|9|staying|
+משפטיות|מִשְׁפָּטִיּוּת||n|9|legality|
+הפנייה|הַפְנָיָה||n|9|referral; citation, cite|
+מצוק|מָצוּק||n|9|cliff, drop|
+תחמוצת|תַּחְמֹצֶת||n|9|oxide|
+תקינות|תַּקִּינוּת||n|9|normality|
+הדמיה|הַדְמָיָה||n|9|imaging, simulation|
+פואטי|פּוֹאֵטִי||a|9|poetic|
+השתלם|הִשְׁתַּלֵּם||v|9|to be worthwhile; to study further|
+מוגבלות|מֻגְבָּלוּת||n|9|disability, disablement|
+בינונית|בֵּינוֹנִית||d|9|intermediately|
+דנטלי|דֶּנְטָלִי||a|9|dental|
+קטנוני|קַטְנוּנִי||a|9|petty, small-minded|
+בונקר|בּוּנְקֶר||n|9|bunker, dugout|
+אי-שם|אֵי-שָׁם||d|9|somewhere|
+תוחלת|תּוֹחֶלֶת||n|9|expectancy, expectation|
+תסמין|תַּסְמִין||n|9|symptom|
+הרעלה|הַרְעָלָה||n|9|poisoning|
+מכרסם|מְכַרְסֵם||n|9|rodent, gnawer|
+מפלס|מִפְלָס||n|9|level (of water), floor|
+מניפולציה|מָנִיפּוּלַצְיָה||n|9|manipulation|
+בוקס|בּוֹקְס||n|9|punch, clout|
+מפליל|מַפְלִיל||a|9|incriminating|
+זימן|זִמֵּן||v|9|to summon, to invite|
+מבוים|מְבֻיָּם||a|9|staged|
+מפוזר|מְפֻזָּר||a|9|scattered, dissipated|
+היפנוזה|הִיפְּנוֹזָה||n|9|hypnosis|
+מוזנח|מֻזְנָח||a|9|neglected, unattended; ignored, neglected|
+הצפנה|הַצְפָּנָה||n|9|encryption|
+החסרה|הַחְסָרָה||n|9|subtracting, missing|
+נינוח|נִינוֹחַ||a|9|relaxed, at ease|
+מצוברח|מְצֻבְרָח||a|9|moody|
+קמצוץ|קַמְצוּץ||n|9|pinch, tiny bit|
+אינטואיציה|אִינְטוּאִיצְיָה||n|d|intuition|
+קדמית|קִדְמִית||d|9|frontally|
+הנעה|הֲנָעָה||n|9|propulsion; motivation|
+שפיר|שָׁפִיר||a|d|benign, fine|
+מתוכנת|מְתֻכְנָת||a|9|programmed|
+קורץ|קְוַרְץ||n|9|quartz|
+טריטוריה|טֶרִיטוֹרְיָה||n|9|district, territory|
+שכנוע|שִׁכְנוּעַ||n|9|persuasion, suasion|
+קנאית|קַנָּאִית||d|9|jealously|
+רפלקס|רֶפְלֶקְס||n|9|reflex|
+מורעב|מֻרְעָב||a|9|starving|
+פגז|פָּגָז||n|9|shell (artillery)|
+תושייה|תּוּשִׁיָּה||n|9|resourcefulness|
+מקק|מַקָּק||n|9|cockroach, roach|
+דווי|דְּווּי||a|9|sad, painful|
+הדליף|הִדְלִיף||v|9|to leak|
+ממס|מֵמִיס||a|d|dissolving|
+לסיכום|לְסִכּוּם||d|d|in conclusion|
+ממס|מֵמֵס||n|9|solvent, dissolvent|
+מוקש|מֻקָּשׁ||a|9|beaten, struck|
+פיק|פִּיק||n|9|trembling (of the knees)|
+מצוד|מָצוֹד||n|9|manhunt|
+מחמירות|מַחְמִירוּת||n|9|strictness, stringency|
+מעובד|מְעֻבָּד||a|9|processed|
+מצולם|מְצֻלָּם||a|9|photographed, photocopied|
+מוקלט|מֻקְלָט||a|9|recorded|
+איתות|אִתּוּת||n|9|signal|
+סירחון|סִרְחוֹן||n|9|stench|
+טריליון|טְרִילְיוֹן||u|9|trillion|
+טראומטי|טְרָאוּמָטִי||a|9|traumatic|
+פומבי|פֻּמְבִּי||a|9|public|
+הרמוניה|הַרְמוֹנְיָה||n|d|harmony|
+סביבתי|סְבִיבָתִי||a|9|environmental|
+מתכתי|מַתַּכְתִּי||a|9|metallic, metal|
+הסתגלות|הִסְתַּגְּלוּת||n|9|adaptation, adaption|
+ביליון|בִּילְיוֹן||u|9|billion|
+התנהגותי|הִתְנַהֲגוּתִי||a|d|behavioral|
+קורן|קוֹרֵן||a|9|beaming, beamy|
+הגרלה|הַגְרָלָה||n|9|lottery, drawing|
+צנח|צָנַח||v|9|to chute, parachute|
+תנופה|תְּנוּפָה||n|9|momentum, impulse|
+ערבוב|עִרְבּוּב||n|9|blend, blending|
+מעמיק|מַעֲמִיק||a|d|thorough, deep|
+מתופף|מְתוֹפֵף||n|9|drummer|
+שפחה|שִׁפְחָה||n|9|maidservant|
+נכחד|נִכְחַד||v|9|to become extinct|
+נכחד|נִכְחָד||a|9|extinct, nonextant|
+היתוך|הִתּוּךְ||n|9|fusion, melting|
+החריף|הֶחְרִיף||v|9|to get sharper, to intensify|
+קיצוניות|קִיצוֹנִיּוּת||n|9|extremeness|
+הרסנית|הַרְסָנִית||d|9|destructively|
+סקופ|סְקוּפּ||n|9|scoop, exclusive news|
+מדבקה|מַדְבֵּקָה||n|9|sticker|
+כיאות|כַּיָּאוּת||d|9|properly, decently|
+קרקר|קִרְקֵר||v|9|to cluck, click|
+מוגבר|מֻגְבָּר||a|9|strengthened, increased|
+אנדרואיד|אַנְדְּרוֹאִיד||n|9|android|
+זעירות|זָעִירוּת||n|9|tininess, littleness, minuteness|
+מגנטית|מַגְנֵטִית||d|9|magnetically|
+תוסס|תּוֹסֵס||a|9|fizzy, lively|
+אתחול|אִתְחוּל||n|9|initialization, restart|
+שקשוק|שִׁקְשׁוּק||n|9|clatter|
+שיטתי|שִׁיטָתִי||a|d|systematic|
+כפרה|כַּפָּרָה||n|9|expiation, atonement|
+מצליחות|מַצְלִיחוּת||n|9|successfulness|
+אומללות|אֻמְלְלוּת||n|9|miserableness, wretchedness|
+מעורער|מְעֻרְעָר||a|9|appealed, undermined|
+אגרטל|אֲגַרְטָל||n|9|vase|
+סיטואציה|סִיטוּאַצְיָה||n|9|situation|
+מכס|מֶכֶס||n|d|customs duty|
+מסעיר|מַסְעִיר||a|9|stirring, thrilling|
+חצץ|חָצָץ||n|9|gravel, crushed rock|
+התבונן|הִתְבּוֹנֵן||v|9|to look closely, to reflect|
+רפוי|רָפוּי||a|9|loose, lax|
+דרג|דֵּרֵג||v|9|to rank, to grade|
+כוזב|כּוֹזֵב||a|9|false, deceptive|
+הביע|הִבִּיעַ||v|9|to express|
+אורגנית|אוֹרְגָּנִית||d|9|organically|
+ממחטה|מִמְחָטָה||n|9|handkerchief, hankie|
+אופטימית|אוֹפְּטִימִית||d|9|optimistically, hopefully|
+פרימיטיבי|פְּרִימִיטִיבִי||a|9|crude, primitive|
+נמק|נֶמֶק||n|9|necrosis, mortification|
+הזדמן|הִזְדַּמֵּן||v|9|to happen, to chance|
+פנאי|פְּנַאי||n|9|leisure; free time, spare time; spare time, free time|
+מקסימלית|מַקְסִימָלִית||d|9|maximally|
+השקפה|הַשְׁקָפָה||n|d|outlook, view|
+בקיא|בָּקִיא||a|d|expert, well-versed|
+חרד|חָרֵד||a|d|anxious|
+ארסי|אַרְסִי||a|9|poisonous, venomous|
+חשדן|חַשְׁדָן||a|9|suspicious|
+אכפתיות|אִכְפָּתִיּוּת||n|9|caring, concern|
+חרוז|חָרוּז||n|d|rhyme; bead|
+התרעה|הַתְרָעָה||n|9|warning|
+מקרית|מִקְרִית||d|9|accidentally|
+פיצוח|פִּצּוּחַ||n|9|cracking, decoding|
+נתבע|נִתְבַּע||v|9|to be sued|
+נתבע|נִתְבָּע||n|d|defendant|
+דומם|דּוּמָם||d|9|mutely, wordlessly|
+מגעילות|מַגְעִילוּת||n|9|disgustingness, repulsiveness|
+פסלון|פִּסְלוֹן||n|9|figurine, statuette|
+האטה|הֶאָטָה||n|9|deceleration, slowing|
+צחקוק|צִחְקוּק||n|9|chortle, chuckle; giggle|
+הילה|הִלָּה||n|9|halo|
+לגיון|לִגְיוֹן||n|9|legion|
+מתורבת|מְתֻרְבָּת||a|9|civilized|
+טרשת|טָרֶשֶׁת||n|9|sclerosis, induration|
+סנה|סְנֶה||n|9|bush, burning bush|
+חטטן|חַטְטָן||n|9|nosy person|
+הקשבה|הַקְשָׁבָה||n|9|listening|
+עשירית|עֲשִׂירִית||d|9|tenthly|
+מעוצב|מְעֻצָּב||a|9|shaped|
+סופני|סוֹפָנִי||a|9|terminal (illness)|
+קריצה|קְרִיצָה||n|9|wink|
+תקציר|תַּקְצִיר||n|d|abstract, summary|
+קידוח|קִדּוּחַ||n|9|boring, drilling; drilling, boring|
+פנתר|פַּנְתֵּר||n|9|panther|
+מתקפל|מִתְקַפֵּל||a|9|foldable, foldaway|
+מלבב|מְלַבֵּב||a|9|heartening, inspiriting|
+כיפוף|כִּפּוּף||n|9|bending|
+לעג|לָעַג||v|9|to ridicule, roast|
+שידול|שִׁדּוּל||n|9|blarney, coaxing|
+לעג|לַעַג||n|9|derision|
+בדרן|בַּדְּרָן||n|9|entertainer|
+מרומה|מְרֻמֶּה||a|9|deceived, cheated|
+מבצעית|מִבְצָעִית||d|9|operationally|
+בלרינה|בָּלֵרִינָה||n|9|ballerina|
+סיבולת|סִבֹּלֶת||n|9|endurance|
+ריסון|רִסּוּן||n|9|restraint|
+מרוסק|מְרֻסָּק||a|9|crushed|
+התגלמות|הִתְגַּלְּמוּת||n|9|embodiment, incarnation|
+מתאם|מִתְאָם||n|d|correlation|
+מכובה|מְכֻבֶּה||a|9|extinguished, put out|
+סינון|סִנּוּן||n|9|filtering|
+כרונית|כְרוֹנִית||d|9|chronically|
+אלחוט|אַלְחוּט||n|9|wireless, radio|
+מדיח|מֵדִיחַ||n|9|dishwasher|
+לעיסה|לְעִיסָה||n|9|chewing|
+התבוננות|הִתְבּוֹנְנוּת||n|9|observation, observance|
+נבזה|נִבְזֶה||a|9|contemptible|
+גנאי|גְּנַאי||n|9|disgrace, disapproval|
+פשטידה|פַּשְׁטִידָה||n|9|pie|
+מוזכר|מֻזְכָּר||a|9|reminded|
+חדיר|חָדִיר||a|9|permeable|
+מורח|מוּרָח||a|9|smelt|
+אינדיקציה|אִינְדִּיקַצְיָה||n|9|indication|
+אימת|אִמֵּת||v|9|to verify|
+מראיין|מְרַאְיֵן||n|9|interviewer|
+גרגר|גִּרְגֵּר||v|9|to gargle, rinse; to gargle|
+התגורר|הִתְגּוֹרֵר||v|9|to populate, dwell|
+רחבות|רְחָבוּת||n|9|wideness, broadness|
+פוטנציאלית|פּוֹטֶנְצְיָאלִית||d|9|potentially|
+רפש|רֶפֶשׁ||n|9|mud, mire|
+הורמון|הוֹרְמוֹן||n|9|hormone|
+חניקה|חֲנִיקָה||n|9|choking, strangling|
+חפוז|חָפוּז||a|9|hurried|
+סחוט|סָחוּט||a|9|exhausted, dog-tired|
+צביעה|צְבִיעָה||n|9|painteding|
+טרגית|טְרָגִית||d|9|tragically|
+סנטימנטלי|סֶנְטִימֶנְטָלִי||a|9|sentimental|
+התגשם|הִתְגַּשֵּׁם||v|9|to come true|
+גסס|גָּסַס||v|9|to be dying|
+נעמד|נֶעֱמַד||v|9|to stop, halt|
+בקבוקון|בַּקְבּוּקוֹן||n|9|small bottle, vial|
+התגרות|הִתְגָּרוּת||n|9|aggravation, irritation|
+הדפסה|הַדְפָּסָה||n|9|typing, typewriting|
+מוסבר|מֻסְבָּר||a|9|explained, clarified|
+נידח|נִדָּח||a|9|remote, outlying|
+סקנדל|סְקַנְדָּל||n|9|scandal, outrage|
+מתלה|מִתְלֶה||n|9|hanger|
+הצטננות|הִצְטַנְּנוּת||n|9|cooling|
+מוטה|מֻטֶּה||a|9|atilt, canted|
+מהולל|מְהֻלָּל||a|9|celebrated, famed|
+אושפז|אֻשְׁפַּז||v|9|to be hospitalized|
+האכיל|הֶאֱכִיל||v|9|to feed|
+רצופות|רְצוּפוּת||n|9|continuousness|
+התרכז|הִתְרַכֵּז||v|9|to concentrate|
+חטיבה|חֲטִיבָה||n|d|brigade; division|
+קשירה|קְשִׁירָה||n|9|tying, ligature|
+התפוצצות|הִתְפּוֹצְצוּת||n|9|exploding|
+תפלות|תְּפֵלוּת||n|9|blandness, tastelessness, insipidness|
+מאושפז|מְאֻשְׁפָּז||a|9|hospitalized|
+הפקדה|הַפְקָדָה||n|9|deposit|
+התרשם|הִתְרַשֵּׁם||v|9|to be impressed|
+מקורה|מְקֹרֶה||a|9|roofed|
+מגולח|מְגֻלָּח||a|9|shaven, shaved|
+חומרה|חֻמְרָה||n|9|graveness, gravity|
+אולר|אוֹלָר||n|9|pocketknife, pocket knife|
+רדאר|רָדָאר||n|9|radar, microwave radar|
+הפכפך|הֲפַכְפַּךְ||a|9|fickle, unpredictable|
+שבריר|שַׁבְרִיר||n|9|sliver, fraction|
+שפשוף|שִׁפְשׁוּף||n|9|rubbing|
+יצרני|יַצְרָנִי||a|9|productive|
+מאפיין|מְאֻפְיָן||a|9|characterized|
+מכווץ|מְכֻוָּץ||a|9|contracted|
+מותקף|מֻתְקָף||a|9|attacked|
+קביעות|קְבִיעוּת||n|d|permanence, tenure|
+תמידית|תְּמִידִית||d|9|continuously, continually|
+תסכול|תַּסְכּוּל||n|d|frustration|
+בלעדיות|בִּלְעָדִיּוּת||n|9|clannishness, cliquishness|
+אפרוח|אֶפְרוֹחַ||n|9|chick|
+העסיק|הֶעֱסִיק||v|9|to employ|
+מאובן|מְאֻבָּן||n|9|fossil|
+מעמסה|מַעֲמָסָה||n|9|burden, load|
+הסתער|הִסְתַּעֵר||v|9|to storm, to charge|
+לערך|לְעֵרֶךְ||d|9|approximately, about|
+תחרה|תַּחֲרָה||n|9|lace|
+טפיחה|טְפִיחָה||n|9|striking|
+חמקמק|חֲמַקְמַק||a|9|elusive|
+דלף|דָּלַף||v|9|to leak; to leak, leak out|
+התחזות|הִתְחַזּוּת||n|9|impersonation|
+שושבין|שׁוֹשְׁבִין||n|9|groomsman|
+דיבה|דִּבָּה||n|9|slander, libel|
+ספורטיבי|סְפּוֹרְטִיבִי||a|9|sporty, athletic|
+נעץ|נָעַץ||v|9|to stick in|
+נעזר|נֶעֱזַר||v|9|to be helped by|
+היעדרות|הֵעָדְרוּת||n|9|absence|
+קופון|קוּפּוֹן||n|9|coupon, voucher|
+האציל|הֶאֱצִיל||v|9|to delegate; to lend (charm)|
+העליב|הֶעֱלִיב||v|9|to diss, insult|
+רשמיות|רִשְׁמִיּוּת||n|9|formality; formality, formalness|
+פומה|פּוּמָה||n|9|cougar, puma|
+מבער|מַבְעֵר||n|9|burner|
+הסקה|הַסָּקָה||n|9|heating; drawing a conclusion|
+הפחדה|הַפְחָדָה||n|9|scaring|
+שכפול|שִׁכְפּוּל||n|9|duplication, gemination|
+עיקרית|עִקָּרִית||d|9|mainly|
+האמרה|הַאֲמָרָה||n|9|rising, going up|
+פיקדון|פִּקָּדוֹן||n|d|deposit|
+מאומת|מְאֻמָּת||a|9|verified|
+התנתק|הִתְנַתֵּק||v|9|to become disconnected|
+זלזול|זִלְזוּל||n|9|disrespect, contempt|
+ביודעין|בְּיוֹדְעִין||d|9|knowingly|
+קופצני|קוֹפְצָנִי||a|9|jumpy, bouncy|
+צרבת|צָרֶבֶת||n|9|heartburn, pyrosis|
+כפיפות|כְּפִיפוּת||n|9|subordination, being under|
+מואץ|מוּאָץ||a|9|sped up, accelerated|
+פוגעני|פּוֹגְעָנִי||a|9|hurtful, abusive|
+פתיל|פְּתִיל||n|9|wick, fuse|
+אולטימטום|אוּלְטִימָטוּם||n|9|ultimatum|
+מאולתר|מְאֻלְתָּר||a|9|improvised, jury-rigged|
+התרחבות|הִתְרַחֲבוּת||n|9|widening, broadening|
+אהוד|אָהוּד||a|9|liked, popular|
+פיזור|פִּזּוּר||n|9|dispersion, dispersal; dispersion, scattering|
+חידון|חִידוֹן||n|9|quiz|
+דיאלוג|דִּיאָלוֹג||n|9|dialogue|
+מבוטח|מְבֻטָּח||a|9|insured|
+שאפתני|שְׁאַפְתָּנִי||a|9|ambitious|
+מאידך|מֵאִידָךְ||d|d|on the other hand|
+ענישה|עֲנִישָׁה||n|9|punishment, penalty|
+הימנעות|הִמָּנְעוּת||n|9|avoidance, turning away|
+אניגמה|אֶנִיגְמָה||n|9|mystery, enigma|
+רלוונטיות|רֶלֶוַנְטִיּוּת||n|9|relevance, relevancy|
+הזנה|הֲזָנָה||n|9|feeding, alimentation|
+חריקה|חֲרִיקָה||n|9|creak, creaking|
+מתעמל|מִתְעַמֵּל||n|9|gymnast|
+הפשרה|הַפְשָׁרָה||n|9|thaw, thawing|
+דביקה|דְּבִיקָה||n|9|clinging, sticking|
+סימולציה|סִימוּלַצְיָה||n|9|simulation|
+שכלל|שִׁכְלֵל||v|9|to improve, to perfect|
+מספרית|מִסְפָּרִית||d|9|numerically|
+מחולק|מְחֻלָּק||a|9|divided, handed out|
+ארכיטקט|אַרְכִיטֶקְט||n|9|architect|
+סנדלר|סַנְדְּלָר||n|9|cobbler, shoemaker|
+בעליל|בַּעֲלִיל||d|9|clearly, evidently|
+קוסמטיקה|קוֹסְמֶטִיקָה||n|9|cosmetics|
+הקצבה|הַקְצָבָה||n|9|allocation|
+נוכחי|נוֹכְחִי||a|9|current; present|
+דיאליזה|דִּיאָלִיזָה||n|9|dialysis|
+התמקד|הִתְמַקֵּד||v|9|to focus|
+לבבי|לְבָבִי||a|9|hearty|
+זוגית|זוּגִית||d|9|evenly|
+מנוצל|מְנֻצָּל||a|9|utilized, exploited|
+שוויצר|שַׁוְצָר||n|9|show-off|
+תליון|תִּלְיוֹן||n|9|pendant|
+מהותי|מַהוּתִי||a|d|essential|
+טלביזיה|טֶלֶבִיזְיָה||n|9|television, television system; television receiver, television|
+הסגרה|הַסְגָּרָה||n|9|extradition|
+מהמורה|מַהֲמוֹרָה||n|9|pothole, chuckhole|
+נחשול|נַחְשׁוֹל||n|9|wave, surge|
+גלובלי|גְּלוֹבָּלִי||a|9|global, planetary|
+מפוכח|מְפֻכָּח||a|9|sober, clear-headed|
+מרתיע|מַרְתִּיעַ||a|9|deterrent, off-putting|
+זהותי|זֶהוּתִי||a|d|of identity|
+הצר|הֵצֵר||v|9|to take in|
+תסריטאי|תַּסְרִיטַאי||n|9|scriptwriter|
+פתאומיות|פִּתְאוֹמִיּוּת||n|9|suddenness|
+התחדשות|הִתְחַדְּשׁוּת||n|9|regenerating, renewing|
+גחמה|גַּחְמָה||n|9|whim|
+אפוטרופוס|אַפּוֹטְרוֹפּוֹס||n|9|guardian|
+מדורג|מְדֹרָג||a|9|gradual|
+אריג|אָרִיג||n|9|fabric, cloth|
+משביע|מַשְׁבִּיעַ||a|9|filling, satisfying|
+השכיר|הִשְׂכִּיר||v|9|to rent out|
+נפסל|נִפְסַל||v|9|to be disqualified|
+חיכוך|חִכּוּךְ||n|d|friction|
+התפטרות|הִתְפַּטְּרוּת||n|9|resignation|
+עקיפה|עֲקִיפָה||n|9|overtaking|
+נקישה|נְקִישָׁה||n|9|knock, tap|
+רציונלי|רַצְיוֹנָלִי||a|d|rational|
+בזק|בְּזֶק||n|9|telecommunications; flash|
+מודפס|מֻדְפָּס||a|9|printed|
+הרקיע|הִרְקִיעַ||v|9|to rise high|
+ליפסטיק|לִיפְּסְטִיק||n|9|lipstick, lip rouge|
+פענוח|פִּעְנוּחַ||n|9|decoding, deciphering|
+רגזן|רַגְזָן||a|9|crabbed, crabby|
+גנטיקה|גֶּנֶטִיקָה||n|9|genetics|
+חרף|חֶרֶף||p|d|despite|
+ממלכתי|מַמְלַכְתִּי||a|9|of the state, stately|
+מחניק|מַחֲנִיק||a|9|sultry, stifling|
+מרופא|מְרֻפָּא||a|9|healed, cured|
+מתובל|מְתֻבָּל||a|9|spiced, flavoured|
+זוהמה|זֻהֲמָה||n|9|filth, filthiness|
+עולל|עוֹלֵל||v|9|to do (something bad) to|
+מצטבר|מִצְטַבֵּר||a|9|cumulative|
+פסיכוזה|פְּסִיכוֹזָה||n|9|psychosis|
+סטרילי|סְטֶרִילִי||a|9|sterile|
+מסוקרן|מְסֻקְרָן||a|9|curious, intrigued|
+אפילפסיה|אֶפִּילֶפְּסְיָה||n|9|epilepsy|
+מהלומה|מַהֲלֻמָּה||n|9|blow|
+טהורות|טְהוֹרוּת||n|9|pureness|
+צלזיוס|צֶלְזִיּוּס||n|9|Celsius|
+מופרך|מֻפְרָךְ||a|d|unfounded, refuted|
+מחנק|מַחֲנָק||n|9|suffocation, asphyxiation|
+סרטני|סַרְטָנִי||a|9|cancerous|
+טבעוני|טִבְעוֹנִי||n|9|vegan|
+מעוטר|מְעֻטָּר||a|9|decorated|
+נרתע|נִרְתַּע||v|9|to recoil, to be deterred|
+מפלה|מַפְלֶה||a|9|discriminatory, preferential|
+הפלגה|הַפְלָגָה||n|9|cruise, sail|
+נמוג|נָמוֹג||v|9|to fade away, to melt away|
+נמתח|נִמְתַּח||v|9|to be stretched|
+דחיפות|דְּחִיפוּת||n|9|urgency|
+לחוד|לְחוּד||d|9|individually, separately|
+מתון|מָתוּן||a|9|moderate, temperate; moderate; moderate, restrained|
+מקובע|מְקֻבָּע||a|9|stabilised, reinforced|
+רזרבי|רֶזֶרְבִי||a|9|reserve, spare|
+מיפוי|מִפּוּי||n|9|mapping|
+מחודד|מְחֻדָּד||a|9|sharpened|
+טיב|טִיֵּב||v|9|to improve quality|
+אמנותית|אָמָּנוּתִית||d|9|artistically|
+גיחוך|גִּחוּךְ||n|9|ridicule, snicker|
+מובהק|מֻבְהָק||a|9|clear, distinct|
+סופלה|סוּפְלֶה||n|9|soufflé|
+מוטנט|מוּטַנְט||n|9|mutant|
+התכנסות|הִתְכַּנְּסוּת||n|9|congregating|
+אנליסט|אָנָלִיסְט||n|9|analyst|
+הזדקק|הִזְדַּקֵּק||v|9|to need|
+הסתברות|הִסְתַּבְּרוּת||n|d|probability|
+פעלול|פַּעֲלוּל||n|9|stunt, special effect|
+ידידותיות|יְדִידוּתִיּוּת||n|9|friendliness, amenableness|
+חנופה|חֲנוּפָה||n|9|flattery|
+פסיבי|פָּסִיבִי||a|9|passive|
+ממושמע|מְמֻשְׁמָע||a|9|obedient, disciplined|
+במתכוון|בְּמִתְכַּוֵּן||d|9|on purpose|
+קצבה|קִצְבָּה||n|9|allowance, pension|
+עמידות|עֲמִידוּת||n|9|durability, resistance|
+רולטה|רוּלֶטָה||n|9|roulette|
+מחדל|מֶחְדָּל||n|9|failure to act|
+ממסר|מִמְסָר||n|9|relay, electrical relay|
+תזרים|תַּזְרִים||n|9|flow, cash flow|
+השלכה|הֶשְׁלֵכָה||n|d|implication|
+הקלדה|הַקְלָדָה||n|9|typing|
+צייתן|צַיְתָן||a|9|obedient|
+געגועים|גַּעְגּוּעִים||n|9|longing, yearning|
+מקפיד|מַקְפִּיד||a|9|strict, careful|
+דוקומנטרי|דּוֹקוּמֶנְטָרִי||a|9|documentary|
+הזדהות|הִזְדַּהוּת||n|d|identification, sympathy|
+מעיק|מֵעִיק||a|9|oppressive, burdensome|
+גלשן|גַּלְשָׁן||n|9|surfboard|
+עלובות|עֲלוּבוּת||n|9|miserableness, wretchedness, meagerness|
+שפיט|שָׁפִיט||a|9|open to judgment by a court|
+ציבוריות|צִבּוּרִיּוּת||n|9|publicity|
+מופשט|מֻפְשָׁט||a|d|abstract|
+שזוף|שָׁזוּף||a|9|bronzed, suntanned|
+נווט|נִוּוּט||n|9|seafaring, navigation; navigation, pilotage; navigation|
+התפרעות|הִתְפָּרְעוּת||n|9|rioting, riot|
+הימלטות|הִמָּלְטוּת||n|9|fleeing|
+מאוחסן|מְאֻחְסָן||a|9|stored|
+משוכלל|מְשֻׁכְלָל||a|9|perfected|
+גנדרן|גַּנְדְּרָן||n|9|dandy, dude|
+נשבה|נִשְׁבָּה|nishbá|v|9|be captured, be kidnapped, be taken captive|
+קניבל|קָנִיבָּל||n|9|cannibal|
+מאובק|מְאֻבָּק||a|9|dusty|
+חפיפה|חֲפִיפָה||n|9|overlap; shampooing|
+גורף|גּוֹרֵף||a|9|sweeping|
+ראוותני|רַאַוְתָנִי||a|9|showy|
+התראות|הִתְרָאוּת||n|9|seeing each other|
+ארטיק|אַרְטִיק||n|9|ice pop|
+כירורג|כִּירוּרְג||n|9|surgeon|
+כימאי|כִּימַאי||n|d|chemist|
+מחשמל|מְחַשְׁמֵל||a|9|electric, galvanic|
+נסיבתי|נְסִבָּתִי||a|9|circumstantial|
+פופולריות|פּוֹפּוּלָרִיּוּת||n|9|popularity|
+פומביות|פֻּמְבִּיּוּת||n|9|publicity, openness|
+חנוק|חָנוּק||a|9|choked, clogged|
+סומסום|סוּמְסוּם||n|9|sesame, benne|
+קריעה|קְרִיעָה||n|9|tearing|
+העשר|הָעֳשַׁר||v|9|to be enriched|
+האכלה|הַאֲכָלָה||n|9|feeding|
+השתולל|הִשְׁתּוֹלֵל||v|9|to run wild|
+נגיסה|נְגִיסָה||n|9|bite, chomp; morsel, bit|
+אינטליגנטית|אִינְטֶלִיגֶנְטִית||d|9|intelligently|
+זחוח|זָחוּחַ||a|9|smug|
+אינטלקטואלי|אִינְטֶלֶקְטוּאָלִי||a|d|intellectual|
+השקה|הַשָּׁקָה||n|9|launch|
+מתאבן|מְתַאֲבֵן||n|9|appetizer|
+קשיחות|קְשִׁיחוּת||n|9|hardness, rigidness, stiffness|
+מעופש|מְעֻפָּשׁ||a|9|moldy, mouldy|
+העבה|הֲעָבָה||n|9|clouding, overshadowing|
+מושקע|מֻשְׁקָע||a|9|invested; done with care|
+מחומם|מְחֻמָּם||a|9|heated, heated up; heated|
+זוגיות|זוּגִיּוּת||n|9|evenness, duality|
+תפעול|תִּפְעוּל||n|9|operation, running|
+התחזה|הִתְחַזָּה||v|9|to pretend to be, to impersonate|
+הליקופטר|הֶלִיקוֹפְּטֶר||n|9|helicopter, chopper|
+מורגש|מֻרְגָּשׁ||a|9|felt, sensed|
+ברזילאי|בְּרָזִילָאִי||a|9|Brazilian|
+נדחק|נִדְחַק||v|9|to push one's way in|
+מייגע|מְיַגֵּעַ||a|9|exhausting, tiring|
+התמדה|הַתְמָדָה||n|9|perseverance, persistence|
+מצונן|מְצֻנָּן||a|9|cooled, chilled|
+מתמטי|מָתֵמָטִי||a|9|mathematical|
+הדפס|הֶדְפֵּס||n|9|print|
+מתעתע|מְתַעְתֵּעַ||a|9|deceptive, misleading|
+מעמדי|מַעֲמָדִי||a|d|of social class|
+הראות|הֵרָאוּת||n|9|wassing seen|
+אדוק|אָדוּק||a|9|devout, strict|
+סוציאלי|סוֹצְיָאלִי||a|9|social (welfare)|
+בשוגג|בְּשׁוֹגֵג||d|9|by mistake, unintentionally|
+הצטרך|הִצְטָרֵךְ||v|a|to need, to have to|
+סרוק|סָרוּק||a|a|combed|
+אכסניה|אַכְסַנְיָה||n|a|hostel, hostelry|
+הגדלה|הַגְדָּלָה||n|a|enlarging|
+שקרית|שִׁקְרִית||d|a|falsely|
+אשמות|אֲשֵׁמוּת||n|a|guiltiness, responsibleness|
+מערבל|מְעַרְבֵּל||n|a|mixer|
+הניב|הִנִּיב||v|a|to yield|
+מכבסה|מִכְבָּסָה||n|a|laundry|
+הזרקה|הַזְרָקָה||n|a|injecting|
+טובעני|טוֹבְעָנִי||a|a|boggy, swampy|
+סתימה|סְתִימָה||n|a|stopping|
+מזורז|מְזֹרָז||a|a|hurried, sped up|
+הידרדר|הִדַּרְדֵּר||v|a|to deteriorate, to roll down|
+רייטינג|רֵיְטִינְג||n|a|ratings|
+תרכיב|תַּרְכִּיב||n|a|vaccine, vaccinum|
+נפקד|נִפְקָד||n|a|absentee|
+אקדוחן|אֶקְדּוּחָן||n|a|gunslinger|
+אחל|אִחֵל||v|a|to wish|
+מגמה|מַגָּמָה||n|d|trend, tendency|
+ליקוק|לִקּוּק||n|a|licking|
+קולנית|קוֹלָנִית||d|a|clamorously, vociferously, noisily|
+אסימון|אֲסִימוֹן||n|a|token|
+סקיצה|סְקִיצָה||n|a|sketch|
+קורטוב|קֹרְטוֹב||n|a|a drop, a tiny bit|
+נשלל|נִשְׁלַל||v|a|to be denied, to be taken away|
+ממאיר|מַמְאִיר||a|d|malignant|
+יחף|יָחֵף||d|a|barefooted, barefoot|
+חבוש|חָבוּשׁ||a|a|bandaged, bound|
+חבוש|חַבּוּשׁ||n|a|quince; quince, quince bush|
+משופר|מְשֻׁפָּר||a|a|improved|
+שאפתנות|שְׁאַפְתָּנוּת||n|a|ambition|
+פולשני|פּוֹלְשָׁנִי||a|a|invasive|
+מגנוליה|מַגְנוֹלְיָה||n|a|magnolia|
+מקוריות|מְקוֹרִיּוּת||n|d|originality|
+פטרול|פָטְרוֹל||n|a|patrol|
+סובלני|סוֹבְלָנִי||a|a|tolerant|
+תמלוגים|תַּמְלוּגִים||n|a|royalties|
+סוחף|סוֹחֵף||a|a|sweeping, gripping|
+מופחת|מֻפְחָת||a|a|reduced|
+לבל|לְבַל||p|d|so that not|
+קצרת|קַצֶּרֶת||n|a|asthma, asthma attack|
+התנדבות|הִתְנַדְּבוּת||n|a|volunteering|
+סימפטום|סִימְפְּטוֹם||n|a|symptom|
+מצדד|מְצַדֵּד||n|a|supporter|
+מקופל|מְקֻפָּל||a|a|folded|
+חצאי|חֶצְאִי||a|a|half-, partial|
+הקנייה|הַקְנָיָה||n|a|conveyance, imparting|
+מהפנט|מְהַפְנֵט||n|a|hypnotist, hypnotizer|
+מרשימות|מַרְשִׁימוּת||n|a|impressiveness|
+גרניט|גְּרָנִיט||n|a|granite|
+לעיל|לְעֵיל||d|a|above (in a text)|
+מקצב|מִקְצָב||n|d|rhythm|
+מצליף|מַצְלִיף||n|a|whip, party whip|
+בערה|בְּעֵרָה||n|a|burning|
+קריטיות|קְרִיטִיּוּת||n|a|criticalness|
+אוטיסט|אוֹטִיסְט||n|a|autistic person|
+מורחב|מֻרְחָב||a|a|expanded|
+רגיעה|רְגִיעָה||n|a|calm|
+סלסול|סִלְסוּל||n|a|curl, trill|
+מחליש|מַחֲלִישׁ||a|a|weakening|
+צביטה|צְבִיטָה||n|a|pinch|
+צעקני|צַעֲקָנִי||a|a|loud-mouthed|
+ריף|רִיף||n|a|reef|
+שרטון|שִׂרְטוֹן||n|a|sandbank|
+העזה|הֶעָזָה||n|a|daring|
+חנפן|חַנְפָן||n|a|flatterer|
+זייפן|זַיְּפָן||n|a|forger, faker|
+עיקוף|עִקּוּף||n|a|bypass|
+תדלוק|תִּדְלוּק||n|a|refueling|
+התלהב|הִתְלַהֵב||v|a|to be enthusiastic|
+הונה|הוֹנָה||v|a|to deceive, betray; to victimize, swindle|
+מוצע|מֻצָּע||a|a|spread, suggested|
+ענתיקה|עַנְתִּיקָה||n|a|antique|
+מקצועני|מִקְצוֹעָנִי||a|a|professional, expert|
+מיליציה|מִילִיצְיָה||n|a|militia, reserves|
+מודרניות|מוֹדֶרְנִיּוּת||n|a|modernness|
+לשונית|לְשׁוֹנִית||d|a|lingually, linguistically|
+נזילה|נְזִילָה||n|a|dripping, leaking|
+מוניטור|מוֹנִיטוֹר||n|a|monitor|
+צנתר|צַנְתָּר||n|a|catheter|
+הליכון|הֲלִיכוֹן||n|a|treadmill, walker|
+מרבי|מְרַבִּי||a|a|maximal, maximum|
+התחברות|הִתְחַבְּרוּת||n|a|connecting|
+מכולה|מְכֻלֶּה||a|a|finished, ended|
+פונדקאי|פֻּנְדָּקַאי||n|a|innkeeper|
+חיידקי|חַיְדַּקִּי||a|a|bacterial|
+חקוק|חָקוּק||a|a|engraved, etched|
+תעבורה|תַּעֲבוּרָה||n|a|traffic|
+מסולק|מְסֻלָּק||a|a|eliminated, discarded|
+עילאי|עִלָּאִי||a|a|supreme, sublime|
+טרמפולינה|טְרָמְפּוֹלִינָה||n|a|trampoline|
+טריז|טְרִיז||n|a|wedge|
+תכיפות|תְּכִיפוּת||n|a|frequency|
+זולל|זוֹלֵל||n|a|glutton|
+מחונן|מְחוֹנָן||a|a|gifted|
+דגדוג|דִּגְדּוּג||n|a|tickle, tickling|
+רשתית|רִשְׁתִּית||n|a|retina|
+משובש|מְשֻׁבָּשׁ||a|a|disrupted, full of mistakes|
+פילטר|פִילְטֶר||n|a|filter|
+עוקצני|עוֹקְצָנִי||a|a|sarcastic, biting|
+היפותרמיה|הִיפּוֹתֶרְמְיָה||n|a|hypothermia|
+מאולץ|מְאֻלָּץ||a|a|coerced, haled|
+אספרגוס|אַסְפָּרָגוּס||n|a|asparagus|
+אוניברסלי|אוּנִיבֶרְסָלִי||a|a|universal|
+חסילון|חָסִילוֹן||n|a|shrimp|
+חרם|חֵרֵם||v|a|to put in cherem|
+קשקשן|קַשְׁקְשָׁן||n|a|chatterbox|
+אסתמה|אַסְתְּמָה||n|a|asthma, asthma attack|
+קטסטרופלי|קָטַסְטְרוֹפָלִי||a|a|catastrophic|
+מרוט|מָרוּט||a|a|plucked|
+מסולסל|מְסֻלְסָל||a|a|curly|
+הטבעה|הַטְבָּעָה||n|a|imprinting|
+מוכח|מוּכָח||a|a|reproved, rebuked|
+סרקסטי|סַרְקַסְטִי||a|a|sarcastic|
+לגונה|לָגוּנָה||n|a|lagoon|
+אנומליה|אֲנוֹמַלְיָה||n|a|anomaly|
+נבע|נָבַע||v|a|to stem from, to flow|
+זעום|זָעוּם||a|a|meager|
+ברדק|בִּרְדֵּק||v|a|to mess, mess up|
+דחיסה|דְּחִיסָה||n|a|compression, compressing|
+העצמה|הַעֲצָמָה||n|a|intensification|
+מזערי|מִזְעָרִי||a|a|minimal, minimum|
+משונן|מְשֻׁנָּן||a|a|serrate, serrated|
+מעוך|מָעוּךְ||a|a|squashed|
+חזיז|חֲזִיז||n|a|firecracker, cracker|
+אחראיות|אַחְרָאִיּוּת||n|a|responsibleness|
+התעסקות|הִתְעַסְּקוּת||n|a|dealing with|
+משובץ|מְשֻׁבָּץ||a|a|inlaid, checkered|
+מחשבתי|מַחְשַׁבְתִּי||a|a|of thought|
+מומצא|מֻמְצָא||a|a|fabricated, fancied|
+פסנתרן|פְּסַנְתְּרָן||n|a|pianist, piano player|
+שחיקה|שְׁחִיקָה||n|a|erosion, eroding|
+פרוטאין|פְּרוֹטֶאִין||n|a|protein|
+דתיות|דָּתִיּוּת||n|a|religiousness|
+אגואיסט|אֵגוֹאִיסְט||n|a|selfish person|
+קולגה|קוֹלֶגָה||n|a|colleague|
+נמנה|נִמְנָה||v|a|to be counted among|
+ליברלי|לִיבֵּרָלִי||a|d|liberal|
+כחוש|כָּחוּשׁ||a|a|scraggy, boney|
+דחיה|דְחִיָּה||n|a|pushing away|
+מתמטיקאי|מָתֵמָטִיקַאי||n|a|mathematician|
+בהול|בָּהוּל||a|a|pressing, urgent|
+מחוזק|מְחֻזָּק||a|a|reinforced, strengthened|
+מוחל|מוּחָל||a|a|enforced|
+התמקדות|הִתְמַקְּדוּת||n|a|focusing|
+בנקאות|בַּנְקָאוּת||n|a|banking|
+הפיק|הֵפִיק||v|a|to produce|
+כריזמה|כָּרִיזְמָה||n|a|charisma|
+הרכבה|הַרְכָּבָה||n|a|graft, grafting; inoculation, vaccination; fabrication, assembly|
+אשפוז|אִשְׁפּוּז||n|a|hospitalization|
+הסתערות|הִסְתַּעֲרוּת||n|a|storm|
+ניתח|נִתַּח||v|a|to analyze; to operate on|
+צמצום|צִמְצוּם||n|a|reduction, limitation|
+פצפון|פִּצְפּוֹן||a|a|tiny|
+רכיכה|רַכִּיכָה||n|a|mollusk|
+תפאורה|תַּפְאוּרָה||n|a|scenery, set|
+צרוב|צָרוּב||a|a|burned, scorched|
+אלמנטרי|אֶלֶמֶנְטָרִי||a|a|elementary, simple|
+ממוסגר|מְמֻסְגָּר||a|a|framed|
+שופץ|שֻׁפַּץ||v|a|to be renovated|
+מוטבע|מֻטְבָּע||a|a|imprinted, inherent|
+דילוג|דִּלּוּג||n|a|skipping, hop|
+רענון|רַעֲנוּן||n|a|refreshing, refresher|
+ביזה|בִּזָּה||v|a|to disgrace|
+שעשועון|שַׁעֲשׁוּעוֹן||n|a|game show|
+הרואי|הֵרוֹאִי||a|a|heroic|
+תלותי|תְּלוּתִי||a|a|dependent|
+בוטיק|בּוּטִיק||n|a|boutique|
+סבורני|סְבוּרַנִי||x|a|I believe|
+יירוט|יֵרוּט||n|a|interception|
+נערץ|נַעֲרָץ||a|a|admired|
+דמוקרטית|דֵּמוֹקְרָטִית||d|a|democratically|
+אקולוגית|אֶקוֹלוֹגִית||d|a|ecologically|
+אורגן|אֻרְגַּן||v|a|to be organized|
+ממומן|מְמֻמָּן||a|a|financed|
+סקפטי|סְקֶפְּטִי||a|a|skeptical|
+רגן|רָגַן||v|a|to complain|
+מגולגל|מְגֻלְגָּל||a|a|involute, rolled|
+אפסי|אַפְסִי||a|a|worthless|
+הרדוף|הַרְדּוּף||n|a|oleander, rose bay|
+גרעינים|גַּרְעִינִים||n|a|grain, caryopsis|
+חימוש|חִמּוּשׁ||n|a|arming, armament|
+צליין|צַלְיָן||n|a|pilgrim|
+פיוטי|פִּיּוּטִי||a|d|poetic|
+נוירולוג|נוֹירוֹלוֹג||n|d|neurologist|
+מיודד|מְיֻדָּד||a|a|friendly with|
+התגוננות|הִתְגּוֹנְנוּת||n|a|self-defense, self-defence|
+מהופנט|מְהֻפְּנָט||a|a|fascinated, hypnotized|
+אבירות|אַבִּירוּת||n|a|chivalry, gallantry; chivalry, knightliness; knighthood|
+נפנוף|נִפְנוּף||n|a|waving|
+תשדורת|תִּשְׁדֹּרֶת||n|a|broadcast, announcement|
+נעוץ|נָעוּץ||a|a|stuck in, rooted in|
+זיכיון|זִכָּיוֹן||n|a|franchise, concession|
+התעכב|הִתְעַכֵּב||v|a|to be delayed, to linger|
+שנינות|שְׁנִינוּת||n|a|wit|
+הסריח|הִסְרִיחַ||v|a|to reek, stink; to stink|
+הזעה|הַזָּעָה||n|a|sweating|
+מקוטע|מְקֻטָּע||a|a|cropped, chopped off|
+כדלקמן|כְּדִלְקַמָּן||d|a|as follows|
+תובעני|תּוֹבְעָנִי||a|a|demanding|
+מושכר|מֻשְׂכָּר||a|a|rented|
+פלנקטון|פְּלַנְקְטוֹן||n|a|plankton|
+שאלון|שֶׁאֱלוֹן||n|d|questionnaire|
+חיזוי|חִזּוּי||n|a|prediction, foretelling|
+היגוי|הִגּוּי||n|a|pronunciation|
+שפיץ|שְׁפִּיץ||n|a|point, tip|
+גמורות|גְּמוּרוּת||n|a|totality, completeness, absoluteness|
+סלבריטאי|סֶלֶבְּרִיטָאִי||n|a|celebrity|
+קנצלר|קַנְצְלֶר||n|a|chancellor|
+הצלפה|הַצְלָפָה||n|a|whip, lash|
+נמרצות|נִמְרָצוֹת||d|a|vigorously, smartly|
+עשייה|עֲשִׂיָּה||n|a|devising, fashioning|
+הברחה|הַבְרָחָה||n|a|smuggling|
+התנזרות|הִתְנַזְּרוּת||n|a|abstaining|
+ויזואלית|וִיזוּאָלִית||d|a|visually|
+תשאול|תִּשְׁאוּל||n|a|questioning|
+קונפליקט|קוֹנְפְלִיקְט||n|a|conflict|
+בלנדר|בְּלֶנְדֶּר||n|a|blender|
+פיטורין|פִּטּוּרִין||n|a|dismissal|
+עממית|עֲמָמִית||d|a|popularly, commonly, inexpensively|
+נזיקין|נְזִיקִין||n|a|damages, torts|
+קונטרול|קוֹנְטְרוֹל||n|a|control|
+מהול|מָהוּל||a|a|diluted|
+מרופד|מְרֻפָּד||a|a|upholstered, padded|
+רחש|רָחַשׁ||v|a|to feel (respect); to rustle|
+מותחן|מוֹתְחָן||n|a|thriller|
+צחצוח|צִחְצוּחַ||n|a|shining, polishing|
+קולב|קוֹלָב||n|a|hanger|
+רחש|רַחַשׁ||n|a|rustle, rustling|
+קטוע|קָטוּעַ||a|a|cut off, fragmented|
+נמדד|נִמְדַּד||v|a|to be measured|
+עמל|עָמַל||v|a|to work hard|
+עמל|עָמֵל||n|a|workman, workingman|
+תמחוי|תַּמְחוּי||n|a|soup kitchen|
+התייחדות|הִתְיַחֲדוּת||n|a|time alone, communing|
+עציץ|עָצִיץ||n|a|flowerpot, potted plant|
+טשטוש|טִשְׁטוּשׁ||n|a|blurring|
+פריסקופ|פֶּרִיסְקוֹפּ||n|a|periscope|
+מעכל|מְעַכֵּל||a|a|digesting|
+גומלין|גּוֹמְלִין||n|a|mutual exchange|
+קידוד|קִדּוּד||n|a|coding|
+שמאליות|שְׂמָאלִיּוּת||n|a|left-handedness|
+מובא|מוּבָא||a|a|brought|
+רברבן|רַבְרְבָן||n|a|boaster|
+גותי|גּוֹתִי||a|a|Gothic|
+קברן|קַבְרָן||n|a|mortician, undertaker|
+חיצוניות|חִיצוֹנִיּוּת||n|a|externality|
+אינסופיות|אֵינְסוֹפִיּוּת||n|a|infiniteness|
+מהודק|מְהֻדָּק||a|a|compressed, compacted|
+מלוטש|מְלֻטָּשׁ||a|a|glossed|
+התלקחות|הִתְלַקְּחוּת||n|a|flaring up|
+מהורהר|מְהֻרְהָר||a|a|thoughtful|
+סנסציה|סֶנְסַצְיָה||n|a|sensation|
+פואנטה|פּוּאַנְטָה||n|a|the point of a story|
+רסיטל|רֵסִיטָל||n|a|recital|
+היווצרות|הִוָּצְרוּת||n|a|formation|
+מופרד|מֻפְרָד||a|a|separated|
+סרקזם|סַרְקַזְם||n|a|sarcasm|
+הסלים|הִסְלִים||v|a|to escalate|
+ריחוף|רִחוּף||n|a|hovering|
+הסתכלות|הִסְתַּכְּלוּת||n|a|looking, looking for|
+גבולי|גְּבוּלִי||a|a|borderline, marginal|
+אותנטית|אוֹתֶנְטִית||d|a|authentically|
+תסיסה|תְּסִיסָה||n|d|fermentation, ferment|
+משפך|מַשְׁפֵּךְ||n|a|funnel|
+תמציתי|תַּמְצִיתִי||a|a|concise|
+מייצב|מְיַצֵּב||a|a|stabilizing|
+אימהית|אִמָּהִית||d|a|maternally|
+הצדיק|הִצְדִּיק||v|a|to justify|
+קרואסון|קְרוּאָסוֹן||n|a|croissant|
+סולידריות|סוֹלִידָרִיּוּת||n|a|solidarity|
+רמפה|רַמְפָּה||n|a|ramp|
+מקרקעין|מְקַרְקְעִין||n|a|real estate|
+דהה|דֵּהֶה||a|a|faded|
+קטנוע|קַטְנוֹעַ||n|a|minibike, motorbike|
+מלמול|מִלְמוּל||n|a|murmuring|
+האבקות|הֵאָבְקוּת||n|a|wrestling, struggle|
+מחקרי|מֶחְקָרִי||a|d|of research|
+פפריקה|פַּפְּרִיקָה||n|a|paprika|
+כרות|כָּרוּת||a|a|severed, cut off|
+סודיום|סוֹדְיוּם||n|a|sodium, Na|
+הטבה|הֲטָבָה||n|a|improving|
+מוחלף|מֻחְלָף||a|a|swopped, exchanged|
+הצדעה|הַצְדָּעָה||n|a|saluting|
+דילג|דִּלֵּג||v|a|to skip|
+פוליאסטר|פּוֹלִיאֶסְטֶר||n|a|polyester|
+גיטריסט|גִּיטָרִיסְט||n|a|guitarist|
+פנטומימה|פַּנְטוֹמִימָה||n|a|pantomime|
+כריזמטי|כָּרִיזְמָטִי||a|a|charismatic|
+שגשוג|שִׂגְשׂוּג||n|a|prosperity|
+תיפוף|תִּפוּף||n|a|drumming|
+זיקוקין|זִקּוּקִין||n|a|fireworks|
+היתקלות|הִתָּקְלוּת||n|a|encounter, clash|
+חשבונאות|חֶשְׁבּוֹנָאוּת||n|a|accounting|
+זמם|זָמַם||v|a|to plot|
+חמד|חָמַד||v|a|to covet|
+פיתול|פִּתּוּל||n|a|bend, curve|
+מושתל|מֻשְׁתָּל||a|a|planted, implanted|
+תגבור|תִּגְבּוּר||n|a|reinforcing|
+ערנות|עֵרָנוּת||n|a|alertness|
+השחתה|הַשְׁחָתָה||n|a|defacement, disfigurement|
+נפוצות|נְפוֹצוּת||n|a|commonness, prevalence|
+החטאה|הַחְטָאָה||n|a|missing|
+פרוטון|פְּרוֹטוֹן||n|d|proton|
+קורפוס|קוֹרְפּוּס||n|a|corpus|
+מרידה|מְרִידָה||n|a|rebellion, insurrection; rebellion|
+שביעית|שְׁבִיעִית||n|a|one-seventh, seventh; seventh|
+חצבת|חַצֶּבֶת||n|a|measles, rubeola|
+שביעית|שְׁבִיעִית||d|a|seventhly|
+מופקר|מֻפְקָר||a|a|abandoned|
+הזעיק|הִזְעִיק||v|a|to summon, to call for help|
+פקטור|פַקְטוֹר||n|a|factor|
+סטנדרט|סְטַנְדַּרְט||n|a|standard|
+מסורבל|מְסֻרְבָּל||a|a|clumsy, awkward|
+זומן|זֻמַּן||v|a|to be summoned, invited|
+משאף|מַשְׁאֵף||n|a|inhaler|
+ציסטה|צִיסְטָה||n|a|cyst|
+במחיצת|בִּמְחִצַּת||d|a|in the company of|
+פרמזן|פַּרְמֶזָן||n|a|Parmesan|
+זיגזג|זִיגְזָג||n|a|zigzag|
+השתלשלות|הִשְׁתַּלְשְׁלוּת||n|a|chain of events, development|
+ממוסמר|מְמֻסְמָר||a|a|nailed, fixed|
+פריקה|פְּרִיקָה||n|a|unloading|
+זמש|זַמְשׁ||n|a|suede cloth, suede; suede, suede leather|
+התנשמות|הִתְנַשְּׁמוּת||n|a|hyperventilating|
+ביוגרפיה|בִּיּוֹגְרַפְיָה||n|d|biography|
+חבוט|חָבוּט||a|a|beaten, worn out|
+הארחה|הַאֲרָחָה||n|a|hospitality|
+וולגרי|ווּלְגָּרִי||a|a|crude, earthy|
+נפעם|נִפְעָם||a|a|moved, affected|
+ערמומיות|עַרְמוּמִיּוּת||n|a|craft, craftiness|
+כרזה|כְּרָזָה||n|a|poster, posting|
+כולרה|כּוֹלֶרָה||n|a|cholera, Asiatic cholera|
+ספיגה|סְפִיגָה||n|a|absorbing|
+רצויות|רְצוּיוּת||n|a|desirableness|
+סבר|סָבַר||v|a|to think, to hold an opinion|
+נדידה|נְדִידָה||n|a|wandering, roving; migration|
+מאודה|מְאֻדֶּה||a|a|steamed|
+הסבה|הֲסָבָה||n|a|reassignment|
+אבהית|אֲבָהִית||d|a|paternally|
+מרוסן|מְרֻסָּן||a|a|restrained|
+לכידה|לְכִידָה||n|a|capture|
+מודגש|מֻדְגָּשׁ||a|d|emphasized|
+פולימר|פּוֹלִימֶר||n|a|polymer|
+גיהוק|גִּהוּק||n|a|belch, belching|
+שרירותי|שְׁרִירוּתִי||a|a|arbitrary|
+משענת|מִשְׁעֶנֶת||n|a|back, backrest|
+אשוח|אַשּׁוּחַ||n|a|fir, fir tree; fir|
+מיוצג|מְיֻצָּג||a|a|represented|
+כימיקל|כִימִיקָל||n|a|chemical|
+מפוענח|מְפֻעְנָח||a|a|deciphered, decoded|
+נגיפי|נְגִיפִי||a|d|viral|
+קונסול|קוֹנְסוּל||n|d|consul|
+מוחרם|מֻחְרָם||a|a|boycotted, confiscated|
+טרמינל|טֶרְמִינָל||n|a|terminal|
+דירקטוריון|דִּירֶקְטוֹרְיוֹן||n|a|board of directors|
+מוך|מוֹךְ||n|a|down, down feather|
+מקיפות|מַקִּיפוּת||n|a|comprehensiveness|
+רובוטיקה|רוֹבּוֹטִיקָה||n|d|robotics|
+תקנון|תַּקָּנוֹן||n|d|rules, bylaws|
+סימפוניה|סִימְפוֹנְיָה||n|d|symphony|
+מצוחצח|מְצֻחְצָח||a|a|polished|
+ארנבון|אַרְנָבוֹן||n|a|rabbit, coney|
+נקט|נָקַט||v|a|to take (steps, action)|
+גרידא|גְּרֵדָא||d|a|merely, only|
+פיקנטי|פִּיקַנְטִי||a|a|spicy, piquant|
+התרוממות|הִתְרוֹמְמוּת||n|a|rise, rising|
+פציינט|פַּצְיֶנְט||n|a|patient|
+צליעה|צְלִיעָה||n|a|lameness, limping|
+שפכים|שְׁפָכִים||n|a|sewage, sewerage|
+ממוחזר|מְמֻחְזָר||a|a|recycled|
+שיבש|שִׁבֵּשׁ||v|a|to disrupt|
+טווה|טְוִיָּה||n|a|spinning|
+מומנטום|מוֹמֶנְטוּם||n|a|momentum|
+המנון|הִמְנוֹן||n|a|hymn, anthem|
+דינמיקה|דִּינָמִיקָה||n|a|dynamics|
+דמנציה|דֶּמֶנְצִיָּה||n|a|dementia|
+ריקני|רֵיקָנִי||a|a|empty, hollow|
+מושהה|מֻשְׁהֶה||a|a|delayed, postponed|
+מיובא|מְיֻבָּא||a|a|imported|
+ממולח|מְמֻלָּח||a|a|shrewd; salted|
+השיק|הִשִּׁיק||v|a|to launch (a product)|
+אגרסיביות|אַגְרֶסִיבִיּוּת||n|a|aggressiveness, belligerence|
+ממשיות|מַמָּשִׁיּוּת||n|a|concreteness|
+ייבוש|יִבּוּשׁ||n|a|dehydration, desiccation|
+שקריות|שִׁקְרִיּוּת||n|a|falseness|
+תופעל|תֻּפְעַל||v|a|to be operated|
+ערער|עִרְעֵר||v|a|to appeal; to undermine|
+הגד|הֶגֶד||n|d|statement, saying|
+קונץ|קוּנְץ||n|a|trick|
+החנה|הֶחְנָה||v|a|to park|
+צווח|צָוַח||v|a|to scream|
+התרחשות|הִתְרַחֲשׁוּת||n|a|happening, occurrence|
+סהרורי|סַהֲרוּרִי||n|a|sleepwalker, somnambulist|
+מחוקה|מְחֻקֶּה||a|a|mimicked, copied|
+קלח|קֶלַח||n|a|corncob, corn cob|
+מקטע|מִקְטָע||n|a|fraction|
+הורשה|הוֹרָשָׁה||n|a|bequeathing|
+היסטוריות|הִיסְטוֹרִיּוּת||n|a|historicalness|
+מונחה|מֻנְחֶה||a|a|guided|
+פעלולן|פַּעֲלוּלָן||n|a|stuntman|
+מקורר|מְקֹרָר||a|a|chilled; having a cold|
+מתכלה|מִתְכַּלֶּה||a|a|perishable|
+הכאה|הַכָּאָה||n|a|hitting|
+השהיה|הַשְׁהָיָה||n|a|delaying|
+מושמד|מֻשְׁמָד||a|a|destroyed|
+הנהגה|הַנְהָגָה||n|a|leading|
+אנתרופולוגיה|אַנְתְּרוֹפּוֹלוֹגְיָה||n|d|anthropology|
+כאמור|כַּאֲמוּר||d|d|as said|
+פורמולה|פוֹרְמוּלָה||n|a|formula|
+כמיהה|כְּמִיהָה||n|a|longing, yearning|
+התקרבות|הִתְקָרְבוּת||n|a|approaching|
+רקובות|רְקוּבוּת||n|a|rottenness, corruptness, immorality|
+מושלג|מֻשְׁלָג||a|a|snowed|
+מופקע|מֻפְקָע||a|a|expropriated|
+סטטיסטי|סְטָטִיסְטִי||a|d|statistical|
+אכיפה|אֲכִיפָה||n|d|enforcement|
+ליטוש|לִטּוּשׁ||n|a|polishing|
+טבול|טָבוּל||a|a|dipped, lordotic|
+שאגה|שְׁאָגָה||n|a|roar|
+סמנטיקה|סֵמַנְטִיקָה||n|d|semantics|
+מנדט|מַנְדָּט||n|a|mandate; seat in the Knesset|
+רטייה|רְטִיָּה||n|a|bandage, eye patch|
+מבוצר|מְבֻצָּר||a|a|bastioned, fortified|
+פוליסה|פּוֹלִיסָה||n|a|policy, insurance policy|
+לטישה|לְטִישָׁה||n|a|polishing|
+עונתי|עוֹנָתִי||a|a|seasonal|
+הסתרה|הַסְתָּרָה||n|a|hiding|
+חלקיות|חֶלְקִיּוּת||n|a|partialness|
+חינוכית|חִנּוּכִית||d|a|educationally, scholastically|
+מקוצר|מְקֻצָּר||a|a|shortened|
+מולקולרי|מוֹלֵקוּלָרִי||a|a|molecular|
+התחוור|הִתְחַוֵּר||v|a|to become clear|
+מקושט|מְקֻשָּׁט||a|a|adorned, decorated|
+מחזאי|מַחֲזַאי||n|a|dramatist, playwright|
+הסברה|הַסְבָּרָה||n|a|explaining|
+פוטנציאליות|פּוֹטֶנְצְיָאלִיּוּת||n|a|potentiality|
+מוברח|מֻבְרָח||a|a|smuggled|
+הופק|הוּפַק||v|a|to be produced|
+חרג|חָרַג||v|a|to exceed, to deviate|
+קרדיולוג|קַרְדְּיוֹלוֹג||n|d|cardiologist|
+נחפז|נֶחְפַּז||v|a|to hurry|
+אי-צדק|אִי-צֶדֶק||n|a|injustice|
+קופאי|קֻפַּאי||n|a|teller, cashier|
+השקיה|הַשְׁקָיָה||n|a|giving drink to|
+מוצמד|מֻצְמָד||a|a|attached|
+צילינדר|צִילִינְדֶּר||n|a|cylinder, top hat|
+כשרוני|כִּשְׁרוֹנִי||a|a|talented, gifted|
+קיסוס|קִיסוֹס||n|a|ivy, common ivy|
+מודחק|מֻדְחָק||a|a|repressed|
+אידאלי|אִידֵאָלִי||a|d|ideal|
+פואמה|פּוֹאֵמָה||n|a|long poem|
+פרופורציה|פְּרוֹפּוֹרְצְיָה||n|a|proportion|
+תדרך|תִּדְרֵךְ||v|a|to brief|
+פעור|פָּעוּר||a|a|agape, gaping|
+ארכיב|אַרְכִיב||n|a|archive|
+מעמק|מָעֳמָק||a|a|deepened|
+מוטס|מוּטָס||a|a|flown|
+זרז|זַרָז||n|d|catalyst|
+קוסמוס|קוֹסְמוֹס||n|a|cosmos|
+פודרה|פּוּדְרָה||n|a|powder|
+מצולק|מְצֻלָּק||a|a|scarred|
+מסוגר|מְסֻגָּר||a|a|uncommunicative, incommunicative; pent, shut up|
+נמנום|נִמְנוּם||n|a|doze, drowse|
+שמאי|שַׁמַּאי||n|a|tax assessor, assessor|
+בלוגר|בְּלוֹגֶר||n|a|blogger|
+גניחה|גְּנִיחָה||n|a|groan, moan|
+מנווט|מְנֻוָּט||a|a|navigated|
+לוגיסטיקה|לוֹגִיסְטִיקָה||n|d|logistics|
+מלאכותיות|מְלָאכוּתִיּוּת||n|a|artificiality|
+משתמט|מִשְׁתַּמֵּט||n|a|slacker, shirker|
+דריכה|דְּרִיכָה||n|a|stepping on|
+התחשמלות|הִתְחַשְׁמְלוּת||n|a|receiving an electric shock|
+מיוחס|מְיֻחָס||a|a|attributed|
+מהימנות|מְהֵימָנוּת||n|d|reliability|
+התיישבות|הִתְיַשְּׁבוּת||n|d|settling|
+התרחב|הִתְרַחֵב||v|a|to widen, to expand|
+ברייל|בְּרַיְל||n|a|Braille|
+מוצהר|מֻצְהָר||a|a|declared|
+קרצוף|קִרְצוּף||n|a|scrubbing|
+פטריוטיות|פַּטְרִיוֹטִיּוּת||n|a|patriotism, nationalism|
+כיב|כִּיב||n|a|ulcer, ulceration|
+מופץ|מוּפָץ||a|a|spread, scattered|
+יצוא|יְצוּא||n|d|export|
+צרוד|צָרוּד||a|a|gruff, hoarse|
+מנוקב|מְנֻקָּב||a|a|pierced, perforated|
+כיסוח|כִּסּוּחַ||n|a|mowing|
+תמרן|תִּמְרֵן||v|a|to maneuver|
+תאורטי|תֵּאוֹרֶטִי||a|d|theoretical|
+חוקתי|חֻקָּתִי||a|d|constitutional|
+קווקזי|קַוְקָזִי||a|a|Caucasian|
+נצנוץ|נִצְנוּץ||n|a|twinkle, scintillation|
+סביבות|סְבִיבוֹת||n|a|region, neighborhood|
+הרחה|הֲרָחָה||n|a|smelling|
+אפורות|אֲפֹרוּת||n|a|grayness, greyness|
+אותנטיות|אוֹתֶנְטִיּוּת||n|a|authenticity|
+מזוקק|מְזֻקָּק||a|a|refined, distilled|
+מפותל|מְפֻתָּל||a|a|twisted|
+הצעדה|הַצְעָדָה||n|a|marching, leading forward|
+אינטואיטיבי|אִינְטוּאִיטִיבִי||a|d|intuitive|
+גיבוב|גִּבּוּב||n|a|heap, jumble|
+הררי|הֲרָרִי||a|a|mountainous|
+הברקה|הַבְרָקָה||n|a|shining, polishing; inspiration|
+אמידה|אֲמִידָה||n|a|evaluating|
+אפקטיבית|אֵפֶקְטִיבִית||d|a|effectively, efficaciously|
+מורדם|מֻרְדָּם||a|a|anesthetized|
+העלבה|הַעֲלָבָה||n|a|dissing, insulting|
+חד-משמעי|חַד-מַשְׁמָעִי||a|d|unambiguous, clear|
+אנרגטי|אֵנֶרְגֶּטִי||a|d|energetic|
+מומנט|מוֹמֶנְט||n|a|moment (physics)|
+גלוקוז|גְּלוּקוֹז||n|a|glucose|
+הסתייגות|הִסְתַּיְּגוּת||n|a|reservation, qualification|
+השמעה|הַשְׁמָעָה||n|a|causing to hear|
+בינוניות|בֵּינוֹנִיּוּת||n|a|averageness|
+קבילות|קְבִילוּת||n|a|admissibility|
+סדירות|סְדִירוּת||n|a|regularity|
+לוגי|לוֹגִי||a|d|logical|
+תהליכי|תַּהֲלִיכִי||a|d|of a process|
+רזולוציה|רֶזוֹלוּצְיָה||n|a|resolution|
+הנפקה|הַנְפָּקָה||n|a|issue of shares|
+אטרקטיבית|אַטְרַקְטִיבִית||d|a|attractively, appealingly|
+פענח|פִּעְנֵחַ||v|a|to decipher, to decode|
+מטרופולין|מֶטְרוֹפּוֹלִין||n|d|metropolis|
+מוקצה|מֻקְצֶה||n|a|muktzeh; set aside|
+מקדח|מַקְדֵּחַ||n|a|drill; electric drill|
+מניפסט|מָנִיפֶסְט||n|a|manifesto, pronunciamento|
+פינצטה|פִּינְצֶטָה||n|a|tweezers|
+קונכייה|קוֹנְכִיָּה||n|a|seashell|
+מקריח|מַקְרִיחַ||a|a|balding|
+רמיזה|רְמִיזָה||n|a|hinting|
+מוכתר|מֻכְתָּר||a|a|crowned, coronated|
+פוענח|פֻּעְנַח||v|a|to be deciphered, decoded|
+טרומבון|טְרוֹמְבּוֹן||n|a|trombone|
+קונספט|קוֹנְסֶפְּט||n|a|concept|
+שרברבות|שְׁרַבְרָבוּת||n|a|plumbing, plumbery; bathymetry, plumbing|
+בלאי|בְּלַאי||n|a|depreciation, wear and tear|
+דורג|דֹּרַג||v|a|to be ranked, graded|
+משכנתה|מַשְׁכַּנְתָּה||n|d|mortgage|
+שיהוק|שִׁהוּק||n|a|hiccup|
+פיצח|פִּצַּח||v|a|to crack, to solve|
+סימולטור|סִימוּלָטוֹר||n|a|simulator|
+מלודרמטי|מֵלוֹדְרָמָטִי||a|a|melodramatic|
+תיעוב|תִּעוּב||n|a|abhorrence, abomination|
+מינרל|מִינֶרָל||n|a|mineral|
+הכרעה|הַכְרָעָה||n|a|deciding, decision|
+מושאל|מֻשְׁאָל||a|a|borrowed|
+עוקצנות|עוֹקְצָנוּת||n|a|sarcasm|
+פקפק|פִּקְפֵּק||v|a|to doubt|
+חניטה|חֲנִיטָה||n|a|embalming|
+השתעל|הִשְׁתַּעֵל||v|a|to cough|
+מעוז|מָעֹז||n|a|stronghold, fastness|
+רשמקול|רְשַׁמְקוֹל||n|a|tape recorder, tape machine|
+אמביציה|אַמְבִּיצְיָה||n|a|ambition, ambitiousness|
+מרכזיות|מֶרְכָּזִיּוּת||n|a|centrality|
+תמליל|תַּמְלִיל||n|a|libretto|
+הפגזה|הַפְגָּזָה||n|a|shelling, bombarding|
+ספקולציה|סְפֶּקוּלַצְיָה||n|a|speculation|
+נזילות|נְזִילוּת||n|d|liquidity|
+הלאמה|הַלְאָמָה||n|d|nationalization|
+מצביא|מַצְבִּיא||n|a|army commander|
+נושב|נוֹשָׁב||a|a|inhabited|
+סמכותית|סַמְכוּתִית||d|a|authoritatively|
+אתנית|אֶתְנִית||d|a|ethnically|
+הסתנן|הִסְתַּנֵּן||v|a|to infiltrate|
+קנבס|קַנְבָס||n|a|canvas|
+אינסטלציה|אִינְסְטֶלַצְיָה||n|a|plumbing, plumbery; plumbing, plumbing system|
+מוחשיות|מוּחָשִׁיּוּת||n|d|concreteness|
+קדמה|קִדְמָה||n|d|progress|
+דחוק|דָּחוּק||a|a|strained, cramped|
+קטיעה|קְטִיעָה||n|a|amputation, cutting short|
+מעומעם|מְעֻמְעָם||a|a|dimmed, dim|
+ממונע|מְמֻנָּע||a|a|mechanized; motorized|
+משוכות|מְשׂוּכוֹת||n|a|hurdles, hurdling|
+פוביה|פוֹבְּיָה||n|a|phobia, phobic disorder|
+נשירה|נְשִׁירָה||n|a|falling out|
+הסתכן|הִסְתַּכֵּן||v|a|to take a risk|
+תקפות|תְּקֵפוּת||n|d|validity|
+איזוטופ|אִיזוֹטוֹפּ||n|d|isotope|
+היצע|הֶצֵּעַ||n|d|supply|
+בורר|בּוֹרֵר||n|d|arbitrator|
+סנסציוני|סֶנְסַצְיוֹנִי||a|a|sensational|
+טקסטיל|טֶקְסְטִיל||n|a|textile|
+הידוק|הִדּוּק||n|a|tightening|
+עורג|עוֹרֵג||a|a|pensive, wistful|
+קרוקודיל|קְרוֹקוֹדִיל||n|a|crocodile|
+התעטשות|הִתְעַטְּשׁוּת||n|a|sneeze, sneezing|
+מפונה|מְפֻנֶּה||a|a|cleared|
+התבסס|הִתְבַּסֵּס||v|a|to be based on|
+התארך|הִתְאָרֵךְ||v|a|to become longer|
+החתים|הֶחְתִּים||v|a|to have someone sign; to stamp|
+רכושני|רְכוּשָׁנִי||a|a|possessive|
+נימוק|נִמּוּק||n|a|reason, justification|
+מבואה|מְבוֹאָה||n|a|anteroom, antechamber|
+הלצה|הֲלָצָה||n|a|joke, gag|
+פסימי|פֵּסִימִי||a|d|pessimistic|
+פרוספקט|פְּרוֹסְפֶּקְט||n|a|brochure|
+קצוב|קָצוּב||a|a|rhythmic; fixed in amount|
+גרביל|גְּרָבִיל||n|a|gravel road stones|
+טרמפיסט|טְרֶמְפִּיסְט||n|a|hitchhiker|
+מכאיבות|מַכְאִיבוּת||n|a|painfulness|
+מוחזר|מֻחְזַר||v|a|to be recycled|
+העמסה|הַעֲמָסָה||n|a|loading|
+פריון|פַּרְיוֹן||n|a|productivity, yield|
+תחזק|תִּחְזֵק||v|a|to maintain (equipment)|
+יזמות|יַזָּמוּת||n|d|entrepreneurship|
+צוהל|צֹהַל||n|a|joy|
+פרנהייט|פָרֶנְהַיְט||n|a|Fahrenheit|
+מקורזל|מְקֻרְזָל||a|a|curly|
+גודש|גֹּדֶשׁ||n|a|overplus, plethora|
+שעלת|שַׁעֶלֶת||n|a|whooping cough, pertussis|
+רודנות|רוֹדָנוּת||n|a|tyranny, dictatorship|
+הטעה|הִטְעָה||v|a|to mislead|
+קונקרטי|קוֹנְקְרֶטִי||a|a|concrete|
+הצף|הֶצֵּף||n|a|dumping|
+קלשון|קִלְשׁוֹן||n|a|pitchfork|
+הטפה|הַטָּפָה||n|a|sermon, preaching; sermon, discourse|
+פמליה|פָּמַלְיָה||n|a|cortege, retinue|
+מנוכר|מְנֻכָּר||a|a|alienated, estranged|
+רנסנס|רֶנֶסַנְס||n|d|Renaissance|
+ספירלה|סְפִּירָלָה||n|a|spiral|
+מורגל|מֻרְגָּל||a|a|used to, trained|
+נקטר|נֶקְטָר||n|a|nectar|
+משוכפל|מְשֻׁכְפָּל||a|a|duplicated|
+אולץ|אֻלַּץ||v|a|to be coerced, haled|
+שינון|שִׁנּוּן||n|a|studying, memorizing|
+תעתוע|תִּעְתּוּעַ||n|a|misleading|
+סוציולוגיה|סוֹצְיוֹלוֹגְיָה||n|d|sociology|
+לחלופין|לַחֲלוּפִין||d|a|alternatively|
+דילול|דִּלּוּל||n|a|thinning, dilution|
+קדחתני|קַדַּחְתָּנִי||a|a|feverish, hectic|
+מעוקב|מְעֻקָּב||a|a|cubic, three-dimensional|
+סחטנות|סַחְטָנוּת||n|a|blackmail|
+השמטה|הַשְׁמָטָה||n|a|omission, deletion|
+קיפול|קִפּוּל||n|a|folding|
+הצטמצם|הִצְטַמְצֵם||v|a|to be reduced, to limit oneself|
+פילוסופי|פִילוֹסוֹפִי||a|d|philosophical|
+קרדיולוגיה|קַרְדְּיוֹלוֹגְיָה||n|d|cardiology|
+קלקר|קַלְקַר||n|a|styrofoam|
+דקיק|דַּקִּיק||a|a|very thin|
+הורמונלי|הוֹרְמוֹנָלִי||a|a|hormonal|
+זרנוק|זַרְנוּק||n|a|fire hose, jet|
+מיליליטר|מִילִילִיטֶר||n|a|milliliter|
+גלקטי|גָּלַקְטִי||a|a|galactic|
+כתוש|כָּתוּשׁ||a|a|crushed|
+התחלף|הִתְחַלֵּף||v|a|to change; to exchange, change|
+נשנוש|נִשְׁנוּשׁ||n|a|bite, collation|
+לימפה|לִימְפָה||n|a|lymph|
+שיפוצניק|שִׁפּוּצְנִיק||n|a|handyman|
+פיכחון|פִּכָּחוֹן||n|a|sobriety, clear thinking|
+צליפה|צְלִיפָה||n|a|whip, lash|
+זרקור|זַרְקוֹר||n|a|searchlight|
+מדינית|מְדִינִית||d|a|politically|
+להג|לַהַג||n|d|dialect|
+טריגונומטריה|טְרִיגוֹנוֹמֶטְרְיָה||n|d|trigonometry|
+תחרותיות|תַּחֲרוּתִיּוּת||n|d|competitiveness|
+הדרגתי|הַדְרָגָתִי||a|d|gradual|
+מדינאי|מְדִינַאי||n|a|statesman|
+בורגני|בּוּרְגָנִי||a|a|bourgeois, middle-class|
+פורענות|פֻּרְעָנוּת||n|a|disaster, trouble|
+קסטה|קָסֶטָה||n|a|cassette|
+ניתור|נִתּוּר||n|a|hop; hop, record hop|
+פשטני|פַּשְׁטָנִי||a|a|simplistic|
+הזהרה|הַזְהָרָה||n|a|warning, cautioning|
+הפרחה|הַפְרָחָה||n|a|making bloom|
+סיעוד|סִעוּד||n|a|nursing|
+סרדין|סַרְדִּין||n|a|sardine|
+שכמייה|שִׁכְמִיָּה||n|a|cape|
+סיומת|סִיֹּמֶת||n|a|ending, termination|
+שתיל|שְׁתִיל||n|a|seedling|
+התנשאות|הִתְנַשְּׂאוּת||n|a|rising|
+אתחל|אִתְחֵל||v|a|to initialize, to restart|
+עריצות|עָרִיצוּת||n|a|tyranny|
+התעופף|הִתְעוֹפֵף||v|a|to fly about|
+הבהוב|הִבְהוּב||n|a|flicker, blinking|
+רגשנות|רַגְשָׁנוּת||n|a|sentimentality|
+פלסטלינה|פְּלַסְטֵלִינָה||n|a|modeling clay|
+שכיחות|שְׁכִיחוּת||n|a|frequency, how common|
+סוליטר|סוֹלִיטֶר||n|a|solitaire, patience|
+חוסן|חֻסַּן||v|a|to be immunized|
+הודף|הוּדַף||v|a|to be pushed back|
+צידנית|צֵידָנִית||n|a|cooler box|
+גרפיקה|גְּרָפִיקָה||n|a|graphics|
+מושכל|מֻשְׂכָּל||n|a|idea, intelligible concept|
+פקוק|פָּקוּק||a|a|jammed, clogged|
+היררכיה|הִיֵרַרְכְיָה||n|a|hierarchy|
+נישל|נִשֵּׁל||v|a|to deprive, strip; to disinherit, disown|
+לענה|לַעֲנָה||n|a|wormwood|
+תקתוק|תִּקְתּוּק||n|a|ticking, typing|
+הסתכם|הִסְתַּכֵּם||v|a|to add up to|
+קביעה|קְבִיעָה||n|d|statement, determination|
+סורבה|סוֹרְבֶּה||n|a|sorbet|
+חולמני|חוֹלְמָנִי||a|a|dreamy|
+פציפיסט|פַּצִיפִיסְט||n|a|pacifist|
+התהלך|הִתְהַלֵּךְ||v|a|to walk about|
+שזירה|שְׁזִירָה||n|a|weaving together|
+ערמוני|עַרְמוֹנִי||a|a|chestnut|
+מוזל|מוּזָל||a|a|reduced, rock-bottom|
+סייח|סְיָח||n|a|foal|
+סוכרים|סֻכָּרִים||n|a|carbohydrate, saccharide|
+מוצל|מֻצָּל||a|a|saved, rescued|
+מוזן|מוּזָן||a|a|nourished|
+שבירות|שְׁבִירוּת||n|a|fragility|
+נבדל|נִבְדַּל||v|a|to differ, to be separate|
+אינטלקטואל|אִינְטֶלֶקְטוּאָל||n|d|intellectual person|
+אנתרופולוג|אַנְתְּרוֹפּוֹלוֹג||n|d|anthropologist|
+נרטיב|נָרָטִיב||n|d|narrative|
+כעך|כַּעַךְ||n|a|bagel, ring-shaped cake|
+חבישה|חֲבִישָׁה||n|a|dressing (of a wound)|
+חריזה|חֲרִיזָה||n|a|rhyming|
+הרדים|הִרְדִּים||v|a|to anesthetize|
+התכתבות|הִתְכַּתְּבוּת||n|a|correspondence|
+קליניקה|קְלִינִיקָה||n|a|clinic|
+השתכרות|הִשְׂתַּכְּרוּת||n|a|profiting|
+נפיחה|נְפִיחָה||n|a|blowing|
+מוגבה|מֻגְבָּהּ||a|a|raised|
+אובייקטיביות|אוֹבְּיֶקְטִיבִיּוּת||n|a|objectivity|
+תגבר|תִּגְבֵּר||v|a|to reinforce|
+פיאצה|פִּיאָצָה||n|a|plaza|
+עקמת|עַקֶּמֶת||n|a|scoliosis|
+חכירה|חֲכִירָה||n|a|lease|
+עתידני|עֲתִידָנִי||a|a|futuristic|
+באדישות|בַּאֲדִישׁוּת||d|a|indifferently|
+מרגרינה|מַרְגָּרִינָה||n|a|margarine, margarin|
+החמצה|הַחְמָצָה||n|a|souring|
+ארציות|אַרְצִיּוּת||n|a|nationality|
+סימטרית|סִימֶטְרִית||d|b|symmetrically, proportionally|
+שינוע|שִׁנּוּעַ||n|b|transporting|
+דוושה|דַּוְשָׁה||n|b|pedal|
+הצריך|הִצְרִיךְ||v|b|to require|
+חדשנות|חַדְשָׁנוּת||n|d|innovation|
+התבצר|הִתְבַּצֵּר||v|b|to fortify oneself|
+לוחמני|לוֹחְמָנִי||a|b|militant|
+שידך|שִׁדֵּךְ||v|b|to match, to pair up|
+השתתק|הִשְׁתַּתֵּק||v|b|to fall silent|
+סואן|סוֹאֵן||a|b|bustling|
+צלה|צְלִיָּה||n|b|roasting|
+בוכנה|בֻּכְנָה||n|b|piston, plunger|
+התגברות|הִתְגַּבְּרוּת||n|b|strengthening|
+עיטוש|עִטּוּשׁ||n|b|sneeze, sneezing|
+ביסס|בִּסֵּס||v|b|to establish, to base|
+התעשר|הִתְעַשֵּׁר||v|b|to become rich|
+גיהוץ|גִּהוּץ||n|b|ironing|
+פנומנלי|פֵנוֹמֶנָלִי||a|b|phenomenal|
+חיטוט|חִטּוּט||n|b|poking around|
+מדולדל|מְדֻלְדָּל||a|b|depleted|
+ברפרוף|בְּרִפְרוּף||d|b|cursorily, quickly|
+מסורק|מְסֹרָק||a|b|combed|
+נבונות|נְבוֹנוּת||n|b|intelligence, smartness|
+ממופה|מְמֻפֶּה||a|b|mapped, charted|
+מנוסח|מְנֻסָּח||a|b|formulated|
+האכל|הָאֳכַל||v|b|to be fed|
+מנותב|מְנֻתָּב||a|b|routed, directed|
+התלוצץ|הִתְלוֹצֵץ||v|b|to joke|
+תפוקה|תְּפוּקָה||n|d|output|
+פסע|פָּסַע||v|b|to step, to walk|
+צורמני|צוֹרְמָנִי||a|b|harsh, grating|
+היפוכונדר|הִיפּוֹכוֹנְדֶּר||n|b|hypochondriac|
+סחיבה|סְחִיבָה||n|b|dragging; petty theft|
+כרונולוגי|כְרוֹנוֹלוֹגִי||a|b|chronological|
+קרץ|קָרַץ||v|b|to wink|
+היגר|הִגֵּר||v|b|to emigrate|
+פסקול|פַּסְקוֹל||n|b|soundtrack|
+נציגות|נְצִיגוּת||n|d|representation, delegation|
+עמותה|עֲמֻתָּה||n|b|nonprofit organization|
+התדיינות|הִתְדַּיְּנוּת||n|b|litigation, debate|
+קלסר|קְלַסֵּר||n|b|ring binder|
+צפדינה|צַפְדִּינָה||n|b|scurvy|
+סלקטיבי|סֶלֶקְטִיבִי||a|b|selective|
+רוטינה|רוּטִינָה||n|b|routine|
+מקופח|מְקֻפָּח||a|b|deprived, disadvantaged|
+לובן|לֹבֶן||n|b|white, whiteness|
+פשה|פָּשָׁה||n|b|pasha, pacha|
+מוקפא|מֻקְפָּא||a|b|frozen|
+מוכנס|מֻכְנָס||a|b|let in, allowed in|
+מוקפץ|מֻקְפָּץ||a|b|bounced|
+התפשר|הִתְפַּשֵּׁר||v|b|to compromise|
+הקצאה|הַקְצָאָה||n|d|allocation|
+ציניקן|צִינִיקָן||n|b|cynic|
+חשבונאי|חֶשְׁבּוֹנָאִי||a|b|of accounting|
+התגאה|הִתְגָּאָה||v|b|to be proud|
+משודרג|מְשֻׁדְרָג||a|b|upgraded|
+השתמטות|הִשְׁתַּמְּטוּת||n|b|evasion of duty|
+לפרקים|לִפְרָקִים||d|b|sometimes|
+דיאגנוזה|דִּיאַגְנוֹזָה||n|b|medical diagnosis|
+זירוז|זֵרוּז||n|b|urging|
+קפיאה|קְפִיאָה||n|b|freezing|
+התארגנות|הִתְאַרְגְּנוּת||n|b|getting ready|
+הושכר|הֻשְׂכַּר||v|b|to be rented out|
+התממש|הִתְמַמֵּשׁ||v|b|to come true, to be realized|
+קולוניאלי|קוֹלוֹנְיָאלִי||a|d|colonial|
+פיקסל|פִּיקְסֵל||n|b|pixel|
+סינרגיה|סִינֶרְגְּיָה||n|b|synergy|
+הייטק|הַיְטֶק||n|b|high tech|
+בצוותא|בְּצַוְתָּא||d|b|together|
+פורמט|פוֹרְמָט||n|b|format|
+מרידיאן|מֵרִידְיָאן||n|b|meridian|
+סקטור|סֶקְטוֹר||n|b|sector|
+קולקטיב|קוֹלֶקְטִיב||n|b|collective|
+סולר|סוֹלָר||n|b|diesel fuel|
+בצוותא|בְּצַוְתָּא||n|b|company, companionship|
+רדיקלית|רָדִיקָלִית||d|b|radically|
+ניסור|נִסּוּר||n|b|sawing|
+אכסון|אִכְסוּן||n|b|lodging, accommodating|
+הרתעה|הַרְתָּעָה||n|b|deterrence|
+הכניע|הִכְנִיעַ||v|b|to subdue|
+מחה|מָחָה||v|b|to protest; to wipe|
+קפיטליסט|קָפִּיטָלִיסְט||n|d|capitalist|
+מופנם|מֻפְנָם||a|d|introverted|
+רפרפת|רַפְרֶפֶת||n|b|pudding, custard|
+החסיר|הֶחְסִיר||v|b|to subtract, to miss|
+התנעה|הַתְנָעָה||n|b|starting up (an engine)|
+מוקיון|מוּקְיוֹן||n|b|clown, buffoon|
+דבשת|דַּבֶּשֶׁת||n|b|bulge, bump|
+דאייה|דְּאִיָּה||n|b|gliding|
+מעוכב|מְעֻכָּב||a|b|inhibited|
+הסטה|הֲסָטָה||n|b|redirecting|
+הגשים|הִגְשִׁים||v|b|to fulfill, to realize|
+הסדיר|הִסְדִּיר||v|b|to regulate, to arrange|
+גסיסה|גְּסִיסָה||n|b|dying, last hours|
+פרטני|פְּרָטָנִי||a|b|individual, detailed|
+טרוט|טָרוּט||a|b|bleary|
+צליבה|צְלִיבָה||n|b|crossing|
+סחרור|סִחְרוּר||n|b|tailspin, spin; spin, twirl|
+ממצה|מְמַצֶּה||a|b|exhaustive, thorough|
+קרבורטור|קַרְבּוּרָטוֹר||n|b|carburetor, carburettor|
+פליאה|פְּלִיאָה||n|b|astonishment, amazement|
+בורשט|בּוֹרְשְׁט||n|b|borsch, borsh|
+רדומות|רְדוּמוּת||n|b|sleepiness, dormancy|
+פורמלית|פוֹרְמָלִית||d|b|formally|
+רעשנית|רַעֲשָׁנִית||d|b|noisily|
+הודלף|הֻדְלַף||v|b|to be leaked|
+מופק|מוּפָק||a|b|produced|
+נוירולוגיה|נוֹירוֹלוֹגְיָה||n|d|neurology|
+בר-קיימא|בַּר-קַיָּמָא||a|d|sustainable, lasting|
+מאחז|מַאֲחָז||n|d|outpost|
+שסוע|שָׁסוּעַ||a|b|split, divided|
+שעשע|שִׁעֲשַׁע||v|b|to amuse|
+הנף|הֶנֵּף||n|b|swing, wave|
+פולקלור|פוֹלְקְלוֹר||n|b|folklore|
+התפיסות|הִתְפַּיְּסוּת||n|b|reconciliation|
+עבש|עָבֵשׁ||a|b|moldy, mouldy|
+הלקאה|הַלְקָאָה||n|b|whipping, tanning|
+רתמה|רִתְמָה||n|b|harness|
+הכתרה|הַכְתָּרָה||n|b|coronation, enthronement|
+כריעה|כְּרִיעָה||n|b|kneeling|
+משובט|מְשֻׁבָּט||a|b|cloned|
+יוצב|יֻצַּב||v|b|to be stabilized|
+מנותח|מְנֻתָּח||a|b|analyzed|
+מסגר|מִסְגֵּר||v|b|to frame|
+סטיגמה|סְטִיגְמָה||n|d|stigma|
+דגירה|דְּגִירָה||n|b|incubation, brooding|
+קומבינציה|קוֹמְבִּינַצְיָה||n|b|combination|
+להטוטן|לַהֲטוּטָן||n|b|juggler|
+עגמומי|עֲגַמוּמִי||a|b|gloomy, sad|
+אקסקלוסיבי|אֶקְסְקְלוּסִיבִי||a|b|exclusive|
+הלהיב|הִלְהִיב||v|b|to excite|
+התיידד|הִתְיַדֵּד||v|b|to make friends|
+קומפלקס|קוֹמְפְּלֶקְס||n|b|complex|
+כריזה|כְּרִיזָה||n|b|public announcement|
+שטיחון|שְׁטִיחוֹן||n|b|small rug, mat|
+השוויץ|הִשְׁוִיץ||v|b|to boast, tout|
+מפוטם|מְפֻטָּם||a|b|fattened|
+מרוהט|מְרֹהָט||a|b|furnished, equipped|
+סיגנל|סִיגְנָל||n|b|signal, signaling|
+גמירה|גְּמִירָה||n|b|finishing|
+חלימה|חֲלִימָה||n|b|dreaming|
+הספקה|הַסְפָּקָה||n|b|sufficing, managing|
+הכפשה|הַכְפָּשָׁה||n|b|vilifying, reviling|
+אסטרונומי|אַסְטְרוֹנוֹמִי||a|d|astronomical|
+הנדסי|הַנְדָּסִי||a|d|of engineering|
+שזר|שָׁזַר||v|b|to weave together|
+חדירות|חֲדִירוּת||n|b|permeability|
+חתרני|חַתְרָנִי||a|b|insurgent, seditious|
+צוציק|צוּצִיק||n|b|toddler, yearling|
+גיזה|גִּיזָה||n|b|passing by|
+מושרה|מֻשְׁרֶה||a|b|induced|
+מושרש|מֻשְׁרָשׁ||a|b|instilled|
+התכחש|הִתְכַּחֵשׁ||v|b|to deny, to disown|
+מטפורי|מֶטָפוֹרִי||a|d|metaphorical|
+דהיינו|דְּהַיְנוּ||d|d|that is, namely|
+הגברה|הַגְבָּרָה||n|b|amplification; intensification|
+מיתולוגי|מִיתוֹלוֹגִי||a|b|legendary|
+התנדבותי|הִתְנַדְּבוּתִי||a|b|voluntary|
+מיוער|מְיֹעָר||a|b|wooded|
+פומפה|פּוּמְפִּיָּה||n|b|grater|
+פריכות|פְּרִיכוּת||n|b|brittleness, crispness|
+הסתתרות|הִסְתַּתְּרוּת||n|b|hiding|
+אילוץ|אִלּוּץ||n|b|coercing, haling|
+התמזג|הִתְמַזֵּג||v|b|to merge|
+שרטט|שִׂרְטֵט||v|b|to draw, to sketch|
+הכללה|הַכְלָלָה||n|d|generalization; inclusion|
+כלכלן|כַּלְכְּלָן||n|d|economist|
+נחר|נָחַר||v|b|to snore|
+גלוש|גָּלוּשׁ||a|b|overflowing|
+פירעון|פֵּרָעוֹן||n|b|repayment|
+סיטונאי|סִיטוֹנַאי||n|b|wholesaler|
+משופשף|מְשֻׁפְשָׁף||a|b|eroded, scoured|
+קלוף|קָלוּף||a|b|shelled; skinned|
+רחפת|רַחֶפֶת||n|b|hovercraft, ground-effect machine|
+דבקות|דְּבֵקוּת||n|b|devoutness, religiousness|
+רכלן|רַכְלָן||n|b|chitchat, chit-chat; gossip, gossiper|
+זאטוט|זַאֲטוּט||n|b|toddler, yearling|
+מוזרק|מֻזְרָק||a|b|injected|
+התרשל|הִתְרַשֵּׁל||v|b|to be careless|
+בוררות|בּוֹרְרוּת||n|d|arbitration|
+רגרסיה|רְגְרֶסְיָה||n|b|regression|
+נזל|נָזַל||v|b|to drip, to leak|
+תליין|תַּלְיָן||n|b|hangman|
+הקראה|הַקְרָאָה||n|b|reading aloud|
+אופטימלית|אוֹפְּטִימָלִית||d|b|optimally|
+מופל|מֻפָּל||a|b|dropped, thrown|
+מוכל|מוּכָל||a|b|contained|
+מרוגש|מְרֻגָּשׁ||a|b|excited|
+לוקט|לֻקַּט||v|b|to be gathered, collected|
+תקציבי|תַּקְצִיבִי||a|d|budgetary|
+קוגניטיבי|קוֹגְנִיטִיבִי||a|d|cognitive|
+הדחקה|הַדְחָקָה||n|d|repression|
+דקדקן|דַּקְדְּקָן||n|b|pedant, grammarian|
+דירקטור|דִּירֶקְטוֹר||n|b|director of a company|
+דשדוש|דִּשְׁדּוּשׁ||n|b|wading, shuffling|
+נהם|נָהַם||v|b|to growl|
+פיקחות|פִּקְחוּת||n|b|shrewdness, astuteness|
+שקילה|שְׁקִילָה||n|b|deliberation, weighing|
+מיוזיקל|מְיוּזִיקְל||n|b|musical, musical comedy|
+עתודות|עֲתוּדוֹת||n|b|military reserve, reserve|
+הזעקה|הַזְעָקָה||n|b|summoning|
+הכנעה|הַכְנָעָה||n|b|subduing|
+שיפץ|שִׁפֵּץ||v|b|to renovate|
+בזאר|בָּזָאר||n|b|bazaar|
+מקושקש|מְקֻשְׁקָשׁ||a|b|scribbled, scrambled|
+דיאטטי|דִּיאֶטָטִי||a|b|dietetic|
+מזוגג|מְזֻגָּג||a|b|glazed|
+ביורוקרט|בִּיּוּרוֹקְרָט||n|b|bureaucrat|
+הפקעה|הַפְקָעָה||n|b|expropriation|
+ממוזג|מְמֻזָּג||a|b|air-conditioned|
+תכסיסי|תַּכְסִיסִי||a|b|tactical|
+חבלן|חַבְּלָן||n|b|saboteur, wrecker|
+תנובה|תְּנוּבָה||n|b|crop, harvest|
+מנופץ|מְנֻפָּץ||a|b|smashed, shattered|
+מצוטט|מְצֻטָּט||a|b|quoted|
+לוטש|לֻטַּשׁ||v|b|to be glossed|
+התפתחותי|הִתְפַּתְּחוּתִי||a|d|developmental|
+לגלוג|לִגְלוּג||n|b|mockery|
+שוביניסט|שׁוֹבִינִיסְט||n|b|chauvinist|
+גליצרין|גְּלִיצֶרִין||n|b|glycerin|
+סולידי|סוֹלִידִי||a|b|solid, conservative|
+קמל|קָמַל||v|b|to wither|
+עכור|עָכוּר||a|b|cloudy, muddy|
+מוכרז|מֻכְרָז||a|b|declared, stated|
+עיקל|עִקֵּל||v|b|to impound, attach|
+גרז|גָּרָז'||n|b|garage, service department|
+מריונטה|מַרְיוֹנֶטָה||n|b|puppet, marionette|
+מגלשה|מַגְלֵשָׁה||n|b|slide, playground slide|
+הוספה|הוֹסָפָה||n|b|adding to|
+התאספות|הִתְאַסְּפוּת||n|b|gathering|
+מומן|מֻמַּן||v|b|to be financed|
+השמיט|הִשְׁמִיט||v|b|to omit|
+הפליה|הַפְלָיָה||n|d|discrimination|
+הוספיס|הוֹסְפִּיס||n|b|hospice|
+מצומק|מְצֻמָּק||a|b|shriveled|
+רתיעה|רְתִיעָה||n|b|recoil, reluctance|
+סנוקרת|סְנוֹקֶרֶת||n|b|punch, clout|
+השתוקקות|הִשְׁתּוֹקְקוּת||n|b|craving; longing, yearning|
+תרעומת|תַּרְעֹמֶת||n|b|indignation, outrage|
+קליינט|קְלִיֶנְט||n|b|customer, client|
+מוכפל|מֻכְפָּל||a|b|doubled|
+מוברג|מֻבְרָג||a|b|screwed, bolted|
+משוקם|מְשֻׁקָּם||a|b|rehabilitated, rebuilt|
+התפצלות|הִתְפַּצְּלוּת||n|b|splitting up|
+חומרני|חֹמְרָנִי||a|b|materialistic|
+התרסה|הַתְרָסָה||n|b|defiance|
+התנדף|הִתְנַדֵּף||v|b|to evaporate|
+התאגדות|הִתְאַגְּדוּת||n|b|unionization|
+יילל|יִלֵּל||v|b|to howl, ululate; to mew|
+מוטורי|מוֹטוֹרִי||a|b|motorized|
+גגון|גַּגּוֹן||n|b|awning, sunshade|
+הקפדה|הַקְפָּדָה||n|b|meticulousness, meticulosity|
+הסתעפות|הִסְתַּעֲפוּת||n|b|branching|
+אינטליגנטיות|אִינְטֶלִיגֶנְטִיּוּת||n|b|intelligence|
+משוגר|מְשֻׁגָּר||a|b|launched, dispatched|
+הוטרד|הֻטְרַד||v|b|to be bothered, harassed|
+התפצל|הִתְפַּצֵּל||v|b|to split up|
+פילח|פִּלַּח||v|b|to slice, to pierce|
+קטרקט|קָטָרַקְט||n|b|cataract|
+השתנות|הִשְׁתַּנּוּת||n|b|change, alteration|
+מופלג|מֻפְלָג||a|b|sailed|
+גמלאי|גִּמְלַאי||n|b|retiree, pensioner|
+איכון|אִכּוּן||n|b|locating, pinpointing|
+הרתיע|הִרְתִּיעַ||v|b|to deter|
+פסימיסט|פֵּסִימִיסְט||n|d|pessimist|
+התמקחות|הִתְמַקְּחוּת||n|b|haggling|
+הרהור|הִרְהוּר||n|b|thought, reflection|
+בקטריאלי|בַּקְטֶרְיָאלִי||a|b|bacterial|
+ערבול|עִרְבּוּל||n|b|mixing|
+אלחש|אִלְחֵשׁ||v|b|to anesthetize|
+הדיפה|הֲדִיפָה||n|b|repulsion, standoff; rebuff, snub|
+מכותר|מְכֻתָּר||a|b|besieged; surrounded, encircled|
+מחומצן|מְחֻמְצָן||a|b|oxidized|
+מטוטלת|מְטוּטֶלֶת||n|b|pendulum|
+דיפלומה|דִּיפְּלוֹמָה||n|b|diploma, sheepskin|
+פישול|פִּשּׁוּל||n|b|botching|
+מומר|מוּמָר||a|b|converted|
+הוסדר|הֻסְדַּר||v|b|to be regularized|
+התנתקות|הִתְנַתְּקוּת||n|b|becoming disconnected|
+קונצנזוס|קוֹנְצֶנְזוּס||n|d|consensus|
+סיבתיות|סִבָּתִיּוּת||n|d|causality|
+התאבנות|הִתְאַבְּנוּת||n|b|fossilization|
+טשטש|טִשְׁטֵשׁ||v|b|to blur|
+בונגלו|בּוּנְגָּלוֹ||n|b|bungalow|
+פיגמנט|פִּיגְמֶנְט||n|b|pigment|
+הארקה|הַאֲרָקָה||n|b|grounding, earthing|
+קדימות|קְדִימוּת||n|b|preference|
+קודקס|קוֹדֵקְס||n|b|code, codification|
+עגלון|עֶגְלוֹן||n|b|carter|
+שקולות|שְׁקוּלוּת||n|b|equality, reasonableness|
+מכונס|מְכֻנָּס||a|b|assembled, compiled|
+נותב|נֻתַּב||v|b|to be routed, directed|
+ייצב|יִצֵּב||v|b|to stabilize|
+השתלבות|הִשְׁתַּלְּבוּת||n|d|integration|
+ספקני|סַפְקָנִי||a|b|skeptical|
+עסקינן|עַסְקִינַן||x|b|we are dealing with|
+זרבובית|זַרְבּוּבִית||n|b|spout|
+התמזגות|הִתְמַזְּגוּת||n|b|confluence, conflux|
+רתום|רָתוּם||a|b|harnessed|
+מדושן|מְדֻשָּׁן||a|b|fattened|
+הלחין|הִלְחִין||v|b|to compose, write|
+מרעום|מַרְעוֹם||n|b|fuse|
+מגפון|מֶגָפוֹן||n|b|megaphone|
+דחיסות|דְּחִיסוּת||n|b|compressibility, squeezability|
+רווחיות|רִוְחִיּוּת||n|b|profitableness, profitability|
+קצרנות|קַצְרָנוּת||n|b|shorthand, stenography|
+אבלות|אֲבֵלוּת||n|b|mourning, bereavement|
+סימטריות|סִימֶטְרִיּוּת||n|b|symmetricalness, proportionality|
+מחושמל|מְחֻשְׁמָל||a|b|electrified|
+מריטה|מְרִיטָה||n|b|plucking|
+התארח|הִתְאָרַח||v|b|to stay as a guest|
+התפלגות|הִתְפַּלְּגוּת||n|d|distribution, splitting|
+הסתחרר|הִסְתַּחְרֵר||v|b|to feel dizzy, to spin|
+ספקנות|סַפְקָנוּת||n|b|skepticism|
+החריב|הֶחֱרִיב||v|b|to destroy, to lay waste|
+ארכאי|אַרְכָאִי||a|b|antediluvian, antiquated|
+נבואי|נְבוּאִי||a|b|prophetic, prophetical|
+מחלקתי|מַחְלַקְתִּי||a|b|departmental|
+מכתבה|מִכְתָּבָה||n|b|secretary, writing table|
+קיטורים|קִטּוּרִים||n|b|whimper, whine|
+שליפה|שְׁלִיפָה||n|b|pulling out|
+הפיכות|הֲפִיכוּת||n|b|reversibility|
+עוקל|עֻקַּל||v|b|to be impounded, attached|
+ווסת|וֻסַּת||v|b|to be regulated|
+התאזר|הִתְאַזֵּר||v|b|to gather (patience, strength)|
+שרר|שָׁרַר||v|b|to prevail|
+לוגיקה|לוֹגִיקָה||n|d|logic|
+אמפתי|אֶמְפָּתִי||a|d|empathetic|
+קלוריה|קָלוֹרְיָה||n|b|calorie|
+סנסקריט|סַנְסְקְרִיט||n|b|Sanskrit|
+עגלגל|עֲגַלְגַּל||a|b|roundish|
+כרסום|כִּרְסוּם||n|b|gnawing|
+רדיאלי|רַדְיָאלִי||a|b|radial|
+השתרשות|הִשְׁתָּרְשׁוּת||n|b|taking root|
+קולקציה|קוֹלֶקְצְיָה||n|b|collection|
+צלופן|צֶלוֹפָן||n|b|cellophane|
+במזיד|בְּמֵזִיד||d|b|on purpose|
+הסתיידות|הִסְתַּיְּדוּת||n|b|hardening, calcification|
+פירמה|פִירְמָה||n|b|firm|
+התפתל|הִתְפַּתֵּל||v|b|to weave, wind|
+מווסת|מְוֻסָּת||a|b|regulated|
+מיוצב|מְיֻצָּב||a|b|stabilized|
+סמליות|סִמְלִיּוּת||n|d|symbolism|
+דלקתי|דַּלַּקְתִּי||a|d|inflammatory|
+פחזנית|פַּחְזָנִית||n|b|cream puff|
+היבריד|הִיבְּרִיד||n|b|hybrid|
+גרוטסקי|גְּרוֹטֶסְקִי||a|b|grotesque, monstrous|
+אריגה|אֲרִיגָה||n|b|weaving|
+מאייד|מְאַיֵּד||n|b|carburetor, carburettor|
+משפטן|מִשְׁפְּטָן||n|b|jurist, legal expert|
+כתבנית|כַּתְבָנִית||n|b|typist|
+מסונן|מְסֻנָּן||a|b|filtered, strained|
+מעסק|מָעֳסָק||a|b|employed|
+תפישה|תְּפִישָׂה||n|b|seizing|
+התריע|הִתְרִיעַ||v|b|to warn, to sound the alarm|
+חלחל|חִלְחֵל||v|b|to seep|
+סיבתי|סִבָּתִי||a|d|causal|
+מוחצן|מֻחְצָן||a|d|extroverted|
+שגשג|שִׂגְשֵׂג||v|b|to prosper|
+רקח|רָקַח||v|b|to mix (medicine)|
+הקפיד|הִקְפִּיד||v|b|to be strict, to be careful|
+שרבט|שִׂרְבֵּט||v|b|to scribble|
+בוהמי|בּוֹהֶמִי||a|b|bohemian|
+צנטריפוגה|צֶנְטְרִיפוּגָה||n|b|centrifuge|
+פסיעה|פְּסִיעָה||n|b|step, pace|
+שוקק|שׁוֹקֵק||a|b|bustling|
+זלילה|זְלִילָה||n|b|gluttony, eating a lot|
+פרזנטציה|פְּרֶזֶנְטַצְיָה||n|b|presentation|
+רטוריקה|רֶטוֹרִיקָה||n|b|rhetoric|
+פקע|פָּקַע||v|b|to expire, to burst|
+רגולציה|רֶגוּלַצְיָה||n|b|regulation, regulating|
+מקלעת|מִקְלַעַת||n|b|slingshot, sling|
+לבביות|לְבָבִיּוּת||n|b|heartiness, wholeheartedness|
+צריחה|צְרִיחָה||n|b|scream, screaming|
+אינסטלטור|אִינְסְטֶלָטוֹר||n|b|plumber, pipe fitter|
+מחזורית|מַחְזוֹרִית||d|b|periodically|
+זכאות|זַכָּאוּת||n|d|eligibility, entitlement|
+רזרבה|רֶזֶרְבָה||n|b|reserve|
+הסעדה|הֶסְעֵדָה||n|b|catering|
+בעלמא|בְּעָלְמָא||d|b|merely, just so|
+המחשה|הֶמְחָשָׁה||n|b|illustration, demonstration|
+התאשפז|הִתְאַשְׁפֵּז||v|b|to be hospitalized|
+התאכסן|הִתְאַכְסֵן||v|b|to lodge|
+פרסומאי|פִּרְסוּמַאי||n|b|advertiser|
+מכונף|מְכֻנָּף||a|b|winged|
+ברומטרי|בָּרוֹמֶטְרִי||a|b|barometric|
+מתוקשר|מְתֻקְשָׁר||a|b|widely covered; skilled with technology|
+מרמלדה|מַרְמֶלָדָה||n|b|marmalade|
+מקצוענות|מִקְצוֹעָנוּת||n|b|professionalism|
+שרירן|שְׁרִירָן||n|b|muscular person|
+אלסטי|אֶלַסְטִי||a|b|elastic|
+המהום|הִמְהוּם||n|b|humming|
+מלטש|מְלַטֵּשׁ||n|b|buffer, polisher|
+מגרסה|מַגְרֵסָה||n|b|crusher|
+שפלות|שִׁפְלוּת||n|b|baseness, sordidness|
+מנשר|מִנְשָׁר||n|b|manifesto, pronunciamento|
+מתורגל|מְתֻרְגָּל||a|b|drilled, trained|
+מונף|מוּנָף||a|b|hoisted|
+מפולג|מְפֻלָּג||a|b|split, divided|
+התפרנס|הִתְפַּרְנֵס||v|b|to earn a living|
+מגזרי|מִגְזָרִי||a|b|of one sector|
+להטוט|לַהֲטוּט||n|b|juggling, trick|
+קדנציה|קָדֶנְצְיָה||n|b|term of office|
+ממוספר|מְמֻסְפָּר||a|b|numbered|
+במישרין|בְּמֵישָׁרִין||d|b|directly|
+הגולל|הַגּוֹלֵל||n|b|the stone that closes a grave|
+מתושלח|מְתֻשְׁלָח||x|b|very old man (like Mesushelach)|
+התחקות|הִתְחַקּוּת||n|b|trailing, tracking|
+פרופורציונלי|פְּרוֹפּוֹרְצְיוֹנָלִי||a|b|proportional, relative|
+משולל|מְשֻׁלָּל||a|b|deprived, disadvantaged|
+השתקה|הַשְׁתָּקָה||n|b|silencing|
+דיפלומטיות|דִיפְּלוֹמָטִיּוּת||n|b|tactfulness|
+מחזוריות|מַחְזוֹרִיּוּת||n|b|periodicity, cyclicity|
+מוקטן|מֻקְטָן||a|b|reduced, decreased|
+הכשלה|הַכְשָׁלָה||n|b|tripping, hindering|
+התפשרות|הִתְפַּשְּׁרוּת||n|b|compromising|
+קהילתיות|קְהִלָּתִיּוּת||n|b|sense of community|
+לוגיסטי|לוֹגִיסְטִי||a|d|logistical|
+הסעיר|הִסְעִיר||v|b|to stir up|
+מעוקם|מְעֻקָּם||a|b|bent, crooked|
+מצועצע|מְצֻעְצָע||a|b|overly decorated|
+סחיר|סָחִיר||a|b|tradable|
+קלסיקה|קְלָסִיקָה||n|b|classics|
+סימפוזיון|סִימְפּוֹזְיוֹן||n|b|symposium|
+דעיכה|דְּעִיכָה||n|b|fading, decline|
+מוגמר|מֻגְמָר||a|b|finished, complete|
+רפרוף|רִפְרוּף||n|b|fluttering, skimming|
+תיאורי|תֵּאוּרִי||a|b|descriptive|
+הבהב|הִבְהֵב||v|b|to flicker, flick|
+מחצב|מַחְצָב||n|b|mineral|
+חושל|חֻשַּׁל||v|b|to be toughened|
+התשה|הַתָּשָׁה||n|b|tiring, exhausting|
+התנשא|הִתְנַשֵּׂא||v|b|to be condescending; to rise|
+תקדימי|תַּקְדִּימִי||a|d|setting a precedent|
+מוסכניק|מוּסַכְנִיק||n|b|car mechanic|
+קולינרי|קוּלִינָרִי||a|b|culinary|
+סילוף|סִלּוּף||n|b|distortion|
+פעוטון|פָּעוֹטוֹן||n|b|day care for toddlers|
+ראוותנות|רַאַוְתָנוּת||n|b|showing off|
+טחוב|טָחוּב||a|b|damp, dampish|
+אינסטרומנטלי|אִינְסְטְרוּמֶנְטָלִי||a|b|instrumental|
+מושתק|מֻשְׁתָּק||a|b|silenced|
+מודלק|מֻדְלָק||a|b|lit, lit up|
+מוכרע|מֻכְרָע||a|b|decided|
+הוצמד|הֻצְמַד||v|b|to be attached|
+השתמע|הִשְׁתַּמֵּעַ||v|b|to be implied|
+שקדן|שַׁקְדָן||a|d|diligent|
+שוע|שִׁוַּע||v|b|to cry for help|
+כווץ|כִּוּוּץ||n|b|shrinking, contraction|
+בדמינטון|בַּדְמִינְטוֹן||n|b|badminton|
+קונפדרציה|קוֹנְפֶדֶרַצְיָה||n|b|confederation|
+פרוצדורה|פְּרוֹצֶדוּרָה||n|b|procedure|
+טיטול|טִיטוּל||n|b|diaper|
+זרחני|זַרְחָנִי||a|b|phosphorous, phosphoric|
+מפוסטר|מְפֻסְטָר||a|b|pasteurized|
+אמברגו|אֶמְבַּרְגּוֹ||n|b|embargo, trade embargo|
+פורמליות|פוֹרְמָלִיּוּת||n|b|formalness|
+מנוקה|מְנֻקֶּה||a|b|cleaned|
+מוסדר|מֻסְדָּר||a|b|regularized|
+הכפלה|הַכְפָּלָה||n|b|doubling|
+הגנבה|הַגְנָבָה||n|b|smuggling|
+תותב|תּוֹתָב||a|b|artificial, false (tooth, limb)|
+פרגמטי|פְּרַגְמָטִי||a|d|pragmatic|
+התענג|הִתְעַנֵּג||v|b|to enjoy, to delight in|
+פרקטיקה|פְּרַקְטִיקָה||n|b|practice, usage|
+מתצפת|מְתֻצְפָּת||a|b|observed|
+דקורטיבי|דֶּקוֹרָטִיבִי||a|b|decorative|
+הדהד|הִדְהֵד||v|b|to echo|
+מסויג|מְסֻיָּג||a|b|qualified, reserved|
+גרפיט|גְּרָפִיט||n|b|graphite|
+פנסיון|פֶּנְסִיּוֹן||n|b|boarding house|
+טרנזיסטור|טְרַנְזִיסְטוֹר||n|b|transistor|
+בולמוס|בֻּלְמוּס||n|b|ravenous hunger, craze|
+לוקלי|לוֹקָלִי||a|b|local|
+קונצרן|קוֹנְצֶרְן||n|b|business group|
+קנייני|קִנְיָנִי||a|b|proprietary|
+ביוכימאי|בִּיּוֹכִימַאי||n|b|biochemist|
+מטמורפוזה|מֵטָמוֹרְפוֹזָה||n|b|metamorphosis|
+קיברנטי|קִיבֶּרְנֶטִי||a|b|cybernetic|
+פקפוק|פִּקְפּוּק||n|b|doubt|
+גער|גָּעַר||v|b|to scold|
+הסרטה|הַסְרָטָה||n|b|filming, cinematography|
+מסוקס|מְסֻקָּס||a|b|gnarled, gnarly|
+מתרס|מִתְרָס||n|b|barricade|
+טקסיות|טִקְסִיּוּת||n|b|ceremoniousness|
+סוהרת|סוֹהֶרֶת||n|b|wardress|
+הולדה|הוֹלָדָה||n|b|siring|
+ציורית|צִיּוּרִית||d|b|graphically, picturesquely, scenically|
+רדודות|רְדוּדוּת||n|b|shallowness|
+מוסט|מוּסָט||a|b|redirected|
+גמלה|גִּמְלָה||n|b|pension, benefit|
+תפיסתי|תְּפִיסָתִי||a|d|perceptual|
+אוטונומי|אוֹטוֹנוֹמִי||a|d|autonomous|
+לאשורו|לַאֲשׁוּרוֹ||d|d|exactly as it is|
+התאפס|הִתְאַפֵּס||v|b|to be reset, to pull oneself together|
+רטורי|רֶטוֹרִי||a|b|rhetorical|
+עיכל|עִכֵּל||v|b|to digest|
+המעיט|הִמְעִיט||v|b|to do less, to reduce|
+בידוק|בִּדּוּק||n|b|security check, testing|
+החרמה|הַחְרָמָה||n|b|confiscation, arrogation|
+התייצבות|הִתְיַצְּבוּת||n|b|stabilization|
+מפולפל|מְפֻלְפָּל||a|b|witty|
+נמען|נִמְעָן||n|b|addressee|
+פחה|פֶּחָה||n|b|pasha, pacha|
+פנטגון|פֶּנְטָגוֹן||n|b|pentagon|
+כדאית|כְּדָאִית||d|b|fittingly, suitably, conveniently|
+קולניות|קוֹלָנִיּוּת||n|b|noisiness|
+ממומש|מְמֻמָּשׁ||a|b|implemented, realized|
+מוחכם|מֻחְכָּם||a|b|learnt|
+חשדנות|חַשְׁדָנוּת||n|b|suspiciousness|
+ניתב|נִתֵּב||v|b|to route, to direct|
+אסתטי|אֶסְתֶטִי||a|d|aesthetic|
+תחביר|תַּחְבִּיר||n|d|syntax|
+פונטי|פוֹנֶטִי||a|d|phonetic|
+פעלתן|פְּעַלְתָּן||a|b|active, energetic|
+קומפוסט|קוֹמְפּוֹסְט||n|b|compost|
+למינציה|לָמִינַצְיָה||n|b|lamination|
+עמעום|עִמְעוּם||n|b|dimming|
+הסתכסך|הִסְתַּכְסֵךְ||v|b|to quarrel|
+קרימינלי|קְרִימִינָלִי||a|b|criminal|
+קמעונאי|קִמְעוֹנַאי||n|b|retailer|
+גרגרנות|גַּרְגְּרָנוּת||n|b|gluttony|
+פטפט|פִּטְפֵּט||v|b|to chew the fat, shoot the breeze|
+משמנים|מִשְׁמַנִּים||n|b|fatness, fat|
+חנוט|חָנוּט||n|b|mummy|
+עוגית|עוּגִית||n|b|cookie, cooky|
+מאסף|מְאַסֵּף||n|b|rearguard|
+התגלגלות|הִתְגַּלְגְּלוּת||n|b|rolling|
+מחושל|מְחֻשָּׁל||a|b|toughened|
+הכשה|הַכָּשָׁה||n|b|biting, stinging|
+רציחה|רְצִיחָה||n|b|murdering|
+התכתשות|הִתְכַּתְּשׁוּת||n|b|scuffling|
+עמימות|עֲמִימוּת||n|b|vagueness, ambiguity|
+הנפיק|הִנְפִּיק||v|b|to issue|
+פרסקו|פְרֶסְקוֹ||n|b|fresco|
+דופלקס|דּוּפְּלֶקְס||n|b|two-story apartment|
+סלקציה|סֶלֶקְצְיָה||n|b|selection|
+חמשיר|חַמְשִׁיר||n|b|limerick|
+פקיעה|פְּקִיעָה||n|b|expiration|
+הלחמה|הַלְחָמָה||n|b|bonding, soldering|
+בגנבה|בִּגְנֵבָה||d|b|stealthily|
+חישל|חִשֵּׁל||v|b|to toughen|
+דיש|דַּיִשׁ||n|b|threshing|
+קדיחה|קְדִיחָה||n|b|boring, drilling; drilling, boring|
+צמיגות|צְמִיגוּת||n|b|viscosity, viscousness|
+ספסר|סַפְסָר||n|b|profiteer|
+נבג|נֶבֶג||n|b|spore|
+הוזן|הוּזַן||v|b|to be nourished|
+הקניט|הִקְנִיט||v|b|to tease, to annoy|
+התמרמרות|הִתְמַרְמְרוּת||n|b|bitterness, complaint|
+קורקינט|קוֹרְקִינֵט||n|b|scooter|
+מסופוטמיה|מֵסוֹפּוֹטַמְיָה||g|b|Mesopotamia|
+רווה|רָוֶה||a|b|well-watered, quenched|
+ריכוך|רִכּוּךְ||n|b|softening|
+מונרך|מוֹנַרְךְ||n|b|monarch|
+דחיקה|דְּחִיקָה||n|b|pushing aside|
+מחירון|מְחִירוֹן||n|b|price list|
+בוגדנות|בּוֹגְדָנוּת||n|b|treachery|
+רציפות|רְצִיפוּת||n|b|continuity|
+טאטוא|טִאטוּא||n|b|sweeping|
+מטחנה|מַטְחֵנָה||n|b|mincer, mincing machine|
+הרפתקנות|הַרְפַּתְקָנוּת||n|b|adventurism|
+רוטציה|רוֹטַצְיָה||n|b|rota|
+גריסים|גְּרִיסִים||n|b|groats|
+התנקש|הִתְנַקֵּשׁ||v|b|to attempt assassination; to assassinate|
+התאבלות|הִתְאַבְּלוּת||n|b|mourning|
+העטרה|הַעֲטָרָה||n|b|crowning|
+חושמל|חֻשְׁמַל||v|b|to be electrified|
+פותה|פֻּתָּה||v|b|to be tempted, persuaded|
+תפיחה|תְּפִיחָה||n|b|swelling|
+החדרה|הַחְדָּרָה||n|b|inserting|
+אסתטיקה|אֶסְתֶטִיקָה||n|d|aesthetics|
+בקיאות|בְּקִיאוּת||n|d|expertise, mastery|
+נעתר|נֶעְתַּר||v|b|to agree to a request|
+הוליסטי|הוֹלִיסְטִי||a|b|holistic|
+התבכיינות|הִתְבַּכְיְנוּת||n|b|whining|
+פרינציפ|פְּרִינְצִיפּ||n|b|principle|
+התלכדות|הִתְלַכְּדוּת||n|b|uniting, cohesion|
+סתווי|סְתָוִי||a|b|autumnal|
+מולטימדיה|מוּלְטִימֶדְיָה||n|b|multimedia|
+צחקק|צִחְקֵק||v|b|to giggle, titter|
+גרימה|גְּרִימָה||n|b|causing, causation|
+כלילה|כְּלִילָה||n|b|inclusion|
+מקפצה|מַקְפֵּצָה||n|b|diving board|
+מספנה|מִסְפָּנָה||n|b|shipyard; dockyard|
+חמנייה|חַמָּנִיָּה||n|b|sunflower, helianthus|
+עיזבון|עִזָּבוֹן||n|b|bequest, legacy|
+פזילה|פְּזִילָה||n|b|strabismus, squint|
+טמפו|טֶמְפּוֹ||n|b|tempo, pacing|
+היטהרות|הִטַּהֲרוּת||n|b|purifying oneself|
+השתקם|הִשְׁתַּקֵּם||v|b|to recover, to be rehabilitated|
+ציטטה|צִיטָטָה||n|d|quotation|
+פרדוקסלי|פָּרָדוֹקְסָלִי||a|d|paradoxical|
+ביקורתיות|בִּקֹּרְתִּיּוּת||n|d|critical thinking|
+דמוגרפי|דֵּמוֹגְרָפִי||a|d|demographic|
+פרוזה|פְּרוֹזָה||n|d|prose|
+גרביטציה|גְּרָבִיטַצְיָה||n|d|gravity|
+מונרכיה|מוֹנַרְכְיָה||n|d|monarchy|
+בכללותו|בִּכְלָלוּתוֹ||d|d|as a whole|
+התיישן|הִתְיַשֵּׁן||v|b|to become outdated|
+הדהוד|הִדְהוּד||n|b|echo, resonance|
+קצונה|קְצֻנָּה||n|b|officer corps|
+מכונאות|מְכוֹנָאוּת||n|b|mechanics|
+קלוע|קָלוּעַ||a|b|braided, woven|
+כלורופיל|כְּלוֹרוֹפִיל||n|b|chlorophyll|
+פנורמי|פָּנוֹרָמִי||a|b|panoramic|
+חליטה|חֲלִיטָה||n|b|herbal infusion, brew|
+סימבולי|סִימְבּוֹלִי||a|b|symbolic|
+אי-ודאות|אִי-וַדָּאוּת||n|b|uncertainty|
+דגיג|דָּגִיג||n|b|minnow, Phoxinus phoxinus|
+חרגול|חַרְגּוֹל||n|b|grasshopper, hopper|
+טפטפת|טַפְטֶפֶת||n|b|dropper, eye dropper|
+הברגה|הַבְרָגָה||n|b|screwing|
+מקולף|מְקֻלָּף||a|b|peeled, pared|
+מורק|מוּרָק||a|b|emptied|
+מוסגר|מֻסְגָּר||a|b|turned in, extradited|
+מרוקע|מְרֻקָּע||a|b|flattened, hammered out|
+מאותחל|מְאֻתְחָל||a|b|initialized, restarted|
+מוסגר|מֻסְגַּר||v|b|to be framed|
+אנליטי|אָנָלִיטִי||a|b|analytical|
+כדלהלן|כְּדִלְהַלָּן||d|b|as follows|
+הסתמך|הִסְתַּמֵּךְ||v|b|to rely on|
+אשפז|אִשְׁפֵּז||v|b|to hospitalize|
+נבר|נָבַר||v|b|to dig through, to burrow|
+פרוקטוז|פְרוּקְטוֹז||n|b|fructose|
+דיאגרמה|דִּיאַגְרָמָה||n|b|diagram|
+דהייה|דְּהִיָּה||n|b|fading|
+הומוריסטי|הוּמוֹרִיסְטִי||a|b|humorous|
+מונומנטלי|מוֹנוּמֶנְטָלִי||a|b|monumental|
+קימור|קִמּוּר||n|b|vault, arch|
+דהירה|דְּהִירָה||n|b|gallop|
+אתנחתא|אֶתְנַחְתָּא||n|b|respite, recess|
+מרוצף|מְרֻצָּף||a|b|tiled|
+גלול|גָּלוּל||a|b|involute, rolled|
+סרוג|סָרוּג||a|b|knitted|
+צימאון|צִמָּאוֹן||n|b|hunger, hungriness; thirst, thirstiness|
+השתאות|הִשְׁתָּאוּת||n|b|astonishment, amazement|
+פרפין|פָּרָפִין||n|b|paraffin, paraffin wax|
+שיטוט|שִׁיטוּט||n|b|wandering around|
+מופסק|מֻפְסָק||a|b|stopped, ceased|
+התבטלות|הִתְבַּטְּלוּת||n|b|cancelling, cancelling out|
+קפסולה|קַפְּסוּלָה||n|b|capsule|
+התפעל|הִתְפַּעֵל||v|b|to be amazed, to admire|
+נטמע|נִטְמַע||v|b|to be assimilated|
+שווקי|שִׁוּוּקִי||a|d|of marketing|
+דסקית|דִּסְקִית||n|b|disc, tag|
+שעט|שָׁעַט||v|b|to gallop, to charge|
+לינארי|לִינֵאָרִי||a|b|linear|
+כוללני|כּוֹלְלָנִי||a|b|comprehensive, sweeping|
+פרמטר|פָּרָמֶטֶר||n|b|parameter|
+בלגניסט|בַּלְגָנִיסְט||n|b|messy person|
+רעיוני|רַעְיוֹנִי||a|b|ideological, ideologic|
+מפסלת|מַפְסֶלֶת||n|b|chisel|
+מחרטה|מַחְרֵטָה||n|b|lathe|
+קלוץ|קְלוֹץ||n|b|lout, clod|
+מוחדר|מֻחְדָּר||a|b|inserted|
+מופשר|מֻפְשָׁר||a|b|thawed, defrosted|
+עקירה|עֲקִירָה||n|b|plucking up, hamstringing|
+התפתלות|הִתְפַּתְּלוּת||n|b|weaving, winding|
+ידען|יַדְעָן||n|b|celebrity; knowledgeable person|
+המריץ|הִמְרִיץ||v|b|to urge, to spur|
+השוואתי|הַשְׁוָאָתִי||a|d|comparative|
+אמפירי|אֶמְפִּירִי||a|d|empirical|
+פולמוסי|פּוּלְמוּסִי||a|d|controversial, polemical|
+הפרזה|הַפְרָזָה||n|d|exaggeration|
+סטראוטיפ|סְטֵרֵאוֹטִיפּ||n|d|stereotype|
+הסתפר|הִסְתַּפֵּר||v|b|to get a haircut|
+העיב|הֵעִיב||v|b|to cloud, to overshadow|
+התווסף|הִתְוַסֵּף||v|b|to be added|
+בגפו|בְּגַפּוֹ||d|b|by himself, alone|
+חרדון|חַרְדּוֹן||n|b|agama lizard|
+ביוש|בִּיּוּשׁ||n|b|shaming|
+בניחותא|בְּנִיחוּתָא||d|b|calmly|
+התאכזר|הִתְאַכְזֵר||v|b|to be cruel|
+חילוט|חִלּוּט||n|b|confiscation, arrogation|
+התהפכות|הִתְהַפְּכוּת||n|b|somersault, somerset|
+ידען|יַדְעָן||a|b|knowing, knowledgeable|
+הזדווג|הִזְדַּוֵּג||v|b|to match, mate|
+לוקסוס|לוּקְסוּס||n|b|luxury|
+הישארות|הִשָּׁאֲרוּת||n|b|staying|
+תזונתית|תְּזוּנָתִית||d|b|nutritionally|
+אסרטיבית|אַסֶרְטִיבִית||d|b|assertively|
+מופסד|מֻפְסָד||a|b|lost|
+הדגשה|הַדְגָּשָׁה||n|b|emphasizing|
+התלקח|הִתְלַקֵּחַ||v|b|to flare up|
+סוציולוגי|סוֹצְיוֹלוֹגִי||a|d|sociological|
+ביוגרפי|בִּיּוֹגְרָפִי||a|d|biographical|
+בהחבא|בְּהֵחָבֵא||d|b|secretly|
+ייבב|יִבֵּב||v|b|to wail, whimper; to sob|
+התעצם|הִתְעַצֵּם||v|b|to intensify, deepen|
+התנפלות|הִתְנַפְּלוּת||n|b|attack|
+עמעם|עִמְעֵם||v|b|to dim, dip|
+עמעם|עַמְעָם||n|b|dimmer|
+מליחות|מְלִיחוּת||n|b|salt, saltiness|
+קנדלה|קַנְדֶּלָה||n|b|candle, candela|
+טומאה|טֻמְאָה||n|b|dirtiness, uncleanness|
+שפיטה|שְׁפִיטָה||n|b|judging|
+השחזה|הַשְׁחָזָה||n|b|sharpening, grinding|
+גומא|גֹּמֶא||n|b|papyrus, reed|
+גיבש|גִּבֵּשׁ||v|b|to form, to consolidate|
+תודעתי|תּוֹדָעָתִי||a|d|of the mind|
+אנטיביוטי|אַנְטִיבִּיּוֹטִי||a|d|antibiotic|
+קמעונאות|קִמְעוֹנָאוּת||n|c|retail|
+טורדני|טוֹרְדָנִי||a|c|annoying, bothersome|
+פזרנות|פַּזְרָנוּת||n|c|extravagance, prodigality|
+אוריינטלי|אוֹרְיֶנְטָלִי||a|c|oriental|
+אנפה|אֲנָפָה||n|c|heron|
+שקשק|שִׁקְשֵׁק||v|c|to clatter, clack|
+קרוסין|קֶרוֹסִין||n|c|kerosene, kerosine|
+הסמקה|הַסְמָקָה||n|c|blushing|
+דריסה|דְּרִיסָה||n|c|stepping on|
+אולטימטיבית|אוּלְטִימָטִיבִית||d|c|ultimately|
+מסוכם|מְסֻכָּם||a|c|summarized, concluded|
+מסופח|מְסֻפָּח||a|c|annexed|
+הקנטה|הַקְנָטָה||n|c|teasing, annoying|
+תת-מודע|תַּת-מוּדָע||n|d|subconscious|
+תקשרתי|תִּקְשָׁרְתִּי||a|d|of the media|
+נצץ|נָצַץ||v|c|to sparkle|
+הסתובבות|הִסְתּוֹבְבוּת||n|c|rotation, rotary motion|
+פרעות|פְּרָעוֹת||n|c|pogrom|
+שתילה|שְׁתִילָה||n|c|planting|
+התעוות|הִתְעַוֵּת||v|c|to contort, deform|
+קפדנות|קַפְּדָנוּת||n|c|pedantry|
+זנית|זֶנִית||n|c|zenith|
+לישה|לִישָׁה||n|c|kneading|
+מלוקק|מְלֻקָּק||a|c|licked|
+הוחתם|הֻחְתַּם||v|c|to be stamped|
+טקטיקן|טַקְטִיקָן||n|c|tactician|
+האפיל|הֶאֱפִיל||v|c|to overshadow|
+תקתק|תִּקְתֵּק||v|c|to tick, to type|
+השתטח|הִשְׁתַּטֵּחַ||v|c|to lie down flat|
+התנקם|הִתְנַקֵּם||v|c|to take revenge|
+בהילות|בֶּהִילוּת||n|c|urgency, haste|
+נמנם|נִמְנֵם||v|c|to snooze, drowse|
+הגליה|הַגְלָיָה||n|c|exile, deportation|
+מעללים|מַעֲלָלִים||n|c|works, deeds|
+כריתות|כְּרִיתוּת||n|c|divorce, divorcement|
+נאיביות|נָאִיבִיּוּת||n|c|naivete, naivety|
+נקמנות|נַקְמָנוּת||n|c|vindictiveness, vengefulness|
+מובלעת|מֻבְלַעַת||n|c|enclave|
+סדרנית|סַדְרָנִית||n|c|usherette|
+רוממות|רוֹמְמוּת||n|c|raising|
+אטרקטיביות|אַטְרַקְטִיבִיּוּת||n|c|attractiveness, appealingness|
+אפקטיביות|אֵפֶקְטִיבִיּוּת||n|c|effectiveness, efficaciousness|
+מרוסס|מְרֻסָּס||a|c|sprayed|
+מקוטב|מְקֻטָּב||a|c|polarized|
+מושחר|מֻשְׁחָר||a|c|blackened|
+מאצל|מָאֳצָל||a|c|delegated|
+מאפל|מָאֳפָל||a|c|overshadowed|
+הוזעק|הֻזְעַק||v|c|to be summoned|
+מוטמע|מֻטְמָע||a|c|embedded, assimilated|
+אותחל|אֻתְחַל||v|c|to be initialized, restarted|
+פולג|פֻּלַּג||v|c|to be split, divided|
+מפותה|מְפֻתֶּה||a|c|tempted, persuaded|
+שובץ|שֻׁבַּץ||v|c|to be assigned, placed in|
+נביעה|נְבִיעָה||n|c|stemming from, flowing|
+תעל|תִּעֵל||v|c|to channel|
+הטביל|הִטְבִּיל||v|c|to dip, to immerse|
+מרכזן|מֶרְכָּזָן||n|c|operator (telephone)|
+התיישר|הִתְיַשֵּׁר||v|c|to straighten out|
+קומתי|קוֹמָתִי||a|c|of a floor|
+נקף|נָקַף||v|c|to pass (time); to beat|
+הענשה|הַעֲנָשָׁה||n|c|punishment, penalty|
+לימוני|לִימוֹנִי||a|c|lemony, lemonlike|
+פטריוטיזם|פַּטְרִיוֹטִיזְם||n|c|patriotism, nationalism|
+פיאנו|פְּיָאנוֹ||n|c|piano, pianissimo|
+גחל|גַּחַל||n|c|ember, coal|
+מחוקק|מְחוֹקֵק||n|c|legislator|
+פרכוס|פִּרְכּוּס||n|c|convulsion|
+שידפון|שִׁדָּפוֹן||n|c|blight|
+ערוכות|עֲרוּכוּת||n|c|preparedness|
+מועף|מוּעָף||a|c|thrown, tossed|
+מורתח|מֻרְתָּח||a|c|boiled|
+מוכתב|מֻכְתָּב||a|c|dictated|
+אלחוש|אִלְחוּשׁ||n|c|anesthetizing|
+נסמך|נִסְמַךְ||v|c|to rely on|
+יחסיות|יַחֲסִיּוּת||n|d|relativity|
+נאורות|נְאוֹרוּת||n|d|enlightenment|
+למדן|לַמְדָן||n|d|learned person, scholar|
+אוטומציה|אוֹטוֹמַצְיָה||n|d|automation|
+התקוטט|הִתְקוֹטֵט||v|c|to quarrel|
+התחצף|הִתְחַצֵּף||v|c|to be cheeky|
+רפרטואר|רֶפֶּרְטוּאָר||n|c|repertoire|
+זוטה|זוּטָה||n|c|trifle|
+התמרדות|הִתְמָרְדוּת||n|c|rebellion, insurrection; rebellion|
+הביל|הָבִיל||a|c|muggy, steamy|
+דימר|דִּימֶר||n|c|dimmer|
+נבזיות|נִבְזִיּוּת||n|c|baseness, sordidness|
+אדיקות|אֲדִיקוּת||n|c|piety, piousness|
+צנע|צֶנַע||n|c|austerity, asceticism|
+ניואנס|נְיוּאַנְס||n|c|nuance, nicety|
+זבנית|זַבָּנִית||n|c|salesgirl, saleswoman|
+הרניה|הֶרְנְיָה||n|c|hernia, herniation|
+צחות|צֶחוּת||n|c|pureness, clearness|
+דקדוקית|דִּקְדּוּקִית||d|c|grammatically|
+מפוצה|מְפֻצֶּה||a|c|compensated|
+בוסס|בֻּסַּס||v|c|to be established, based|
+הוקרב|הֻקְרַב||v|c|to be sacrificed|
+נותח|נֻתַּח||v|c|to be analyzed|
+פתירה|פְּתִירָה||n|c|solving|
+וטרינריה|וֶטֶרִינַרְיָה||n|c|veterinary medicine|
+התבלט|הִתְבַּלֵּט||v|c|to stand out|
+הצפין|הִצְפִּין||v|c|to encode, to encrypt|
+אוניברסיטאי|אוּנִיבֶרְסִיטָאִי||a|d|of a university|
+גאוגרפי|גֵּאוֹגְרָפִי||a|d|geographical|
+מסאי|מַסַּאי||n|d|essayist|
+ביורוקרטי|בִּיּוּרוֹקְרָטִי||a|d|bureaucratic|
+קומפוזיציה|קוֹמְפּוֹזִיצְיָה||n|d|composition|
+עתר|עָתַר||v|c|to petition|
+גדע|גָּדַע||v|c|to cut off|
+הגליד|הִגְלִיד||v|c|to scab over|
+הלימה|הֲלִימָה||n|c|fit, match|
+מסיס|מָסִיס||a|c|soluble|
+ממושכן|מְמֻשְׁכָּן||a|c|mortgaged|
+עיסתי|עִסָּתִי||a|c|doughy, soggy|
+אגדתי|אַגָּדָתִי||a|c|legendary; fabled, legendary|
+סלול|סָלוּל||a|c|paved|
+חנקני|חַנְקָנִי||a|c|azotic, nitric|
+תבריג|תַּבְרִיג||n|c|screw thread, thread|
+פעייה|פְּעִיָּה||n|c|bleat|
+נהימה|נְהִימָה||n|c|growl, growling|
+הזכרה|הַזְכָּרָה||n|c|reminding|
+השתחוות|הִשְׁתַּחֲווּת||n|c|bowing|
+זריעה|זְרִיעָה||n|c|seeding|
+כאוטית|כָּאוֹטִית||d|c|chaotically|
+מוזהר|מֻזְהָר||a|c|warned, cautioned|
+השבחה|הַשְׁבָּחָה||n|c|improving|
+תמחור|תַּמְחוּר||n|c|pricing|
+הדיף|הֵדִיף||v|c|to push back|
+אידאולוגיה|אִידֵאוֹלוֹגְיָה||n|d|ideology|
+דו-משמעי|דּוּ-מַשְׁמָעִי||a|d|ambiguous|
+היכחדות|הִכָּחֲדוּת||n|d|extinction|
+צרכנות|צַרְכָנוּת||n|d|consumerism|
+הצדיע|הִצְדִּיעַ||v|c|to salute|
+השקיף|הִשְׁקִיף||v|c|to look out over|
+רפרף|רִפְרֵף||v|c|to flutter, to skim|
+פרטיזן|פַּרְטִיזָן||n|c|partisan fighter|
+התייסר|הִתְיַסֵּר||v|c|to suffer|
+מטרונום|מֶטְרוֹנוֹם||n|c|metronome|
+הכפיש|הִכְפִּישׁ||v|c|to vilify, revile|
+קמצנות|קַמְצָנוּת||n|c|miserliness|
+תמיהה|תְּמִיהָה||n|c|astonishment, amazement|
+תמידיות|תְּמִידִיּוּת||n|c|continuousness|
+מושמע|מֻשְׁמָע||a|c|played|
+מכובס|מְכֻבָּס||a|c|washed, laundered|
+מושחז|מֻשְׁחָז||a|c|sharpened, ground|
+תושאל|תֻּשְׁאַל||v|c|to be questioned|
+הבשלה|הַבְשָׁלָה||n|c|ripening, growing ripe|
+פסימיות|פֵּסִימִיּוּת||n|d|pessimism|
+גאולוג|גֵּאוֹלוֹג||n|d|geologist|
+אלגוריה|אָלֶגוֹרְיָה||n|d|allegory|
+בליה|בָּלִיָּה||n|d|weathering|
+מודרניזציה|מוֹדֶרְנִיזַצְיָה||n|d|modernization|
+המטיר|הִמְטִיר||v|c|to make rain, to shower|
+שריין|שִׁרְיֵן||v|c|to reserve, to armor|
+התפקע|הִתְפַּקֵּעַ||v|c|to burst|
+סילף|סִלֵּף||v|c|to distort|
+קיפוח|קִפּוּחַ||n|c|deprivation, unfair treatment|
+פלנטרי|פְּלָנֵטָרִי||a|c|planetary|
+הפריז|הִפְרִיז||v|c|to overstate, exaggerate|
+קמעונות|קִמְעוֹנוּת||n|c|retail|
+ספירלי|סְפִּירָלִי||a|c|coiling, helical|
+כסת|כֶּסֶת||n|c|eiderdown, duvet; quilt, comforter|
+דיאלקט|דִּיאָלֶקְט||n|c|dialect, idiom|
+התעקשות|הִתְעַקְּשׁוּת||n|c|insisting|
+פולחנית|פֻּלְחָנִית||d|c|ritually|
+שלטונית|שִׁלְטוֹנִית||d|c|governmentally|
+מטופס|מְטֻפָּס||a|c|climbed|
+מוסק|מֻסָּק||a|c|inferred, concluded|
+הומתק|הֻמְתַּק||v|c|to be desalinated, desalted|
+שובש|שֻׁבַּשׁ||v|c|to be disrupted|
+התחפשות|הִתְחַפְּשׂוּת||n|c|disguising oneself, dressing up|
+הצמדה|הַצְמָדָה||n|c|attaching, pressing together|
+הצטייד|הִצְטַיֵּד||v|c|to equip oneself|
+פרלמנטרי|פַּרְלָמֶנְטָרִי||a|d|parliamentary|
+הפנט|הִפְנֵט||v|c|to hypnotize|
+העיק|הֵעִיק||v|c|to oppress, to weigh on|
+ששק|שִׁשֵּׁק||v|c|to clatter|
+השתמט|הִשְׁתַּמֵּט||v|c|to dodge, to avoid duty|
+ייקר|יִקֵּר||v|c|to make expensive|
+מתומצת|מְתֻמְצָת||a|c|concise|
+הסתלבט|הִסְתַּלְבֵּט||v|c|to ridicule, roast|
+סיטונאות|סִיטוֹנָאוּת||n|c|wholesale|
+הבריק|הִבְרִיק||v|c|to gloss|
+טמפרמנט|טֶמְפֶּרָמֶנְט||n|c|disposition, temperament; temperament|
+גערה|גְּעָרָה||n|c|rebuke, reproof|
+סחיפה|סְחִיפָה||n|c|erosion|
+התחבאות|הִתְחַבְּאוּת||n|c|hiding|
+הסתגרות|הִסְתַּגְּרוּת||n|c|closing oneself up|
+היסחפות|הִסָּחֲפוּת||n|c|drifting|
+מעוין|מְעֻיָּן||a|c|seen, viewed|
+מאותר|מְאֻתָּר||a|c|localized|
+הוצפן|הֻצְפַּן||v|c|to be encoded, encrypted|
+מתומרן|מְתֻמְרָן||a|c|maneuvered|
+התגבש|הִתְגַּבֵּשׁ||v|c|to take shape, to crystallize|
+נימק|נִמֵּק||v|c|to give reasons|
+הפרכה|הֲפָרָכָה||n|d|refutation|
+אידאליסט|אִידֵאָלִיסְט||n|d|idealist|
+העפיל|הֶעְפִּיל||v|c|to climb up; to dare to go up|
+תעתע|תִּעְתֵּעַ||v|c|to mislead|
+מיקרוב|מִיקְרוֹבּ||n|c|microbe|
+שלשל|שִׁלְשֵׁל||v|c|to lower down, to drop in|
+הרטבה|הַרְטָבָה||n|c|wetting|
+לגלג|לִגְלֵג||v|c|to ridicule, roast|
+התיך|הִתִּיךְ||v|c|to smelt|
+רצוץ|רָצוּץ||a|c|exhausted, dog-tired|
+קרדום|קַרְדֹּם||n|c|ax, axe|
+כדאיות|כְּדָאִיּוּת||n|c|worthwhileness|
+עסיס|עָסִיס||n|c|juice|
+סתת|סַתָּת||n|c|mason, stonemason|
+התגבשות|הִתְגַּבְּשׁוּת||n|c|crystallization|
+ארנונה|אַרְנוֹנָה||n|c|property tax, land tax|
+התאדות|הִתְאַדּוּת||n|c|vaporization|
+התאבכות|הִתְאַבְּכוּת||n|c|rising up|
+הושבה|הוֹשָׁבָה||n|c|seating|
+השתפרות|הִשְׁתַּפְּרוּת||n|c|improving|
+טחונות|טְחוּנוּת||n|c|richness, wealthiness|
+מפוסל|מְפֻסָּל||a|c|sculpted|
+מחופה|מְחֻפֶּה||a|c|covered, protected|
+מנוקז|מְנֻקָּז||a|c|drained|
+מותז|מֻתָּז||a|c|splashed, sprinkled|
+מסובסד|מְסֻבְּסָד||a|c|subsidized|
+מוסרט|מֻסְרָט||a|c|filmed|
+ממורכז|מְמֻרְכָּז||a|c|centralized|
+מומרץ|מֻמְרָץ||a|c|urged, spurred|
+מוקרב|מֻקְרָב||a|c|sacrificed|
+שיטתיות|שִׁיטָתִיּוּת||n|d|being systematic|
+דדוקציה|דֵּדוּקְצְיָה||n|d|deduction|
+פחמימה|פַּחְמֵימָה||n|d|carbohydrate|
+קורדורוי|קוֹרְדּוּרוֹי||n|c|corduroy|
+גליאן|גַּלְיָאן||n|c|coarse person|
+בריגדה|בְּרִיגָדָה||n|c|brigade|
+דציבל|דֵּצִיבֵּל||n|c|decibel|
+השתרע|הִשְׂתָּרֵעַ||v|c|to extend, to stretch out|
+ממברנה|מֶמְבְּרָנָה||n|c|membrane|
+נזעם|נִזְעָם||a|c|angered, enraged|
+שדוף|שָׁדוּף||a|c|blighted, spoilt|
+רברבנות|רַבְרְבָנוּת||n|c|boastfulness, vainglory|
+פרוגנוזה|פְּרוֹגְנוֹזָה||n|c|prognosis, forecast|
+סולת|סֹלֶת||n|c|semolina|
+שנורר|שְׁנוֹרֶר||n|c|moocher, mooch|
+חלחול|חִלְחוּל||n|c|permeation, pervasion|
+כפן|כָּפָן||n|c|hunger, hungriness|
+נהירה|נְהִירָה||n|c|surging|
+השתחררות|הִשְׁתַּחְרְרוּת||n|c|freeing oneself|
+זקופות|זְקוּפוּת||n|c|erectness, uprightness, verticalness|
+ילידית|יְלִידִית||d|c|indigenously|
+מחובק|מְחֻבָּק||a|c|hugged|
+מנוגן|מְנֻגָּן||a|c|played|
+מפולס|מְפֻלָּס||a|c|levelled, aligned|
+מונהג|מֻנְהָג||a|c|led|
+הטסה|הֲטָסָה||n|c|flying|
+התרכזות|הִתְרַכְּזוּת||n|c|concentrating|
+בעבוע|בִּעְבּוּעַ||n|c|bubbling|
+גמלאות|גִּמְלָאוּת||n|c|retirement|
+ריסן|רִסֵּן||v|c|to restrain|
+שיקם|שִׁקֵּם||v|c|to rehabilitate, to rebuild|
+שיקף|שִׁקֵּף||v|c|to reflect|
+מובהקות|מֻבְהָקוּת||n|d|significance, clearness|
+תאורטיקן|תֵּאוֹרֶטִיקָן||n|d|theorist|
+מושגי|מֻשָּׂגִי||a|d|conceptual|
+מוסכמה|מֻסְכָּמָה||n|d|convention, accepted idea|
+גאולוגי|גֵּאוֹלוֹגִי||a|d|geological|
+קינטי|קִינֶטִי||a|d|kinetic|
+סנגוריה|סָנֵגוֹרְיָה||n|d|the defense|
+התבוללות|הִתְבּוֹלְלוּת||n|d|assimilation|
+הפגיז|הִפְגִּיז||v|c|to shell, to bombard|
+ייפה|יִפָּה||v|c|to beautify|
+התנוון|הִתְנַוֵּן||v|c|to degenerate|
+תפזורת|תְּפִזֹּרֶת||n|c|scattering|
+התיימר|הִתְיַמֵּר||v|c|to pretend, to claim to|
+התעמעם|הִתְעַמְעֵם||v|c|to grow dim|
+הספיד|הִסְפִּיד||v|c|to eulogize|
+נסב|נָסַב||v|c|to surround, environ; to swing around, swing about|
+מתירני|מַתִּירָנִי||a|c|permissive|
+קונסטרוקטיבי|קוֹנְסְטְרוּקְטִיבִי||a|c|constructive|
+מתמיה|מַתְמִיהַּ||a|c|surprising|
+לחלוחי|לַחְלוּחִי||a|c|damp, dampish|
+טמבורין|טַמְבּוּרִין||n|c|tambourine|
+החרשים|הַחֵרְשִׁים||n|c|deaf|
+התרגזות|הִתְרַגְּזוּת||n|c|getting angry|
+התמהמהות|הִתְמַהְמְהוּת||n|c|tarrying|
+התנערות|הִתְנַעֲרוּת||n|c|shaking oneself|
+מוזז|מוּזָז||a|c|moved|
+מושקה|מֻשְׁקֶה||a|c|watered|
+מלופף|מְלֻפָּף||a|c|wound, wrapped|
+הושמט|הֻשְׁמַט||v|c|to be omitted|
+התעשרות|הִתְעַשְּׁרוּת||n|c|becoming rich|
+התלבט|הִתְלַבֵּט||v|c|to be undecided|
+מתודולוגיה|מֵתוֹדוֹלוֹגְיָה||n|d|methodology|
+המשגה|הַמְשָׂגָה||n|d|conceptualization|
+שקדנות|שַׁקְדָנוּת||n|d|diligence|
+ארכאולוג|אַרְכֵאוֹלוֹג||n|d|archaeologist|
+מסעדנות|מִסְעֲדָנוּת||n|c|the restaurant business|
+פזל|פָּזַל||v|c|to squint|
+מוחמץ|מֻחְמָץ||a|c|pickled|
+קמצני|קַמְצָנִי||a|c|mean, mingy|
+מגוהץ|מְגֹהָץ||a|c|ironed|
+חמצמץ|חֲמַצְמַץ||a|c|lemony, lemonlike|
+מליאה|מְלִיאָה||n|c|plenum|
+אשד|אֶשֶׁד||n|c|waterfall, falls|
+היזכרות|הִזָּכְרוּת||n|c|remembering suddenly|
+שרידה|שְׂרִידָה||n|c|surviving|
+עממיות|עֲמָמִיּוּת||n|c|popularity, commonness, inexpensiveness|
+מוצת|מֻצָּת||a|c|lit, kindled|
+משולח|מְשֻׁלָּח||a|c|sent out, expelled|
+הוכפש|הֻכְפַּשׁ||v|c|to be vilified, reviled|
+הוכנע|הֻכְנַע||v|c|to be subdued|
+בוזה|בֻּזָּה||v|c|to be disgraced|
+מבוזה|מְבֻזֶּה||a|c|disgraced|
+התממשות|הִתְמַמְּשׁוּת||n|c|coming true|
+חישול|חִשּׁוּל||n|c|toughening|
+הסתייג|הִסְתַּיֵּג||v|c|to have reservations|
+פיזיקלי|פִיזִיקָלִי||a|d|of physics|
+אקסיומה|אַקְסְיוֹמָה||n|d|axiom|
+אימפריאליזם|אִימְפֶּרִיָּאלִיזְם||n|d|imperialism|
+התחבב|הִתְחַבֵּב||v|c|to become liked|
+התחנף|הִתְחַנֵּף||v|c|to flatter|
+הצטייר|הִצְטַיֵּר||v|c|to appear, to be pictured as|
+התמרמר|הִתְמַרְמֵר||v|c|to be bitter, to complain|
+הצעיד|הִצְעִיד||v|c|to march, to lead forward|
+השתרש|הִשְׁתָּרֵשׁ||v|c|to take root|
+נסק|נָסַק||v|c|to soar|
+התאקלם|הִתְאַקְלֵם||v|c|to adjust to a new place|
+החריש|הֶחֱרִישׁ||v|c|to keep silent; to deafen|
+לנטו|לֶנְטוֹ||d|c|lento, slowly|
+נגוז|נָגוֹז||v|c|to vanish, disappear|
+מקומר|מְקֻמָּר||a|c|convex, bulging; domed, vaulted|
+היתל|הִתֵּל||v|c|to ridicule, roast|
+התרה|הִתְרָה||v|c|to caution, admonish|
+קנדידט|קַנְדִּידָט||n|c|candidate, prospect|
+מצולע|מְצֻלָּע||n|c|polygon, polygonal shape|
+התחרטות|הִתְחָרְטוּת||n|c|regreting|
+טעייה|טְעִיָּה||n|c|making a mistake|
+הרתחה|הַרְתָּחָה||n|c|boiling|
+שוקם|שֻׁקַּם||v|c|to be rehabilitated, rebuilt|
+תומרן|תֻּמְרַן||v|c|to be maneuvered|
+תחזוק|תִּחְזוּק||n|c|maintaining (equipment)|
+נסיקה|נְסִיקָה||n|c|soaring|
+הפקיר|הִפְקִיר||v|c|to abandon|
+מורפולוגיה|מוֹרְפוֹלוֹגְיָה||n|d|morphology|
+תנע|תֶּנַע||n|d|momentum|
+נוירון|נוֹירוֹן||n|d|neuron|
+אפידמיולוגיה|אֶפִּידֶמְיוֹלוֹגְיָה||n|d|epidemiology|
+שמרנות|שַׁמְרָנוּת||n|d|conservatism|
+פודיום|פּוֹדְיוּם||n|c|podium|
+מקוצץ|מְקֻצָּץ||a|c|chopped, shredded|
+לולייני|לוּלְיָנִי||a|c|coiling, helical|
+פנקראס|פַּנְקְרֵאָס||n|c|pancreas|
+לביבה|לְבִיבָה||n|c|potato pancake, latke|
+התכופפות|הִתְכּוֹפְפוּת||n|c|bending over|
+השתדלות|הִשְׁתַּדְּלוּת||n|c|trying|
+הבסה|הֲבָסָה||n|c|defeating decisively|
+מיוצא|מְיֻצָּא||a|c|exported|
+מנוסר|מְנֻסָּר||a|c|sawn|
+מעטר|מָעֳטָר||a|c|crowned|
+מוגשם|מֻגְשָׁם||a|c|fulfilled, realized|
+מוחתם|מֻחְתָּם||a|c|stamped|
+משורטט|מְשֻׂרְטָט||a|c|drawn, sketched|
+דפדוף|דִּפְדּוּף||n|c|turning pages, browsing|
+הקלקה|הַקְלָקָה||n|c|clicking|
+נבירה|נְבִירָה||n|c|digging through, burrowing|
+ליפוף|לִפּוּף||n|c|winding, wrapping|
+היפותזה|הִיפּוֹתֶזָה||n|c|hypothesis|
+פואטיקה|פּוֹאֵטִיקָה||n|c|poetics|
+ימרני|יָמְרָנִי||a|c|pretentious|
+מלבוש|מַלְבּוּשׁ||n|c|garment|
+השתקף|הִשְׁתַּקֵּף||v|c|to be reflected|
+הוקיע|הוֹקִיעַ||v|c|to condemn, to denounce|
+השכיל|הִשְׂכִּיל||v|c|to be wise enough to; to gain wisdom|
+אכף|אִכֵּף||v|c|to enforce|
+אפיין|אִפְיֵן||v|c|to characterize|
+תחבירי|תַּחְבִּירִי||a|d|syntactic|
+סמנטי|סֵמַנְטִי||a|d|semantic|
+הפרטה|הַפְרָטָה||n|d|privatization|
+אישש|אִשֵּׁשׁ||v|c|to confirm, to back up|
+התרווח|הִתְרַוַּח||v|c|to sit back comfortably|
+כעור|כִּעוּר||n|c|ugliness|
+גנח|גָּנַח||v|c|to groan|
+הקציב|הִקְצִיב||v|c|to allocate, to budget|
+התדלדל|הִתְדַּלְדֵּל||v|c|to dwindle, dwindle away|
+התבדחות|הִתְבַּדְּחוּת||n|c|jest, joke|
+ממוסחר|מְמֻסְחָר||a|c|commercialized|
+קמור|קָמוּר||a|c|convex, bulging; domed, vaulted|
+פחוס|פָּחוּס||a|c|planate, flattened|
+לויאלי|לוֹיָאלִי||a|c|firm, loyal|
+קמוץ|קָמוּץ||a|c|clenched, clinched|
+מתודי|מֶתוֹדִי||a|c|methodical|
+זפק|זֶפֶק||n|c|craw, crop|
+חנט|חָנַט||v|c|to embalm|
+קומפרסור|קוֹמְפְּרֶסוֹר||n|c|compressor|
+טבלית|טַבְלִית||n|c|pill, lozenge|
+הפנמה|הַפְנָמָה||n|c|introversion|
+דרמטולוגיה|דֶּרְמָטוֹלוֹגְיָה||n|c|dermatology|
+מימרה|מֵימְרָה||n|c|proverb, adage|
+התעצמות|הִתְעַצְּמוּת||n|c|strengthening|
+רומבוס|רוֹמְבּוּס||n|c|rhombus, rhomb|
+פוטסיום|פּוֹטַסְיוּם||n|c|potassium, K|
+התפארות|הִתְפָּאֲרוּת||n|c|boasting|
+התרוקנות|הִתְרוֹקְנוּת||n|c|becoming empty|
+סדיקה|סְדִיקָה||n|c|cracking|
+זוטרות|זוּטָרוּת||n|c|smallness|
+המשכית|הֶמְשֵׁכִית||d|c|continually, sequentially|
+מוכפש|מֻכְפָּשׁ||a|c|vilified, reviled|
+העפלה|הַעְפָּלָה||n|c|climbing up|
+רקטור|רֶקְטוֹר||n|c|rector, head of a university|
+אלגורי|אָלֶגוֹרִי||a|d|allegorical|
+פלגיאט|פְּלַגְיָאט||n|d|plagiarism|
+הסתברותי|הִסְתַּבְּרוּתִי||a|d|probabilistic|
+גלמי|גָּלְמִי||a|d|gross; raw|
+סובסידיה|סוּבְּסִידְיָה||n|d|subsidy|
+הצטלב|הִצְטַלֵּב||v|c|to intersect|
+הזנקה|הַזְנָקָה||n|c|launching, scrambling|
+פברוק|פִבְּרוּק||n|c|fabrication|
+דומדמנית|דֻּמְדְּמָנִית||n|c|currant|
+התחבט|הִתְחַבֵּט||v|c|to struggle over a decision|
+להטט|לִהֲטֵט||v|c|to juggle|
+הפריח|הִפְרִיחַ||v|c|to make bloom; to spread (a rumor)|
+קיפח|קִפַּח||v|c|to deprive, to treat unfairly|
+התקמצן|הִתְקַמְצֵן||v|c|to be stingy|
+הנמכה|הַנְמָכָה||n|c|lowering, letting down|
+המתיק|הִמְתִּיק||v|c|to desalinate, desalt|
+צהל|צָהַל||v|c|to neigh, nicker|
+מסויד|מְסֻיָּד||a|c|whitewashed|
+פורטפוליו|פּוֹרְטְפוֹלְיוֹ||n|c|portfolio|
+רכושנות|רְכוּשָׁנוּת||n|c|acquisitiveness|
+ימאות|יַמָּאוּת||n|c|seamanship|
+תחילית|תְּחִלִּית||n|c|prefix|
+אנסמבל|אַנְסַמְבְּל||n|c|ensemble|
+גבנון|גַּבְנוּן||n|c|kyphosis, humpback|
+זכירה|זְכִירָה||n|c|remembering|
+התאגרפות|הִתְאַגְרְפוּת||n|c|wrestling|
+הרגעות|הֵרָגְעוּת||n|c|calming down|
+מובדל|מֻבְדָּל||a|c|separated, distinguished|
+מופגן|מֻפְגָּן||a|c|demonstrated, protested|
+מפושט|מְפֻשָּׁט||a|c|simplified|
+הוטמע|הֻטְמַע||v|c|to be embedded, assimilated|
+מוכנע|מֻכְנָע||a|c|subdued|
+רוסן|רֻסַּן||v|c|to be restrained|
+שורטט|שֻׂרְטַט||v|c|to be drawn, sketched|
+מתוגבר|מְתֻגְבָּר||a|c|reinforced|
+ניכוש|נִכּוּשׁ||n|c|weeding out|
+הפצרה|הַפְצָרָה||n|c|requesting persistently, imploring|
+המתקה|הַמְתָּקָה||n|c|desalinating, desalting|
+התרפקות|הִתְרַפְּקוּת||n|c|clinging fondly|
+אגואיזם|אֵגוֹאִיזְם||n|c|selfishness|
+הטמיע|הִטְמִיעַ||v|c|to embed, to assimilate|
+ליקט|לִקֵּט||v|c|to gather, to collect|
+פילג|פִּלֵּג||v|c|to split, to divide|
+קונספטואלי|קוֹנְסֶפְּטוּאָלִי||a|d|conceptual|
+נורמטיבי|נוֹרְמָטִיבִי||a|d|normative|
+אנתולוגיה|אַנְתּוֹלוֹגְיָה||n|d|anthology|
+התפלח|הִתְפַּלֵּחַ||v|c|to split into slices|
+עשק|עָשַׁק||v|c|to exploit, to oppress|
+ותרנות|וַתְּרָנוּת||n|c|yielding nature|
+שהק|שִׁהֵק||v|c|to hiccup, hiccough|
+קוגניציה|קוֹגְנִיצְיָה||n|c|cognition, knowledge|
+סגנוני|סִגְנוֹנִי||a|c|stylistic|
+טמבון|טַמְבּוֹן||n|c|bumper|
+קורלציה|קוֹרֶלַצְיָה||n|c|correlation, correlational statistics; correlation, correlativity|
+פרופגנדה|פְּרוֹפָּגַנְדָּה||n|c|propaganda|
+אשרור|אִשְׁרוּר||n|c|ratification, confirmation|
+כיבוס|כִּבּוּס||n|c|washing|
+התמתחות|הִתְמַתְּחוּת||n|c|stretching|
+העפה|הֶעָפָה||n|c|throwing|
+אסרטיביות|אַסֶרְטִיבִיּוּת||n|c|assertiveness|
+מובהר|מֻבְהָר||a|c|clarified, explained|
+הורדם|הֻרְדַּם||v|c|to be anesthetized|
+מובלט|מֻבְלָט||a|c|stressed, emphasized|
+שוכלל|שֻׁכְלַל||v|c|to be improved, perfected|
+מתושאל|מְתֻשְׁאָל||a|c|questioned|
+התאפקות|הִתְאַפְּקוּת||n|c|restraining oneself|
+סובייקטיביות|סוּבְּיֶקְטִיבִיּוּת||n|c|subjectivity|
+הצטיידות|הִצְטַיְּדוּת||n|c|equipping oneself|
+אידאליזם|אִידֵאָלִיזְם||n|d|idealism|
+דוגמטי|דּוֹגְמָטִי||a|d|dogmatic|
+עקיב|עָקִיב||a|d|consistent|
+לקסיקון|לֶקְסִיקוֹן||n|d|lexicon|
+נרטיבי|נָרָטִיבִי||a|d|narrative|
+אינטגרל|אִינְטֶגְרָל||n|d|integral|
+חמרה|חָמְרָה||n|d|hardware|
+פריפריה|פֶּרִיפֶרְיָה||n|d|outlying areas|
+דובב|דּוֹבֵב||v|c|to get someone to talk|
+ממלכתיות|מַמְלַכְתִּיּוּת||n|c|statesmanship|
+התפלש|הִתְפַּלֵּשׁ||v|c|to roll in (dust)|
+כרונולוגיה|כְרוֹנוֹלוֹגְיָה||n|c|chronology|
+בעבע|בִּעְבַּע||v|c|to bubble|
+גרע|גָּרַע||v|c|to subtract, to detract|
+התרפק|הִתְרַפֵּק||v|c|to cling fondly|
+החרבה|הַחְרָבָה||n|c|destruction, devastation|
+תקצב|תִּקְצֵב||v|c|to budget|
+התפנקות|הִתְפַּנְּקוּת||n|c|indulgence, indulging|
+קורקבן|קֻרְקְבָן||n|c|gizzard, ventriculus|
+סינכרוני|סִינְכְרוֹנִי||a|c|synchronic|
+תרמומטר|תֶּרְמוֹמֶטֶר||n|c|thermometer|
+תחמנות|תַּחְמָנוּת||n|c|craft, craftiness|
+שערוך|שִׁעְרוּךְ||n|c|reappraisal, revaluation|
+אריתמטיקה|אָרִיתְמֶטִיקָה||n|c|arithmetic|
+טלפוניה|טֶלֶפוֹנְיָה||n|c|telephone, telephony|
+קבצנות|קַבְּצָנוּת||n|c|beggary, begging|
+התחזקות|הִתְחַזְּקוּת||n|c|strengthening|
+גנחת|גַּנַּחַת||n|c|asthma, asthma attack|
+התכוננות|הִתְכּוֹנְנוּת||n|c|preparing oneself|
+הותרה|הוֹתָרָה||n|c|leaving behind|
+הזק|הֶזֵּק||n|c|damaging|
+השתזפות|הִשְׁתַּזְּפוּת||n|c|tanning|
+התאזרחות|הִתְאַזְרְחוּת||n|c|becoming a citizen|
+צחורות|צְחוֹרוּת||n|c|whiteness|
+קיבוצית|קִבּוּצִית||d|c|collectively, jointly|
+מכופר|מְכֻפָּר||a|c|covered, forgiven|
+משוטח|מְשֻׁטָּח||a|c|flattened, spread|
+מומת|מוּמָת||a|c|killed|
+מסוקר|מְסֻקָּר||a|c|covered|
+מסוכל|מְסֻכָּל||a|c|prevented, cancelled|
+הותרה|הֻתְרָה||v|c|to be cautioned, admonished|
+מודלף|מֻדְלָף||a|c|leaked|
+הוטעה|הֻטְעָה||v|c|to be misled|
+גזיזה|גְּזִיזָה||n|c|shearing, cutting hair|
+התבצרות|הִתְבַּצְּרוּת||n|c|fortifying oneself|
+גדיעה|גְּדִיעָה||n|c|cutting off|
+התססה|הַתְסָסָה||n|c|stirring up, fermenting|
+הבלטה|הַבְלָטָה||n|c|emphasizing|
+השעין|הִשְׁעִין||v|c|to lean something|
+ביבליוגרפיה|בִּיבְּלִיּוֹגְרַפְיָה||n|d|bibliography|
+גאומטרי|גֵּאוֹמֶטְרִי||a|d|geometric|
+סטירי|סָטִירִי||a|d|satirical|
+מילואימניק|מִלּוּאִימְנִיק||n|d|reservist|
+הפשיל|הִפְשִׁיל||v|c|to roll up (sleeves)|
+התגנדר|הִתְגַּנְדֵּר||v|c|to dress up, to show off|
+בצבץ|בִּצְבֵּץ||v|c|to peek out, to sprout|
+הסתרק|הִסְתָּרֵק||v|c|to comb one's hair|
+פברק|פִבְרֵק||v|c|to fabricate, to invent|
+צרם|צָרַם||v|c|to grate, to be harsh to the ear|
+התסיס|הִתְסִיס||v|c|to stir up, to ferment|
+החיש|הֵחִישׁ||v|c|to hurry, to speed up|
+ישימות|יְשִׂימוּת||n|c|feasibility|
+מובאה|מוּבָאָה||n|c|quotation|
+הכתמה|הַכְתָּמָה||n|c|staining, spotting|
+התהווה|הִתְהַוָּה||v|c|to come to life, come into being|
+התבלטות|הִתְבַּלְּטוּת||n|c|protrusion, projection|
+כרסתן|כְּרַסְתָּן||a|c|abdominous, paunchy|
+ליפף|לִפֵּף||v|c|to wind, wrap|
+תמסח|תִּמְסָח||n|c|crocodile|
+קנטרן|קַנְטְרָן||a|c|agitative, agitating|
+מכסחה|מַכְסֵחָה||n|c|lawn mower, mower|
+מקלחון|מִקְלְחוֹן||n|c|shower stall, shower bath|
+חישור|חִשּׁוּר||n|c|spoke, wheel spoke|
+אבסטרקט|אַבְּסְטְרַקְט||n|c|outline, synopsis|
+צייה|צִיָּה||n|c|desert|
+הקסגון|הֶקְסָגוֹן||n|c|hexagon|
+קבס|קְבָס||n|c|nausea, sickness|
+דלייה|דְּלִיָּה||n|c|drawing|
+לבישה|לְבִישָׁה||n|c|wearing|
+השתמשות|הִשְׁתַּמְּשׁוּת||n|c|using|
+משוקר|מְשֻׁקָּר||a|c|lain|
+מאובד|מְאֻבָּד||a|c|wasted, lost|
+מוכשל|מֻכְשָׁל||a|c|tripped, hindered|
+שועבד|שֻׁעְבַּד||v|c|to be mortgaged|
+הוקע|הוּקַע||v|c|to be condemned, denounced|
+מלוקט|מְלֻקָּט||a|c|gathered, collected|
+תוגבר|תֻּגְבַּר||v|c|to be reinforced|
+הבליט|הִבְלִיט||v|c|to emphasize, to make stand out|
+גישר|גִּשֵּׁר||v|c|to bridge|
+תמצת|תִּמְצֵת||v|c|to summarize briefly|
+למדנות|לַמְדָנוּת||n|d|scholarship|
+ארכאולוגי|אַרְכֵאוֹלוֹגִי||a|d|archaeological|
+בלשני|בַּלְשָׁנִי||a|d|linguistic|
+תת-הכרה|תַּת-הַכָּרָה||n|d|subconscious|
+מקרו-כלכלה|מַקְרוֹ-כַּלְכָּלָה||n|d|macroeconomics|
+שינע|שִׁנַּע||v|c|to transport|
+היררכי|הִיֵרַרְכִי||a|c|hierarchical|
+חומרנות|חֹמְרָנוּת||n|c|materialism|
+הקציף|הִקְצִיף||v|c|to whip, to foam|
+דעתני|דַּעְתָנִי||a|c|opinionated|
+רישול|רִשּׁוּל||n|c|carelessness|
+הבלגה|הַבְלָגָה||n|c|restraint|
+זלג|זָלַג||v|c|to drip, to trickle|
+הסתלקות|הִסְתַּלְּקוּת||n|c|departure, going|
+טרומי|טְרוֹמִי||a|c|prefab|
+שדידה|שְׁדִידָה||n|c|robbery|
+התאמנות|הִתְאַמְּנוּת||n|c|exercise, practice|
+כוורנות|כַּוְרָנוּת||n|c|beekeeping, apiculture|
+ליטש|לִטֵּשׁ||v|c|to gloss|
+קיקיוני|קִיקְיוֹנִי||a|c|ephemeral, passing|
+כשכש|כִּשְׁכֵּשׁ||v|c|to wag, waggle|
+אכסן|אִכְסֵן||v|c|to lodge, accommodate|
+מרצע|מַרְצֵעַ||n|c|awl|
+בריקדה|בָּרִיקָדָה||n|c|barricade|
+דקורציה|דֶּקוֹרַצְיָה||n|c|decoration, ornament|
+כבסים|כְּבָסִים||n|c|laundry, wash|
+מונוטוניות|מוֹנוֹטוֹנִיּוּת||n|c|monotony, humdrum|
+פנטיות|פָנָטִיּוּת||n|c|fanaticism, fanatism|
+דרדק|דַּרְדַּק||n|c|male child, boy|
+מתחלה|מִתְחַלֶּה||n|c|malingerer, skulker|
+קנוקנת|קְנוֹקֶנֶת||n|c|tendril|
+רקבובית|רַקְבּוּבִית||n|c|humus|
+התלוננות|הִתְלוֹנְנוּת||n|c|complaining|
+היפגשות|הִפָּגְשׁוּת||n|c|meeting|
+השתגעות|הִשְׁתַּגְּעוּת||n|c|going crazy|
+התאמצות|הִתְאַמְּצוּת||n|c|making an effort|
+התקלחות|הִתְקַלְּחוּת||n|c|showering|
+סיבסוד|סִבְּסוּד||n|c|subsidizing|
+ריצוד|רִצּוּד||n|c|flickering|
+מוקטר|מֻקְטָר||a|c|offered up|
+מבוקע|מְבֻקָּע||a|c|split, cloven|
+מושכן|מֻשְׁכַּן||v|c|to be mortgaged|
+הוגשם|הֻגְשַׁם||v|c|to be fulfilled, realized|
+מאוכף|מְאֻכָּף||a|c|enforced|
+הטריח|הִטְרִיחַ||v|c|to trouble|
+סילבוס|סִילַבּוּס||n|d|syllabus|
+הסק|הֶסֵּק||n|d|inference|
+הבחן|הֶבְחֵן||n|d|difference, distinction|
+מגמתי|מַגָּמָתִי||a|d|biased, having an agenda|
+סוציולוג|סוֹצְיוֹלוֹג||n|d|sociologist|
+פונטיקה|פוֹנֶטִיקָה||n|d|phonetics|
+טוטליטרי|טוֹטָלִיטָרִי||a|d|totalitarian|
+רב-תרבותי|רַב-תַּרְבּוּתִי||a|d|multicultural|
+דידקטי|דִּידַקְטִי||a|d|didactic|
+התאוורר|הִתְאַוְרֵר||v|c|to air out|
+דקדקנות|דַּקְדְּקָנוּת||n|c|precision, pedantry|
+דשדש|דִּשְׁדֵּשׁ||v|c|to shuffle, to wade|
+התפייס|הִתְפַּיֵּס||v|c|to make up, to reconcile|
+מיוחל|מְיֻחָל||a|c|longed-for|
+מסיסות|מְסִיסוּת||n|c|solubility|
+בחפשיות|בְּחָפְשִׁיּוּת||d|c|freely|
+ניתוץ|נִתּוּץ||n|c|smashing, shattering|
+הלאים|הִלְאִים||v|c|to nationalize|
+כתישה|כְּתִישָׁה||n|c|suppression, crushing|
+כרוי|כָּרוּי||a|c|mined|
+הצחין|הִצְחִין||v|c|to reek, stink|
+מגולל|מְגוֹלָל||a|c|involute, rolled|
+לוסטרה|לוּסְטְרָה||n|c|chandelier, pendant|
+התחפרות|הִתְחַפְּרוּת||n|c|entrenchment, intrenchment|
+צרידות|צְרִידוּת||n|c|gruffness, hoarseness|
+חילוניות|חִלּוֹנִיּוּת||n|c|secularism|
+אקונומיה|אֶקוֹנוֹמְיָה||n|c|economics, economic science|
+נמשל|נִמְשָׁל||n|c|moral, lesson|
+פלקט|פְּלָקָט||n|c|poster, posting|
+משטמה|מַשְׂטֵמָה||n|c|hate, hatred|
+שלמונים|שַׁלְמוֹנִים||n|c|bribe, payoff|
+נביטה|נְבִיטָה||n|c|germination, sprouting|
+אוקטגון|אוֹקְטָגוֹן||n|c|octagon|
+התמשכות|הִתְמַשְּׁכוּת||n|c|duration, continuance|
+זקיפה|זְקִיפָה||n|c|straightening|
+שיגוע|שִׁגּוּעַ||n|c|driving crazy|
+שניונית|שְׁנִיּוֹנִית||d|c|secondarily|
+מוחלק|מֻחְלָק||a|c|slipped, skidded|
+מוסע|מֻסָּע||a|c|transported|
+מגולה|מְגֻלֶּה||a|c|discovered, revealed|
+מפויס|מְפֻיָּס||a|c|conciliated, placated|
+מנופה|מְנֻפֶּה||a|c|sifted, sieved|
+מכורסם|מְכֻרְסָם||a|c|gnawn|
+מושחם|מֻשְׁחָם||a|c|tanned, browned|
+מעומלן|מְעֻמְלָן||a|c|starched|
+מומתק|מֻמְתָּק||a|c|desalinated, desalted|
+מותרה|מֻתְרֶה||a|c|cautioned, admonished|
+הוברק|הֻבְרַק||v|c|to be glossed|
+הולחן|הֻלְחַן||v|c|to be composed, written|
+מוקע|מוּקָע||a|c|condemned, denounced|
+הופקר|הֻפְקַר||v|c|to be abandoned|
+אותגר|אֻתְגַּר||v|c|to be challenged|
+קוזז|קֻזַּז||v|c|to be offset, deducted|
+אפייני|אָפְיָנִי||a|c|typical, characteristic|
+עקיפין|עֲקִיפִין||n|c|indirect way|
+השריש|הִשְׁרִישׁ||v|c|to take root, to instill|
+דורר|דִּוְרֵר||v|c|to be spokesman|
+סכסך|סִכְסֵךְ||v|c|to cause conflict|
+עימת|עִמֵּת||v|c|to confront|
+סלד|סָלַד||v|c|to be repelled by|
+מטפיזיקה|מֵטָפִיזִיקָה||n|d|metaphysics|
+פולמוס|פּוּלְמוּס||n|d|controversy, debate|
+דיסציפלינה|דִּיסְצִיפְּלִינָה||n|d|discipline, field of study|
+פדגוגיה|פֵּדָגוֹגְיָה||n|d|pedagogy|
+בו-בזמן|בּוֹ-בַּזְּמַן||d|d|at the same time|
+הצטופף|הִצְטוֹפֵף||v|c|to crowd together|
+התמסד|הִתְמַסֵּד||v|c|to become established|
+הכחיד|הִכְחִיד||v|c|to wipe out|
+מידר|מִדֵּר||v|c|to compartmentalize|
+קלינאי|קְלִינַאי||n|c|clinician|
+גרפץ|גְּרֶפְּץ||n|c|belch, belching|
+נדוד|נְדוֹד||n|c|wandering, roving|
+אנאלפביתי|אַנְאַלְפָבֵּיתִי||a|c|ignorant, illiterate|
+דרמטיזציה|דְּרָמָטִיזַצְיָה||n|c|dramatization|
+ערר|עֲרָר||n|c|appeal|
+וולונטרי|ווֹלוּנְטָרִי||a|c|voluntary|
+נוולות|נַוְלוּת||n|c|baseness, sordidness|
+עיפוש|עִפּוּשׁ||n|c|malodor|
+קומוניקציה|קוֹמוּנִיקַצְיָה||n|c|communication, communicating|
+פרמיירה|פְּרֶמְיֶרָה||n|c|premiere|
+התנדפות|הִתְנַדְּפוּת||n|c|vaporization|
+הפלאה|הַפְלָאָה||n|c|astounding|
+התמלאות|הִתְמַלְּאוּת||n|c|filling up|
+הכרחה|הַכְרָחָה||n|c|forcing|
+מותחל|מֻתְחָל||a|c|started, begun|
+מדומם|מְדֻמָּם||a|c|bled|
+ממותן|מְמֻתָּן||a|c|moderated, toned down|
+מאבר|מָאֳבָר||a|c|flown|
+מנוגב|מְנֻגָּב||a|c|wiped|
+מוכש|מֻכָּשׁ||a|c|bitten, stung|
+מובלע|מֻבְלָע||a|c|insinuated, covered up|
+מומחש|מֻמְחָשׁ||a|c|illustrated|
+מוקלד|מֻקְלָד||a|c|typed|
+הובע|הֻבַּע||v|c|to be voiced|
+מובע|מֻבָּע||a|c|voiced|
+עומעם|עֻמְעַם||v|c|to be dimmed, dipped|
+מוסלם|מֻסְלָם||a|c|escalated|
+הוצדק|הֻצְדַּק||v|c|to be justified|
+עומת|עֻמַּת||v|c|to be confronted|
+מקוזז|מְקֻזָּז||a|c|offset, deducted|
+גחך|גִּחֵךְ||v|c|to giggle, to smirk|
+הכפיף|הִכְפִּיף||v|c|to subordinate|
+סרטט|סִרְטֵט||v|c|to sketch, to draft|
+שיבץ|שִׁבֵּץ||v|c|to assign, to place in|
+אידאולוגי|אִידֵאוֹלוֹגִי||a|d|ideological|
+רשרש|רִשְׁרֵשׁ||v|d|to rustle|
+התנסח|הִתְנַסֵּחַ||v|d|to express oneself|
+ארטיפקט|אַרְטִיפָקְט||n|d|artifact, artefact|
+חיסן|חִסֵּן||v|d|to immunize|
+טאוט|טֵאוּט||n|d|sweeping|
+טנטטיבי|טֶנְטָטִיבִי||a|d|probationary, provisional|
+ספרנות|סַפְרָנוּת||n|d|librarianship|
+הפסה|הֲפָסָה||n|d|appeasement, calming|
+ביזור|בִּזּוּר||n|d|decentralization|
+ריצף|רִצֵּף||v|d|to pave; to tile|
+גנזך|גַּנְזַךְ||n|d|archive|
+חטיבתי|חֲטִיבָתִי||a|d|regimental|
+שתקנות|שַׁתְקָנוּת||n|d|reserve, reticence|
+סגפנות|סַגְפָנוּת||n|d|austerity, asceticism|
+טימינג|טַיְמִינְג||n|d|timing|
+הרסנות|הַרְסָנוּת||n|d|destructiveness|
+נבערות|נִבְעָרוּת||n|d|ignorance|
+יערנות|יַעֲרָנוּת||n|d|forestry|
+סינטקס|סִינְטַקְס||n|d|syntax|
+קונסרבטיביות|קוֹנְסֶרְבָטִיבִיּוּת||n|d|conservatism, conservativism|
+ינוקא|יַנּוּקָא||n|d|male child, boy|
+כריזנטמה|כְּרִיזַנְטֶמָה||n|d|chrysanthemum|
+אדפטציה|אָדַפְּטַצְיָה||n|d|adaptation, adaption|
+העמקה|הַעֲמָקָה||n|d|deepening|
+אשלג|אַשְׁלָג||n|d|potash, caustic potash|
+מחיקון|מְחִיקוֹן||n|d|a color killer|
+התלבשות|הִתְלַבְּשׁוּת||n|d|dressing|
+התנבאות|הִתְנַבְּאוּת||n|d|prophesying|
+התקמטות|הִתְקַמְּטוּת||n|d|wrinkling|
+התרגלות|הִתְרַגְּלוּת||n|d|getting used to|
+התרפאות|הִתְרַפְּאוּת||n|d|recovering|
+השחמה|הַשְׁחָמָה||n|d|tanning|
+יצרנות|יַצְרָנוּת||n|d|productivity|
+תמלל|תִּמְלֵל||v|d|to transcribe|
+ראליסטי|רֵאָלִיסְטִי||a|d|realistic|
+בין-תחומי|בֵּין-תְּחוּמִי||a|d|interdisciplinary|
+אלגברי|אַלְגֶּבְּרִי||a|d|algebraic|
+מרשתת|מִרְשֶׁתֶת||n|d|the internet|
+ליברליזם|לִיבֵּרָלִיזְם||n|d|liberalism|
+השגיות|הֶשֵּׂגִיּוּת||n|d|drive to achieve|
+התדיין|הִתְדַּיֵּן||v|d|to debate, to litigate|
+קילווט|קִילוֹוָט||n|d|kilowatt|
+התהדר|הִתְהַדֵּר||v|d|to boast of, to dress up in|
+הצטנע|הִצְטַנֵּעַ||v|d|to be modest|
+מרקח|מִרְקָח||n|d|preserve, ointment|
+פרכס|פִּרְכֵּס||v|d|to twitch; to adorn|
+השתכפל|הִשְׁתַּכְפֵּל||v|d|to replicate|
+הבליג|הִבְלִיג||v|d|to restrain oneself|
+תמחר|תִּמְחֵר||v|d|to price|
+התכתש|הִתְכַּתֵּשׁ||v|d|to scuffle|
+מונוליתי|מוֹנוֹלִיתִי||a|d|monolithic|
+אי-תלות|אִי-תְּלוּת||n|d|independence|
+התחמצן|הִתְחַמְצֵן||v|d|to oxidize|
+תבלון|תִּבְלוּן||n|d|seasoning|
+השתחצן|הִשְׁתַּחְצֵן||v|d|to boast, tout|
+נוצי|נוֹצִי||a|d|featherlike, feathery|
+התרוששות|הִתְרוֹשְׁשׁוּת||n|d|pauperization|
+נחליאלי|נַחֲלִיאֵלִי||n|d|wagtail|
+רוטיני|רוּטִינִי||a|d|everyday, mundane|
+אימפרסונלי|אִימְפֶּרְסוֹנָלִי||a|d|impersonal|
+פוטוגרף|פוֹטוֹגְרָף||n|d|photograph, photo|
+מסלעה|מִסְלָעָה||n|d|rock garden, rockery|
+בררנות|בַּרְרָנוּת||n|d|fastidiousness|
+סינופסיס|סִינוֹפְּסִיס||n|d|outline, synopsis|
+גידוף|גִּדּוּף||n|d|curse, curse word|
+אספירציה|אַסְפִּירַצְיָה||n|d|ambition, aspiration|
+מחצצר|מְחַצְצֵר||n|d|bugler|
+קומפוזיטור|קוֹמְפּוֹזִיטוֹר||n|d|composer|
+קומיסיון|קוֹמִיסְיוֹן||n|d|commission|
+התרככות|הִתְרַכְּכוּת||n|d|softening|
+הפטגון|הֶפְּטָגוֹן||n|d|heptagon|
+שיזפון|שִׁזָּפוֹן||n|d|tan, suntan|
+הבטה|הַבָּטָה||n|d|looking|
+האחזות|הֵאָחֲזוּת||n|d|grabbing|
+התבלות|הִתְבַּלּוּת||n|d|becoming worn out|
+התגרשות|הִתְגָּרְשׁוּת||n|d|getting divorced|
+התעמרות|הִתְעַמְּרוּת||n|d|treating as a slave|
+התרחצות|הִתְרַחֲצוּת||n|d|taking a shower|
+האבסה|הַאֲבָסָה||n|d|feeding|
+קיזז|קִזֵּז||v|d|to offset, to deduct|
+תמרץ|תִּמְרֵץ||v|d|to give an incentive|
+הקשרי|הֶקְשֵׁרִי||a|d|contextual|
+סטראוטיפי|סְטֵרֵאוֹטִיפִּי||a|d|stereotypical|
+אצירה|אֲצִירָה||n|d|curating|
+התמקצעות|הִתְמַקְצְעוּת||n|d|professionalization|
+לכתחילה|לְכַתְּחִלָּה||d|d|from the start, ideally|
+תעדוף|תִּעְדּוּף||n|d|prioritizing|
+התלחש|הִתְלַחֵשׁ||v|d|to whisper together|
+כלונס|כְּלוֹנָס||n|d|pole, pile|
+הצטדק|הִצְטַדֵּק||v|d|to make excuses|
+מועם|מוּעָם||a|d|dimmed, dim|
+הזדחלות|הִזְדַּחֲלוּת||n|d|crawl|
+התפלסף|הִתְפַּלְסֵף||v|d|to philosophize|
+רכל|רִכֵל||v|d|to dish the dirt, gossip|
+סיטונות|סִיטוֹנוּת||n|d|wholesale|
+כלכול|כִּלְכּוּל||n|d|sustenance, sustentation|
+גהץ|גִּהֵץ||v|d|to iron, iron out|
+רפפה|רְפָפָה||n|d|louver, louvre|
+משחזה|מַשְׁחֵזָה||n|d|sharpener|
+טרנספורמטור|טְרַנְסְפוֹרְמָטוֹר||n|d|transformer|
+פיאניסימו|פְּיָאנִיסִימוֹ||n|d|piano, pianissimo|
+אנתרופומורפיזם|אַנְתְּרוֹפּוֹמוֹרְפִיזְם||n|d|anthropomorphism, theanthropism|
+מטריאליזם|מָטֶרְיָאלִיזְם||n|d|materialism, physicalism|
+ידענות|יַדְעָנוּת||n|d|eruditeness, erudition|
+סטנוגרפיה|סְטֶנוֹגְרַפְיָה||n|d|shorthand, stenography|
+מיאון|מֵאוּן||n|d|declination, regrets|
+היפרבולה|הִיפֶּרְבּוֹלָה||n|d|hyperbole, exaggeration|
+השתוממות|הִשְׁתּוֹמְמוּת||n|d|astonishment, amazement|
+בנדורה|בַּנְדּוֹרָה||n|d|tomato|
+וגטציה|וֶגֶטַצְיָה||n|d|vegetation, flora|
+גבעונת|גִּבְעֹנֶת||n|d|knoll, mound|
+נבלן|נַבְלָן||n|d|harpist, harper|
+פוליגלוט|פּוֹלִיגְלוֹט||n|d|linguist, linguistic scientist|
+אחאים|אֲחָאִים||n|d|sibling, sib|
+גנגרנה|גַּנְגְּרֶנָה||n|d|necrosis, mortification|
+אורכידאה|אוֹרְכִידֵאָה||n|d|orchid, orchidaceous plant|
+חמרנות|חָמְרָנוּת||n|d|materialism, philistinism|
+דיאבטיס|דִּיאָבֶּטִיס||n|d|diabetes|
+חלירע|חֳלִירַע||n|d|cholera, Asiatic cholera|
+למיניטיס|לָמִינִיטִיס||n|d|laminitis, founder|
+הלוצינציה|הָלוּצִינַצְיָה||n|d|hallucination|
+פינלה|פִינָלֶה||n|d|stopping point, finale|
+מיטוט|מִיטוּט||n|d|demolishing|
+עטייה|עֲטִיָּה||n|d|wrapping oneself|
+הקטרה|הַקְטָרָה||n|d|offering up|
+התבלבלות|הִתְבַּלְבְּלוּת||n|d|becoming confused|
+התגעגעות|הִתְגַּעְגְּעוּת||n|d|missing|
+התלכלכות|הִתְלַכְלְכוּת||n|d|becoming dirty|
+התפתות|הִתְפַּתּוּת||n|d|giving in to temptation|
+טינוף|טִנּוּף||n|d|making filthy|
+סחור סחור|סְחוֹר סְחוֹר||d|d|round and round|
+בעילום שם|בְּעִלּוּם שֵׁם||d|d|anonymously|
+הסגת גבול|הַסָּגַת גְּבוּל||n|d|trespassing|
+תוחלת חיים|תּוֹחֶלֶת חַיִּים||n|d|life expectancy|
+חוטב עצים|חוֹטֵב עֵצִים||n|d|woodcutter|
+נקודת תורפה|נְקֻדַּת תֻּרְפָּה||n|d|weak point|
+מגונז|מְגֻנָּז||a|d|hidden away|
+מכנה משותף|מְכַנֶּה מְשֻׁתָּף||n|d|common denominator|
+הטיל ספק|הֵטִיל סָפֵק||v|d|to cast doubt|
+ויסת|וִסֵּת||v|d|to regulate|
+חווה דעה|חִוָּה דֵּעָה||v|d|to express an opinion|
+רכזר|רִכְזֵר||v|d|to refocus|
+מתח ביקורת|מָתַח בִּקֹּרֶת||v|d|to criticize|
+עמד על|עָמַד עַל||v|d|to insist on; to grasp|
+קרא תיגר|קָרָא תִּגָּר||v|d|to challenge|
+סיגל לעצמו|סִגֵּל לְעַצְמוֹ||v|d|to adopt (a habit)|
+לקח בחשבון|לָקַח בְּחֶשְׁבּוֹן||v|d|to take into account|
+הגיע למסקנה|הִגִּיעַ לְמַסְקָנָה||v|d|to reach a conclusion|
+הביא בחשבון|הֵבִיא בְּחֶשְׁבּוֹן||v|d|to take into account|
+קיבל החלטה|קִבֵּל הַחְלָטָה||v|d|to make a decision|
+עמד בפני|עָמַד בִּפְנֵי||v|d|to face, to be up against|
+בא לידי ביטוי|בָּא לִידֵי בִּטּוּי||v|d|to be expressed|
+שם דגש|שָׂם דָּגֵשׁ||v|d|to put emphasis|
+העלה על נס|הֶעֱלָה עַל נֵס||v|d|to praise, to hold up as an example|
+הטיל על|הֵטִיל עַל||v|d|to impose on|
+יצא מנקודת הנחה|יָצָא מִנְּקֻדַּת הַנָּחָה||v|d|to assume from the start|
+תואר ראשון|תֹּאַר רִאשׁוֹן||n|d|bachelor's degree|
+תואר שני|תֹּאַר שֵׁנִי||n|d|master's degree|
+תואר שלישי|תֹּאַר שְׁלִישִׁי||n|d|doctorate|
+הערת שוליים|הֶעָרַת שׁוּלַיִם||n|d|footnote|
+הנחת יסוד|הַנָּחַת יְסוֹד||n|d|basic assumption|
+טיעון נגד|טִעוּן נֶגֶד||n|d|counterargument|
+סטיית תקן|סְטִיַּת תֶּקֶן||n|d|standard deviation|
+השקפת עולם|הַשְׁקָפַת עוֹלָם||n|d|worldview|
+רציונליזם|רַצְיוֹנָלִיזְם||n|d|rationalism|
+שנוי במחלוקת|שָׁנוּי בְּמַחֲלֹקֶת||a|d|controversial|
+רב-משמעי|רַב-מַשְׁמָעִי||a|d|having many meanings|
+תורת היחסות|תּוֹרַת הַיַּחֲסוּת||n|d|theory of relativity|
+מעורר מחשבה|מְעוֹרֵר מַחְשָׁבָה||a|d|thought-provoking|
+דעה קדומה|דֵּעָה קְדוּמָה||n|d|prejudice|
+השכלה גבוהה|הַשְׂכָּלָה גְּבוֹהָה||n|d|higher education|
+גאוגרף|גֵּאוֹגְרָף||n|d|geographer|
+רמז מטרים|רֶמֶז מַטְרִים||n|d|foreshadowing|
+ממואר|מֵמוּאָר||n|d|memoir|
+הוצאה לאור|הוֹצָאָה לָאוֹר||n|d|publishing|
+זכות יוצרים|זְכוּת יוֹצְרִים||n|d|copyright|
+כוח הכבידה|כֹּחַ הַכְּבִידָה||n|d|gravity|
+כוח המשיכה|כֹּחַ הַמְּשִׁיכָה||n|d|gravity|
+לחץ אוויר|לַחַץ אֲוִיר||n|d|air pressure|
+קשת צבעים|קֶשֶׁת צְבָעִים||n|d|range of colors|
+שבירת האור|שְׁבִירַת הָאוֹר||n|d|refraction of light|
+שדה חשמלי|שָׂדֶה חַשְׁמַלִּי||n|d|electric field|
+זרם חילופין|זֶרֶם חִלּוּפִין||n|d|alternating current|
+זרם ישר|זֶרֶם יָשָׁר||n|d|direct current|
+מוליך למחצה|מוֹלִיךְ לְמֶחֱצָה||n|d|semiconductor|
+מעגל חשמלי|מַעְגָּל חַשְׁמַלִּי||n|d|electric circuit|
+פחמן דו-חמצני|פַּחְמָן דּוּ-חַמְצָנִי||n|d|carbon dioxide|
+תא גזע|תָּא גֶּזַע||n|d|stem cell|
+גרעין התא|גַּרְעִין הַתָּא||n|d|cell nucleus|
+מערכת החיסון|מַעֲרֶכֶת הַחִסּוּן||n|d|immune system|
+מערכת העיכול|מַעֲרֶכֶת הָעִכּוּל||n|d|digestive system|
+מערכת הנשימה|מַעֲרֶכֶת הַנְּשִׁימָה||n|d|respiratory system|
+מחזור הדם|מַחְזוֹר הַדָּם||n|d|blood circulation|
+בלוטת התריס|בַּלּוּטַת הַתְּרִיס||n|d|thyroid gland|
+קרום המוח|קְרוּם הַמֹּחַ||n|d|membrane of the brain|
+רפואה מונעת|רְפוּאָה מוֹנַעַת||n|d|preventive medicine|
+מגפה עולמית|מַגֵּפָה עוֹלָמִית||n|d|pandemic|
+יתר לחץ דם|יֶתֶר לַחַץ דָּם||n|d|high blood pressure|
+מערכת אקולוגית|מַעֲרֶכֶת אֶקוֹלוֹגִית||n|d|ecosystem|
+מגוון ביולוגי|מִגְוָן בִּיּוֹלוֹגִי||n|d|biodiversity|
+אנרגיה מתחדשת|אֵנֶרְגְּיָה מִתְחַדֶּשֶׁת||n|d|renewable energy|
+התחממות גלובלית|הִתְחַמְּמוּת גְּלוֹבָּלִית||n|d|global warming|
+גזי חממה|גְּזֵי חֲמָמָה||n|d|greenhouse gases|
+לוח טקטוני|לוּחַ טֶקְטוֹנִי||n|d|tectonic plate|
+הר געש|הַר גַּעַשׁ||n|d|volcano|
+קו אורך|קַו אֹרֶךְ||n|d|longitude line|
+חצי כדור|חֲצִי כַּדּוּר||n|d|hemisphere|
+אגן ניקוז|אַגַּן נִקּוּז||n|d|drainage basin|
+מי תהום|מֵי תְּהוֹם||n|d|groundwater|
+חשבון דיפרנציאלי|חֶשְׁבּוֹן דִּיפֶרֶנְצְיָאלִי||n|d|differential calculus|
+שורש ריבועי|שֹׁרֶשׁ רִבּוּעִי||n|d|square root|
+שבר עשרוני|שֶׁבֶר עֶשְׂרוֹנִי||n|d|decimal|
+מבנה נתונים|מִבְנֶה נְתוּנִים||n|d|data structure|
+מסד נתונים|מַסַּד נְתוּנִים||n|d|database|
+למידת מכונה|לְמִידַת מְכוֹנָה||n|d|machine learning|
+אבטחת מידע|אַבְטָחַת מֵידָע||n|d|information security|
+הנדסה גנטית|הַנְדָּסָה גֶּנֶטִית||n|d|genetic engineering|
+היצע וביקוש|הֶצֵּעַ וּבִקּוּשׁ||n|d|supply and demand|
+צמיחה כלכלית|צְמִיחָה כַּלְכָּלִית||n|d|economic growth|
+תוצר מקומי גלמי|תּוֹצָר מְקוֹמִי גָּלְמִי||n|d|gross domestic product|
+איגרת חוב|אִגֶּרֶת חוֹב||n|d|bond|
+המהפכה התעשייתית|הַמַּהְפֵּכָה הַתַּעֲשִׂיָּתִית||n|d|the Industrial Revolution|
+שוק העבודה|שׁוּק הָעֲבוֹדָה||n|d|the labor market|
+פסק דין|פְּסַק דִּין||n|d|verdict, judgment|
+ערעור פלילי|עִרְעוּר פְּלִילִי||n|d|criminal appeal|
+הפר חוזה|הֵפֵר חוֹזֶה||v|d|to break a contract|
+שלטון החוק|שִׁלְטוֹן הַחֹק||n|d|rule of law|
+הפרדת רשויות|הַפְרָדַת רָשֻׁיּוֹת||n|d|separation of powers|
+הרשות המחוקקת|הָרָשׁוּת הַמְּחוֹקֶקֶת||n|d|the legislative branch|
+הרשות המבצעת|הָרָשׁוּת הַמְּבַצַּעַת||n|d|the executive branch|
+הרשות השופטת|הָרָשׁוּת הַשּׁוֹפֶטֶת||n|d|the judicial branch|
+זכויות האזרח|זְכֻיּוֹת הָאֶזְרָח||n|d|civil rights|
+חופש הביטוי|חֹפֶשׁ הַבִּטּוּי||n|d|freedom of speech|
+חופש העיתונות|חֹפֶשׁ הָעִתּוֹנוּת||n|d|freedom of the press|
+דעת קהל|דַּעַת קָהָל||n|d|public opinion|
+כוחות הביטחון|כֹּחוֹת הַבִּטָּחוֹן||n|d|security forces|
+מדינת רווחה|מְדִינַת רְוָחָה||n|d|welfare state|
+מעמד ביניים|מַעֲמָד בֵּינַיִם||n|d|middle class|
+פער חברתי|פַּעַר חֶבְרָתִי||n|d|social gap|
+קו העוני|קַו הָעֹנִי||n|d|poverty line|
+פרשן פוליטי|פַּרְשַׁן פּוֹלִיטִי||n|d|political commentator|
+מאמר מערכת|מַאֲמָר מַעֲרֶכֶת||n|d|editorial|
+שידור חי|שִׁדּוּר חַי||n|d|live broadcast|
+רשתות חברתיות|רְשָׁתוֹת חֶבְרָתִיּוֹת||n|d|social media|
+אמנות פלסטית|אָמָּנוּת פְּלַסְטִית||n|d|visual arts|
+תערוכת יחיד|תַּעֲרוּכַת יָחִיד||n|d|solo exhibition|
+יצירת מופת|יְצִירַת מוֹפֵת||n|d|masterpiece|
+דימוי עצמי|דִּמּוּי עַצְמִי||n|d|self-image|
+הערכה עצמית|הַעֲרָכָה עַצְמִית||n|d|self-esteem|
+חיזוק חיובי|חִזּוּק חִיּוּבִי||n|d|positive reinforcement|
+גירוי ותגובה|גֵּרוּי וּתְגוּבָה||n|d|stimulus and response|
+זיכרון לטווח ארוך|זִכָּרוֹן לִטְוָח אָרֹךְ||n|d|long-term memory|
+הבנת הנקרא|הֲבָנַת הַנִּקְרָא||n|d|reading comprehension|
+תכנית לימודים|תָּכְנִית לִמּוּדִים||n|d|curriculum|
+שכר לימוד|שְׂכַר לִמּוּד||n|d|tuition|
+קבוצת ביקורת|קְבוּצַת בִּקֹּרֶת||n|d|control group|
+אי לכך|אֵי לְכָךְ||d|d|therefore|
+אף על פי כן|אַף עַל פִּי כֵן||d|d|nevertheless|
+לעומת זאת|לְעֻמַּת זֹאת||d|d|on the other hand, in contrast|
+מאידך גיסא|מֵאִידָךְ גִּיסָא||d|d|on the other hand|
+מחד גיסא|מֵחַד גִּיסָא||d|d|on the one hand|
+מצד אחד|מִצַּד אֶחָד||d|d|on the one hand|
+מצד שני|מִצַּד שֵׁנִי||d|d|on the other hand|
+יתר על כן|יֶתֶר עַל כֵּן||d|d|moreover|
+זאת ועוד|זֹאת וְעוֹד||d|d|moreover|
+נוסף על כך|נוֹסָף עַל כָּךְ||d|d|in addition to this|
+על אף|עַל אַף||p|d|in spite of|
+בהתאם ל|בְּהֶתְאֵם לְ||p|d|according to, in keeping with|
+על פי|עַל פִּי||p|d|according to|
+באשר ל|בַּאֲשֶׁר לְ||p|d|as for|
+אשר ל|אֲשֶׁר לְ||p|d|as for|
+פרט ל|פְּרָט לְ||p|d|except for|
+היות ש|הֱיוֹת שֶׁ||p|d|since, because|
+מכיוון ש|מִכֵּיוָן שֶׁ||p|d|since, because|
+כיוון ש|כֵּיוָן שֶׁ||p|d|since, because|
+מאחר ש|מֵאַחַר שֶׁ||p|d|since, because|
+אף ש|אַף שֶׁ||p|d|although|
+כדי ש|כְּדֵי שֶׁ||p|d|so that|
+כמו כן|כְּמוֹ כֵן||d|d|also, likewise|
+בעקבות זאת|בְּעִקְבוֹת זֹאת||d|d|as a result of this|
+כתוצאה מכך|כְּתוֹצָאָה מִכָּךְ||d|d|as a result|
+בסופו של דבר|בְּסוֹפוֹ שֶׁל דָּבָר||d|d|in the end, eventually|
+בראש ובראשונה|בְּרֹאשׁ וּבָרִאשׁוֹנָה||d|d|first and foremost|
+באופן כללי|בְּאֹפֶן כְּלָלִי||d|d|in general|
+מעת לעת|מֵעֵת לְעֵת||d|d|from time to time|
+מפעם לפעם|מִפַּעַם לְפַעַם||d|d|from time to time|
+בו זמנית|בּוֹ זְמַנִּית||d|d|at the same time, simultaneously|
+מן הסתם|מִן הַסְּתָם||d|d|probably|
+ללא ספק|לְלֹא סָפֵק||d|d|without a doubt|
+מכל מקום|מִכָּל מָקוֹם||d|d|in any case|
+בכל מקרה|בְּכָל מִקְרֶה||d|d|in any case|
+לאו דווקא|לָאו דַּוְקָא||d|d|not necessarily|
+אד הוק|אַד הוֹק||d|d|for this purpose only|
+דה פקטו|דֶּה פַקְטוֹ||d|d|in practice|
+הא בהא תליא|הָא בְּהָא תַּלְיָא||x|d|one depends on the other|
+קל וחומר|קַל וָחֹמֶר||x|d|all the more so|
+משא ומתן|מַשָּׂא וּמַתָּן||n|d|negotiation|
+אבני דרך|אַבְנֵי דֶּרֶךְ||n|d|milestones|
+אבן פינה|אֶבֶן פִּנָּה||n|d|cornerstone|
+אבן נגף|אֶבֶן נֶגֶף||n|d|obstacle, stumbling block|
+נקודת מבט|נְקֻדַּת מַבָּט||n|d|point of view|
+נקודת מפנה|נְקֻדַּת מִפְנֶה||n|d|turning point|
+אמת מידה|אַמַּת מִידָה||n|d|criterion, standard|
+סדר עדיפות|סֵדֶר עֲדִיפוּת||n|d|order of priority|
+מבקר המדינה|מְבַקֵּר הַמְּדִינָה||n|d|state comptroller|
+יועץ משפטי|יוֹעֵץ מִשְׁפָּטִי||n|d|legal adviser|
+ביטוח לאומי|בִּטּוּחַ לְאֻמִּי||n|d|national insurance|
+סיעור מוחות|סִעוּר מֹחוֹת||n|d|brainstorming|
+סרר|סָרַר||v|d|to be rebellious|
+בן חורין|בֶּן חוֹרִין||n|d|free man|
+התפנק|הִתְפַּנֵּק||v|d|to pamper oneself|
+מושכל ראשון|מֻשְׂכָּל רִאשׁוֹן||n|d|basic truth, axiom|
+התגמש|הִתְגַּמֵּשׁ||v|d|to be flexible|
+הזיל דמעה|הִזִּיל דִּמְעָה||v|d|to shed a tear|
+בהינף יד|בְּהִנֵּף יָד||d|d|with a wave of the hand|
+השכין שלום|הִשְׁכִּין שָׁלוֹם||v|d|to make peace|
+תעדף|תִּעְדֵּף||v|d|to prioritize|
+היצע עודף|הֶצֵּעַ עוֹדֵף||n|d|oversupply|
+מיקור חוץ|מִקּוּר חוּץ||n|d|outsourcing|
+הפרזה במילים|הַפְרָזָה בְּמִלִּים||n|d|overstatement|
+ביש מזל|בִּישׁ מַזָּל||a|d|unlucky|
+חדרני|חַדְרָנִי||a|d|intrusive|
+הקיז דם|הֵקִיז דָּם||v|d|to let blood|
+קיצב|קִצֵּב||v|d|to ration, to allot|
+בהיסח הדעת|בְּהֶסַּח הַדַּעַת||d|d|absentmindedly|
+הזעיף פנים|הִזְעִיף פָּנִים||v|d|to frown|
+הרכין ראש|הִרְכִּין רֹאשׁ||v|d|to bow one's head|
+התערה|הִתְעָרָה||v|d|to take root, to fit in|
+קיר מגן|קִיר מָגֵן||n|d|protective wall|
+קניין רוחני|קִנְיָן רוּחָנִי||n|d|intellectual property|
+בבלל|בִּבְלֵל||v|d|to babble|
+שלילת זכויות|שְׁלִילַת זְכֻיּוֹת||n|d|taking away rights|
+תרשים זרימה|תַּרְשִׁים זְרִימָה||n|d|flow chart|
+רשתית העין|רִשְׁתִּית הָעַיִן||n|d|retina|
+דיסקורס|דִּיסְקוּרְס||n|d|discourse|
+צמצם פערים|צִמְצֵם פְּעָרִים||v|d|to narrow gaps|
+קלינאי תקשורת|קְלִינַאי תִּקְשֹׁרֶת||n|d|speech therapist|
+חבר יחד|חָבַר יַחַד||v|d|to join together|
+חוסר יכולת|חֹסֶר יְכֹלֶת||n|d|inability|
+שיקול דעת|שִׁקּוּל דַּעַת||n|d|discretion, judgment|
+כובד ראש|כֹּבֶד רֹאשׁ||n|d|seriousness|
+קלות ראש|קַלּוּת רֹאשׁ||n|d|lack of seriousness|
+רוחב לב|רֹחַב לֵב||n|d|generosity|
+גמישות מחשבתית|גְּמִישׁוּת מַחְשַׁבְתִּית||n|d|flexible thinking|
+בלתי הפיך|בִּלְתִּי הָפִיךְ||a|d|irreversible|
+בלתי נמנע|בִּלְתִּי נִמְנָע||a|d|unavoidable|
+בלתי תלוי|בִּלְתִּי תָּלוּי||a|d|independent|
+בלתי סביר|בִּלְתִּי סָבִיר||a|d|unreasonable|
+אכיף|אָכִיף||a|d|enforceable|
+ניתוח שיח|נִתּוּחַ שִׂיחַ||n|d|discourse analysis|
+עבודת גמר|עֲבוֹדַת גֶּמֶר||n|d|final thesis|
+עבודת מחקר|עֲבוֹדַת מֶחְקָר||n|d|research paper|
+סקירת ספרות|סְקִירַת סִפְרוּת||n|d|literature review|
+שאלת מחקר|שְׁאֵלַת מֶחְקָר||n|d|research question|
+השערת מחקר|הַשְׁעָרַת מֶחְקָר||n|d|research hypothesis|
+משתנה תלוי|מִשְׁתַּנֶּה תָּלוּי||n|d|dependent variable|
+משתנה בלתי תלוי|מִשְׁתַּנֶּה בִּלְתִּי תָּלוּי||n|d|independent variable|
+מדעי החברה|מַדְּעֵי הַחֶבְרָה||n|d|the social sciences|
+מדעי הטבע|מַדְּעֵי הַטֶּבַע||n|d|the natural sciences|
+מקור ראשוני|מְקוֹר רִאשׁוֹנִי||n|d|primary source|
+מקור משני|מְקוֹר מִשְׁנִי||n|d|secondary source|
+תרגום מילולי|תַּרְגּוּם מִלּוּלִי||n|d|literal translation|
+גהק|גִּהֵק||v|d|to burp, bubble|
+פחות או יותר|פָּחוֹת אוֹ יוֹתֵר||d|d|approximately, about|
+התנמנם|הִתְנַמְנֵם||v|d|to snooze, drowse|
+בעל חיים|בַּעַל חַיִּים||n|d|animal, animate being|
+עצם טבעי|עֶצֶם טִבְעִי||n|d|natural object|
+מידי פעם|מִדֵּי פַּעַם||d|d|sometimes|
+חפץ מלאכותי|חֵפֶץ מְלָאכוּתִי||n|d|artifact, artefact|
+בלאו הכי|בְּלָאו הָכֵי||d|d|anyhow, anyway|
+בין כה וכה|בֵּין כֹּה וָכֹה||d|d|anyhow, anyway|
+יתרה מזו|יְתֵרָה מִזּוֹ||d|d|furthermore, moreover|
+קל תנועה|קַל תְּנוּעָה||a|d|agile, nimble|
+קשר חברתי|קֶשֶׁר חֶבְרָתִי||n|d|social relation|
+עוד פעם|עוֹד פַּעַם||d|d|again, once again|
+איבד משקל|אִבֵּד מִשְׁקָל||v|d|to reduce, melt off|
+מלבד זאת|מִלְּבַד זֹאת||d|d|additionally, to boot|
+ללא דחוי|לְלֹא דִּחוּי||d|d|immediately, instantly|
+תכף ומיד|תֵּכֶף וּמִיָּד||d|d|immediately, instantly|
+הגירה יוצאת|הֲגִירָה יוֹצֵאת||n|d|emigration, out-migration|
+הגירה נכנסת|הֲגִירָה נִכְנֶסֶת||n|d|immigration, in-migration|
+מאוד מאוד|מְאוֹד מְאוֹד||d|d|a lot, lots|
+עד מאוד|עַד מְאֹד||d|d|a lot, lots|
+קודם לכן|קֹדֶם לָכֵן||d|d|previously, antecedently|
+במחשבה תחילה|בְּמַחְשָׁבָה תְּחִלָּה||d|d|intentionally, deliberately|
+פסיקת הוצאות|פְּסִיקַת הוֹצָאוֹת||n|d|award, awarding|
+חזר לסורו|חָזַר לְסוּרוֹ||v|d|to relapse, lapse|
+בד בבד|בַּד בְּבַד||d|d|simultaneously, at the same time|
+בה בעת|בָּהּ בָּעֵת||d|d|simultaneously, at the same time|
+קרוב לוודאי|קָרוֹב לְוַדַּאי||d|d|probably, likely|
+תחבלן|תַּחְבְּלָן||a|d|crafty, cunning|
+בעל פה|בְּעַל פֶּה||d|d|by heart, by memory|
+על פה|עַל פֶּה||d|d|by heart, by memory|
+באופן יחסי|בְּאֹפֶן יַחֲסִי||d|d|relatively, comparatively|
+ללא הועיל|לְלֹא הוֹעִיל||d|d|vainly, in vain|
+ברגע ש|בְּרֶגַע שֶׁ||d|d|once|
+העלאה בדרגה|הַעֲלָאָה בְּדַרְגָּה||n|d|promotion|
+עב כרס|עַב כָּרֶס||a|d|big-bellied, great bellied|
+בריאת העולם|בְּרִיאַת הָעוֹלָם||n|d|initiation, founding|
+אמיץ לב|אַמִּיץ לֵב||a|d|audacious, brave|
+ללא חת|לְלֹא חַת||a|d|audacious, brave|
+עז נפש|עַז נֶפֶשׁ||a|d|audacious, brave|
+בר מניעה|בַּר מְנִיעָה||a|d|evitable, avoidable|
+המתקת דין|הַמְתָּקַת דִּין||n|d|extenuation, mitigation|
+אינטנסיפיקציה|אִינְטֶנְסִיפִיקַצְיָה||n|d|intensification|
+ריצוץ|רִיצוּץ||n|d|smashing, shattering|
+רב גוני|רַב גּוֹנִי||a|d|motley, calico|
+רב צבעי|רַב צִבְעִי||a|d|motley, calico|
+עמלן|עִמְלֵן||v|d|to starch|
+בקרבת מקום|בְּקִרְבַת מָקוֹם||a|d|nearby|
+פרופורציוני|פְּרוֹפּוֹרְצְיוֹנִי||a|d|proportional, relative|
+פסיאנס|פַּסְיַאנְס||n|d|solitaire, patience|
+אשקוקה|אִשְׁקוּקָה||n|d|chess, chess game|
+משחק המלכים|מִשְׂחַק הַמְּלָכִים||n|d|chess, chess game|
+פרגמנטרי|פְרַגְמֶנְטָרִי||a|d|fragmental, fragmentary|
+שחיית חתירה|שְׂחִיַּת חֲתִירָה||n|d|crawl, front crawl|
+שחיית פרפר|שְׂחִיַּת פַּרְפַּר||n|d|butterfly, butterfly stroke|
+גס רוח|גַּס רוּחַ||a|d|uncivil, rude|
+מפקד אוכלוסין|מִפְקַד אֻכְלוּסִין||n|d|census, nose count|
+עין מחדש|עִיֵּן מֵחָדָשׁ||v|d|to reconsider|
+שקל מחדש|שָׁקַל מֵחָדָשׁ||v|d|to reconsider|
+פוסקני|פּוֹסְקָנִי||a|d|prescriptive, normative|
+דסקריפטיבי|דֶּסְקְרִיפְּטִיבִי||a|d|descriptive|
+האמין ב|הֶאֱמִין בְּ||v|d|to believe in|
+מעשה קונדס|מַעֲשֵׂה קֻנְדָּס||n|d|mischief, mischief-making|
+שתמטנות|שְׁתַמְּטָנוּת||n|d|shirking, slacking|
+אי צדק|אִי צֶדֶק||n|d|injustice, unfairness|
+פתח ואמר|פָּתַח וְאָמַר||v|d|to begin|
+דיבר על ליבו|דִּבֵּר עַל לִבּוֹ||v|d|to wheedle, cajole|
+השיב בחיוב|הֵשִׁיב בְּחִיּוּב||v|d|to accept, consent|
+תנועת נוער|תְּנוּעַת נֹעַר||n|d|youth movement, youth crusade|
+הגנה עצמית|הֲגָנָה עַצְמִית||n|d|self-defense, self-defence|
+לא בקי|לֹא בָּקִי||a|d|ignorant, illiterate|
+עשה מימנו צחוק|עָשָׂה מִמֶּנּוּ צְחוֹק||v|d|to ridicule, roast|
+מכר לו לוקשים|מָכַר לוֹ לוֹקְשִׁים||v|d|to deceive, betray|
+שבוי בקסמו|שָׁבוּי בְּקִסְמוֹ||a|d|fascinated, hypnotized|
+הקביל את פניו|הִקְבִּיל אֶת פָּנָיו||v|d|to welcome, receive|
+קיבל את פניו|קִבֵּל אֶת פָּנָיו||v|d|to welcome, receive|
+קידם את פניו|קִדֵּם אֶת פָּנָיו||v|d|to welcome, receive|
+הרים את קולו|הֵרִים אֶת קוֹלוֹ||v|d|to shout|
+עיצוב נוף|עִצּוּב נוֹף||n|d|landscaping, landscape gardening|
+עריכת רשימה|עֲרִיכַת רְשִׁימָה||n|d|listing, itemization|
+פסק זמן|פֶּסֶק זְמַן||n|d|respite, recess|
+לא קבוע|לֹא קָבוּעַ||a|d|irregular, temporary|
+טרנסקציה|טְרַנְסַקְצְיָה||n|d|transaction, dealing|
+ברוך כישרון|בְּרוּךְ כִּשָּׁרוֹן||a|d|talented, gifted|
+בעל כישרון|בַּעַל כִּשָּׁרוֹן||a|d|talented, gifted|
+די טוב|דֵּי טוֹב||a|d|good enough|
+משביע רצון|מַשְׂבִּיעַ רָצוֹן||a|d|satisfactory, acceptable|
+חסר תקנה|חֲסַר תַּקָּנָה||a|d|hopeless|
+יופי של|יֹפִי שֶׁל||a|d|pretty|
+אימפרטיב|אִימְפֶּרָטִיב||n|d|imperative; imperative mood, imperative|
+האצלת סמכויות|הַאֲצָלַת סַמְכֻיּוֹת||n|d|delegating, delegation|
+הפנה שאלה|הִפְנָה שְׁאֵלָה||v|d|to address|
+הליכים משפטיים|הֲלִיכִים מִשְׁפָּטִיִּים||n|d|proceeding, legal proceeding|
+משקל קל|מִשְׁקָל קַל||a|d|lightweight|
+קל משקל|קַל מִשְׁקָל||a|d|lightweight|
+גזר דין|גְּזַר דִין||n|d|verdict, finding of fact|
+דצנטרליזציה|דֶּצֶנְטְרָלִיזַצְיָה||n|d|decentralization|
+בלתי מחומם|בִּלְתִּי מְחֻמָּם||a|d|unheated, unwarmed|
+של עקרונות|שֶׁל עֶקְרוֹנוֹת||a|d|principled|
+כלל עולמי|כְּלַל עוֹלָמִי||a|d|global, planetary|
+מלפני המבול|מִלִּפְנֵי הַמַּבּוּל||a|d|antediluvian, antiquated|
+בן חלוף|בֶּן חֲלוֹף||a|d|ephemeral, passing|
+בר חלוף|בַּר חֲלוֹף||a|d|ephemeral, passing|
+אימפרוביזורי|אִימְפְּרוֹבִיזוֹרִי||a|d|improvised, jury-rigged|
+בלתי חדיר|בִּלְתִּי חָדִיר||a|d|impervious, imperviable|
+חסר דעה|חֲסַר דֵּעָה||a|d|viewless|
+רב עצמה|רַב עָצְמָה||a|d|mighty|
+רב השפעה|רַב הַשְׁפָּעָה||a|d|influential|
+עמד מלכת|עָמַד מִלֶּכֶת||v|d|to stop, halt|
+ידוע לשמצה|יָדוּעַ לְשִׁמְצָה||a|d|ill-famed, infamous|
+חמור סבר|חֲמוּר סֵבֶר||a|d|grave, sedate|
+קל דעת|קַל דַּעַת||a|d|airheaded, dizzy|
+אריה הרים|אַרְיֵה הָרִים||n|d|cougar, puma|
+מלך החיות|מֶלֶךְ הַחַיּוֹת||n|d|lion, king of beasts|
+נעלם מהעין|נֶעֱלַם מֵהָעַיִן||v|d|to vanish, disappear|
+היפוקריטי|הִיפּוֹקְרִיטִי||a|d|hypocritical|
+קידם בברכה|קִדֵּם בִּבְרָכָה||v|d|to welcome|
+שופע חיים|שׁוֹפֵעַ חַיִּים||a|d|vibrant, vivacious|
+העביר אותו מירושתו|הֶעֱבִיר אוֹתוֹ מִיְּרֻשָּׁתוֹ||v|d|to disinherit, disown|
+נמוך קומה|נְמוּךְ קוֹמָה||a|d|short, little|
+עבד על|עָבַד עַל||v|d|to work at, work on|
+שעיר עזים|שְׂעִיר עִזִּים||n|d|billy, billy goat|
+הגבוה ביותר|הַגָּבוֹהַּ בְּיוֹתֵר||a|d|topmost, uppermost|
+גפה קדמית|גַּפָּה קִדְמִית||n|d|forelimb|
+הגיש עזרה|הִגִּישׁ עֶזְרָה||v|d|to help, assist|
+עבר על|עָבַר עַל||v|d|to transgress, offend|
+אמפליפיר|אֶמְפְּלִיפָיֶר||n|d|amplifier|
+חדר אקוסטי|חֶדֶר אָקוּסְטִי||n|d|anechoic chamber|
+בית דירות|בֵּית דִּירוֹת||n|d|apartment building, apartment house|
+בסיס צבאי|בָּסִיס צְבָאִי||n|d|army base|
+עגלת ילדים|עֶגְלַת יְלָדִים||n|d|baby buggy, baby carriage|
+עגלת תינוקות|עֶגְלַת תִּינוֹקוֹת||n|d|baby buggy, baby carriage|
+אחורי הקלעים|אֲחוֹרֵי הַקְּלָעִים||n|d|back room|
+מזווד|מִזְוָד||n|d|baggage, luggage|
+אולם ריקודים|אוּלַם רִקּוּדִים||n|d|ballroom, dance hall|
+חדר רחצה|חֲדַר רַחְצָה||n|d|bathroom, bath|
+מגדל פעמונים|מִגְדַּל פַּעֲמוֹנִים||n|d|belfry|
+חדר ביליארד|חֲדַר בִּילְיַארְד||n|d|billiard room, billiard saloon|
+כובע קש|כּוֹבַע קַשׁ||n|d|boater, leghorn|
+קלורימטר פצצה|קָלוֹרִימֶטֶר פְּצָצָה||n|d|bomb calorimeter, bomb|
+חדר קלפים|חֲדַר קְלָפִים||n|d|cardroom|
+תא כלא|תָּא כֶּלֶא||n|d|cell, jail cell|
+לשכת השופט|לִשְׁכַּת הַשּׁוֹפֵט||n|d|chamber|
+מרפאת חוץ|מִרְפְּאַת חוּץ||n|d|clinic|
+גרדרובה|גַּרְדֶּרוֹבָּה||n|d|cloakroom, coatroom|
+חדר ישיבות|חֲדַר יְשִׁיבוֹת||n|d|conference room|
+חדר בקרה|חֲדַר בַּקָּרָה||n|d|control room|
+אולם בית המשפט|אוּלָם בֵּית הַמִּשְׁפָּט||n|d|court, courtroom|
+אורנמנט|אוֹרְנָמֶנְט||n|d|decoration, ornament|
+דיפ פריז|דִּיפּ פְרִיז||n|d|deep-freeze, Deepfreeze|
+וסת אור|וַסַּת אוֹר||n|d|dimmer|
+בית מגורים|בֵּית מְגוּרִים||n|d|dwelling, home|
+שמיכת פוך|שְׂמִיכַת פּוּךְ||n|d|eiderdown, duvet; quilt, comforter|
+חדר מנועים|חֲדַר מְנוֹעִים||n|d|engineering, engine room|
+מדי בית|מַדֵּי בֵּית||n|d|fatigues|
+ספינת מעבורת|סְפִינַת מַעְבֹּרֶת||n|d|ferry, ferryboat|
+משוף|מָשׁוֹף||n|d|file|
+סרט צילום|סֶרֶט צִלּוּם||n|d|film, photographic film|
+הילוך ראשון|הִלּוּךְ רִאשׁוֹן||n|d|first gear, first|
+פנס כיס|פָּנַס כִּיס||n|d|flashlight, torch|
+שמלת ערב|שִׂמְלַת עֶרֶב||n|d|gown|
+כיסוי ראש|כִּסּוּי רֹאשׁ||n|d|headdress, headgear|
+מטפחת ראש|מִטְפַּחַת רֹאשׁ||n|d|headscarf|
+בית אבות|בֵּית אָבוֹת||n|d|home, nursing home|
+אכסניית נוער|אַכְסַנְיַת נֹעַר||n|d|hostel, hostelry|
+רשת האינטרנט|רֶשֶׁת הָאִינְטֶרְנֶט||n|d|internet, net|
+זקט|זָ'קֶט||n|d|jacket|
+מטוס סילון|מְטוֹס סִילוֹן||n|d|jet, jet plane|
+אבן חן|אֶבֶן חֵן||n|d|jewel, gem|
+אבן טובה|אֶבֶן טוֹבָה||n|d|jewel, gem|
+אבן יקרה|אֶבֶן יְקָרָה||n|d|jewel, gem|
+סובניר|סוּבֶנִיר||n|d|keepsake, souvenir|
+מכסחת דשא|מַכְסֵחַת דֶּשֶׁא||n|d|lawn mower, mower|
+עדשת אלקטרוניים|עֲדֶשֶׁת אֱלֶקְטְרוֹנִים||n|d|lens, electron lens|
+רחוב ראשי|רְחוֹב רָאשִׁי||n|d|main street, high street|
+מגביר קול|מַגְבִּיר קוֹל||n|d|megaphone|
+מצבת זיכרון|מַצֵּבַת זִכָּרוֹן||n|d|memorial, monument|
+רכבת תחתית|רַכֶּבֶת תַּחְתִּית||n|d|metro, tube|
+רשת שידור|רֶשֶׁת שִׁדּוּר||n|d|network|
+נעל סירה|נַעַל סִירָה||n|d|pump|
+דלפק קבלה|דֶּלְפֵּק קַבָּלָה||n|d|reception desk|
+פריגידר|פְרִיגִ'ידֶר||n|d|refrigerator, icebox|
+מרתף יינות|מַרְתֵּף יֵינוֹת||n|d|root cellar, cellar|
+יריעת פח|יְרִיעַת פַּח||n|d|sheet metal|
+שרוך נעל|שְׂרוֹךְ נַעַל||n|d|shoelace, shoe lace|
+וילון מקלחת|וִילוֹן מִקְלַחַת||n|d|shower curtain|
+מקום קדוש|מָקוֹם קָדוֹשׁ||n|d|shrine|
+רכב חלל|רֶכֶב חָלָל||n|d|spacecraft, ballistic capsule|
+מחבט סקווש|מַחְבֵּט סְקְווֹשׁ||n|d|squash racket, squash racquet|
+ספינת חלל|סְפִינַת חָלָל||n|d|starship, spaceship|
+דירת סטודיו|דִּירַת סְטוּדְיוֹ||n|d|studio apartment, studio|
+מושא תיאור|מֻשָּׂא תֵּאוּר||n|d|subject, content|
+תוף מרים|תֹּף מִרְיָם||n|d|tambourine|
+סרט מידה|סֶרֶט מִדָּה||n|d|tape, tapeline|
+המסך הקטן|הַמָּסָךְ הַקָּטָן||n|d|television receiver, television|
+מחצצה|מַחְצֵצָה||n|d|toothpick|
+קיסם שיניים|קֵיסַם שִׁנַּיִם||n|d|toothpick|
+בית העיירה|בֵּית הָעִירִיָּה||n|d|town hall|
+מגדל תצפית|מִגְדַּל תַּצְפִּית||n|d|watchtower|
+מגן רוח|מָגֵן רוּחַ||n|d|windshield, windscreen|
+חוט חשמל|חוּט חַשְׁמַל||n|d|wire, conducting wire|
+מקום עבודה|מְקוֹם עֲבוֹדָה||n|d|workplace, work|
+תחנת עבודה|תַּחֲנַת עֲבוֹדָה||n|d|workstation|
+מתקן סחיטה|מִתְקָן סְחִיטָה||n|d|wringer|
+שכנות טובה|שְׁכֵנוּת טוֹבָה||n|d|neighborliness|
+חד גוניות|חַד ְגּוֹנִיּוּת||n|d|monotony, humdrum|
+אות קין|אוֹת קַיִן||n|d|mark of Cain|
+גרימת עוול|גְּרִימַת עָוֶל||n|d|injustice, unjustness|
+הרואיזם|הֶרוֹאִיזְם||n|d|heroism, gallantry|
+יושר לב|יֹשֶׁר לֵב||n|d|truthfulness|
+כבוד עצמי|כָּבוֹד עַצְמִי||n|d|dignity, self-respect|
+ענוותנות|עַנְוְתָנוּת||n|d|humility, humbleness|
+קשיות עורף|קַשְׁיוּת עֹרֶף||n|d|stubbornness, obstinacy|
+סגנון חיים|סִגְנוֹן חַיִּים||n|d|life style, life-style|
+מבנה גוף|מִבְנֶה גּוּף||n|d|physique, build|
+אי כשירות|אִי כְּשִׁירוּת||n|d|incompetence, incompetency|
+טובת הנאה|טוֹבַת הֲנָאָה||n|d|profit, gain|
+זכות יתר|זְכוּת יֶתֶר||n|d|prerogative, privilege|
+גוף האדם|גּוּף הָאָדָם||n|d|human body, physical body|
+רקמת שומן|רִקְמַת שֻׁמָּן||n|d|adipose tissue, fat|
+פיקת הברך|פִּקַּת הַבֶּרֶךְ||n|d|patella, kneecap|
+שמורת עין|שְׁמוּרַת עַיִן||n|d|eyelid, lid|
+עצם המצח|עֶצֶם הַמֵּצַח||n|d|frontal bone, os frontale|
+בית החזה|בֵּית הֶחָזֶה||n|d|thorax, chest|
+פרופסיונליות|פְּרוֹפֶסְיוֹנָלִיּוּת||n|d|professionalism|
+יכולת קוגניטיבית|יְכֹלֶת קוֹגְנִיטִיבִית||n|d|faculty, mental faculty|
+כושר מנטלי|כֹּשֶׁר מֶנְטָלִי||n|d|faculty, mental faculty|
+דרישת קדם|דְּרִישַׁת קְדָם||n|d|prerequisite, requirement|
+ארודיציה|אֶרוּדִיצְיָה||n|d|eruditeness, erudition|
+אורדינטה|אוֹרְדִּינָטָה||n|d|ordinate|
+מקדם מתאם|מְקַדֵּם מִתְאָם||n|d|correlation coefficient, coefficient of correlation|
+רפואת עור|רְפוּאַת עוֹר||n|d|dermatology|
+מגמתיות|מְגַמָּתִיּוּת||n|d|tendentiousness|
+אפיק תמסורת|אֲפִיק תִּמְסֹרֶת||n|d|channel, transmission channel|
+ערוץ תקשורת|עָרוּץ תִּקְשֹׁרֶת||n|d|channel, communication channel|
+תחום תדרים|תְּחוּם תְּדָרִים||n|d|frequency band, waveband|
+שיחת טלפון|שִׂיחַת טֶלֶפוֹן||n|d|call, phone call|
+מילה שאולה|מִלָּה שְׁאוּלָה||n|d|loanword, loan|
+פרפיקס|פְּרֶפִיקְס||n|d|prefix|
+סופיקס|סוּפִיקְס||n|d|ending, termination|
+זמן עבר|זְמַן עָבָר||n|d|past, past tense|
+תקשורת בכתב|תִּקְשֹׁרֶת בִּכְתָב||n|d|written communication, written language|
+חומר כתוב|חֹמֶר כָּתוּב||n|d|writing, written material|
+ספר שנה|סֵפֶר שָׁנָה||n|d|annual, yearly|
+צרטר|צַ'רְטֶר||n|d|charter|
+תוכן העניינים|תֹּכֶן הָעִנְיָנִים||n|d|contents, table of contents|
+עבר פלילי|עָבָר פְּלִילִי||n|d|criminal record, record|
+מכתב התפטרות|מִכְתָּב הִתְפַּטְּרוּת||n|d|resignation|
+סרט קולנוע|סֶרֶט קוֹלְנוֹעַ||n|d|movie, film|
+דרישת שלום|דְּרִישַׁת שָׁלוֹם||n|d|regard, wish|
+קבלת פנים|קַבָּלַת פָּנִים||n|d|welcome|
+מדד המחירים לצרכן|מַדַּד הַמְּחִירִים לַצַּרְכָן||n|d|consumer price index, CPI|
+מחיאות כפיים|מְחִיאוֹת כַּפַּיִם||n|d|applause, hand clapping|
+תשבחה|תִּשְׁבָּחָה||n|d|praise, congratulations|
+מוצג משפטי|מֻצָּג מִשְׁפָּטִי||n|d|exhibit|
+הצהרה בשבועה|הַצְהָרָה בִּשְׁבוּעָה||n|d|affidavit|
+מראה מקום|מַרְאֵה מָקוֹם||n|d|citation, cite|
+אות קלון|אוֹת קָלוֹן||n|d|mark, stigma|
+נקודה עשרונית|נְקֻדָּה עֶשְׂרוֹנִית||n|d|decimal point, percentage point|
+טוטפת|טוֹטֶפֶת||n|d|phylactery, tefillin|
+ספטימה|סֶפְּטִימָה||n|d|seventh|
+שפת סימנים|שְׂפַת סִימָנִים||n|d|sign language, signing|
+הצגת בכורה|הַצָּגַת בְּכוֹרָה||n|d|premiere|
+קונסוננט|קוֹנְסוֹנַנְט||n|d|consonant|
+הצעת נישואין|הַצָּעַת נִשּׂוּאִין||n|d|marriage proposal, proposal of marriage|
+דין ודברים|דִּין וּדְבָרִים||n|d|dispute, difference|
+הודעת תשלום|הוֹדָעָת תַּשְׁלוּם||n|d|notification, notice|
+פשיטת יד|פְּשִׁיטַת יָד||n|d|beggary, begging|
+בכי תמרורים|בְּכִי תַּמְרוּרִים||n|d|lament, lamentation|
+תאניה ואנה|תַּאֲנִיָּה וַאֲנִיָּה||n|d|lament, lamentation|
+שרוול רוח|שַׁרְווּל רוּחַ||n|d|windsock, wind sock|
+רחשוש|רַחְשׁוּשׁ||n|d|rustle, rustling|
+תחרות צלילה|תַּחֲרוּת צְלִילָה||n|d|diving, diving event|
+ריצת משוכות|רִיצַת מְשׂוּכוֹת||n|d|hurdles, hurdling|
+שביעות רצון|שְׂבִיעוּת רָצוֹן||n|d|contentment|
+גלמודות|גַּלְמוּדִיּוּת||n|d|forlornness, loneliness|
+ייסורי מצפון|יִסּוּרֵי מַצְפּוּן||n|d|guilt, guilty conscience|
+רגשי אשם|רִגְשֵׁי אָשָׁם||n|d|guilt, guilty conscience|
+מורת רוח|מֹרַת רוּחַ||n|d|displeasure|
+אבקת חרובים|אַבְקַת חָרוּבִים||n|d|carob, carob powder|
+לובנן|לֻבְנָן||n|d|sponge cake|
+עוגת ספוג|עוּגַת סְפוֹג||n|d|sponge cake|
+נטיפי שומן|נְטִיפֵי שֻׁמָּן||n|d|drippings|
+כיכר לחם|כִּכַּר לֶחֶם||n|d|loaf of bread, loaf|
+עלי תרד|עֲלֵי תֶּרֶד||n|d|spinach|
+תפוח זהב|תַּפּוּחַ זָהָב||n|d|orange|
+סלט ירקות|סָלַט יְרָקוֹת||n|d|salad|
+סקרודריבר|סְקְרוּדְּרַיְבֶר||n|d|screwdriver|
+קבוצה חברתית|קְבוּצָה חֶבְרָתִית||n|d|social group|
+משפחה גרעינית|מִשְׁפָּחָה גַּרְעִינִית||n|d|nuclear family, conjugal family|
+המשפחה המורחבת|הַמִּשְׁפָּחָה הַמֻּרְחֶבֶת||n|d|extended family|
+משפחה אומנת|מִשְׁפָּחָה אוֹמֶנֶת||n|d|foster home|
+נטיות השם|נְטִיּוֹת הַשֵּׁם||n|d|declension|
+נטיות הפועל|נְטִיּוֹת הַפֹּעַל||n|d|conjugation|
+בית הוצאה|בֵּית הוֹצָאָה||n|d|publisher, publishing house|
+הוצאת ספרים|הוֹצָאַת סְפָרִים||n|d|publisher, publishing house|
+חברה להשקעות|חֶבְרָה לְהַשְׁקָעוֹת||n|d|investment company, investment trust|
+בית אב|בֵּית אָב||n|d|family, household|
+דואר שמור|דֹּאַר שָׁמוּר||n|d|general delivery, poste restante|
+כוחות מילואים|כּוֹחוֹת מִּלּוּאִים||n|d|military reserve, reserve|
+חיל חלוץ|חֵיל חָלוּץ||n|d|vanguard, van|
+כוח מאסף|כּוֹחַ מְאַסֵּף||n|d|rearguard|
+תושבי העיר|תּוֹשָׁבֵי הָעִיר||n|d|city, metropolis|
+תושבי העיירה|תּוֹשָׁבֵי הָעֲיָרָה||n|d|town, townspeople|
+מועצת מנהלים|מוֹעֶצֶת מְנַהֲלִים||n|d|directorate, board of directors|
+החברה הגבוהה|הַחֶבְרָה הַגְּבוֹהָה||n|d|society, high society|
+היי סוסיטי|הַי סוֹסָיֶטִי||n|d|society, high society|
+צבא קבע|צְבָא קֶבַע||n|d|standing army|
+ארץ אבות|אֶרֶץ אָבוֹת||n|d|fatherland, homeland|
+ארץ מולדת|אֶרֶץ מוֹלֶדֶת||n|d|fatherland, homeland|
+ארץ מוצא|אֶרֶץ מוֹצָא||n|d|fatherland, homeland|
+קו גבול|קַו גְּבוּל||n|d|boundary line, border|
+עיר בירה|עִיר בִּירָה||n|d|capital|
+כיפת השמיים|כִּפַּת הַשָּׁמַיִם||n|d|celestial sphere, sphere|
+כיפת הרקיע|כִּפַּת הָרָקִיעַ||n|d|celestial sphere, sphere|
+רקיע השמיים|רְקִיעַ הַשָּׁמַיִם||n|d|celestial sphere, sphere|
+מרכז המגרש|מֶרְכָּז הַמִּגְרָשׁ||n|d|midfield|
+ראש הר|רֹאשׁ הַר||n|d|peak, crown|
+נקודת תצפית|נְקֻדַּת תַּצְפִּית||n|d|vantage point, viewpoint|
+קונטיננט|קוֹנְטִינֶנְט||n|d|continent|
+הר קרח|הַר קֶרַח||n|d|iceberg, berg|
+דבר לא הכרחי|דָּבָר לֹא הֶכְרֵחִי||n|d|inessential, nonessential|
+מצר יבשה|מֵצַר יַבָּשָׁה||n|d|isthmus|
+אדמת ביצה|אַדְמַת בִּצָּה||n|d|marsh, marshland|
+סטלקטיט|סְטָלַקְטִיט||n|d|stalactite|
+מפל מים|מַפַּל מַיִם||n|d|waterfall, falls|
+ישות על טבעית|יֵשׁוּת עַל טִבְעִית||n|d|spiritual being, supernatural being|
+מוג לב|מוּג לֵב||n|d|coward|
+בן לוויה|בֶּן לְוָיָה||n|d|companion|
+בעל ברית|בַּעַל בְּרִית||n|d|ally, friend|
+אב קדמון|אָב קַדְמוֹן||n|d|ancestor, ascendant|
+רופא מרדים|רוֹפֵא מַרְדִּים||n|d|anesthesiologist, anesthetist|
+אלוף משנה|אַלּוּף מִשְׁנֶה||n|d|colonel|
+רועה בקר|רוֹעֶה בָּקָר||n|d|cowboy, cowpuncher|
+יצור אנושי|יְצוּר אֱנוֹשִׁי||n|d|creature, wight|
+בעל חוב|בַּעַל חוֹב||n|d|creditor|
+גלות מרצון|גָּלוּת מֵרָצוֹן||n|d|exile, expatriate|
+שחקן פוטבול|שַׂחְקָן פוּטְבּוֹל||n|d|football player, footballer|
+נבלאי|נַבְלַאי||n|d|harpist, harper|
+ליצן החצר|לֵיצַן הֶחָצֵר||n|d|jester, fool|
+רב לשוני|רַב לְשׁוֹנִי||n|d|linguist, linguistic scientist|
+הרך הנולד|הָרַךְ הַנּוֹלָד||n|d|neonate, newborn|
+עובד ציבור|עוֹבֵד צִבּוּר||n|d|official, functionary|
+בעלת בית|בַּעֲלַת בַּיִת||n|d|proprietress|
+בן מלך|בֶּן מֶלֶךְ||n|d|prince|
+בת מלך|בַּת מֶלֶךְ||n|d|princess|
+איש מדע|אִישׁ מַדָּע||n|d|scientist|
+רועה צאן|רוֹעֵה צֹאן||n|d|sheepherder, shepherd|
+רופא מומחה|רוֹפֵא מֻמְחֶה||n|d|specialist, medical specialist|
+סטטיסט|סְטָטִיסְט||n|d|supernumerary, spear carrier|
+מלווה בריבית|מַלְוֶה בְּרִבִּית||n|d|usurer, loan shark|
+אלומת אור|אֲלֻמַּת אוֹר||n|d|beam, beam of light|
+קרן אור|קֶרֶן אוֹר||n|d|beam, beam of light|
+רוח קלה|רוּחַ קַלָּה||n|d|breeze, zephyr|
+אקציה|אָקַצְיָה||n|d|acacia|
+פיקוס השקמה|פִיקוּס הַשִּׁקְמָה||n|d|sycamore, sycamore fig|
+עלה שסוע|עָלֶה שָׁסוּעַ||n|d|frond|
+הכנסה נקייה|הַכְנָסָה נְקִיָּה||n|d|net income, net|
+הכנסה נטו|הַכְנָסָה נֶטוֹ||n|d|net income, net|
+שכר נטו|שְׂכַר נֶטוֹ||n|d|net income, net|
+דמי שתה|דְּמֵי שְׁתִיָּה||n|d|gratuity, tip|
+טונז'|טוֹנָז'||n|d|tonnage, tunnage|
+שער החליפין|שַׁעַר הַחֲלִיפִין||n|d|rate of exchange, exchange rate|
+חשבון בנק|חֶשְׁבּוֹן בַּנְק||n|d|bank account|
+קצבת זקנה|קִצְבַּת זִקְנָה||n|d|pension|
+תגובה כימית|תְּגוּבָה כִּימִית||n|d|chemical reaction, reaction|
+התפלת מים|הַתְפָּלַת מַיִם||n|d|desalination, desalinization|
+רוב מוחלט|רֹב מֻחְלָט||n|d|majority, absolute majority|
+שכיחות מוחלטת|שְׁכִיחוּת מֻחְלֶטֶת||n|d|frequency, absolute frequency|
+שבר פשוט|שֶׁבֶר פָּשׁוּט||n|d|common fraction, simple fraction|
+ספרה עשרונית|סִפְרָה עֶשְׂרוֹנִית||n|d|decimal digit|
+שנים עשר|שְׁנֵים עָשָׂר||n|d|twelve, 12|
+שכיחות יחסית|שְׁכִיחוּת יַחֲסִית||n|d|frequency, relative frequency|
+מצולע קמור|מְצֻלָּע קָמוּר||n|d|convex polygon|
+מצולע קעור|מְצֻלָּע קָעוּר||n|d|concave polygon|
+מצולע משוכלל|מְצֻלָּע מְשֻׁכְלָל||n|d|regular polygon|
+דקגון|דֶּקָגוֹן||n|d|decagon|
+היכללות|הִכָּלְלוּת||n|d|inclusion|
+מעמד חברתי|מַעֲמָד חֶבְרָתִי||n|d|social station, social status|
+תרדמת חורף|תַּרְדֵּמַת חֹרֶף||n|d|hibernation|
+קדחת הביצות|קַדַּחַת הַבִּצּוֹת||n|d|malaria|
+סקלרוזיס|סְקְלֶרוֹזִיס||n|d|sclerosis, induration|
+סמיות עיניים|סַמְיוּת עֵינַיִם||n|d|blindness, sightlessness|
+מחלת הנסן|מַחֲלַת הַנְסֶן||n|d|leprosy, Hansen's disease|
+עטישה|עֲטִישָׁה||n|d|sneeze, sneezing|
+חיי מותרות|חַיֵּי מוֹתָרוֹת||n|d|luxury, luxuriousness|
+עצירת גשמים|עֲצִירַת גְּשָׁמִים||n|d|drought, drouth|
+אורבניזציה|אוּרְבָּנִיזַצְיָה||n|d|urbanization|
+חומר גלם|חֹמֶר גֶּלֶם||n|d|raw material, staple|
+עושה הפעולה|עוֹשֵׂה הַפְּעֻלָּה||n|d|agent|
+פקק שעם|פְּקַק שַׁעַם||n|d|cork|
+מי שופכין|מֵי שׁוֹפְכִין||n|d|sewage, sewerage|
+הזהב השחור|הַזָּהָב הַשָּׁחֹר||n|d|petroleum, crude oil|
+שמן אדמה|שֶׁמֶן אֲדָמָה||n|d|petroleum, crude oil|
+גיפרה|גָּפְרָה||n|d|sulfate, sulphate|
+שבוע עבודה|שְׁבוּעַ עֲבוֹדָה||n|d|workweek, week|
+יום מנוחה|יוֹם מְנוּחָה||n|d|rest day, day of rest|
+בין הערבים|בֵּין הָעַרְבַּיִם||n|d|twilight, dusk|
+שנת הלימודים|שְׁנַת הַלִּמּוּדִים||n|d|school year, academic year|
+תקופת תשרי|תְּקוּפַת תִּשְׁרֵי||n|d|fall, autumn|
+יום השנה|יוֹם הַשָּׁנָה||n|d|anniversary, day of remembrance|
+הבלעה|הַבְלָעָה||n|d|insinuating|
+הצחקה|הַצְחָקָה||n|d|making laugh|
+הקרסה|הַקְרָסָה||n|d|causing to collapse|
+התבשלות|הִתְבַּשְּׁלוּת||n|d|cooking|
+התעטפות|הִתְעַטְּפוּת||n|d|wrapping oneself|
+התפספסות|הִתְפַסְפְסוּת||n|d|falling through|
+התקנאות|הִתְקַנְּאוּת||n|d|getting jealous|
+היגמרות|הִגָּמְרוּת||n|d|ending|
+הימאסות|הִמָּאֲסוּת||n|d|getting fed up|
+ניעה|נִיעָה||n|d|moving|
+פקיחה|פְּקִיחָה||n|d|opening|
+רחוף|רִחוּף||n|d|brooding|
+שפיעה|שְפִיעָה||n|d|flowing in abundance|
+בידוח|בִּדּוּחַ||n|d|amusing|
+הזדרזות|הִזְדָּרְזוּת||n|d|hurrying|
+היטנפות|הִטַּנְּפוּת||n|d|becoming filthy|
+הכעסה|הַכְעָסָה||n|d|angering|
+הצטברחות|הִצְטַבְרְחוּת||n|d|becoming ill-tempered|
+הצטחקות|הִצְטַחֲקוּת||n|d|chuckling|
+השלגה|הַשְׁלָגָה||n|d|snowing|
+השתוחחות|הִשְׁתּוֹחֲחוּת||n|d|bending over|
+התאזנות|הִתְאַזְּנוּת||n|d|becoming balanced|
+התגלחות|הִתְגַּלְּחוּת||n|d|shaving|
+התפרסמות|הִתְפַּרְסְמוּת||n|d|becoming famous|
+התפרדות|הִתְפָּרְדוּת||n|d|going different ways|
+התקלקלות|הִתְקַלְקְלוּת||n|d|breaking down|
+היגלות|הִגָּלוּת||n|d|becoming visible|
+היכשלות|הִכָּשְׁלוּת||n|d|failing|
+הילחמות|הִלָּחֲמוּת||n|d|fighting|
+פילול|פִּלּוּל||n|d|hoping for|
+טוב|||x|c|ok, right|
+שום|||p|c|Some, any|
+דברים|||n|c|stuff|
+לנצח|||v|c|to win|
+חדשות|||n|c|news|
+מפני|||p|c|Against|
+פרנק|||n|c|franc|
+רחוק|||d|c|far|
+מול|||p|c|Opposite, against, facing|
+בעצם|||p|c|By ___self, on ___'s own, without assistance|
+קול|||n|c|voice; sound; vote|
+לצפות|||v|c|to foresee|
+בסביבה|||d|c|about|
+הצילו|||x|c|Help|
+הסוף|||n|c|The End|
+מסביב|||d|c|about|
+לאסוף|||v|c|to muster|
+לשרוד|||v|c|to last|
+למלא|||v|c|to stuff|
+אחרון|||n|c|One of the Acharonim, modern sages of Jewish law|
+נרצח||nirtsákh|n|c|a murder victim|
+נישואים|||n|c|marriage|
+לשתף|||v|c|to share|
+בעקבות|||p|c|after|
+שולט|||a|c|commanding|
+למהר|||v|c|to hustle|
+מקנא|||a|c|jealous|
+עמוקה|||a|c|deep|
+להתעורר|||v|c|to wake|
+מו|||x|c|moo|
+קמרון|||g|c|Cameroon|
+לאזור|||v|c|to muster|
+מכונה|||n|c|machine|
+לשלב|||v|c|to compound|
+באיזור|||d|c|about|
+באיזור|||p|c|about|
+רוסי|||a|c|Russian|
+תומך|||n|c|support|
+אס|||n|c|ace|
+מליסה|||n|c|lemon balm|
+לקשור|||v|c|to tie|
+טריק|||n|c|trick|
+קיסר|||n|c|emperor|
+נחת|||v|c|to land|
+מבוקש|||n|c|fugitive|
+זרם|||v|c|to flow|
+עצמאי|||a|c|viable|
+הגנתי|||a|c|protective|
+נוקשה|||a|c|rigid|
+תכסיס|||n|c|trick|
+מגוון|||a|c|varied, assorted; diverse|
+רקדנית|||n|c|dancer|
+שכחה|||n|c|oblivion|
+רועש|||a|c|noisy|
+התמוטטות|||n|c|breakdown|
+משתוקק|||a|c|avid|
+ארמון|||n|c|palace|
+צעקה|||n|c|clamor|
+לטהר|||v|c|to purge|
+גופני|||a|c|physical|
+ממשי|||a|c|physical|
+שחצן|||a|c|presumptuous|
+קאת|||n|c|khat|
+חבית|||n|c|barrel, a cask; barrel|
+לרחם|||v|c|to pity|
+רקדן|||n|c|dancer|
+בסביבת|||p|c|about|
+תם|||v|c|to be finished, completed|
+רחם|||v|c|to have compassion|
+מבזק|||n|c|camera flash|
+דוכס|||n|c|duke|
+סירנה|||n|c|siren|
+עיוות|||v|c|to distort|
+טנגו|||n|c|tango|
+ספרדי|||n|c|Spaniard; Sephardi Jew|
+מוצפן|||a|c|cryptic|
+מרשמלו|||n|c|marshmallow|
+מתגרה|||a|c|aggressive|
+פינגווין|||n|c|penguin|
+מקולקלת|||a|c|broken|
+עיתונות|||n|c|press|
+שחוק|||a|c|jaded|
+חביתה|||n|c|omelette|
+מעיים|||n|c|guts|
+טרח|||v|c|to bother|
+להבה|||n|c|flame|
+תאילנדי|||a|c|Thai|
+גפרור|||n|c|match|
+תגלית|||n|c|discovery|
+תחי|||v|c|to long live|
+מרותק|||a|c|rapt|
+פוקד|||a|c|commanding|
+הזוי|||a|c|surreal|
+אוזניות|||n|c|headphones|
+משיח||mashíakh|n|c|messiah|
+תועה|||a|c|misguided|
+אלקטרוניקה|||n|c|electronics|
+להתאסף|||v|c|to muster|
+גירוד|||n|c|itch|
+הפרלמנט|||n|c|parliament|
+מעודן|||a|c|subtle|
+יאכטה|||n|c|yacht|
+אפוקליפסה|||n|c|apocalypse|
+מטאור|||n|c|meteor|
+רפובליקני|||a|c|Republican|
+רפובליקני|||n|c|a Republican|
+פלסטר|||n|c|plaster|
+לצותת|||v|c|to eavesdrop|
+מקטרת|||n|c|tobacco pipe|
+קרנבל|||n|c|carnival|
+סעד|||v|c|to eat|
+סטריאו|||a|c|stereo|
+מנהיגה|||n|c|leader|
+גמישות|||n|c|dexterity|
+כפרה|||x|c|forget it, it's not important|
+גלוטן|||n|c|gluten|
+חוצפן|||a|c|presumptuous|
+נשגב|||a|c|divine|
+פלומה|||n|c|plume|
+לטחון|||v|c|to grind|
+ארמני|||a|c|Armenian|
+לרכל|||v|c|to gossip|
+מאלט|||n|c|mullet|
+החלטי|||a|c|decisive|
+גזוז|||n|c|soda pop|
+ונדליזם|||n|c|vandalism|
+קאנה|||n|c|kana|
+שרוכים|||n|c|shoelace|
+ברדס|||n|c|balaclava|
+להסס|||v|c|to hesitate|
+מיגרנה|||n|c|migraine|
+זעקה|||n|c|clamor|
+זינוק|||n|c|lunge|
+המולה|||n|c|hustle and bustle|
+עולל|||n|c|infant|
+טבעוני|||a|c|Vegan|
+מגב|||n|c|squeegee|
+לשבץ|||v|c|to embed|
+ואקום|||n|c|vacuum|
+קופיף|||n|c|tarsier|
+פריזבי|||n|c|Frisbee|
+הופסק|||a|c|discontinued|
+אקונומיקה|||n|c|Bleach|
+ספארי|||n|c|safari|
+יאק|||n|c|yak|
+ראמן|||n|c|ramen|
+רוזנת|||n|c|countess|
+נורמנדי|||g|c|Normandy|
+וטרינרית|||n|c|veterinarian|
+בלתי-נראה|||a|c|invisible|
+קימל|||n|c|caraway|
+קבב|||n|c|kebab|
+סמס|||n|c|SMS|
+להכשל|||v|c|to fail|
+בנחישות|||d|c|adamantly|
+ליחה|||n|c|phlegm|
+גימיק|||n|c|gimmick|
+תברואה|||n|c|sanitation|
+איבופרופן|||n|c|ibuprofen|
+טמיר|||a|c|subtle|
+מרומז|||a|c|subtle|
+דוברמן|||n|c|Dobermann|
+תדיר|||d|c|frequently|
+תדיר|||a|c|frequent|
+סביבות|||p|c|about|
+בעקשנות|||d|c|adamantly|
+בזיליקום|||n|c|basil|
+תאילנדית|||g|c|Thai|
+איגואנה|||n|c|iguana|
+שרבוט|||v|c|to scribble|
+הזויה|||a|c|surreal|
+סאקורה|||n|c|sakura|
+לבוז|||v|c|to scorn|
+הצרחה|||n|c|castling|
+מיקרוסופט|||n|c|Microsoft|
+ברקוד|||n|c|barcode|
+טריטון|||n|c|newt|
+תצורה|||n|c|structure|
+טומהוק|||n|c|tomahawk|
+רינגטון|||n|c|ringtone|
+ביסטרו|||n|c|bistro|
+יומיומית|||a|c|daily|
+לוקסמבורג|||g|c|Luxembourg|
+אינטרפרון|||n|c|interferon|
+נוסחא|||n|c|formula|
+חוליגן|||n|c|hooligan|
+כנרית|||n|c|canary|
+אמבה|||n|c|amoeba|
+טלקינזיס|||n|c|psychokinesis|
+שסע|||n|c|cleft|
+לאוס|||g|c|Laos|
+פסנתרנית|||n|c|pianist|
+החמרה|||n|c|degeneration|
+טכיון|||n|c|tachyon|
+סומבררו|||n|c|sombrero|
+סהרוריות|||n|c|somnambulism|
+לקנוס|||v|c|to fine|
+ארמנית|||g|c|Armenian, the Armenian language|
+רפטינג|||n|c|rafting|
+מפלצתיות|||n|c|monstrosity|
+האידיאולוגיה|||n|c|ideology|
+מופלג|||n|c|superlative|
+פלסטיני|||n|c|Palestinian|
+פלסטיני|||a|c|Palestinian|
+ילדותיות|||n|c|childlikeness|
+נמש|||n|c|freckle|
+טומוגרפיה|||n|c|tomography|
+להטוטנות|||n|c|juggling|
+אוראו|||n|c|Oreo|
+מצחייה|||n|c|visor|
+נורווגית|||a|c|Norwegian|
+נורווגית|||n|c|Norwegian|
+שתקן|||a|c|closemouthed|
+בורקה|||n|c|burka|
+פלשתי|||n|c|a Philistine|
+פלשתי|||a|c|Philistine|
+שיעמם|||v|c|to bore|
+חברותיות|||n|c|folksiness|
+פולסר|||n|c|pulsar|
+אנגרמה|||n|c|anagram|
+גונדולה|||n|c|gondola|
+לקדש|||v|c|to consecrate|
+לפיתה|||n|c|grasp|
+מכמורת|||v|c|to trawl|
+איסלנדי|||a|d|Icelandic|
+איסלנדי|||n|d|Icelander|
+ארמדיל|||n|d|armadillo|
+בהדרכה|||n|d|walkthrough|
+טרמיט|||n|d|termite|
+פורמלין|||n|d|formaldehyde|
+ננוטכנולוגיה|||n|d|nanotechnology|
+אולמוס|||n|d|elm|
+גומחה|||n|d|niche|
+רוגלה|||n|d|spyware|
+רוטוויילר|||n|d|Rottweiler|
+אלקין|||n|d|alkyne|
+לסבסד|||v|d|to subsidize|
+קרשנדו|||n|d|crescendo|
+התרוצצות|||n|d|hustle and bustle|
+אפנדי|||n|d|effendi|
+אפיתל|||n|d|epithelium|
+מפרצון|||n|d|cove|
+דרוויש|||n|d|dervish|
+מרחב-זמן|||n|d|spacetime|
+תרה|||v|d|to warn, forewarn|
+אשוחית|||n|d|spruce|
+קקדו|||n|d|cockatoo|
+תרבוש|||n|d|fez|
+זלוטי|||n|d|zloty|
+אפילוג|||n|d|epilogue|
+פרולוג|||n|d|prologue|
+שישליק|||n|d|shashlik|
+ברוניי|||g|d|Brunei|
+בזעף|||d|d|sullenly|
+צמרירי|||a|d|flocculent|
+האנשה|||n|d|anthropomorphism|
+יוקליילי|||n|d|ukulele|
+בנגו|||n|d|banjo|
+ציוות|||v|d|to staff; to assign to a squad|
+אקוויפר|||n|d|aquifer|
+שעתוק|||n|d|transcription|
+קוואזר|||n|d|quasar|
+ניהיליסט|||n|d|nihilist|
+אנפילקסיס|||n|d|anaphylactic shock|
+אינטרקציה|||n|d|interaction|
+סלאבי|||n|d|Slav|
+דו-לשוני|||a|d|bilingual|
+הרמטי|||a|d|hermetic|
+התנכרות|||n|d|estrangement|
+פורע-חוק|||a|d|delinquent|
+פורע-חוק|||n|d|delinquent|
+גרפן|||n|d|graphene|
+קושחה|||n|d|firmware|
+לטרינה|||n|d|latrine|
+אדוה|||n|d|ripple|
+לאוטה|||n|d|lute|
+קומביין|||n|d|combine harvester|
+סניטציה|||n|d|sanitation|
+אסאי|||n|d|açai|
+חרדי|||a|d|Haredi, ultra-Orthodox|
+חרדי|||n|d|a Haredi, an ultra-Orthodox Jew|
+כרסת|||n|d|coeliac disease|
+שוהם|||n|d|onyx|
+ביטניק|||n|d|beatnik|
+שוריקן|||n|d|shuriken|
+אידיאולוג|||n|d|ideologue|
+ואסאבי|||n|d|wasabi|
+פטריכור|||n|d|petrichor|
+קונסרבטיבי|||n|d|a Conservative Jew|
+קונסרבטיבי|||a|d|religiously conservative|
+באוד|||n|d|baud|
+דטאנט|||n|d|détente|
+הרכין|||v|d|to nod|
+אוונגרדי|||n|d|avant-garde|
+פוטופוביה|||n|d|photophobia|
+מרגנית|||n|d|dandelion|
+טופוגרפי|||a|d|topographic|
+זאגרב|||g|d|Zagreb|
+מלאית|||a|d|Malay|
+מלאית|||n|d|Malay|
+עמילאז|||n|d|amylase|
+אוטוקרטיה|||n|d|autocracy|
+טריכוטילומניה|||n|d|trichotillomania|
+קצח|||n|d|nigella|
+פתוס|||n|d|pathos|
+חונטה|||n|d|junta|
+לטבית|||n|d|Latvian|
+קורבטה|||n|d|corvette|
+רמבוטן|||n|d|rambutan|
+ירושלמי|||a|d|Of, from, or pertaining to Jerusalem|
+ירושלמי|||n|d|a person from Jerusalem|
+בללייקה|||n|d|balalaika|
+קרמבולה|||n|d|star fruit|
+אומלאוט|||n|d|umlaut|
+מיקרומטר|||n|d|micrometer|
+מטריושקה|||n|d|Russian doll|
+החלקרח|||n|d|ice skating|
+פורניר|||n|d|veneer|
+ביוספרה|||n|d|biosphere|
+אינטרסנט|||a|d|self-serving|
+הסוריאליזם|||n|d|surrealism|
+מנקס|||n|d|Manx cat|
+שגגה|||n|d|mistake|
+אקיטן|||g|d|Aquitaine|
+איקבנה|||n|d|ikebana|
+רזוננס|||n|d|resonance|
+סלפסטיק|||n|d|slapstick|
+שינקנסן|||n|d|bullet train|
+סוזאפון|||n|d|sousaphone|
+קפיר|||n|d|kefir|
+ברטאן|||g|d|Brittany|
+קופרה|||n|d|copra|
+לטנטי|||a|d|latent|
+פומיס|||n|d|pumice|
+סחריר|||v|d|to spin|
+צרימות|||n|d|disharmony|
+קשמירי|||n|d|Kashmiri|
+לוואשי|||n|d|lavash|
+איזופרן|||n|d|isoprene|
+טלגרפיה|||n|d|telegraph|
+קלימטולוגיה|||n|d|climatology|
+רב-תרבותיות|||n|d|multiculturalism|
+גהי|||n|d|ghee|
+מתושתש|||a|d|blurry|
+כלקדון|||n|d|chalcedony|
+פושעני|||a|d|delinquent|
+פלג-צל|||n|d|penumbra|
+חיפצון|||n|d|reification|
+רוגעלך|||n|d|rugelach|
+תועלתן|||a|d|self-serving|
+נפתולים|||n|d|combat|
+אפיציקל|||n|d|epicycle|
+התגרמות|||n|d|ossification|
+קומונדור|||n|d|Komondor|
+פוזיטרון|||n|d|positron|
+טרוליבוס|||n|d|trolley bus|
+התמערבות|||n|d|westernization|
+דודקהדרון|||n|d|dodecahedron|
+תרמוספירה|||n|d|thermosphere|
+פרומגנטיות|||n|d|ferromagnetism|
+ע"ש|||v|d|See there|
+ע"ש|||p|d|Named after|
+אגט|||n|d|agate|
+וכו'|||x|d|Etc|
+חו"ל|||g|d|Overseas, abroad, countries except Israel|
+צ'דר|||n|d|Cheddar cheese|
+אז מה|||x|d|So what?|
+אט אט|||d|d|slowly slowly|
+אעפ"כ|||d|d|nevertheless|
+אתב"ש|||n|d|atbash|
+בהמ"ז|||n|d|Grace|
+בימ"ש|||n|d|court, a court of law|
+בת ים|||n|d|mermaid|
+בת ים|||g|d|Bat Yam|
+כטב"ם|||n|d|drone|
+כטמ"ם|||n|d|drone|
+מגנצא|||g|d|Mainz|
+מזל"ט|||n|d|drone|
+מזל"ט|||x|d|Congratulations!|
+עאכ"ו|||d|d|All the more so|
+על כן|||d|d|therefore|
+פנצ'ר|||n|d|a flat tire|
+קצרדש|||n|d|combine harvester|
+דאצ'ה|||n|d|dacha|
+פרזיה|||n|d|freesia|
+צמבלו|||n|d|harpsichord|
+עד כה|||d|d|hitherto; so far|
+אינץ'|||n|d|inch|
+פומלו|||n|d|pomelo|
+'פאוץ|||n|d|pouch|
+בן אדם|||n|d|human being|
+חד עין|||a|d|observant|
+יועמ"ש|||n|d|=יוֹעֵץ מִשְׁפָּטִי|
+כתב עת|||n|d|periodical|
+לפנה"ס|||a|d|לִפְנֵי הַסְּפִירָה|
+פיקרדי|||g|d|Picardy|
+תיק גב|||n|d|backpack|
+אד הוק|||a|d|ad hoc|
+אקוטון|||n|d|ecotone|
+בוידעם|||n|d|entresol|
+פאנסאב|||n|d|fansub|
+דף מגן|||n|d|flyleaf|
+הומאז'|||n|d|homage|
+ג'ונגל|||n|d|jungle|
+קאנג'י|||n|d|kanji|
+לא ישר|||a|d|mendacious|
+מיראז'|||n|d|mirage|
+עוד לא|||d|d|not yet|
+גריסין|||n|d|oatmeal|
+על פני|||p|d|on|
+תלוי ב|||p|d|on|
+דג כסף|||n|d|silverfish|
+טרימרן|||n|d|trimaran|
+יחידאי|||a|d|unitary|
+אחדותי|||a|d|unitary|
+בזמן ש|||p|d|whilst|
+אחד עשר|||u|d|eleven|
+בעל זנב|||n|d|salamander|
+דבר אחר|||n|d|Something else|
+הון עתק|||n|d|fortune, huge amount|
+מגן דוד|||n|d|Star of David, Magen David, Shield of David|
+מצב רוח|||n|d|mood, mental state, temper; bad mood|
+סוף סוף|||d|d|after all; finally, at last|
+פת פלטר|||n|d|Bread or similar baked goods baked by a non-Jewish, professional baker|
+צעד צעד|||a|d|step by step|
+קשר עין|||n|d|eye contact|
+רעש לבן|||n|d|white noise|
+שם פרטי|||n|d|given name; proper noun|
+קרבת דם|||a|d|akin|
+אומץ לב|||n|d|audacity|
+גדר תיל|||n|d|barbed wire|
+ננס חום|||n|d|brown dwarf|
+מדי יום|||d|d|daily|
+דגנרציה|||n|d|degeneration|
+דים סאם|||n|d|dim sum|
+פיג'ואה|||n|d|feijoa|
+חוט להט|||n|d|filament|
+ג'ינסנג|||n|d|ginseng|
+דני ענק|||n|d|Great Dane|
+תה ירוק|||n|d|green tea|
+שער קטן|||n|d|half-title|
+הריבניה|||n|d|hryvnia|
+מטען צד|||n|d|improvised explosive device|
+קונג פו|||n|d|kung fu|
+מתיונין|||n|d|methionine|
+מתילציה|||n|d|methylation|
+חיל הים|||n|d|navy|
+תלוי על|||p|d|on|
+בן יחיד|||n|d|only child|
+קו מתאר|||n|d|outline|
+פרנכימה|||n|d|parenchyma|
+בר-ישום|||a|d|practical|
+קלוסקמע|||n|d|sarcophagus|
+דג השמש|||n|d|sunfish|
+בובוזלה|||n|d|vuvuzela|
+אור נראה|||n|d|Visible light|
+בין השאר|||x|d|Among other things|
+בעל כורח|||d|d|forcibly, against one's will|
+גן ילדים|||n|d|kindergarten|
+הביע כעס|||v|d|to chew out, ream out, scream at, lambaste|
+הולך רגל|||n|d|pedestrian|
+חבר כנסת|||n|d|Member of Knesset|
+חד משמעי|||a|d|Unambiguous, clear|
+חוץ לארץ|||n|d|the world outside Israel|
+יין אדום|||n|d|red wine|
+כובע גרב|||n|d|toque; ski mask|
+לשון הרע|||n|d|slander; libel; lashon hara/loshon hora|
+מול עיני|||p|d|Before the eyes of, right in front of|
+מקדש מעט|||n|d|synagogue; a place of spiritual importance|
+עוף דורס|||n|d|bird of prey|
+עמוד בית|||n|d|a home page|
+פגע וברח|||n|d|Hit-and-run; a hit-and-run|
+קשת בענן|||n|d|rainbow|
+ראש חודש|||n|d|Rosh Chodesh|
+רובה סער|||n|d|assault rifle|
+שנים עשר|||u|d|twelve|
+תת קרקעי|||a|d|Underground, subterranean|
+תת תרבות|||n|d|subculture|
+תואר השם|||a|d|adjective|
+כתוצאה מ|||p|d|after|
+כדור ברק|||n|d|ball lightning|
+עט כדורי|||n|d|ballpoint pen|
+קפה שחור|||n|d|black coffee|
+אחים לדת|||n|d|brethren|
+פס צבירה|||n|d|busbar|
+סירת קנו|||n|d|canoe|
+חקר מקרה|||n|d|case study|
+צ'רנוביל|||n|d|Chernobyl|
+היתוך קר|||n|d|cold fusion|
+שכל הישר|||n|d|common sense|
+חומר אפל|||n|d|dark matter|
+דיגלוסיה|||n|d|diglossia|
+אותו דבר|||n|d|ditto|
+אתה מכיר|||x|d|do you know|
+את מכירה|||x|d|do you know|
+סופת חול|||n|d|duststorm|
+עור התוף|||n|d|eardrum|
+אננטיומר|||n|d|enantiomer|
+פנג שווי|||n|d|feng shui|
+מטוס קרב|||n|d|fighter plane|
+ריקוד עם|||n|d|folk dance|
+יחס הזהב|||n|d|golden ratio|
+אוזלת יד|||n|d|helplessness|
+היראגאנה|||n|d|hiragana|
+דברי הבל|||n|d|hot air|
+אוויר חם|||n|d|hot air|
+צמחי מים|||n|d|hydrophyte|
+עידן קרח|||n|d|ice age|
+סלע יסוד|||n|d|igneous rock|
+בין היתר|||d|d|inter alia|
+מין פולש|||n|d|invasive species|
+אין מנוס|||x|d|it can't be helped|
+קאטאקאנה|||n|d|katakana|
+קיסהאונד|||n|d|Keeshond|
+בית הקול|||n|d|larynx|
+לויקוציט|||n|d|leukocyte|
+בטחון חי|||n|d|life assurance|
+כמו שעון|||d|d|like clockwork|
+חיית כיס|||n|d|marsupial|
+טעות שלי|||x|d|mea culpa|
+לא במקום|||a|d|out of order|
+מוצב חוץ|||n|d|outpost|
+שדה אורז|||n|d|paddy|
+עוף החול|||n|d|phoenix|
+קלף משחק|||n|d|playing card|
+בול דואר|||n|d|postage stamp|
+אב טיפוס|||n|d|prototype|
+מולטיגרף|||n|d|pseudograph|
+יפה תואר|||a|d|pulchritudinous|
+מצב בטוח|||n|d|safe mode|
+מלח הארץ|||n|d|salt of the earth|
+סלע משקע|||n|d|sedimentary rock|
+רובה ציד|||n|d|shotgun|
+תת קבוצה|||n|d|subset|
+תת כותרת|||n|d|subtext|
+קנה סוכר|||n|d|sugar cane|
+התקף זעם|||n|d|tantrum|
+לא מבוית|||a|d|untamed|
+רוסי לבן|||n|d|White Russian|
+אגוז אדמה|||n|d|peanut|
+אוקסיטניה|||g|d|Occitania|
+אנטננריבו|||g|d|Antananarivo|
+בית קברות|||n|d|graveyard, a cemetery|
+בעוד מועד|||x|d|before it is too late|
+גלגל העין|||n|d|eyeball|
+גראנד אסט|||g|d|Grand Est|
+דיסק קשיח|||n|d|a hard disk|
+זאב ערבות|||n|d|coyote|
+חתול נמרי|||n|d|leopard cat|
+כדור הארץ|||n|d|Earth|
+כונן קשיח|||n|d|a hard disk|
+כורת עצים|||n|d|lumberjack|
+לעולם ועד|||d|d|for ever and ever|
+מלח לימון|||n|d|citric acid|
+מערכת שמש|||n|d|a solar system|
+נמל תעופה|||n|d|airport|
+נעים מאוד|||x|d|nice to meet you, pleased to meet you|
+נער פוסטר|||n|d|a poster boy, a poster child|
+נפל למשכב|||v|d|became bedridden|
+סימן שאלה|||n|d|question mark, interrogation mark|
+סרט מגנטי|||n|d|a magnetic tape|
+קשת ארוכה|||n|d|longbow|
+שבע ברכות|||n|d|sheva brachot|
+תא דם לבן|||n|d|leukocyte|
+תיבת דואר|||n|d|a post box|
+גשם חומצי|||n|d|acid rain|
+אקרומגליה|||n|d|acromegaly|
+אדמירליות|||n|d|admiralty|
+כלב אפגני|||n|d|Afghan Hound|
+מאיר פנים|||a|d|amicable|
+שיכוך כאב|||n|d|analgesic|
+תובע כללי|||n|d|attorney general|
+בייבי בום|||n|d|baby boom|
+איל ניגוח|||n|d|battering ram|
+רועה בלגי|||n|d|Belgian Sheepdog|
+מחמת הספק|||n|d|benefit of the doubt|
+ביופיזיקה|||n|d|biophysics|
+כרוב סיני|||n|d|bok choy|
+חור כפתור|||n|d|buttonhole|
+קרפה דיים|||x|d|carpe diem|
+מקרה בוחן|||n|d|case study|
+מרכז כובד|||n|d|center|
+המוח הקטן|||n|d|cerebellum|
+צ'יזבורגר|||n|d|cheeseburger|
+דרוש מקור|||x|d|citation needed|
+מפוחית יד|||n|d|concertina|
+מדף יבשתי|||n|d|continental shelf|
+קורדיאריט|||n|d|cordierite|
+קוסמודרום|||n|d|cosmodrome|
+מרק גרמני|||n|d|Deutsche Mark|
+שעת חירום|||n|d|emergency|
+שמחה לאיד|||n|d|epicaricacy; schadenfreude|
+כשר גופני|||n|d|fitness|
+שוק חופשי|||n|d|free market|
+לחם מטוגן|||n|d|French toast|
+עם תעודות|||a|d|full-fledged|
+טובת הכלל|||n|d|greater good|
+אבק שריפה|||n|d|gunpowder|
+יורסיטיקה|||n|d|heuristic|
+גז אידאלי|||n|d|ideal gas|
+לאור היום|||d|d|in broad daylight|
+חיל רגלים|||n|d|infantry|
+אינטונציה|||n|d|intonation|
+פועל עומד|||n|d|intransitive verb|
+ג'ק מכאני|||n|d|jack|
+גבינת קשר|||n|d|kasseri|
+החלפת שפה|||n|d|language exchange|
+לאורך זמן|||d|d|lastingly|
+סירת הצלה|||n|d|lifeboat|
+ליקוי ירח|||n|d|lunar eclipse|
+שפת מכונה|||n|d|machine language|
+ממשל צבאי|||n|d|martial law|
+סלע מותמר|||n|d|metamorphic rock|
+מעבר דירה|||n|d|move|
+מחיצת האף|||n|d|nasal septum|
+שפה טבעית|||n|d|natural language|
+נינג'יטסו|||n|d|ninjutsu|
+הדפסת פסט|||n|d|offset|
+רחוק מהלב|||x|d|out of sight, out of mind|
+כתוב לעיל|||d|d|over and above|
+גמלי שלמה|||n|d|praying mantis|
+מלכה רעיה|||n|d|queen consort|
+הצעת מחיר|||n|d|quote|
+החזר כספי|||n|d|reimbursement|
+זוית ישרה|||n|d|right angle|
+מטען גחון|||n|d|roadside bomb|
+משקה תוסס|||n|d|soda pop|
+אני עליון|||n|d|superego|
+שעה זמנית|||n|d|temporal hour|
+נייר סופג|||n|d|tissue|
+סימן מסחר|||n|d|trademark|
+מורה פרטי|||n|d|tutor|
+עוצמת קול|||n|d|volume|
+מרדף שווא|||n|d|wild-goose chase|
+בקוצר רוח|||d|d|with bated breath|
+אבקת כביסה|||n|d|laundry detergent|
+אחד באפריל|||g|d|April Fools' Day|
+אין בעד מה|||x|d|you're welcome|
+חלון ראווה|||n|d|shop window|
+חצות הלילה|||n|d|midnight, 12|
+כווית סיטי|||g|d|Kuwait City|
+מייבש שיער|||n|d|a hair dryer|
+נייר עטיפה|||n|d|wrapping paper|
+נכנס לתוקף|||v|d|to take effect, to go into effect|
+סבב הופעות|||n|d|tour, journey by a performing entertainer|
+סרט תיעודי|||n|d|documentary film|
+עוגת גבינה|||n|d|Cheesecake, a cheesecake|
+פטיש אוויר|||n|d|jackhammer|
+פרוקסיזמלי|||a|d|paroxysmal|
+קוצר ראייה|||n|d|nearsightedness, shortsightedness|
+שלום עליכם|||x|d|a traditional greeting|
+שעון מעורר|||n|d|alarm clock|
+שער מתרומם|||n|d|portcullis|
+תואר הפועל|||n|d|adverb|
+אופן פעולה|||n|d|action|
+בייבי בומר|||n|d|baby boomer|
+קליפת בננה|||n|d|banana peel|
+תעודת לידה|||n|d|birth certificate|
+סבתא סורגת|||n|d|cat's cradle|
+פלפל קאיין|||n|d|cayenne pepper|
+תורת הכאוס|||n|d|chaos theory|
+משפט אזרחי|||n|d|civil law|
+מספר מרוכב|||n|d|complex number; imaginary number|
+רקמת חיבור|||n|d|connective tissue|
+קופרניקיום|||n|d|copernicium|
+חורג מהחוק|||a|d|delinquent|
+קלות תנועה|||n|d|dexterity|
+דיסהרמוניה|||n|d|disharmony|
+חוסר התאמה|||n|d|disharmony|
+חוסר סיפוק|||n|d|dissatisfaction|
+אכל את הלב|||v|d|to eat one's heart out|
+איקריוטיים|||n|d|eukaryote|
+אוניית דגל|||n|d|flagship|
+העם הצרפתי|||n|d|French|
+פרנץ' טוסט|||n|d|French toast|
+מהגר עבודה|||n|d|guest worker|
+מחצית חיים|||n|d|half-life|
+מלחמת קודש|||n|d|holy war|
+עבודרת בית|||n|d|homework|
+אני יהודיה|||x|d|I'm Jewish|
+סימן תמיהה|||n|d|interrobang|
+חוג הסילון|||n|d|jet set|
+ביטוח חיים|||n|d|life insurance|
+הדור האבוד|||n|d|lost generation|
+טבעת מביוס|||n|d|Möbius strip|
+באופן מכני|||d|d|mechanically|
+מרבה רגלים|||n|d|millipede|
+חסר משמעות|||n|d|minutia|
+שם לא נכון|||n|d|misnomer|
+מהלך בשחמט|||n|d|move|
+יקום מקביל|||n|d|multiverse|
+שעות פתיחה|||n|d|opening hours|
+רחוק מהעין|||x|d|out of sight, out of mind|
+יונה נודדת|||n|d|passenger pigeon|
+תרסיס פלפל|||n|d|pepper spray|
+המרק הקדום|||n|d|primordial sea|
+טיפול נפשי|||n|d|psychotherapy|
+יחסי ציבור|||n|d|public relations|
+היסט לאדום|||n|d|redshift|
+ספינת שייט|||n|d|sailing ship|
+תרגיל עוקץ|||n|d|scam|
+חתול סיאמי|||n|d|Siamese cat|
+קורי עכביש|||n|d|spiderweb|
+ספירת מלאי|||n|d|stocktaking|
+חקר התרגום|||n|d|translation studies|
+שער ניצחון|||n|d|triumphal arch|
+אוצר מילים|||n|d|vocabulary|
+כרית נפיחה|||n|d|whoopie cushion|
+תקוות שווא|||n|d|wishful thinking|
+אקיטן החדשה|||g|d|Nouvelle-Aquitaine|
+גבינה כחולה|||n|d|blue cheese, bleu cheese|
+חבל על הזמן|||x|d|It's a waste of time; Exceptionally good|
+ימים נוראים|||n|d|High Holidays, Days of Awe|
+כרטיס אשראי|||n|d|a credit card|
+מהירות האור|||n|d|speed of light|
+מטר מטאורים|||n|d|a meteor shower|
+מסיבת הפתעה|||n|d|a surprise party|
+מערכת הפעלה|||n|d|an operating system|
+מערכת סגורה|||n|d|closed system|
+מערכת פתוחה|||n|d|open system|
+על קרן הצבי|||d|d|precariously|
+פסקטריאניזם|||n|d|pescetarianism|
+ראשון לציון|||g|d|Rishon LeZion|
+רשות מחוקקת|||n|d|legislature|
+שיבולת שועל|||n|d|oat|
+תקרת זכוכית|||n|d|glass ceiling|
+שיוך ארגוני|||n|d|affiliation|
+אלפבית ערבי|||n|d|Arabic script|
+מירוץ חימוש|||n|d|arms race|
+תובעת כללית|||n|d|attorney general|
+גזירה לאחור|||n|d|back-formation|
+בישון פריזה|||n|d|Bichon Frisé|
+סכום ביקורת|||n|d|checksum|
+פלפלת צ'ילי|||n|d|chili|
+מיושב בדעתו|||a|d|collected|
+היגיון פשוט|||n|d|common sense|
+סרטן הנהרות|||n|d|crayfish|
+דיסטריבוטיב|||n|d|distributive|
+פרזול סוסים|||n|d|farrier|
+פינלנדיזציה|||n|d|Finlandization|
+צינור כיבוי|||n|d|fire hose|
+יכולת בעירה|||a|d|flammable|
+אש כוחותינו|||n|d|friendly fire|
+עבריין נמלט|||n|d|fugitive|
+מיינה מצויה|||n|d|Indian myna|
+לוויתן קטלן||livyatan katlan|n|d|killer whale|
+מומנט מגנטי|||n|d|magnetic moment|
+אמנות לחימה|||n|d|martial art|
+פינצ'ר ננסי|||n|d|Miniature Pinscher|
+מלפפון חמוץ|||n|d|pickle|
+אסיר פוליטי|||n|d|political prisoner|
+מספר ראשוני|||n|d|prime number|
+יד רוחצת יד|||n|d|quid pro quo|
+מחנה פליטים|||n|d|refugee camp|
+הנדסה הפוכה|||n|d|reverse engineering|
+פודינג אורז|||n|d|rice pudding|
+רוק אנד רול|||n|d|rock and roll|
+מודל לחיקוי|||n|d|role model|
+סקונר חופים|||n|d|schooner|
+סייסמולוגיה|||n|d|seismology|
+מסר תת סיפי|||n|d|subliminal message|
+שירת הברבור|||n|d|swan song|
+בריכת שחייה|||n|d|swimming pool|
+גם זה יעבור|||x|d|this too shall pass|
+רגיש לדגדוג|||a|d|ticklish|
+ערים תאומות|||n|d|town twinning|
+יום הניצחון|||n|d|Victory Day|
+ספינת מלחמה|||n|d|warship|
+פונקציית גל|||n|d|wavefunction|
+מלחמת העולם|||n|d|world war|
+בית ספר עממי|||n|d|elementary school, grade school|
+גמילות חסדים|||n|d|acts of lovingkindness; benefaction, beneficence; benefit society|
+חד בלתי רווי|||a|d|Monounsaturated|
+חנות משכונות|||n|d|pawn|
+יחס אות לרעש|||n|d|signal-to-noise ratio|
+מערכת מבודדת|||n|d|isolated system|
+מצא חן בעיני|||v|d|to please, be liked by, seem good to|
+עניין של זמן|||n|d|a matter of time, only a matter of time|
+עשרת הדיברות|||n|d|the Ten Commandments|
+צפון קוריאני|||a|d|North Korean|
+צפון קוריאני|||n|d|North Korean|
+רב בלתי רווי|||a|d|Polyunsaturated|
+רעש וצלצולים|||n|d|fluff, bells and whistles, triviality, idleness; idle talk, hot air|
+רשם פרוטוקול|||v|d|to minute|
+תורת הקבוצות|||n|d|set theory|
+תביעה משפטית|||n|d|action|
+מספר ידידותי|||n|d|amicable number|
+רוטב ברביקיו|||n|d|barbecue sauce|
+יום הקופסאות|||n|d|Boxing Day|
+אגוז ברזילאי|||n|d|brazil nut|
+מותנה רישיות|||a|d|case sensitive|
+נדידת היבשות|||n|d|continental drift|
+הופסקה הפצתו|||a|d|discontinued|
+הופסק פיתוחו|||a|d|discontinued|
+דיסטריבוטיבי|||a|d|distributive|
+אנדוסימביוזה|||n|d|endosymbiosis|
+מחזה לא נעים|||n|d|eyesore|
+פנים אל פנים|||d|d|face to face|
+ספרות חובבים|||n|d|fan fiction|
+נפנופי-ידיים|||n|d|handwaving|
+אני צריך מים|||x|d|I need water|
+קופסית קישוט|||n|d|locket|
+פצצת נייטרון|||n|d|neutron bomb|
+ברינה יקצורו|||x|d|no pain, no gain|
+סיכון מקצועי|||n|d|occupational hazard|
+לא בא בחשבון|||a|d|out of the question|
+רוח וצלצולים|||n|d|paper tiger|
+פוסטמודרניזם|||n|d|postmodernism|
+לירה שטרלינג|||n|d|pound sterling|
+באופן ריבועי|||d|d|quadratically|
+דג קרב סיאמי|||n|d|Siamese fighting fish|
+האסקי סיבירי|||n|d|Siberian Husky|
+נמר שלג מצוי|||n|d|snow leopard|
+מטריד כפייתי|||n|d|stalker|
+אצבע כף הרגל|||n|d|toe|
+חירש לצלילים|||a|d|tone-deaf|
+מציאות מדומה|||n|d|virtual reality|
+גרגיר הנחלים|||n|d|watercress|
+קו פרשת המים|||n|d|watershed|
+אם כבר אז כבר|||x|d|if we do it, let’s do it right|
+אני צריכה מפה|||x|d|I need a map|
+דואר אלקטרוני|||n|d|electronic mail, email|
+זיכרונו לברכה|||x|d|Of blessed memory, may he rest in peace|
+מכניקה קלאסית|||n|d|classical mechanics|
+ריגול תעשייתי|||n|d|industrial espionage|
+רשם בפרוטוקול|||v|d|to minute|
+מחלת אלצהיימר|||n|d|Alzheimer's disease|
+כריתת התוספתן|||n|d|appendectomy|
+הטריח את עצמו|||v|d|to bother|
+מלחמת האזרחים|||n|d|civil war|
+דוברמן פינצ'ר|||n|d|Dobermann|
+דוגל בשיוויון|||a|d|egalitarian|
+גלאבאליסאטיאן|||n|d|globalisation|
+הודו- אירופית|||a|d|Indo-European|
+משמע אני קיים|||x|d|I think therefore I am|
+פרט קטן וזניח|||n|d|minutia|
+חזיון תעתועים|||n|d|mirage|
+מחליט ההחלטות|||n|d|mover and shaker|
+סדר עולמי חדש|||n|d|New World Order|
+נונקונפורמיסט|||n|d|nonconformism|
+הזורעים בדמעה|||x|d|no pain, no gain|
+לקח לתשומת לב|||v|d|to note|
+יציבות מחירים|||n|d|price stability|
+זרם פירוקלסטי|||n|d|pyroclastic flow|
+נקודה קוונטית|||n|d|quantum dot|
+נשורת גרעינית|||n|d|radioactive fallout|
+תוכנית מציאות|||n|d|reality television|
+סודיום בנזואט|||n|d|sodium benzoate|
+סנטימטר מקובע|||n|d|square centimeter|
+אש אלמו הקדוש|||n|d|St. Elmo's fire|
+המנהיג העליון|||n|d|Supreme Leader|
+משטרת המחשבות|||n|d|thought police|
+סוכנות נסיעות|||n|d|travel agency|
+קתרטס תרנגולי|||n|d|turkey vulture|
+כלי נשיפה מעץ|||n|d|woodwind instrument|
+איגרוף תאילנדי|||n|d|Muay Thai, Thai kickboxing|
+ביטחון תעסוקתי|||n|d|Job security|
+גור אריה יהודה|||n|d|Lion of Judah|
+האותיות הקטנות|||n|d|Fine print, the fine print|
+חלומות באספמיה|||x|d|Pipe dreams, near impossibilities|
+מכניקת הזורמים|||n|d|fluid mechanics|
+מסיבת עיתונאים|||n|d|a press conference, a news conference|
+עשרת ימי תשובה|||n|d|Ten Days of Repentance|
+פיי דה לה לואר|||g|d|Pays de la Loire|
+פרצוף תשעה באב|||x|d|9th in Av face|
+חשבון וריאציות|||n|d|calculus of variations|
+כלב סיני מצויץ|||n|d|Chinese Crested Dog|
+קומביין תבואות|||n|d|combine harvester|
+ניגוד אינטרסים|||n|d|conflict of interest|
+תפיסה על-חושית|||n|d|extrasensory perception|
+התחממות עולמית|||n|d|global warming|
+לגמור את החודש|||v|d|to make ends meet|
+פעם אחת ולתמיד|||d|d|once and for all|
+פתיחות מחשבתית|||n|d|open-mindedness|
+פיזיקת חלקיקים|||n|d|particle physics|
+בלוטת האצטרובל|||n|d|pineal gland|
+מוזיקה סביבתית|||n|d|soundscape|
+הוספה סטנדרטית|||n|d|spike addition|
+ספינונה איטלקי|||n|d|Spinone Italiano|
+לכל דבר ועניין|||d|d|to all intents and purposes|
+חלקיק וירטואלי|||n|d|virtual particle|
+מודול האלסטיות|||n|d|Young's modulus|
+נלחם בטחנות רוח|||v|d|to tilt at windmills|
+על אחת כמה וכמה|||x|d|let alone, all the more so, not to mention|
+תסמונת האף הלבן|||n|d|white nose syndrome|
+לשקר אין רגליים|||x|d|a lie has no legs|
+הפרעה דו-קוטבית|||n|d|bipolar disorder|
+של השפה האנגלית|||a|d|English|
+הבונים החופשיים|||n|d|freemasonry|
+לקבל רגלים קרות|||v|d|to get cold feet|
+מכה מתחת לחגורה|||n|d|low blow|
+יריעה טופולוגית|||n|d|manifold|
+נישואים מעורבים|||n|d|mixed marriage|
+ערפילית פלנטרית|||n|d|planetary nebula|
+מעמד חברתי גבוה|||n|d|quality|
+התאוריה של הכול|||n|d|theory of everything|
+עיצורים מורעדים|||n|d|trill|
+לא קונבנציונאלי|||a|d|unconventional|
+בלוטת יותרת המוח|||n|d|pituitary gland|
+הסכים שלא להסכים|||v|d|agree to disagree|
+חומצה קרבוקסילית|||n|d|carboxylic acid|
+סיגריה אלקטרונית|||n|d|electronic cigarette|
+תסמונת גיאן-בארה|||n|d|Guillain-Barré syndrome|
+ניהול אנשי הצוות|||n|d|human resource management|
+טכנולוגיית המידע|||n|d|information technology|
+רצועה להולכת כלב|||n|d|leash|
+יצא המרצע מן השק|||x|d|let the cat out of the bag|
+השמנת יתר חולנית|||n|d|obesity|
+אישיות בלתי רצוי|||n|d|persona non grata|
+זרה מלח על פצעיו|||v|d|to rub it in|
+להצלחה אבות רבים|||x|d|success has many fathers, failure is an orphan|
+הכשלון הולך יתום|||x|d|success has many fathers, failure is an orphan|
+המערכת הסימפתטית|||n|d|sympathetic nervous system|
+אין חדש תחת השמש|||x|d|there is nothing new under the sun|
+אי שוויון המשולש|||n|d|triangle inequality|
+אין דין ואין דיין|||x|d|No one is enforcing law and order|
+אינו יודע צורת א'|||x|d|illiterate|
+חתיכה נעשית נבילה|||x|d|the food becomes considered intrinsically non-kosher|
+כרטיס עלייה למטוס|||n|d|boarding pass|
+המשפט הקונטיננטלי|||n|d|civil law|
+פסיכולוגיה קלינית|||n|d|clinical psychology|
+מחלת הפה והטלפיים|||n|d|foot-and-mouth disease|
+מחזור ארבע פעימות|||n|d|four-stroke engine|
+יחידה לטיפול נמרץ|||n|d|ICU|
+מנוע בעירה פנימית|||n|d|internal combustion engine|
+מחלת הפרה המשוגעת|||n|d|mad cow disease|
+שמור לי ואשמור לך|||n|d|quid pro quo|
+חור שחור על-מסיבי|||n|d|supermassive black hole|
+בעיית הסוכן הנוסע|||n|d|travelling salesman problem|
+ברומא התנהג כרומי|||x|d|when in Rome, do as the Romans do|
+המשחקים האולימפיים|||n|d|the Olympic Games|
+התכנסות במידה שווה|||n|d|Uniform convergence|
+תפסת מרובה לא תפסת|||x|d|enough is as good as a feast|
+קיצוניות ורדיקליזם|||n|d|extremism|
+תנועה קדימה עם חרב|||n|d|lunge|
+תקופת האבן התיכונה|||n|d|Mesolithic|
+כלב צאן אנגלי עתיק|||n|d|Old English Sheepdog|
+נוף או סביבה קולית|||n|d|soundscape|
+השתלה שלא מבן-מינו|||n|d|xenotransplantation|
+אין כל חדש תחת השמש|||x|d|There is nothing new under the sun|
+מערכת מידע גאוגרפית|||n|d|geographic information system|
+אני צריך מפה של העיר|||x|d|I need a city map|
+התפלגות היפרגאומטרית|||n|d|hypergeometric distribution|
+להכות בברזל בעודו חם|||v|d|to strike while the iron is hot|
+אני צריכה מפה של העיר|||x|d|I need a city map|
+פועלי כל העולם התאחדו|||x|d|workers of the world, unite!|
+פסיכולוגיה קוגניטיבית|||n|d|cognitive psychology|
+הסקרנות הרגה את החתול|||x|d|curiosity killed the cat|
+איך מגיעים לשדה התעופה|||x|d|how does one get to the airport?|
+איך מגיעים לתחנת הרכבת|||x|d|how does one get to the train station?|
+על טעם וריח אין להתוכח|||x|d|Tastes differ, so arguing about them is pointless|
+דיאגרמת הרצשפרונג-ראסל|||n|d|Hertzsprung-Russell diagram|
+הוראות רפואיות מקדימות|||n|d|living will|
+משהו רקוב בממלכת דנמרק|||x|d|something is rotten in the state of Denmark|
+איחוד האמירויות הערביות|||g|d|United Arab Emirates|
+כל הדרכים מובילות לרומא|||x|d|all roads lead to Rome|
+פונקציה חד-חד-ערכית ועל|||n|d|bijection|
+הפרעת דחק פוסט-טראומטית|||n|d|post-traumatic stress disorder|
+אין דבר העומד בפני הרצון|||x|d|where there's a will there's a way|
+חשבון דיפרנציאלי ואינטגרלי|||n|d|Calculus, analysis|
+שייך למערכת המידות האנגלית|||a|d|English|
+סופרקאליפרג'ליסטיקאקספיאלידואשס|||a|d|supercalifragilisticexpialidocious|
+אתה|אָתָה||v|d|in Tanach: to come|
+שאת|שֵׁאת||n|d|in Tanach: devastation|
+אוהב|אֹהַב||n|d|in Tanach: beloved|
+להם|לָהַם||v|d|in Tanach: to swallow|
+בזה|בָּזָה||v|d|in Tanach: to despise|
+מזה|מָזֶה||a|d|in Tanach: empty|
+שנים|שְׁנַיִם||n|d|in Tanach: two|
+חכה|חַכָּה||n|d|in Tanach: hook|
+גדולה|גְּדוּלָּה||n|d|in Tanach: greatness|
+חמש|חָמַשׁ||v|d|in Tanach: to take the fifth part|
+בחורים|בְּחוּרִים||n|d|in Tanach: youth|
+המלך|הַמֶּלֶךְ||n|d|in Tanach: the king|
+בשנה|בׇּשְׁנָה||n|d|in Tanach: shame|
+יגיע|יְגִיעַ||n|d|in Tanach: toil|
+בנים|בֵּנַיִם||n|d|in Tanach: champion|
+חמודה|חֲמוּדָה||n|d|in Tanach: precious thing|
+נצא|נָצָא||v|d|in Tanach: to flee|
+תשומת|תְּשׂוּמֶת||n|d|in Tanach: security|
+ארה|אָרָה||v|d|in Tanach: to pluck|
+מק|מַק||n|d|in Tanach: decay|
+ארוכה|אֲרוּכָה||n|d|in Tanach: health|
+חיות|חַיּוּת||n|d|in Tanach: living|
+אמן|אָמֵן||d|d|in Tanach: amen|
+מכך|מָכַךְ||v|d|in Tanach: to sink|
+אוה|אָוָה||v|d|in Tanach: to desire|
+תשע|תֵּשַׁע||n|d|in Tanach: nine|
+באש|בָּאַשׁ||v|d|in Tanach: to stink|
+נשואה|נְשׂוּאָה||n|d|in Tanach: burden|
+ינה|יָנָה||v|d|in Tanach: to oppress|
+הבר|הָבַר||v|d|in Tanach: to divide|
+מלכודת|מַלְכֹּדֶת||n|d|in Tanach: snare|
+רפאים|רְפָאִים||n|d|in Tanach: shade|
+ערה|עָרָה||v|d|in Tanach: to uncover|
+נאום|נְאֻם||n|d|in Tanach: utterance|
+מחסה|מַחְסֶּה||n|d|in Tanach: refuge|
+שכך|שָׂכַךְ||v|d|in Tanach: to cover|
+בליל|בְּלִיל||n|d|in Tanach: fodder|
+ממתקים|מַמְתַֿקִּים||n|d|in Tanach: sweetness|
+בצרה|בׇּצְרָה||n|d|in Tanach: enclosure|
+שיכולים|שִׁכֻּלִים||n|d|in Tanach: bereavement|
+חשה|חָשָׁה||v|d|in Tanach: to be silent|
+סאן|סָאַן||v|d|in Tanach: to tread|
+משמר|מִשְׁמָר||n|d|in Tanach: custody|
+חמושים|חֲמֻשִׁים||a|d|in Tanach: armed|
+זרה|זָרָה||v|d|in Tanach: to scatter|
+איב|אָיַב||v|d|in Tanach: to be hostile|
+תרזה|תִּרְזָה||n|d|in Tanach: cypress|
+הידד|הֵידָד||n|d|in Tanach: shout|
+רנה|רָנָה||v|d|in Tanach: to rattle|
+מד|מַד||n|d|in Tanach: garment|
+משה|מָשָׁה||v|d|in Tanach: to draw|
+תכה|תָּכָה||v|d|in Tanach: to follow|
+חלאה|חֶלְאָה||n|d|in Tanach: rust|
+שפת|שָׁפַת||v|d|in Tanach: to set|
+זולה|זוּלָה||n|d|in Tanach: exception|
+צעצועים|צַעֲצֻעִים||n|d|in Tanach: image|
+שטן|שָׂטַן||v|d|in Tanach: to oppose|
+הדף|הָדַף||v|d|in Tanach: to thrust|
+ליש|לַיִשׁ||n|d|in Tanach: lion|
+גדלים|גְּדִלִים||n|d|in Tanach: tassel|
+מרבית|מַרְבִּית||n|d|in Tanach: greatness|
+בתה|בָּתָה||n|d|in Tanach: waste|
+בקרה|בַּקָּרָה||n|d|in Tanach: seeking|
+ראשה|רִאשָׁה||n|d|in Tanach: beginning|
+הריון|הֵרָיוֹן||n|d|in Tanach: conception|
+מתת|מַתַּת||n|d|in Tanach: gift|
+חדה|חָדָה||v|d|in Tanach: to rejoice|
+פנג|פַּנַּג||n|d|in Tanach: cake|
+סבלה|סִבְלָה||n|d|in Tanach: burden|
+זמרת|זִמְרָת||n|d|in Tanach: song|
+ממר|מֶמֶר||n|d|in Tanach: bitterness|
+מקשה|מִקְשֶׁה||n|d|in Tanach: hairstyle|
+עפים|עֳפָיִם||n|d|in Tanach: branch|
+מזו|מָזוּ||n|d|in Tanach: granary|
+ברה|בָּרָה||v|d|in Tanach: to eat|
+נחושה|נְחוּשָׁה||n|d|in Tanach: bronze|
+פחדה|פַּחְדָּה||n|d|in Tanach: dread|
+תרמית|תַּרְמִית||n|d|in Tanach: deceitfulness|
+חסות|חָסוּת||n|d|in Tanach: refuge|
+שעשועים|שַׁעֲשֻׁעִים||n|d|in Tanach: delight|
+לאה|לָאָה||v|d|in Tanach: to be weary|
+מרקחת|מִרְקַחַת||n|d|in Tanach: ointment|
+מאן|מָאֵן||a|d|in Tanach: refusing|
+הס|הַס||v|d|in Tanach: to silence|
+מזימה|מְזִמָּה||n|d|in Tanach: plot|
+צמאה|צִמְאָה||n|d|in Tanach: parched|
+אבעבועות|אֲבַעְבֻּעֹת||n|d|in Tanach: boil|
+שלבים|שַׁלָבִּים||n|d|in Tanach: frame|
+נחה|נָחָה||v|d|in Tanach: to lead|
+טורח|טֹרַח||n|d|in Tanach: burden|
+בכית|בְּכִית||n|d|in Tanach: weeping|
+כבדות|כְּבֵדֻת||n|d|in Tanach: heaviness|
+שמם|שָׁמֵם||v|d|in Tanach: to be desolate|
+פרז|פֶּרֶז||n|d|in Tanach: warrior|
+מהרה|מְהֵרָה||n|d|in Tanach: haste|
+ארוז|אָרוּז||a|d|in Tanach: reinforced|
+צלחה|צֵלָחָה||n|d|in Tanach: pot|
+מגינה|מְגִנָּה||n|d|in Tanach: covering|
+מכיתה|מְכִתָּה||n|d|in Tanach: fragment|
+מבחר|מִבְחָר||n|d|in Tanach: best|
+בלק|בָּלַק||v|d|in Tanach: to waste|
+עדנה|עֶדְנָה||n|d|in Tanach: delight|
+מחמאות|מַחֲמָאֹת||n|d|in Tanach: butter|
+מרשעת|מִרְשַׁעַת||n|d|in Tanach: wickedness|
+נתק|נֶתֶק||n|d|in Tanach: scab|
+עקבה|עׇקְבָה||n|d|in Tanach: cunning|
+מחברה|מְחַבְּרָה||n|d|in Tanach: clamp|
+תופת|תֹּפֶת||n|d|in Tanach: spit|
+מפיץ|מֵפִיץ||n|d|in Tanach: war-club|
+ארג|אָרַג||v|d|in Tanach: to weave|
+פלה|פָּלָה||v|d|in Tanach: to be distinguished|
+מעד|מָעַד||v|d|in Tanach: to slip|
+סוחרת|סֹחֶרֶת||n|d|in Tanach: stone|
+הלום|הֲלֹם||d|d|in Tanach: here|
+פארה|פֹּארָה||n|d|in Tanach: bough|
+אנק|אָנַק||v|d|in Tanach: to groan|
+פנינים|פְּנִינִים||n|d|in Tanach: jewel|
+נאד|נֹאד||n|d|in Tanach: wineskin|
+שגב|שָׂגַב||v|d|in Tanach: to exalt|
+נקע|נָקַע||v|d|in Tanach: to be alienated|
+עמם|עָמַם||v|d|in Tanach: to darken|
+אבס|אָבַס||v|d|in Tanach: to fatten|
+יעז|יָעַז||v|d|in Tanach: to be fierce|
+חופן|חֹפֶן||n|d|in Tanach: palm|
+תקיף|תַּקִּיף||a|d|in Tanach: mighty|
+שכול|שַׁכּוּל||a|d|in Tanach: childless|
+אופל|אֹפֶל||n|d|in Tanach: darkness|
+פליטה|פְּלֵיטָה||n|d|in Tanach: survivor|
+גמא|גָּמָא||v|d|in Tanach: to swallow|
+יגור|יָגוֹר||a|d|in Tanach: fearing|
+נאם|נָאַם||v|d|in Tanach: to prophesy|
+שארה|שַׁאֲרָה||n|d|in Tanach: kinswomen|
+תעלולים|תַּעֲלוּלִים||n|d|in Tanach: caprice|
+משש|מָשַׁשׁ||v|d|in Tanach: to feel|
+גלם|גָּלַם||v|d|in Tanach: to fold|
+שאן|שָׁאַן||v|d|in Tanach: to rest|
+מאומה|מְאוּמָה||n|d|in Tanach: anything|
+שבבים|שְׁבָבִים||n|d|in Tanach: fragment|
+אתנה|אֶתְנָה||n|d|in Tanach: wages|
+צדה|צָדָה||v|d|in Tanach: to ambush|
+מכבר|מִכְבָּר||n|d|in Tanach: grate|
+מקבת|מַקֶּבֶת||n|d|in Tanach: hammer|
+בטחה|בִּטְחָה||n|d|in Tanach: trust|
+מגורה|מְגוֹרָה||n|d|in Tanach: fear|
+אלמוגים|אַלְמֻגִּים||n|d|in Tanach: almug|
+פלאי|פִּלְאִי||a|d|in Tanach: incomprehensible|
+מנוס|מָנוֹס||n|d|in Tanach: refuge|
+ששר|שָׁשֵׁר||n|d|in Tanach: vermilion|
+אבר|אָבַר||v|d|in Tanach: to fly|
+שרט|שָׂרַט||v|d|in Tanach: to incise|
+ענד|עָנַד||v|d|in Tanach: to bind|
+למו|לְמוֹ||p|d|in Tanach: upon|
+עורם|עֹרֶם||n|d|in Tanach: craftiness|
+פלוני|פְּלֹנִי||n|d|in Tanach: someone|
+שריק|שָׂרִיק||a|d|in Tanach: combed|
+תבואה|תְּבוּאָה||n|d|in Tanach: produce|
+מסכנות|מִסְכְּנוֹת||n|d|in Tanach: storage|
+תולדות|תּוֹלֵדוֹת||n|d|in Tanach: generation|
+משחית|מַשְׁחִית||n|d|in Tanach: destruction|
+תער|תַּעַר||n|d|in Tanach: razor|
+ברבורים|בַּרְבֻּרִים||n|d|in Tanach: fowl|
+נקם|נָקַם||v|d|in Tanach: to avenge|
+חשמן|חַשְׁמַן||n|d|in Tanach: ambassador|
+לעט|לָעַט||v|d|in Tanach: to eat|
+נדבה|נְדָבָה||n|d|in Tanach: voluntariness|
+דלג|דָּלַג||v|d|in Tanach: to leap|
+ברוד|בָּרֹד||a|d|in Tanach: spotted|
+משחר|מִשְׁחָר||n|d|in Tanach: dawn|
+יע|יָע||n|d|in Tanach: shovel|
+מאר|מָאַר||v|d|in Tanach: to malign|
+חגור|חָגוֹר||a|d|in Tanach: belted|
+מנענע|מְנַעֲנֵעַ||n|d|in Tanach: castanets|
+נאק|נָאַק||v|d|in Tanach: to groan|
+סחבה|סְחָבָה||n|d|in Tanach: rag|
+כסח|כָּסַח||v|d|in Tanach: to cut|
+פרך|פֶּרֶךְ||n|d|in Tanach: severity|
+אזכרה|אַזְכָּרָה||n|d|in Tanach: memorial|
+כשף|כָּשַׁף||v|d|in Tanach: to practice sorcery|
+באשה|בׇּאְשָׁה||n|d|in Tanach: foul weed|
+שרע|שָׂרַע||v|d|in Tanach: to extend|
+מאס|מָאַס||v|d|in Tanach: to reject|
+ממלכות|מַמְלָכוּת||n|d|in Tanach: kingdom|
+מועדת|מוּעֶדֶת||n|d|in Tanach: disjointed|
+גרד|גָּרַד||v|d|in Tanach: to scrape|
+שלש|שָׁלַשׁ||v|d|in Tanach: to do three|
+שרג|שָׂרַג||v|d|in Tanach: to intertwine|
+אמל|אָמַל||v|d|in Tanach: to weaken|
+מפרקת|מַפְרֶקֶת||n|d|in Tanach: neck|
+מקטר|מִקְטָר||n|d|in Tanach: fumigation|
+קישורים|קִשֻּׁרִים||n|d|in Tanach: sash|
+תגרה|תִּגְרָה||n|d|in Tanach: strife|
+מהלומות|מַהֲלֻמֿוֹת||n|d|in Tanach: blow|
+אויל|אֱוִיל||a|d|in Tanach: fool|
+סלף|סֶלֶף||n|d|in Tanach: crookedness|
+תחתי|תַּחְתִּי||a|d|in Tanach: lower|
+שחל|שַׁחַל||n|d|in Tanach: lion|
+יגה|יָגָה||v|d|in Tanach: to suffer|
+שלטת|שַׁלֶּטֶת||a|d|in Tanach: imperious|
+כבשן|כִּבְשָׁן||n|d|in Tanach: kiln|
+חבה|חָבָה||v|d|in Tanach: to hide|
+מצרף|מַצְרֵף||n|d|in Tanach: crucible|
+בוקה|בּוּקָה||n|d|in Tanach: emptiness|
+מכלה|מִכְלָה||n|d|in Tanach: fold|
+מלילה|מְלִילָה||n|d|in Tanach: ear|
+שוא|שׂוֹא||v|d|in Tanach: to arise|
+מצבת|מַצֶּבֶת||n|d|in Tanach: pillar|
+מפשעה|מִפְשָׂעָה||n|d|in Tanach: hip|
+רקק|רָקַק||v|d|in Tanach: to spit|
+אברך|אַבְרֵךְ||v|d|in Tanach: to bow|
+שאה|שָׁאָה||v|d|in Tanach: to crash|
+עצלות|עַצְלוּת||n|d|in Tanach: sluggishness|
+פוקה|פּוּקָה||n|d|in Tanach: staggering|
+צפר|צָפַר||v|d|in Tanach: to depart|
+ערף|עָרַף||v|d|in Tanach: to drop|
+שכירה|שְׂכִירָה||a|d|in Tanach: hired|
+מהפכת|מַהְפֶּכֶת||n|d|in Tanach: stocks|
+סלה|סָלָה||v|d|in Tanach: to reject|
+קדרות|קַדְרוּת||n|d|in Tanach: darkness|
+קוט|קוֹט||v|d|in Tanach: to cut off|
+חטב|חָטַב||v|d|in Tanach: to chop|
+חיש|חִישׁ||d|d|in Tanach: quickly|
+מזור|מָזוֹר||n|d|in Tanach: net|
+שנינה|שְׁנִינָה||n|d|in Tanach: taunt|
+תלתלים|תַּלְתַּלִּים||n|d|in Tanach: lock|
+תעתועים|תֵּעְתֻּעִים||n|d|in Tanach: delusion|
+עצלה|עַצְלָה||n|d|in Tanach: sluggishness|
+קשקשת|קַשְׂקֶשֶׂת||n|d|in Tanach: scale|
+תאב|תָּאַב||v|d|in Tanach: to long for|
+מפגע|מִפְגָּע||n|d|in Tanach: target|
+צבט|צָבַט||v|d|in Tanach: to serve|
+אטר|אָטַר||v|d|in Tanach: to shut|
+גיבן|גִּבֵּן||a|d|in Tanach: humpbacked|
+הלמות|הַלְמוּת||n|d|in Tanach: hammer|
+גזה|גָּזָה||v|d|in Tanach: to cut|
+כשה|כָּשָׂה||v|d|in Tanach: to be sated|
+תושיה|תּוּשִׁיָּה||n|d|in Tanach: wisdom|
+טפש|טָפַשׁ||v|d|in Tanach: to be insensitive|
+מלקוח|מַלְקוֹחַ||n|d|in Tanach: prey|
+בטה|בָּטָה||v|d|in Tanach: to speak rashly|
+יקב|יֶקֶב||n|d|in Tanach: wine|
+מרע|מֵרַע||n|d|in Tanach: mischief|
+זהר|זָהַר||v|d|in Tanach: to shine|
+ליץ|לִיץ||v|d|in Tanach: to mock|
+שמט|שָׁמַט||v|d|in Tanach: to release|
+משמן|מִשְׁמָן||n|d|in Tanach: fatness|
+טלטלה|טַלְטֵלָה||n|d|in Tanach: captivity|
+חלחלה|חַלְחָלָה||n|d|in Tanach: anguish|
+אדמוני|אַדְמוֹנִי||a|d|in Tanach: red|
+מרזח|מִרְזַח||n|d|in Tanach: banquet|
+שיד|שִׂיד||v|d|in Tanach: to whitewash|
+מבטח|מִבְטָח||n|d|in Tanach: confidence|
+קלל|קָלָל||a|d|in Tanach: burnished|
+שאג|שָׁאַג||v|d|in Tanach: to roar|
+חטאת|חַטָּאת||n|d|in Tanach: sin|
+רומה|רוֹמָה||a|d|in Tanach: haughtily|
+בלס|בָּלַס||v|d|in Tanach: to gather, tend figs|
+מזמרת|מְזַמֶּרֶת||n|d|in Tanach: snuffer|
+משבצות|מִשְׁבְּצוֹת||n|d|in Tanach: filigree|
+סמר|סָמַר||v|d|in Tanach: to bristle up|
+פסס|פָּסַס||v|d|in Tanach: to disappear|
+אלח|אָלַח||v|d|in Tanach: to corrupt|
+טרפה|טְרֵפָה||n|d|in Tanach: torn animal|
+שאנן|שַׁאֲנָן||a|d|in Tanach: secure|
+חיפזון|חִפָּזוֹן||n|d|in Tanach: haste|
+עימדי|עִמָּדִי||p|d|in Tanach: with me|
+אשפר|אֶשְׁפָּר||n|d|in Tanach: raisin bun|
+לחך|לָחַךְ||v|d|in Tanach: to lick|
+מהלל|מַהֲלָל||n|d|in Tanach: praise|
+מעברה|מַעֲבָרָה||n|d|in Tanach: ford|
+סגריר|סַגְרִיר||n|d|in Tanach: rain|
+ממות|מָמוֹת||n|d|in Tanach: death|
+גזלה|גְּזֵלָה||n|d|in Tanach: violence|
+נדב|נָדַב||v|d|in Tanach: to be willing|
+פשק|פָּשַׂק||v|d|in Tanach: to open|
+רעלה|רְעָלָה||n|d|in Tanach: veil|
+אפודה|אֲפֻדָּה||n|d|in Tanach: ephod|
+מצנפת|מִצְנֶפֶת||n|d|in Tanach: turban|
+רוה|רָוֶה||a|d|in Tanach: watered|
+לעב|לָעַב||v|d|in Tanach: to jest|
+מרגוע|מַרְגּוֹעַ||n|d|in Tanach: rest|
+מקסם|מִקְסָם||n|d|in Tanach: divination|
+כמר|כָּמַר||v|d|in Tanach: to grow warm|
+שען|שָׁעַן||v|d|in Tanach: to lean|
+לשן|לָשַׁן||v|d|in Tanach: to slander|
+עשות|עָשׁוֹת||a|d|in Tanach: smooth|
+שגה|שָׂגָה||v|d|in Tanach: to grow|
+מעם|מֵעִם||p|d|in Tanach: from with|
+פלץ|פָּלַץ||v|d|in Tanach: to shudder|
+שגל|שָׁגֵל||v|d|in Tanach: to ravish|
+חלקלקות|חֲלַקְלַקּוֹת||n|d|in Tanach: smoothness|
+נרגן|נִרְגָּן||v|d|in Tanach: to whisperer|
+בוגדות|בֹּגְדוֹת||n|d|in Tanach: treachery|
+בזר|בָּזַר||v|d|in Tanach: to scatter|
+רשעה|רִשְׁעָה||n|d|in Tanach: wickedness|
+דדה|דָּדָה||v|d|in Tanach: to go slowly|
+מחא|מָחָא||v|d|in Tanach: to clap|
+מרבץ|מַרְבֵּץ||n|d|in Tanach: resting|
+בזז|בָּזַז||v|d|in Tanach: to plunder|
+נלה|נָלָה||v|d|in Tanach: to cease|
+נגח|נָגַח||v|d|in Tanach: to gore|
+רפס|רָפַס||v|d|in Tanach: to stamp|
+דוברות|דֹּבְרוֹת||n|d|in Tanach: raft|
+הדום|הֲדֹם||n|d|in Tanach: footstool|
+מהל|מָהַל||v|d|in Tanach: to weaken|
+מרגלות|מַרְגְּלוֹת||n|d|in Tanach: feet|
+נדא|נָדָא||v|d|in Tanach: to drive away|
+נזם|נֶזֶם||n|d|in Tanach: ring|
+שאט|שְׁאָט||n|d|in Tanach: scorn|
+חטאה|חֲטָאָה||n|d|in Tanach: sin|
+פש|פַּשׁ||n|d|in Tanach: folly|
+שאון|שָׁאוֹן||n|d|in Tanach: roar|
+נתיבה|נְתִיבָה||n|d|in Tanach: path|
+לקט|לָקַט||v|d|in Tanach: to gather|
+מדוח|מַדּוּחַ||n|d|in Tanach: enticement|
+ממכרת|מִמְכֶּרֶת||n|d|in Tanach: sale|
+רנן|רָנַן||v|d|in Tanach: to sing|
+בוסר|בֹּסֶר||n|d|in Tanach: unripe grape|
+שוה|שָׁוָה||v|d|in Tanach: to be like|
+שסף|שָׁסַף||v|d|in Tanach: to hew|
+חוח|חוֹחַ||n|d|in Tanach: thistle|
+כלם|כָּלַם||v|d|in Tanach: to be humiliated|
+מבשלות|מְבַשְּׁלוֹת||n|d|in Tanach: hearth|
+פחח|פָּחַח||v|d|in Tanach: to ensnare|
+רמס|רָמַס||v|d|in Tanach: to trample|
+שבכה|שְׂבָכָה||n|d|in Tanach: latticework|
+איטר|אִטֵּר||a|d|in Tanach: lefthanded|
+בלהה|בַּלָּהָה||n|d|in Tanach: terror|
+ילע|יָלַע||v|d|in Tanach: to blurt|
+סחה|סָחָה||v|d|in Tanach: to scrape|
+שרוק|שָׂרֹק||n|d|in Tanach: tendril|
+מלל|מָלַל||v|d|in Tanach: to circumcise|
+מזרע|מִזְרָע||n|d|in Tanach: sowing|
+מחראה|מַחֲרָאָה||n|d|in Tanach: sewer|
+גופר|גֹּפֶר||n|d|in Tanach: gopher|
+מהה|מָהַהּ||v|d|in Tanach: to delay|
+שלכת|שַׁלֶּכֶת||n|d|in Tanach: felling|
+שישא|שִׁשֵּׁא||v|d|in Tanach: to lead|
+הדרה|הֲדָרָה||n|d|in Tanach: adornment|
+מורג|מוֹרַג||n|d|in Tanach: threshing sled|
+נופך|נֹפֶךְ||n|d|in Tanach: emerald|
+שנס|שָׁנַס||v|d|in Tanach: to gird|
+אזר|אָזַר||v|d|in Tanach: to gird|
+לבט|לָבַט||v|d|in Tanach: to ruin|
+מעבה|מַעֲבֶה||n|d|in Tanach: thickness|
+עננה|עֲנָנָה||n|d|in Tanach: cloud|
+פרם|פָּרַם||v|d|in Tanach: to tear|
+שטנה|שִׂטְנָה||n|d|in Tanach: accusation|
+תוכחה|תּוֹכֵחָה||n|d|in Tanach: rebuke|
+הראל|הַרְאֵל||n|d|in Tanach: altar|
+מקהל|מַקְהֵל||n|d|in Tanach: assembly|
+רפיון|רִפְיוֹן||n|d|in Tanach: feebleness|
+שדמה|שְׁדֵמָה||n|d|in Tanach: field|
+אנך|אֲנָךְ||n|d|in Tanach: plumbline|
+בלג|בָּלַג||v|d|in Tanach: to be cheerful|
+משארת|מִשְׁאֶרֶת||n|d|in Tanach: kneading|
+נקיק|נָקִיק||n|d|in Tanach: cleft|
+רקיק|רָקִיק||n|d|in Tanach: flatbread|
+תעה|תָּעָה||v|d|in Tanach: to go astray|
+ארש|אָרַשׂ||v|d|in Tanach: to betroth|
+דוי|דַּוָּי||a|d|in Tanach: faint|
+כסם|כָּסַם||v|d|in Tanach: to shear|
+אפעה|אֶפְעֶה||n|d|in Tanach: viper|
+מיסת|מִסַּת||n|d|in Tanach: payment|
+יצוקה|יְצֻקָה||n|d|in Tanach: casting|
+נאצה|נֶאָצָה||n|d|in Tanach: contempt|
+ספחת|סַפַּחַת||n|d|in Tanach: scab|
+פרע|פָּרַע||v|d|in Tanach: to lead|
+צחה|צִחֶה||a|d|in Tanach: parched|
+אנח|אָנַח||v|d|in Tanach: to sigh|
+סמדר|סְמַדֵר||n|d|in Tanach: blossom|
+עיפה|עֵיפָה||n|d|in Tanach: darkness|
+שוך|שׂוּךְ||v|d|in Tanach: to hedge|
+משגה|מִשְׁגֶּה||n|d|in Tanach: mistake|
+פצח|פָּצַח||v|d|in Tanach: to break out|
+שלמון|שַׁלְמֹן||n|d|in Tanach: reward|
+עילג|עִלֵּג||a|d|in Tanach: stammerer|
+מזלות|מַזָּלוֹת||n|d|in Tanach: constellation|
+נוקף|נֹקֶף||n|d|in Tanach: shaking|
+סוחה|סוּחָה||n|d|in Tanach: offal|
+סרח|סָרַח||v|d|in Tanach: to overrun|
+עלומים|עָלוּמִים||n|d|in Tanach: youth|
+עקלתון|עֲקַלָּתוֹן||a|d|in Tanach: crooked|
+פצל|פָּצַל||v|d|in Tanach: to peel|
+גרול|גָּרֹל||a|d|in Tanach: harsh|
+מעמקים|מַעֲמַקִּים||n|d|in Tanach: deep|
+משען|מִשְׁעָן||n|d|in Tanach: support|
+עיקשות|עִקְּשׁוּת||n|d|in Tanach: crookedness|
+רדיד|רְדִיד||n|d|in Tanach: veil|
+רקב|רָקֵב||v|d|in Tanach: to rot|
+שמד|שָׁמַד||v|d|in Tanach: to destroy|
+תאה|תָּאָה||v|d|in Tanach: to mark|
+השמעות|הַשְׁמָעוּת||n|d|in Tanach: report|
+מתק|מֶתֶק||n|d|in Tanach: sweetness|
+ענוג|עָנֹג||v|d|in Tanach: to delight|
+קווצות|קְוֻצּוֹת||n|d|in Tanach: lock|
+רתק|רָתַק||v|d|in Tanach: to bind|
+אבך|אָבַךְ||v|d|in Tanach: to roll up|
+אזק|אֲזֵק||n|d|in Tanach: chains|
+ממסך|מִמְסָךְ||n|d|in Tanach: mixed drink|
+משעול|מִשְׁעוֹל||n|d|in Tanach: passage|
+תמס|תֶּמֶס||n|d|in Tanach: melting|
+ימר|יָמַר||v|d|in Tanach: to exchange|
+ירכה|יַרְכָה||n|d|in Tanach: flank|
+ירע|יָרַע||v|d|in Tanach: to be ill|
+מצורה|מְצוּרָה||n|d|in Tanach: fortress|
+ספן|סָפַן||v|d|in Tanach: to cover|
+רקם|רָקַם||v|d|in Tanach: to weave|
+אמצה|אַמְצָה||n|d|in Tanach: strength|
+בטנים|בָּטְנִים||n|d|in Tanach: pistachio|
+מהתלות|מַהֲתַלּוֹת||n|d|in Tanach: deception|
+מלק|מָלַק||v|d|in Tanach: to nip|
+צחיחה|צְחִיחָה||n|d|in Tanach: parched|
+צמים|צַמִּים||n|d|in Tanach: snare|
+שתת|שָׁתַת||v|d|in Tanach: to appoint|
+חטובות|חֲטֻבוֹת||n|d|in Tanach: colored|
+להלה|לִהְלֵהַּ||v|d|in Tanach: to amaze|
+עקוד|עָקֹד||a|d|in Tanach: striped|
+קלוקל|קְלֹקֵל||a|d|in Tanach: worthless|
+שיקוץ|שִׁקּוּץ||n|d|in Tanach: abomination|
+גלב|גַּלָּב||n|d|in Tanach: barber|
+זרזיף|זַרְזִיף||n|d|in Tanach: drip|
+מחגורת|מַחֲגֹרֶת||n|d|in Tanach: girding|
+נופת|נֹפֶת||n|d|in Tanach: honey|
+פתה|פָּתָה||v|d|in Tanach: to open wide|
+צבה|צָבָה||v|d|in Tanach: to swell|
+קלחת|קַלַּחַת||n|d|in Tanach: caldron|
+שגיא|שַׂגִּיא||a|d|in Tanach: great|
+שקה|שָׁקָה||v|d|in Tanach: to water|
+תשורה|תְּשׁוּרָה||n|d|in Tanach: present|
+בעה|בָּעָה||v|d|in Tanach: to enquire|
+יכח|יָכַח||v|d|in Tanach: to rebuke|
+נחום|נִחוּם||n|d|in Tanach: comfort|
+נטף|נָטַף||v|d|in Tanach: to drip, prophesy|
+עשת|עָשַׁת||v|d|in Tanach: to gleam|
+רחמני|רַחֲמָנִי||a|d|in Tanach: compassionate|
+חיתה|חִתָּה||n|d|in Tanach: terror|
+יבל|יָבַל||v|d|in Tanach: to conduct|
+מגור|מָגוֹר||n|d|in Tanach: terror|
+ערירי|עֲרִירִי||a|d|in Tanach: childless|
+בחל|בָּחֵל||v|d|in Tanach: to loath|
+גבולה|גְּבוּלָה||n|d|in Tanach: border|
+רטה|רָטָה||v|d|in Tanach: to wring|
+להה|לָהַה||v|d|in Tanach: to languish|
+מוהר|מֹהַר||n|d|in Tanach: brideprice|
+משכב|מִשְׁכָּב||n|d|in Tanach: bed|
+נדף|נָדַף||v|d|in Tanach: to drive|
+נכוחה|נְכֹחָה||a|d|in Tanach: upright|
+נסיבה|נְסִבָּה||n|d|in Tanach: turn|
+עטרה|עֲטָרָה||n|d|in Tanach: crown|
+צלצלים|צֶלְצְלִים||n|d|in Tanach: banging|
+לקש|לָקַשׁ||v|d|in Tanach: to glean|
+נזה|נָזָה||v|d|in Tanach: to sprinkle|
+רחק|רָחַק||v|d|in Tanach: to remove|
+דאבה|דְּאָבָה||n|d|in Tanach: dismay|
+חרצנים|חַרְצַנִּים||n|d|in Tanach: pip|
+כפיס|כָּפִיס||n|d|in Tanach: rafter|
+מראשות|מְרַאֲשָׁוֹת||n|d|in Tanach: head|
+נאר|נָאַר||v|d|in Tanach: to disown|
+קדד|קָדַד||v|d|in Tanach: to bow|
+בגוד|בָּגוֹד||a|d|in Tanach: treacherous|
+בכורות|בַּכֻּרוֹת||n|d|in Tanach: early fig|
+געה|גָּעָה||v|d|in Tanach: to low|
+חובלים|חֹבְלִים||n|d|in Tanach: union|
+מזרה|מִזְרֶה||n|d|in Tanach: pitchfork|
+נקוד|נָקֹד||a|d|in Tanach: speckled|
+קרר|קָרַר||v|d|in Tanach: to cool|
+קיקיון|קִיקָיוֹן||n|d|in Tanach: plant|
+כלימה|כְּלִמָּה||n|d|in Tanach: shame|
+כנע|כָּנַע||v|d|in Tanach: to be humble|
+כרכוב|כַּרְכֹּב||n|d|in Tanach: ledge|
+מגזרה|מַגְזֵרָה||n|d|in Tanach: axe|
+מוקדה|מוֹקְדָה||n|d|in Tanach: hearth|
+נסך|נָסַךְ||v|d|in Tanach: to pour|
+סלסילה|סַלְסִלָּה||n|d|in Tanach: branch|
+פיד|פִּיד||n|d|in Tanach: disaster|
+קוהלת|קֹהֶלֶת||n|d|in Tanach: preacher|
+אפריון|אַפִּרְיוֹן||n|d|in Tanach: carriage|
+זרא|זָרָא||n|d|in Tanach: loathsome|
+חרר|חָרַר||v|d|in Tanach: to scorch|
+יצב|יָצַב||v|d|in Tanach: to stand|
+מכשלה|מַכְשֵׁלָה||n|d|in Tanach: ruins|
+מרר|מָרַר||v|d|in Tanach: to provoke|
+נגף|נָגַף||v|d|in Tanach: to strike|
+שתם|שָׂתַם||v|d|in Tanach: to stopper|
+רקחה|רַקָּחָה||n|d|in Tanach: perfumer|
+שיממון|שִׁמָּמוֹן||n|d|in Tanach: horror|
+שסה|שָׁסָה||v|d|in Tanach: to plunder|
+תחרא|תַּחְרָא||n|d|in Tanach: breastplate|
+אלומה|אֲלֻמָה||n|d|in Tanach: sheaf|
+בהל|בָּהַל||v|d|in Tanach: to dismay|
+ירט|יָרַט||v|d|in Tanach: to push|
+כחש|כָּחַשׁ||v|d|in Tanach: to deceive|
+כמס|כָּמַס||v|d|in Tanach: to store up|
+מלאכות|מַלְאָכוּת||n|d|in Tanach: message|
+שפק|שָׂפַק||v|d|in Tanach: to suffice|
+שיג|שִׂיג||n|d|in Tanach: pursuing|
+שעטה|שַׁעֲטָה||n|d|in Tanach: stamping|
+שפרה|שִׁפְרָה||n|d|in Tanach: clearness|
+תאבה|תַּאֲבָה||n|d|in Tanach: longing|
+תדהר|תִּדְהָר||n|d|in Tanach: elm|
+גיח|גִּיחַ||v|d|in Tanach: to burst, come out|
+ימש|יָמַשׁ||v|d|in Tanach: to feel|
+כלאים|כִּלְאַיִם||n|d|in Tanach: mixture|
+מורש|מוֹרָשׁ||n|d|in Tanach: possession|
+ממגורות|מַמְּגֻרוֹת||n|d|in Tanach: granary|
+פקודים|פְּקוּדִים||n|d|in Tanach: reckoning|
+צמת|צָמַת||v|d|in Tanach: to destroy|
+שדף|שָׁדַף||v|d|in Tanach: to scorch|
+תנה|תָּנָה||v|d|in Tanach: to hire|
+תפלצת|תִּפְלֶצֶת||n|d|in Tanach: terror|
+אלקום|אַלְקוּם||n|d|in Tanach: army|
+אפף|אָפַף||v|d|in Tanach: to surround|
+טחור|טְחֹר||n|d|in Tanach: tumor|
+יגעה|יְגִעָה||n|d|in Tanach: weariness|
+עצבת|עַצֶּבֶת||n|d|in Tanach: injury|
+קוה|קָוֶה||n|d|in Tanach: line|
+אצר|אָצַר||v|d|in Tanach: to store|
+אשכר|אֶשְׁכָּר||n|d|in Tanach: gift|
+גבהות|גַּבְהוּת||n|d|in Tanach: haughtiness|
+הדך|הָדַךְ||v|d|in Tanach: to tread down|
+מאבוס|מַאֲבוּס||n|d|in Tanach: granary|
+מאפליה|מַאְפֵּלְיָה||n|d|in Tanach: darkness|
+מורך|מֹרֶךְ||n|d|in Tanach: weakness|
+נוה|נָוֶה||a|d|in Tanach: dwelling|
+סאון|סְאוֹן||n|d|in Tanach: boot|
+פתן|פֶּתֶן||n|d|in Tanach: cobra|
+גידופים|גִּדּוּפִים||n|d|in Tanach: reviling|
+דאבון|דְּאָבוֹן||n|d|in Tanach: sorrow|
+דכא|דַּכָּא||n|d|in Tanach: dust|
+הגות|הָגוּת||n|d|in Tanach: meditation|
+זקונים|זְקֻנִים||n|d|in Tanach: extreme age|
+חנוטים|חֲנֻטִים||n|d|in Tanach: embalming|
+טבחה|טִבְחָה||n|d|in Tanach: slaughtered|
+טיפוחים|טִפֻּחִים||n|d|in Tanach: tender care|
+יהד|יָהַד||v|d|in Tanach: to become a Jew|
+מלץ|מָלַץ||v|d|in Tanach: to smooth|
+מסעד|מִסְעָד||n|d|in Tanach: support|
+עבת|עָבַת||v|d|in Tanach: to weave|
+עתרת|עֲתֶרֶת||n|d|in Tanach: abundance|
+קנץ|קֵנֶץ||n|d|in Tanach: snare|
+רתוקה|רְתֻקָה||n|d|in Tanach: chain|
+תרשיש|תַּרְשִׁישׁ||n|d|in Tanach: jasper|
+אמתחת|אַמְתַּחַת||n|d|in Tanach: sack|
+אנש|אָנַשׁ||v|d|in Tanach: to be incurable|
+גזית|גָּזִית||n|d|in Tanach: cutting|
+מחמצת|מַחְמֶצֶת||n|d|in Tanach: leaven|
+כתית|כָּתִית||a|d|in Tanach: beaten|
+מחמל|מַחְמָל||n|d|in Tanach: compassion|
+מעדנות|מַעֲדַנּוֹת||n|d|in Tanach: bond|
+משפח|מִשְׂפָּח||n|d|in Tanach: bloodshed|
+נקפה|נִקְפָּה||n|d|in Tanach: rope|
+צחצחה|צַחְצָחָה||n|d|in Tanach: scorched|
+קלסה|קַלָּסָה||n|d|in Tanach: derision|
+רגב|רֶגֶב||n|d|in Tanach: clod|
+רפידה|רְפִידָה||n|d|in Tanach: back|
+שמצה|שִׁמְצָה||n|d|in Tanach: derision|
+אטד|אָטָד||n|d|in Tanach: bramble|
+אראל|אֶרְאֵל||n|d|in Tanach: hero|
+זבד|זָבַד||v|d|in Tanach: to endow|
+יקוש|יָקֹשׁ||v|d|in Tanach: to snare|
+כברה|כִּבְרָה||n|d|in Tanach: distance|
+כושרה|כּוֹשָׁרָה||n|d|in Tanach: prosperity|
+מרקחה|מֶרְקָחָה||n|d|in Tanach: ointment pot, seasoning|
+סאסא|סֵאסֵא||v|d|in Tanach: to drive away|
+רגשה|רִגְשָׁה||n|d|in Tanach: scheming|
+רתוק|רַתּוֹק||n|d|in Tanach: chain|
+אפק|אָפַק||v|d|in Tanach: to refrain|
+אשורים|אֲשֻׁרִים||n|d|in Tanach: pine|
+בוך|בּוּךְ||v|d|in Tanach: to perplex|
+גהה|גָּהָה||v|d|in Tanach: to cure|
+גהר|גָּהַר||v|d|in Tanach: to bend|
+דובא|דֹּבֶא||n|d|in Tanach: strength|
+חביון|חֶבְיוֹן||n|d|in Tanach: hiding|
+חרכים|חֲרַכִּים||n|d|in Tanach: lattice|
+חתה|חָתָה||v|d|in Tanach: to snatch up|
+יאל|יָאַל||v|d|in Tanach: to be foolish|
+כיליון|כִּלָּיוֹן||n|d|in Tanach: failing|
+מבוקה|מְבוּקָה||n|d|in Tanach: emptiness|
+מספחת|מִסְפַּחַת||n|d|in Tanach: scab|
+מרא|מָרָא||v|d|in Tanach: to flap|
+נכל|נָכַל||v|d|in Tanach: to plot|
+פתחון|פִּתְחוֹן||n|d|in Tanach: opening|
+קפד|קָפַד||v|d|in Tanach: to roll|
+רתת|רְתֵת||n|d|in Tanach: trembling|
+שגג|שָׁגַג||v|d|in Tanach: to go astray|
+שקק|שָׁקַק||v|d|in Tanach: to rush|
+תוה|תָּוָה||v|d|in Tanach: to mark|
+תכריך|תַּכְרִיךְ||n|d|in Tanach: robe|
+תמול|תְּמוֹל||n|d|in Tanach: yesterday|
+אשפות|אַשְׁפֹּת||n|d|in Tanach: refuse|
+דך|דַּךְ||a|d|in Tanach: crushed|
+חלא|חָלָא||v|d|in Tanach: to be sick|
+חמוק|חַמּוּק||n|d|in Tanach: curve|
+טוח|טוּחַ||v|d|in Tanach: to overspread|
+יצע|יָצַע||v|d|in Tanach: to lay|
+כחד|כָּחַד||v|d|in Tanach: to hide|
+מחרת|מׇחֳרָת||n|d|in Tanach: morrow|
+מלקחים|מֶלְקָחַיִם||n|d|in Tanach: tong|
+נצה|נָצָה||v|d|in Tanach: to flee|
+סעף|סָעַף||v|d|in Tanach: to lop|
+עפל|עָפַל||v|d|in Tanach: to swell|
+קשש|קָשַׁשׁ||v|d|in Tanach: to gather|
+שנאן|שִׁנְאָן||n|d|in Tanach: thousands|
+שנהבים|שֶׁנְהַבִּים||n|d|in Tanach: ivory|
+תוכחת|תּוֹכַחַת||n|d|in Tanach: argument|
+תלא|תָּלָא||v|d|in Tanach: to hang|
+אשדה|אֲשֵׁדָה||n|d|in Tanach: slope|
+זרב|זָרַב||v|d|in Tanach: to burn|
+טמה|טָמָה||v|d|in Tanach: to defile|
+טרד|טָרַד||v|d|in Tanach: to pursue|
+יסף|יָסַף||v|d|in Tanach: to add|
+כסילות|כְּסִילוּת||n|d|in Tanach: stupidity|
+כסל|כָּסַל||v|d|in Tanach: to be stupid|
+כשב|כֶּשֶׂב||n|d|in Tanach: sheep|
+לתך|לֶתֶךְ||n|d|in Tanach: lethek|
+מזער|מִזְעָר||n|d|in Tanach: little|
+מחרשת|מַחֲרֶשֶׁת||n|d|in Tanach: share|
+מכביר|מַכְבִּיר||v|d|in Tanach: to increase|
+עגם|עָגַם||v|d|in Tanach: to be grieved|
+עזוז|עֱזוּז||n|d|in Tanach: strength|
+עשקה|עׇשְׁקָה||n|d|in Tanach: oppression|
+עשתרות|עַשְׁתָּרוֹת||n|d|in Tanach: young|
+פסג|פָּסַג||v|d|in Tanach: to go through|
+צפן|צָפַן||v|d|in Tanach: to treasure|
+קטורה|קְטוֹרָה||n|d|in Tanach: incense|
+רגם|רָגַם||v|d|in Tanach: to stone|
+רצץ|רָצַץ||v|d|in Tanach: to crush|
+שעטנז|שַׁעַטְנֵז||n|d|in Tanach: mixed stuff|
+תזז|תָּזַז||v|d|in Tanach: to strike away|
+תחלואים|תַּחֲלֻאִים||n|d|in Tanach: disease|
+תירוש|תִּירוֹשׁ||n|d|in Tanach: new wine|
+תלאה|תְּלָאָה||n|d|in Tanach: hardship|
+תרעלה|תַּרְעֵלָה||n|d|in Tanach: reeling|
+דהם|דָּהַם||v|d|in Tanach: to astonish|
+דוך|דּוּךְ||v|d|in Tanach: to beat|
+חתל|חָתַל||v|d|in Tanach: to entwine|
+חתת|חָתַת||v|d|in Tanach: to be dismayed|
+טלא|טָלָא||v|d|in Tanach: to spot|
+מגר|מָגַר||v|d|in Tanach: to cast|
+מזלגה|מִזְלָגָה||n|d|in Tanach: fork|
+מנוד|מָנוֹד||n|d|in Tanach: shaking|
+מרפש|מַרְפֵּשׂ||n|d|in Tanach: mud|
+משגב|מִשְׂגָּב||n|d|in Tanach: high refuge|
+מתבן|מַתְבֵּן||n|d|in Tanach: straw|
+מתלעות|מְתַלְּעוֹת||n|d|in Tanach: jaw|
+עכר|עָכַר||v|d|in Tanach: to trouble|
+עלל|עָלַל||v|d|in Tanach: to abuse|
+עקה|עָקָה||n|d|in Tanach: pressure|
+צאלים|צֶאֱלִים||n|d|in Tanach: lotus|
+צעה|צָעָה||v|d|in Tanach: to march|
+קסס|קָסַס||v|d|in Tanach: to strip|
+קציעה|קְצִיעָה||n|d|in Tanach: cassia|
+רפק|רָפַק||v|d|in Tanach: to lean|
+שאוה|שַׁאֲוָה||n|d|in Tanach: desolation|
+שביס|שָׁבִיס||n|d|in Tanach: headband|
+שוח|שׂוּחַ||v|d|in Tanach: to meditate|
+שריג|שָׂרִיג||n|d|in Tanach: tendril|
+תאשור|תְּאַשּׁוּר||n|d|in Tanach: boxtree|
+תכן|תָּכַן||v|d|in Tanach: to measure|
+תקומם|תְּקוֹמֵם||v|d|in Tanach: to confront|
+תרפים|תְּרָפִים||n|d|in Tanach: teraphim|
+בדא|בָּדָא||v|d|in Tanach: to devise|
+ביכורים|בִּכּוּרִים||n|d|in Tanach: firstfruit|
+בתק|בָּתַק||v|d|in Tanach: to cut up|
+בתר|בָּתַר||v|d|in Tanach: to cut up|
+געל|גָּעַל||v|d|in Tanach: to abhor|
+הגיג|הָגִיג||n|d|in Tanach: meditation|
+תלל|תָּלַל||v|d|in Tanach: to deceive|
+חיתית|חִתִּית||n|d|in Tanach: terror|
+טחה|טָחָה||v|d|in Tanach: to shoot|
+יגב|יָגַב||v|d|in Tanach: to till|
+ידד|יָדַד||v|d|in Tanach: to cast a lot|
+כלח|כֶּלַח||n|d|in Tanach: vigor|
+כסס|כָּסַס||v|d|in Tanach: to compute|
+כפירים|כְּפִירִים||n|d|in Tanach: villages|
+מועדה|מוּעָדָה||n|d|in Tanach: designated|
+מנעמים|מַנְעַמִּים||n|d|in Tanach: delicacy|
+מספד|מִסְפֵּד||n|d|in Tanach: mourning|
+מעלל|מַעֲלָל||n|d|in Tanach: deed|
+מרדות|מַרְדּוּת||n|d|in Tanach: rebellious|
+מרמס|מִרְמָס||n|d|in Tanach: trampling|
+נאץ|נָאַץ||v|d|in Tanach: to spurn|
+נשת|נָשַׁת||v|d|in Tanach: to be dry|
+נתץ|נָתַץ||v|d|in Tanach: to tear|
+סכלות|סִכְלוּת||n|d|in Tanach: folly|
+סנורים|סַנְוֵרִים||n|d|in Tanach: blindness|
+סקל|סָקַל||v|d|in Tanach: to stone|
+עוללות|עֹלֵלוֹת||n|d|in Tanach: gleaning|
+עומה|עֻמָּה||n|d|in Tanach: close|
+ענש|עָנַשׁ||v|d|in Tanach: to fine|
+פזז|פָּזַז||v|d|in Tanach: to be refined|
+פצלה|פִּצְלָה||n|d|in Tanach: stripe|
+פצר|פָּצַר||v|d|in Tanach: to press|
+צדיה|צְדִיָּה||n|d|in Tanach: ambush|
+צהב|צָהֵב||v|d|in Tanach: to gleam|
+צמיתות|צְמִיתֻת||n|d|in Tanach: finality|
+צפעוני|צִפְעוֹנִי||n|d|in Tanach: serpent|
+צרר|צָרַר||v|d|in Tanach: to distress|
+רהה|רָהָה||v|d|in Tanach: to fear|
+רכולה|רְכֻלָּה||n|d|in Tanach: merchandise|
+רמך|רַמָּךְ||n|d|in Tanach: mare|
+רננה|רְנָנָה||n|d|in Tanach: triumphing|
+רצא|רָצָא||v|d|in Tanach: to run|
+שבעתים|שִׁבְעָתַיִם||n|d|in Tanach: sevenfold|
+שחלת|שְׁחֵלֶת||n|d|in Tanach: onycha|
+שרשה|שַׁרְשָׁה||n|d|in Tanach: chain|
+תוכיים|תֻּכִּיִּים||n|d|in Tanach: peacock|
+תלפיות|תַּלְפִּיָּוֹת||n|d|in Tanach: weapon|
+תופינים|תֻּפִינִים||n|d|in Tanach: baked|
+אביונה|אֲבִיּוֹנָה||n|d|in Tanach: desire|
+אגמון|אַגְמֹן||n|d|in Tanach: bulrush|
+אדב|אָדַב||v|d|in Tanach: to grieve|
+אסוך|אָסוּךְ||n|d|in Tanach: flask|
+אשיש|אָשִׁישׁ||n|d|in Tanach: foundation|
+אשמורה|אַשְׁמוּרָה||n|d|in Tanach: watch|
+אתנן|אֶתְנַן||n|d|in Tanach: wages|
+באושים|בְּאֻשִׁים||n|d|in Tanach: sour grapes|
+ביצרון|בִּצָּרוֹן||n|d|in Tanach: stronghold|
+גדף|גָּדַף||v|d|in Tanach: to blaspheme|
+דבב|דָּבַב||v|d|in Tanach: to glide|
+הוללה|הוֹלֵלָה||n|d|in Tanach: madness|
+התולים|הֲתֻלִֿים||n|d|in Tanach: mockery|
+חטם|חָטַם||v|d|in Tanach: to restrain|
+חנף|חָנֵף||v|d|in Tanach: to pollute|
+חפז|חָפַז||v|d|in Tanach: to hurry|
+חתחת|חַתְחַת||n|d|in Tanach: terror|
+טלל|טָלַל||v|d|in Tanach: to cover|
+טנא|טֶנֶא||n|d|in Tanach: basket|
+טפף|טָפַף||v|d|in Tanach: to mince|
+יחיל|יָחִיל||a|d|in Tanach: waiting|
+כאה|כָּאָה||v|d|in Tanach: to be disheartened|
+כומז|כּוּמָז||n|d|in Tanach: bracelet|
+כידוד|כִּידוֹד||n|d|in Tanach: spark|
+כמריר|כִּמְרִיר||n|d|in Tanach: darkness|
+כפש|כָּפַשׁ||v|d|in Tanach: to cower|
+מדחה|מִדְחֶה||n|d|in Tanach: ruin|
+מדוכה|מְדֹכָה||n|d|in Tanach: mortar|
+מדמנה|מַדְמֵנָה||n|d|in Tanach: dunghill|
+מחלפה|מַחֲלָפָה||n|d|in Tanach: lock|
+מחיתה|מְחִתָּה||n|d|in Tanach: terror|
+מלקוש|מַלְקוֹשׁ||n|d|in Tanach: spring rain|
+ממרור|מַמְרוֹר||n|d|in Tanach: bitterness|
+ממשח|מִמְשַׁח||n|d|in Tanach: expanded|
+מסס|מָסַס||v|d|in Tanach: to melt|
+מעוג|מָעוֹג||n|d|in Tanach: bun|
+מעצד|מַעֲצָד||n|d|in Tanach: axe|
+מעקש|מַעֲקָשׁ||n|d|in Tanach: crooked place|
+מפעלה|מִפְעָלָה||n|d|in Tanach: deed|
+מצהלה|מַצְהָלָה||n|d|in Tanach: neighing|
+מרכולת|מַרְכֹּלֶת||n|d|in Tanach: market|
+מרעית|מַרְעִית||n|d|in Tanach: pasturing|
+מררה|מְרֵרָה||n|d|in Tanach: gall|
+משאון|מַשָּׁאוֹן||n|d|in Tanach: guile|
+משמרה|מַשְׂמְרָה||n|d|in Tanach: nail|
+נעורת|נְעֹרֶת||n|d|in Tanach: tow|
+נשג|נָשַׂג||v|d|in Tanach: to overtake|
+סעיפה|סְעִפָּה||n|d|in Tanach: division|
+עכס|עָכַס||v|d|in Tanach: to tinkle|
+עולפה|עֻלְפֶּה||n|d|in Tanach: fainting|
+עלץ|עָלַץ||v|d|in Tanach: to rejoice|
+עימר|עִמֵּר||v|d|in Tanach: to bind|
+עצן|עֵצֶן||n|d|in Tanach: spear|
+ערוד|עָרוֹד||n|d|in Tanach: wild donkey|
+ערץ|עָרַץ||v|d|in Tanach: to tremble|
+עיתי|עִתִּי||a|d|in Tanach: timely|
+עתם|עָתַם||v|d|in Tanach: to burn|
+פדע|פָּדַע||v|d|in Tanach: to deliver|
+פלילה|פְּלִילָה||n|d|in Tanach: judge|
+פתת|פָּתַת||v|d|in Tanach: to break|
+צמק|צָמַק||v|d|in Tanach: to shrivel|
+צנף|צָנַף||v|d|in Tanach: to wrap|
+צנפה|צְנֵפָה||n|d|in Tanach: toss|
+צפד|צָפַד||v|d|in Tanach: to shrivel|
+צרע|צָרַע||v|d|in Tanach: to be leprous|
+קדורנית|קְדֹרַנִּית||a|d|in Tanach: mournfully|
+קוממיות|קוֹמְמִיּוּת||n|d|in Tanach: uprightness|
+קרחה|קׇרְחָה||n|d|in Tanach: bald spot|
+קשוה|קַשְׂוָה||n|d|in Tanach: jug|
+קשח|קָשַׁח||v|d|in Tanach: to harden|
+ראמות|רָאמוֹת||n|d|in Tanach: coral|
+רביבים|רְבִיבִים||n|d|in Tanach: shower|
+רגז|רָגַז||v|d|in Tanach: to tremble|
+רגזה|רׇגְזָה||n|d|in Tanach: quivering|
+רטב|רָטֵב||v|d|in Tanach: to be moist|
+רטש|רָטַשׁ||v|d|in Tanach: to dash in pieces|
+רען|רָעַן||v|d|in Tanach: to be fresh|
+רעע|רָעַע||v|d|in Tanach: to be evil|
+רפאות|רִפְאוּת||n|d|in Tanach: healing|
+שוכה|שֻׂכָּה||n|d|in Tanach: spear|
+שסס|שָׁסַס||v|d|in Tanach: to plunder|
+שפריר|שַׁפְרִיר||n|d|in Tanach: pavilion|
+שרירות|שְׁרִירוּת||n|d|in Tanach: stubbornness|
+שתר|שָׂתַר||v|d|in Tanach: to burst|
+תאונים|תְּאֻנִים||n|d|in Tanach: toil|
+תבלית|תַּבְלִית||n|d|in Tanach: destruction|
+תלע|תָּלַע||v|d|in Tanach: to clothe in scarlet|
+תשועה|תְּשׁוּעָה||n|d|in Tanach: deliverance|
+אבטחים|אֲבַטִּחִים||n|d|in Tanach: melon|
+אזרוע|אֶזְרוֹעַ||n|d|in Tanach: arm|
+אחשדרפן|אֲחַשְׁדַּרְפַּן||n|d|in Tanach: satrap|
+אחשתרן|אֲחַשְׁתְּרָן||a|d|in Tanach: steed|
+איכוה|אֵיכֹה||d|d|in Tanach: where|
+אישחיל|אִישׁ-חַיִל||n|d|in Tanach: hero|
+אלגביש|אֶלְגָּבִישׁ||n|d|in Tanach: hail|
+אלגומים|אַלְגּוּמִּים||n|d|in Tanach: algum|
+אנף|אָנַף||v|d|in Tanach: to be angry|
+אפד|אָפַד||v|d|in Tanach: to gird|
+אפדן|אַפֶּדֶן||n|d|in Tanach: palace|
+אפע|אֶפַע||a|d|in Tanach: worthless|
+אצעדה|אֶצְעָדָה||n|d|in Tanach: armlet|
+ארבעתים|אַרְבַּעְתַּיִם||d|d|in Tanach: fourfold|
+אשדת|אֶשְׁדָּת||n|d|in Tanach: fiery|
+אשישה|אֲשִׁישָׁה||n|d|in Tanach: raisin bun|
+אשמנים|אַשְׁמַנִּים||n|d|in Tanach: strong|
+אתיק|אַתִּיק||n|d|in Tanach: gallery|
+בזא|בָּזָא||v|d|in Tanach: to divide|
+בכא|בָּכָא||n|d|in Tanach: balsam|
+בעותים|בִּעוּתִים||n|d|in Tanach: terror|
+בקק|בָּקַק||v|d|in Tanach: to be luxuriant|
+ברקנים|בַּרְקָנִים||n|d|in Tanach: briar|
+בשס|בָּשַׁס||v|d|in Tanach: to trample|
+גאיון|גַּאֲיוֹן||a|d|in Tanach: proud|
+גיבח|גִּבֵּחַ||a|d|in Tanach: bald|
+גבחת|גַּבַּחַת||n|d|in Tanach: baldness|
+גדד|גָּדַד||v|d|in Tanach: to cut|
+גדופה|גְּדוּפָה||n|d|in Tanach: taunt|
+גלע|גָּלַע||v|d|in Tanach: to quarrel|
+דחח|דָּחַח||v|d|in Tanach: to thrust|
+דכה|דָּכָה||v|d|in Tanach: to crush|
+דלח|דָּלַח||v|d|in Tanach: to trouble|
+דקק|דָּקַק||v|d|in Tanach: to crush|
+הוצן|הֹצֶן||n|d|in Tanach: weapon|
+זחח|זָחַח||v|d|in Tanach: to remove|
+זידון|זֵידוֹן||a|d|in Tanach: raging|
+זכך|זָכַךְ||v|d|in Tanach: to be clean|
+זלעפה|זַלְעָפָה||n|d|in Tanach: scorching|
+זעך|זָעַךְ||v|d|in Tanach: to extinguish|
+זרף|זָרַף||v|d|in Tanach: to drip|
+זרר|זָרַר||v|d|in Tanach: to sneeze|
+חבא|חָבָא||v|d|in Tanach: to hide|
+חברבורה|חֲבַרְבֻּרָה||n|d|in Tanach: spot|
+חביתים|חֲבִתִּים||n|d|in Tanach: flatbread|
+חגא|חָגָּא||n|d|in Tanach: terror|
+חגוים|חֲגָוִים||n|d|in Tanach: cleft|
+חדוד|חַדּוּד||n|d|in Tanach: point|
+חכלילי|חַכְלִילִי||a|d|in Tanach: dull|
+חכללות|חַכְלִלוּת||n|d|in Tanach: dullness|
+חלבנה|חֶלְבְּנָה||n|d|in Tanach: galbanum|
+חלכה|חֵלְכָה||a|d|in Tanach: helpless|
+חנמל|חֲנָמֵל||n|d|in Tanach: frost|
+חסיל|חָסִיל||n|d|in Tanach: locust|
+חספס|חַסְפַּס||v|d|in Tanach: to peel|
+חפא|חָפָא||v|d|in Tanach: to do secretly|
+חרול|חָרוּל||n|d|in Tanach: nettle|
+חרצובה|חַרְצֻבָּה||n|d|in Tanach: bond|
+חשרה|חַשְׁרָה||n|d|in Tanach: collection|
+חתף|חָתַף||v|d|in Tanach: to seize|
+טחח|טָחַח||v|d|in Tanach: to be smeared|
+טוחות|טֻחוֹת||n|d|in Tanach: inner parts|
+יבמת|יְבֵמֶת||n|d|in Tanach: sister-in-law|
+יידעוני|יִדְּעֹנִי||n|d|in Tanach: spiritist|
+יפח|יָפַח||v|d|in Tanach: to breathe|
+יפע|יָפַע||v|d|in Tanach: to shine|
+יקע|יָקַע||v|d|in Tanach: to dislocate, hang|
+יקץ|יָקַץ||v|d|in Tanach: to awake|
+כדכוד|כַּדְכֹּד||n|d|in Tanach: ruby|
+כוה|כָּוָה||v|d|in Tanach: to burn|
+כילפות|כֵּילַפּוֹת||n|d|in Tanach: axe|
+כלימות|כְּלִמּוּת||n|d|in Tanach: shame|
+כסלה|כִּסְלָה||n|d|in Tanach: confidence|
+כפורת|כַּפֹּרֶת||n|d|in Tanach: mercy seat|
+כרבל|כַּרְבֵּל||v|d|in Tanach: to be clothed|
+כרמיל|כַּרְמִיל||n|d|in Tanach: crimson|
+כרר|כָּרַר||v|d|in Tanach: to dance|
+כשבה|כִּשְׂבָּה||n|d|in Tanach: lamb|
+מבדלה|מִבְדָּלָה||n|d|in Tanach: separate place|
+מבוסה|מְבוּסָה||n|d|in Tanach: subjugation|
+מבליגית|מַבְלִיגִית||n|d|in Tanach: cheer|
+מברח|מִבְרָח||n|d|in Tanach: fugitive|
+מגדנה|מִגְדָּנָה||n|d|in Tanach: precious thing|
+מגערת|מִגְעֶרֶת||n|d|in Tanach: rebuke|
+מדהבה|מַדְהֵבָה||n|d|in Tanach: insolence|
+מדחפה|מַדְחֵפָה||n|d|in Tanach: thrust|
+מדקרה|מַדְקָרָה||n|d|in Tanach: thrust|
+מדושה|מְדֻשָֿׁה||n|d|in Tanach: threshed|
+מוסבה|מוּסַבָּה||a|d|in Tanach: surrounded|
+מוסדה|מוּסָדָה||n|d|in Tanach: appointment|
+מחלצה|מַחֲלָצָה||n|d|in Tanach: robe|
+מחשך|מַחְשָׁךְ||n|d|in Tanach: darkness|
+מכמן|מִכְמָן||n|d|in Tanach: hidden|
+מכמר|מִכְמָר||n|d|in Tanach: net|
+מכמרת|מִכְמֶרֶת||n|d|in Tanach: net|
+מנלה|מִנְלֶה||n|d|in Tanach: gain|
+מנקיה|מְנַקִּיָּה||n|d|in Tanach: bowl|
+מסח|מַסָּח||n|d|in Tanach: defense|
+מספחה|מִסְפָּחָה||n|d|in Tanach: veil|
+מעצבה|מַעֲצֵבָה||n|d|in Tanach: torment|
+מערצה|מַעֲרָצָה||n|d|in Tanach: terror|
+מעשקה|מַעֲשַׁקָּה||n|d|in Tanach: oppression|
+מפלאה|מִפְלָאָה||n|d|in Tanach: wonder|
+מפלש|מִפְלָשׂ||n|d|in Tanach: swaying|
+מצלתים|מְצִלְתַּיִם||n|d|in Tanach: cymbal|
+מיצעירה|מִצְּעִירָה||n|d|in Tanach: little|
+מקחה|מַקָּחָה||n|d|in Tanach: ware|
+מרבק|מַרְבֵּק||n|d|in Tanach: stall|
+מרגעה|מַרְגֵּעָה||n|d|in Tanach: repose|
+מרחשת|מַרְחֶשֶׁת||n|d|in Tanach: pan|
+משענה|מִשְׁעֵנָה||n|d|in Tanach: support|
+משפתים|מִשְׁפְּתַיִם||n|d|in Tanach: sheepfold|
+מתלאה|מַתְּלָאָה||n|d|in Tanach: weariness|
+נבב|נָבַב||v|d|in Tanach: to be hollow|
+נגוהה|נְגֹהָה||n|d|in Tanach: brightness|
+נדח|נָדַח||v|d|in Tanach: to banish|
+נהלול|נַהֲלֹל||n|d|in Tanach: watering|
+נהק|נָהַק||v|d|in Tanach: to bray|
+נחץ|נָחַץ||v|d|in Tanach: to urge|
+נטיפה|נְטִיפָה||n|d|in Tanach: pendant|
+נכא|נָכָא||v|d|in Tanach: to whip|
+נכאת|נְכֹאת||n|d|in Tanach: tragacanth gum|
+נמבזה|נְמִבְזֶה||a|d|in Tanach: vile|
+נסס|נָסַס||v|d|in Tanach: to faint|
+נעצוץ|נַעֲצוּץ||n|d|in Tanach: thorn bush|
+קהיון|קֵהָיוֹן||n|d|in Tanach: bluntness|
+נשתון|נִשְׁתְּוָן||n|d|in Tanach: letter|
+נתס|נָתַס||v|d|in Tanach: to break|
+נתע|נָתַע||v|d|in Tanach: to break|
+נתש|נָתַשׁ||v|d|in Tanach: to uproot|
+סאה|סְאָה||n|d|in Tanach: seah|
+סכת|סָכַת||v|d|in Tanach: to be silent|
+סלא|סָלָא||v|d|in Tanach: to weigh|
+סלעם|סׇלְעָם||n|d|in Tanach: locust|
+סנסינים|סַנְסִנִּים||n|d|in Tanach: fruit-stalk|
+סעה|סָעָה||v|d|in Tanach: to rush|
+שעיפים|שְׂעִפִּים||n|d|in Tanach: disquietings|
+שיפח|שִׂפַּח||v|d|in Tanach: to scar|
+ספף|סָפַף||v|d|in Tanach: to stand|
+סרעפה|סַרְעַפָּה||n|d|in Tanach: bough|
+עבט|עָבַט||v|d|in Tanach: to lend|
+עבטיט|עַבְטִיט||n|d|in Tanach: debt|
+עדף|עָדַף||v|d|in Tanach: to remain|
+עועים|עִוְעִים||n|d|in Tanach: distortion|
+עותה|עַוָּתָה||n|d|in Tanach: oppression|
+עיזוז|עִזּוּז||a|d|in Tanach: mighty|
+עזניה|עׇזְנִיָּה||n|d|in Tanach: vulture|
+עזק|עָזַק||v|d|in Tanach: to dig about|
+עכשוב|עַכְשׁוּב||n|d|in Tanach: viper|
+עלס|עָלַס||v|d|in Tanach: to rejoice|
+עלע|עָלַע||v|d|in Tanach: to suck|
+עמס|עָמַס||v|d|in Tanach: to lift|
+עסס|עָסַס||v|d|in Tanach: to press|
+עופל|עֹפֶל||n|d|in Tanach: hill|
+עשוקים|עָשׁוּקִים||n|d|in Tanach: oppression|
+עשש|עָשֵׁשׁ||v|d|in Tanach: to waste|
+עשתות|עַשְׁתּוּת||n|d|in Tanach: thought|
+עשתונה|עֶשְׁתֹּנָה||n|d|in Tanach: thought|
+עתוד|עָתֹד||v|d|in Tanach: to be ready|
+פארור|פָּארוּר||n|d|in Tanach: pale|
+פיגול|פִּגּוּל||n|d|in Tanach: refuse|
+פדוים|פְּדוּיִם||n|d|in Tanach: ransomed|
+פדות|פְּדוּת||n|d|in Tanach: redemption|
+פחז|פָּחַז||v|d|in Tanach: to be reckless|
+פחזות|פַּחֲזוּת||n|d|in Tanach: recklessness|
+פחתת|פְּחֶתֶת||n|d|in Tanach: eating|
+פטדה|פִּטְדָה||n|d|in Tanach: topaz|
+פכה|פָּכָה||v|d|in Tanach: to trickle|
+פצם|פָּצַם||v|d|in Tanach: to split open|
+פקדות|פְּקִדֻת||n|d|in Tanach: oversight|
+פקחקוח|פְּקַח-קוֹחַ||n|d|in Tanach: opening|
+פקעים|פֶּקָעִים||n|d|in Tanach: gourd|
+פרזון|פְּרָזוֹן||n|d|in Tanach: villager|
+פתשגן|פַּתְשֶׁגֶן||n|d|in Tanach: copy|
+פרשדונה|פַּרְשְׁדֹנָה||n|d|in Tanach: refuse|
+פרשז|פַּרְשֵׁז||v|d|in Tanach: to spread|
+פרתמים|פַּרְתְּמִים||n|d|in Tanach: noble|
+פשח|פָּשַׁח||v|d|in Tanach: to tear|
+פשת|פֵּשֶׁת||n|d|in Tanach: flax|
+פתבג|פַּת-בָּג||n|d|in Tanach: choice|
+פתיגיל|פְּתִיגִיל||n|d|in Tanach: robe|
+פתלתול|פְּתַלְתֹּל||a|d|in Tanach: twisted|
+צבתים|צְבָתִים||n|d|in Tanach: bundle|
+צחח|צָחַח||v|d|in Tanach: to be dazzling|
+צניף|צָנִיף||n|d|in Tanach: turban|
+צנם|צָנַם||v|d|in Tanach: to dry|
+צנתרות|צַנְתְּרוֹת||n|d|in Tanach: pipe|
+צפיעה|צְפִיעָה||n|d|in Tanach: offshoot|
+צפף|צָפַף||v|d|in Tanach: to whisper|
+קיקלון|קִיקָלוֹן||n|d|in Tanach: disgrace|
+קיפוז|קִפּוֹז||n|d|in Tanach: arrow snake|
+קצע|קָצַע||v|d|in Tanach: to scrape|
+קצפה|קְצָפָה||n|d|in Tanach: splinter|
+קישואה|קִשֻּׁאָה||n|d|in Tanach: cucumber|
+רבך|רָבַךְ||v|d|in Tanach: to stir|
+רגמה|רִגְמָה||n|d|in Tanach: crowd|
+רדם|רָדַם||v|d|in Tanach: to sleep|
+רפף|רָפַף||v|d|in Tanach: to tremble|
+רזם|רָזַם||v|d|in Tanach: to flash|
+רזן|רָזַן||v|d|in Tanach: to rule|
+רוטפש|רֻטֲפַשׁ||v|d|in Tanach: to be fresh|
+רננים|רְנָנִים||n|d|in Tanach: ostrich|
+רעבון|רְעָבוֹן||n|d|in Tanach: famine|
+רעץ|רָעַץ||v|d|in Tanach: to shatter|
+רצע|רָצַע||v|d|in Tanach: to bore|
+שבענה|שִׁבְעָנָה||n|d|in Tanach: seven|
+שגא|שָׂגָא||v|d|in Tanach: to grow great|
+שגח|שָׁגַח||v|d|in Tanach: to gaze|
+שהרון|שַׂהֲרוֹן||n|d|in Tanach: crescent|
+סחיש|סָחִישׁ||n|d|in Tanach: offspring|
+שטם|שָׂטַם||v|d|in Tanach: to hate|
+משכלת|מְשַׁכֶּלֶת||n|d|in Tanach: barenness|
+שלאנן|שַׁלְאֲנָן||a|d|in Tanach: at ease|
+שילוחים|שִׁלּוּחִים||n|d|in Tanach: parting gift|
+שעע|שָׁעַע||v|d|in Tanach: to smear|
+שפיפון|שְׁפִיפֹן||n|d|in Tanach: horned viper|
+שקערורה|שְׁקַעֲרוּרָה||n|d|in Tanach: hollow|
+שיקץ|שִׁקֵּץ||v|d|in Tanach: to detest|
+שרעפים|שַׂרְעַפִּים||n|d|in Tanach: anxiety|
+שרשרה|שַׁרְשְׁרָה||n|d|in Tanach: chain|
+תאלה|תַּאֲלָה||n|d|in Tanach: curse|
+תבלול|תְּבַלֻּל||n|d|in Tanach: defect|
+תולל|תּוֹלָל||n|d|in Tanach: tormentor|
+תחמס|תַּחְמָס||n|d|in Tanach: ostrich|
+תלאובה|תַּלְאֻבָה||n|d|in Tanach: drought|
+תמם|תָּמַם||v|d|in Tanach: to finish|
+תנואה|תְּנוּאָה||n|d|in Tanach: opposition|
+תנחום|תַּנְחוּם||n|d|in Tanach: consolation|
+תעע|תָּעַע||v|d|in Tanach: to mock|
+תעצומה|תַּעֲצֻמָה||n|d|in Tanach: power|
+תערובה|תַּעֲרֻבָה||n|d|in Tanach: security|
+תפארה|תִּפְאָרָה||n|d|in Tanach: beauty|`;
 // The forms of each verb, in the order of verbSlots.
 const verbSlots = "PST1S PST2SM PST2SF PST3SM PST3SF PST1P PST2PM PST2PF PST3P PRSSM PRSSF PRSPM PRSPF FUT1S FUT2SM FUT2SF FUT3SM FUT3SF FUT1P FUT2PM FUT3PM IMPSM IMPSF IMPPM INF MSDR".split(" ");
 const verbForms = `הָיִיתִי,הָיִיתָ,הָיִית,הָיָה,הָיְתָה,הָיִינוּ,הֱיִיתֶם,הֱיִיתֶן,הָיוּ,,,,,אֶהְיֶה,תִּהְיֶה,תִּהְיִי,יִהְיֶה,תִּהְיֶה,נִהְיֶה,תּהְיוּ,יִהְיוּ,הֱיֵה,הֲיִי,הֱיוּ,לִהְיוֹת,

@@ -88,6 +88,12 @@ function stageWords(stage) {
   if (stage === 9) return collegeWords.map(([he, en]) => ({ he, en }));
   return Array.from({ length: 14 }, (_, n) => setOfWords(stage * 14 + n)).flat().filter((entry) => allowedMeaning(entry.m)).map(asTyped);
 }
+// The first time, a college level has its own 17 words. After that it brings others from the college part of the dictionary.
+function collegeSet(level) {
+  const own = collegeWords.slice(level.set * 17, level.set * 17 + 17).map(([he, en]) => ({ he, en }));
+  if (!state.typing[level.id]) return own;
+  return shuffled(dictionaryShare(COLLEGE).filter((entry) => /^[א-ת]{4,12}$/.test(entry.p) && wordHint(entry).length <= 24).map(asTyped)).slice(0, 30);
+}
 function typingText(level) {
   const plain = (words) => words.map((he) => ({ he }));
   if (level.kind === "keys") {
@@ -104,7 +110,7 @@ function typingText(level) {
     return words.map((word, i) => ({ ...word, he: word.he + (marks && i % 3 === 2 ? (i % 2 ? "." : ",") : "") }));
   }
   if (level.kind === "words") {
-    const words = level.stage === 9 ? collegeWords.slice(level.set * 17, level.set * 17 + 17).map(([he, en]) => ({ he, en })) : setOfWords(level.set).filter((entry) => allowedMeaning(entry.m)).map(asTyped);
+    const words = level.stage === 9 ? collegeSet(level) : setOfWords(level.set).filter((entry) => allowedMeaning(entry.m)).map(asTyped);
     const allowed = shuffled(words.filter(allowedTyped));
     return allowed.length > 7 ? allowed.slice(0, 16 + level.stage) : shuffled(stageWords(level.stage).filter(allowedTyped)).slice(0, 16);
   }

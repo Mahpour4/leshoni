@@ -1,18 +1,20 @@
 /* ---------- The Modern Hebrew program ---------- */
-// A program of its own, turned on in Settings with “Type of Hebrew.” It follows the lesson plans in modern-plans-1.js and modern-plans-2.js:
-// thirteen grades, each a city on the map, with five units of three lessons, a grade check, and practice from the dictionary (dictionary.js).
+// A program of its own, turned on in Settings with “Type of Hebrew.” It follows the lesson plans in modern-plans-1.js, -2.js and -3.js:
+// thirteen grades, each a city on the map, and a college lesson under it, with five units of three lessons, a grade check, and practice from the dictionary (dictionary.js).
 const isModernSide = () => state.side === "modern";
 const isModern = (course) => Boolean(course?.modern);
 const plainHebrew = (text) => text.replace(/[\u0591-\u05c7]/g, "");
-const modernGradeIds = ["k", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
-// Students see Lesson 1 to Lesson 13. Only the teacher’s lesson plans say which school grade each one is made for.
+const modernGradeIds = ["k", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "college"];
+// Students see Lesson 1 to Lesson 14. Only the teacher’s lesson plans say which school grade each one is made for.
+const COLLEGE = 13;
 const gradeTitle = (i) => `Lesson ${i + 1}`;
-const schoolLevel = (i) => (i === 0 ? "kindergarten level" : `grade ${i} level`);
+const schoolLevel = (i) => (i === 0 ? "kindergarten level" : i === COLLEGE ? "college level" : `grade ${i} level`);
 // Where each city is on the drawn map, in percent. The drawing is not to scale.
 const modernCities = [
   ["Metula", "מְטוּלָה", 66, 5.5, "🏔️"], ["Tzfat", "צְפַת", 52, 12.5, "🎨"], ["Akko", "עַכּוֹ", 25, 19.5, "⛵"], ["Haifa", "חֵיפָה", 20, 27, "🚢"],
   ["Tiberias", "טְבֶרְיָה", 66, 34.5, "🐟"], ["Afula", "עֲפוּלָה", 42, 41.5, "🌾"], ["Netanya", "נְתַנְיָה", 20, 48.5, "🌊"], ["Tel Aviv", "תֵּל אָבִיב", 16, 55.5, "🏙️"],
-  ["Jerusalem", "יְרוּשָׁלַיִם", 60, 62.5, "🕍"], ["Ashdod", "אַשְׁדּוֹד", 20, 69, "⚓"], ["Be’er Sheva", "בְּאֵר שֶׁבַע", 38, 77, "🐪"], ["Mitzpe Ramon", "מִצְפֵּה רָמוֹן", 46, 86, "🌌"], ["Eilat", "אֵילַת", 56, 95, "🐠"]
+  ["Jerusalem", "יְרוּשָׁלַיִם", 60, 62.5, "🕍"], ["Ashdod", "אַשְׁדּוֹד", 20, 69, "⚓"], ["Be’er Sheva", "בְּאֵר שֶׁבַע", 38, 77, "🐪"], ["Mitzpe Ramon", "מִצְפֵּה רָמוֹן", 46, 86, "🌌"], ["Eilat", "אֵילַת", 56, 95, "🐠"],
+  ["Mount Scopus", "הַר הַצּוֹפִים", 0, 0, "🎓"] // The college lesson. It has a card under the map.
 ];
 const kindNames = { m: "naming words", f: "naming words", n: "naming words", v: "action words", a: "describing words" };
 
@@ -65,7 +67,7 @@ function loadDictionary(then = () => {}) {
     dictionary = dictionaryText.split("\n").map((line) => {
       const [p, v, r, k, g, m, x] = line.split("|");
       const verb = k === "v" && /^\d+$/.test(x);
-      return { p, v: v || (r ? "" : p), r, k, g: parseInt(g, 13), m, f: verb || !x ? [] : x.split(","), t: verb ? Number(x) : -1 };
+      return { p, v: v || (r ? "" : p), r, k, g: parseInt(g, 36), m, f: verb || !x ? [] : x.split(","), t: verb ? Number(x) : -1 };
     });
     addOwnWords();
     const waiting = dictionaryWaiting;
@@ -77,7 +79,7 @@ function loadDictionary(then = () => {}) {
 }
 // Every word that the lesson plans and the college typing levels teach can be looked up too. "own" ones do not come up again as extra words.
 function addOwnWords() {
-  const known = new Set(dictionary.flatMap((entry) => [entry.p, plainHebrew(entry.v), ...entry.f.map(plainHebrew)]));
+  const known = new Set(dictionary.filter((entry) => !entry.m.startsWith("in Tanach")).flatMap((entry) => [entry.p, plainHebrew(entry.v), ...entry.f.map(plainHebrew)]));
   verbForms.split(/[\n,]/).forEach((form) => { if (form) { known.add(plainHebrew(form)); known.add(fullSpelling(form)); } });
   const add = (he, en, kind, sound, grade) => {
     const plain = everyday(he);
@@ -86,7 +88,7 @@ function addOwnWords() {
     dictionary.push({ p: plain, v: plain === he ? "" : he, r: sound, k: { m: "n", f: "n", v: "v", a: "a" }[kind] || (he.includes(" ") ? "x" : "d"), g: grade, m: en, f: [], t: -1, own: true });
   };
   modernCourses.forEach((course, i) => course.units.forEach((unit) => unit.words.forEach(([he, en, , kind, sound]) => add(he, en, kind, sound, i))));
-  collegeWords.forEach(([he, en]) => add(he, en, "m", "", 12));
+  collegeWords.forEach(([he, en]) => add(he, en, "m", "", COLLEGE));
 }
 let verbLines = null;
 function verbTable(entry) {
@@ -99,7 +101,7 @@ const shortMeaning = (entry) => entry.m.split("; ")[0];
 const lessonWord = (entry) => [entry.v && !entry.v.includes("/") ? entry.v : entry.p, shortMeaning(entry), "", entry.k, entry.r, ""];
 // Words that can be looked up but do not belong in a lesson for children.
 const harsh = /\b(kill|die|dead|death|shoot|shot|stab|strangle|drown|hang|bomb|gun|rifle|weapon|blood|wound|hate|curse|cursed|poison|slaughter|burn alive|beat|torment|abuse|assault|attack|rob|robbery|explode|explosion|coffin|grave|hostage|drunk|beer|smoke|cigarette|gamble|casino|idiot|stupid|fool|imbecile|dying|robber|robbed|died|murder|corpse)(s|d|ed|er|ers|ing|ly)?\b/i;
-const dictionaryShare = (grade) => dictionary.filter((entry) => entry.g === grade && !entry.own && !harsh.test(entry.m) && shortMeaning(entry).split(" ").length <= 5);
+const dictionaryShare = (grade) => dictionary.filter((entry) => entry.g === grade && !entry.own && !entry.m.startsWith("in Tanach") && !harsh.test(entry.m) && shortMeaning(entry).split(" ").length <= 5);
 // The next words of a grade’s share. All of them come up before any comes back.
 function nextDictionaryWords(grade, count) {
   const share = dictionaryShare(grade);
@@ -183,7 +185,9 @@ function oddWord(words) {
   const big = shuffled(Object.keys(sets).filter((key) => sets[key].length >= 3))[0];
   const other = shuffled(Object.keys(sets).filter((key) => key !== big && sets[key].length))[0];
   if (!big || !other) return null;
-  const [odd] = shuffled(sets[other]), same = shuffled(sets[big]).slice(0, 3);
+  const [odd] = shuffled(sets[other]);
+  const same = shuffled(sets[big]).filter((word, i, all) => word[0] !== odd[0] && all.findIndex((other) => other[0] === word[0]) === i).slice(0, 3);
+  if (same.length < 3) return null;
   return { cue: "Odd one out", prompt: `Three of these are ${big} words. Which one is not?`, term: "", options: [odd, ...same].map((word) => word[0]), letters: true, note: pairNote([odd, ...same]) };
 }
 const listenTo = (word, deal) => ({ cue: "Listen and choose", prompt: "Listen. What did you hear?", term: `<button class="say-button big" data-say="${escapeText(word[0])}" aria-label="Hear it"></button>`, options: [word, ...deal.others([word], 3)].map((item) => item[0]), letters: true, note: wordNote(word), hear: word[0] });
@@ -354,7 +358,7 @@ function applySide() {
 function renderModernHome() {
   document.getElementById("app-view").className = "view-wrap modern-home";
   const now = modernCurrent();
-  const route = modernCities.map(([, , x, y]) => `${x * 6} ${y * 15}`);
+  const route = modernCities.slice(0, COLLEGE).map(([, , x, y]) => `${x * 6} ${y * 15}`);
   const curve = route.slice(1).reduce((path, point, i) => {
     const [x0, y0] = route[i].split(" ").map(Number), [x1, y1] = point.split(" ").map(Number);
     return `${path} C${x0} ${(y0 + y1) / 2} ${x1} ${(y0 + y1) / 2} ${x1} ${y1}`;
@@ -372,11 +376,15 @@ function renderModernHome() {
         <path d="M466 905C440 965 448 1095 478 1145C504 1095 512 965 492 909Z" fill="#3f93bf"/><path d="M300 1500C312 1472 352 1466 372 1500Z" fill="#3c9ccc"/>
         <path d="${curve}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".85"/><path d="${curve}" fill="none" stroke="#155a80" stroke-width="4" stroke-dasharray="2 15" stroke-linecap="round"/>
       </svg>
-      ${modernCities.map(([name, he, x, y, picture], i) => {
+      ${modernCities.slice(0, COLLEGE).map(([name, he, x, y, picture], i) => {
         const course = modernCourses[i], open = modernOpen(i), done = state.completed.includes(course.id), count = levelsDone(course).filter((level) => level <= CHECK_LEVEL).length;
         return `<div class="city ${done ? "done" : open ? "open" : "locked"} ${i === now ? "now" : ""} ${x > 50 ? "left" : ""}" style="left:${x}%;top:${y}%"><button class="city-node" data-modern-grade="${i}" aria-label="${gradeTitle(i)}, ${name}${open ? "" : ", locked"}">${open ? picture : "🔒"}</button><div class="city-label"><strong>${gradeTitle(i)}</strong><span lang="he" dir="rtl">${he}</span><small>${done ? "Finished ★" : open ? `${name} · ${count} of ${CHECK_LEVEL + 1}` : name}</small></div>${i === now ? `<div class="city-ayil">${ayilHead("")}</div>` : ""}</div>`;
       }).join("")}
-    </div>`;
+    </div>${collegeCard()}`;
+}
+function collegeCard() {
+  const course = modernCourses[COLLEGE], open = modernOpen(COLLEGE), done = state.completed.includes(course.id), count = levelsDone(course).filter((level) => level <= CHECK_LEVEL).length;
+  return `<button class="simple-card college-card ${open ? "" : "locked"}" data-modern-grade="${COLLEGE}"><span aria-hidden="true">${open ? "🎓" : "🔒"}</span><span><strong>${gradeTitle(COLLEGE)}: College</strong><small>${done ? "Finished ★" : open ? `${count} of ${CHECK_LEVEL + 1} steps` : `Opens after ${gradeTitle(COLLEGE - 1)}`}</small></span><b lang="he" dir="rtl">${modernCities[COLLEGE][1]}</b></button>`;
 }
 function renderModernGrade() {
   document.getElementById("app-view").className = "view-wrap modern-grade";
@@ -495,7 +503,7 @@ function renderDictionary() {
   return `<div class="grid-top"><div><p class="eyebrow">MODERN HEBREW</p><h1>Dictionary</h1><p>Look up a word in Hebrew or English. Tap it for its forms, its tenses and a sentence.</p></div></div>
     <div class="dictionary-search"><input id="dictionary-text" type="search" autocomplete="off" spellcheck="false" placeholder="Hebrew or English" aria-label="Look up a word" value="${escapeText(search.text)}" /><select id="dictionary-kind" aria-label="Kind of word">${option("", "All kinds", search.kind)}${Object.entries(dictionaryKinds).map(([id, label]) => option(id, label, search.kind)).join("")}</select><select id="dictionary-grade" aria-label="Lesson">${option("", "All lessons", search.grade)}${modernGradeIds.map((_, i) => option(i, gradeTitle(i), search.grade)).join("")}</select></div>
     <div id="dictionary-results">${dictionaryResults()}</div>
-    <p class="word-credit">Words and forms from <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> contributors and <a href="https://github.com/unimorph/heb" target="_blank" rel="noopener">UniMorph</a>, CC BY-SA; word frequency from OpenSubtitles by hermitdave. Chosen and shortened for Leshoni.</p>`;
+    <p class="word-credit">Words and forms from <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> contributors and <a href="https://github.com/unimorph/heb" target="_blank" rel="noopener">UniMorph</a>, CC BY-SA; word frequency from OpenSubtitles by hermitdave. More words from <a href="WORDNET-LICENSE.txt" target="_blank" rel="noopener">Hebrew WordNet</a> (University of Haifa) and Princeton WordNet, and Tanach words from <a href="https://www.stepbible.org" target="_blank" rel="noopener">STEPBible</a>, CC BY. Others were written for Leshoni. Chosen and shortened for Leshoni.</p>`;
 }
 document.addEventListener("input", (event) => {
   if (event.target.id === "dictionary-text") search.text = event.target.value;

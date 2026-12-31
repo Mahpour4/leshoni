@@ -707,6 +707,16 @@ function showToast(message) {
 }
 // Home page buttons finish their press animation before the page changes.
 const PRESS_MS = 240; // Long enough to see the glow flare up.
+// The gold glow of the forest buttons (forest-button.css) sits where the pointer is.
+const lightButton = (event) => {
+  const button = event.target.closest?.(".check-button, .guide-button, .primary-button, .path-node, .map-node, .city-node");
+  if (!button) return;
+  const box = button.getBoundingClientRect();
+  button.style.setProperty("--x", `${Math.round(event.clientX - box.left)}px`);
+  button.style.setProperty("--y", `${Math.round(event.clientY - box.top)}px`);
+};
+document.addEventListener("pointermove", lightButton, { passive: true });
+document.addEventListener("pointerdown", lightButton, { passive: true });
 const PRESS_ROUND_MS = 260; // Half going down, half coming up.
 document.addEventListener("click", (event) => {
   const target = event.target.closest("button, a[data-view], [data-start], .path-card");

@@ -4,18 +4,20 @@
 // whether they are right by setting selectedAnswer to 0 (right) or 1 (wrong).
 // The Dikduk unit uses the same types where they fit (see dikdukTypes in dikduk.js). The teacher can turn each one off in Settings.
 const questionTypes = [
-  { id: "choice", label: "Multiple choice", where: "Dikduk, Tanach, Onkelos, Rashi and Gemara" },
-  { id: "truth", label: "True or false", where: "Dikduk, Tanach, Onkelos, Rashi and Gemara" },
+  { id: "choice", label: "Multiple choice", where: "Aleph-Beis, Dikduk, Tanach, Onkelos, Rashi and Gemara" },
+  { id: "truth", label: "True or false", where: "Aleph-Beis, Dikduk, Tanach, Onkelos, Rashi and Gemara" },
   { id: "find", label: "Find the word", where: "Dikduk, Tanach, Onkelos, Rashi and Gemara" },
   { id: "fill", label: "Fill in the letters", where: "Dikduk, Tanach, Onkelos, Rashi and Gemara" },
   { id: "phrase", label: "Fill in the word", where: "Tanach, Onkelos and Gemara" },
-  { id: "match", label: "Matching", where: "Dikduk, Tanach, Onkelos, Rashi and Gemara" },
-  { id: "swap", label: "Swap", where: "Dikduk, Tanach, Onkelos, Rashi and Gemara" },
-  { id: "sort", label: "Sorting", where: "Dikduk and Tanach, Onkelos" },
+  { id: "match", label: "Matching", where: "Aleph-Beis, Dikduk, Tanach, Onkelos, Rashi and Gemara" },
+  { id: "swap", label: "Swap", where: "Aleph-Beis, Dikduk, Tanach, Onkelos, Rashi and Gemara" },
+  { id: "sort", label: "Sorting", where: "Aleph-Beis, Dikduk and Tanach, Onkelos" },
   { id: "build", label: "Build the word", where: "Dikduk, Tanach, Onkelos, Rashi and Gemara" },
-  { id: "odd", label: "Odd one out", where: "Dikduk, Tanach, Onkelos and Gemara" },
+  { id: "odd", label: "Odd one out", where: "Aleph-Beis, Dikduk, Tanach, Onkelos and Gemara" },
   { id: "type", label: "Type the answer", where: "Tanach, Onkelos, Rashi and Gemara" },
   { id: "torah", label: "Onkelos and the Torah", where: "Onkelos" },
+  { id: "hunt", label: "Letter hunt", where: "Aleph-Beis" },
+  { id: "lineup", label: "Letters in order", where: "Aleph-Beis" },
   { id: "order", label: "Put it in order", where: "Sentences", modern: true },
   { id: "reply", label: "Choose the reply", where: "Conversations", modern: true },
   { id: "listen", label: "Listen and choose", where: "Needs a Hebrew voice on the device", modern: true }
@@ -220,7 +222,7 @@ let game = {}; // what the learner has done on this question
 function startGame() {
   const question = lesson[questionIndex];
   if (question.passive && !["say", "aloud"].includes(question.kind)) selectedAnswer = 0;
-  game = { said: [], pairs: {}, held: null, order: question.order?.slice(), built: [], sorted: {}, typed: "" };
+  game = { said: [], pairs: {}, held: null, order: question.order?.slice(), built: [], sorted: {}, typed: "", picked: [] };
 }
 const tidy = (text) => tokens(text).filter((word) => !["a", "an", "the"].includes(word)).join(" ");
 // True when one letter is wrong, missing or extra.
@@ -238,6 +240,7 @@ function typedRight(question) {
 // 0 when the answer is right, 1 when it is wrong, null when it is not finished.
 function gameAnswer(question) {
   if (question.passive) return passiveReady(question) ? 0 : null;
+  if (isLetterBoard(question)) return letterAnswer(question);
   if (question.kind === "match") return Object.keys(game.pairs).length < question.items.length ? null : question.items.every((_, i) => game.pairs[i] === i) ? 0 : 1;
   if (question.kind === "swap") return game.order.every((item, i) => item === question.order[i]) ? null : game.order.every((item, i) => item === i) ? 0 : 1;
   if (question.kind === "build") return game.built.length < question.tiles.length ? null : game.built.map((i) => question.tiles[i]).join("") === question.answer ? 0 : 1;
@@ -263,7 +266,8 @@ function gameBoard(question) {
     const tile = (i, name) => `<button class="game-tile ${name === "u" ? mark(selectedAnswer === 0) : ""}" data-game="${name}${i}" lang="he" ${off}>${question.tiles[i]}</button>`;
     board = `<div class="game-build ${question.wide ? "wide-tiles" : ""}" dir="rtl"><div class="game-slots" aria-label="Your word">${question.tiles.map((_, place) => (place < game.built.length ? tile(game.built[place], "u") : `<span class="game-slot"></span>`)).join("")}</div>
       <div class="game-tiles" aria-label="Letters">${question.tiles.map((_, i) => (game.built.includes(i) ? `<span class="game-slot used"></span>` : tile(i, "t"))).join("")}</div></div>`;
-  } else {
+  } else if (isLetterBoard(question)) board = letterBoard(question);
+  else {
     board = `<input id="game-typed" class="game-input ${mark(selectedAnswer === 0)}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Type the meaning" aria-label="The meaning in English" value="${game.typed.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}" ${off} />`;
   }
   return `<div class="game-board">${board}${celebrateNow ? `<div class="answer-option correct game-won">You got it!${celebration(ANSWER_COINS)}</div>` : ""}</div>`;
@@ -274,6 +278,7 @@ function handleGameClick(target) {
   const question = lesson[questionIndex];
   const i = Number(move.slice(1));
   if (question.passive) game.said.push(i);
+  else if (isLetterBoard(question)) tapLetter(question, i);
   else if (question.kind === "match") {
     const hebrew = move[0] === "h";
     const owner = hebrew ? (i in game.pairs ? String(i) : undefined) : Object.keys(game.pairs).find((key) => game.pairs[key] === i);
@@ -295,6 +300,7 @@ function handleGameClick(target) {
   else if (move[0] === "t") game.built.push(i);
   else game.built = game.built.filter((item) => item !== i);
   selectedAnswer = gameAnswer(question);
+  if (question.kind === "race" && selectedAnswer === 0) { checkAnswer(); return true; } // The race is over by itself.
   render();
   document.querySelector(`[data-game="${move}"], [data-game="${question.kind === "build" ? (move[0] === "t" ? "u" : "t") + i : move}"]`)?.focus({ preventScroll: true });
   return true;

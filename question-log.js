@@ -40,6 +40,8 @@ function rightAnswer(question) {
   if (question.kind === "sort") return question.items.map((item) => `${plainText(item.word)} = ${plainText(question.groups[item.group])}`).join("; ");
   if (question.kind === "match" || question.kind === "swap") return question.items.map((item) => `${plainText(item.word)} = ${plainText(item.answer)}`).join("; ");
   if (question.kind === "build") return question.answer;
+  if (question.kind === "hunt") return `Every ${question.target}, on this board: ${question.items.join(" ")}`;
+  if (question.kind === "race") return question.order.join(" ");
   if (question.kind === "type") return [...new Set(question.accept.map(plainText))].join(" / ");
   return plainText(question.options[question.correct]);
 }
@@ -48,6 +50,7 @@ function givenAnswer(question) {
   if (question.kind === "match") return question.items.map((item, i) => `${plainText(item.word)} = ${plainText(question.items[game.pairs[i]].answer)}`).join("; ");
   if (question.kind === "swap") return question.items.map((item, i) => `${plainText(item.word)} = ${plainText(question.items[game.order[i]].answer)}`).join("; ");
   if (question.kind === "build") return game.built.map((i) => question.tiles[i]).join(question.wide ? " " : "");
+  if (question.kind === "hunt" || question.kind === "race") return game.picked.map((i) => question.items[i]).join(" ");
   if (question.kind === "type") return game.typed.trim();
   return plainText(question.options[selectedAnswer]);
 }

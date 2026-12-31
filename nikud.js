@@ -1,9 +1,10 @@
 // The Nikud lesson. How many questions it has goes by age: 8 for the youngest group, and 4 more for each older group (ageGroups in
 // app.js), so 8, 12 and 16. The questions are made fresh every time, from the vowels of grid.js and the letters of letters.js.
 // Every one of the eight vowels is asked about at least once in a lesson.
-const NIKUD_FIRST = 8;
-const NIKUD_MORE = 4;
-const nikudCount = () => NIKUD_FIRST + NIKUD_MORE * ageGroups.indexOf(ageRule());
+// The Aleph-Beis lessons (letter-games.js) have the same number.
+const FIRST_QUESTIONS = 8;
+const MORE_QUESTIONS = 4;
+const questionCount = () => FIRST_QUESTIONS + MORE_QUESTIONS * ageGroups.indexOf(ageRule());
 // How each vowel looks, for the note after a question.
 const nikudLooks = {
   kamatz: "a line with a small one under it, like a T", patach: "one straight line", tzere: "two dots side by side", segol: "three dots in a triangle",
@@ -72,7 +73,7 @@ function makeNikudQuestions() {
       return { prompt: `Which vowel does the underlined ${letter} have?`, term: parts.map((part, i) => (i === spot ? `<u class="asked">${part}</u>` : part)).join(""), options: [vowel, ...others(vowel, 3, false, all)].map((item) => item.name), note: `${vowel.name} is ${vowel.look}. ${show(word)}${meaning ? ` means “${styleMeaning(meaning)}.”` : ""}` };
     }
   };
-  const count = nikudCount();
+  const count = questionCount();
   // Every vowel first, then the older groups' own ones, and then vowels again until there are enough.
   const asked = [...shuffled(vowels), ...shuffled([...extra, ...vowels]).sort((a, b) => (extra.includes(b) ? 1 : 0) - (extra.includes(a) ? 1 : 0))].slice(0, count);
   const easy = ["name", "find", "sound", "say"];

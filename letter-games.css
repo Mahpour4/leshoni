@@ -1,0 +1,21 @@
+/* The boards of the Aleph-Beis unit: the letter hunt and the race. */
+.letter-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; max-width: 460px; margin: 0 auto; }
+.letter-board.race { grid-template-columns: repeat(5, 1fr); }
+.letter-box { min-width: 0; min-height: 62px; padding: 0 0 5px; border: 2px solid #cfdde3; border-radius: 14px; background: #fff; box-shadow: 0 4px 0 #d3dfe4; color: #1c2f3a; font-family: var(--hebrew-font, system-ui), system-ui, sans-serif; font-size: 34px; font-weight: 600; line-height: 1.2; cursor: pointer; touch-action: manipulation; }
+.letter-box.selected { border-color: #155a80; background: #e6f2f9; box-shadow: 0 4px 0 #155a80; }
+.letter-box.correct { border-color: #65a772; background: #dff2e2; box-shadow: 0 4px 0 #65a772; color: #2b6a3f; }
+.letter-box.correct.missed { border-style: dashed; background: #fff; }
+.letter-box.incorrect { border-color: #d78c81; background: #fff1ef; box-shadow: 0 4px 0 #d78c81; color: #a0463e; }
+.letter-box.slip { border-color: #d78c81; animation: letter-slip .3s; }
+.letter-box:active { transform: translateY(3px); box-shadow: 0 1px 0 #d3dfe4; }
+.letter-box:focus-visible { outline: 3px solid #f0a92b; outline-offset: 2px; }
+@keyframes letter-slip { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.race-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; max-width: 460px; margin: 0 auto 10px; color: #40585f; font-size: 16px; }
+.race-top b[lang="he"] { font-size: 1.4em; }
+#race-clock { color: #155a80; font-size: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.letter-strip { display: inline-flex; align-items: center; gap: .32em; }
+.letter-face { font-family: var(--hebrew-font, system-ui), system-ui, sans-serif; font-size: 27px; line-height: 1.3; }
+.letter-challenge-note { display: block; margin-top: 2px; }
+.path-stop.challenge .path-stop-label > span { color: #96690b; }
+@media (max-width: 380px) { .letter-board { gap: 7px; } .letter-box { min-height: 54px; font-size: 29px; } }
+@media (prefers-reduced-motion: reduce) { .letter-box.slip { animation: none; background: #fff1ef; } }

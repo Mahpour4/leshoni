@@ -1,4 +1,4 @@
-// The Aleph-Beis unit: every letter, split into levels. Questions are made fresh from this list each time a level is played.
+// The Aleph-Beis unit: every letter, split into levels. The questions are made in letter-games.js, fresh each time.
 // like: letters that look similar, which are offered as wrong answers once they have been taught.
 // {a|b|c|d} in any lesson text gives the Standard, Ashkenaz, Sephardi and Teimani wording, in that order.
 // One left empty or out is the same as Standard. only: the wordings an entry belongs to, when it is not all of them.
@@ -56,25 +56,4 @@ function shuffled(list) {
     [result[i], result[j]] = [result[j], result[i]];
   }
   return result;
-}
-
-// One question per letter in the level. Wrong answers come only from letters already taught.
-function makeLetterQuestions(levelIndex) {
-  const taught = letterLevels.slice(0, levelIndex + 1).flatMap((level) => level.letters);
-  return shuffled(letterLevels[levelIndex].letters).map((letter) => {
-    const kinds = letter.sound ? ["name", "find", "sound"] : ["name", "find"];
-    const kind = kinds[Math.floor(Math.random() * kinds.length)];
-    const others = shuffled(taught.filter((other) => other !== letter && (kind !== "sound" || other.sound !== letter.sound)));
-    const lookalikes = letter.like.split(" ");
-    const wrong = [...others.filter((other) => lookalikes.includes(other.ch)).slice(0, 1), ...others.filter((other) => !lookalikes.includes(other.ch))].slice(0, 2);
-    const shown = kind === "name" ? "name" : "ch";
-    return {
-      prompt: kind === "name" ? "What is the name of this letter?" : kind === "find" ? `Which letter is ${letter.name}?` : `Which letter makes the “${letter.sound}” sound?`,
-      term: kind === "name" ? letter.ch : kind === "find" ? letter.name : letter.sound,
-      options: [letter[shown], ...wrong.map((other) => other[shown])],
-      correct: 0,
-      letters: kind !== "name",
-      note: `<span class='note-letter' lang='he'>${letter.ch}</span> is ${letter.name}. ${letter.note}`
-    };
-  });
 }

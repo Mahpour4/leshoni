@@ -1,11 +1,11 @@
 // Shown in the sidebar and in Settings. Raise it with every update and add a row to VERSIONS.md, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.28";
+const APP_VERSION = "1.29";
 const APP_UPDATED = "December 31, 2026";
 const courseText = [
   {
     id: "aleph-beis", title: "Aleph-{Beis||Bet|Beth}", subtitle: "Meet your first Hebrew letters", icon: "א", tone: "yellow",
-    levels: letterText, makeLesson: makeLetterQuestions
+    levels: [...letterText, ...letterChallenges], makeLesson: makeLetterQuestions
   },
   {
     id: "nikud", title: "{Nikud|Nekudos}", subtitle: "Hear the vowel sounds", icon: "◌", tone: "blue",
@@ -51,7 +51,7 @@ const wordText = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema {minah|minoh||minnoh}", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, gemaraSeen: {}, tanachSeen: {}, onkelosSefer: "", tanachPick: {}, typesOff: [], reportButton: true, side: "lashon", modernStart: 0, dictionarySeen: {}, linesSeen: {}, verbSeen: [], typing: {}, typingFrom: 0, typingHints: true, tznius: "", tzniusWords: "", teacherCode: "" };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, gemaraSeen: {}, tanachSeen: {}, onkelosSefer: "", tanachPick: {}, typesOff: [], raceBest: {}, reportButton: true, side: "lashon", modernStart: 0, dictionarySeen: {}, linesSeen: {}, verbSeen: [], typing: {}, typingFrom: 0, typingHints: true, tznius: "", tzniusWords: "", teacherCode: "" };
 let state = loadState();
 // The order here is the order of the choices inside {a|b|c|d}.
 const pronunciations = ["standard", "ashkenaz", "sephardi", "teimani"];
@@ -115,7 +115,7 @@ function ageChip() { return `<button class="age-chip" data-action="change-age"><
 // Opens over the page, so a lesson in progress stays exactly as it was. The new age counts from the next answer.
 function openAgeDialog() {
   const dialog = document.getElementById("age-dialog");
-  dialog.innerHTML = `<h2>Change your age</h2><p>${inWording("Your age group decides what a wrong answer costs, and how many questions the {Nikud|Nekudos} lesson has.")} It stays on this device.</p>${ageButtons()}<button class="text-button" data-action="close-age">Cancel</button>`;
+  dialog.innerHTML = `<h2>Change your age</h2><p>${inWording("Your age group decides what a wrong answer costs, and how many questions the Aleph-{Beis||Bet|Beth} and {Nikud|Nekudos} lessons have.")} It stays on this device.</p>${ageButtons()}<button class="text-button" data-action="close-age">Cancel</button>`;
   dialog.showModal();
 }
 function saveAge(id) {
@@ -209,9 +209,11 @@ function progressKey(course) { return course.id === "keriah" ? `keriah-${keriahS
 function levelsDone(course) { return state.levelsDone[progressKey(course)] || []; }
 // TEMPORARY, for testing: "Unlock everything" in Settings opens every unit and level without changing saved progress.
 function unitOpen(index) { return state.unlockAll || index <= state.unlockedThrough || state.completed.includes(courses[index].id); }
-function levelOpen(course, level) { return isModern(course) ? modernLevelOpen(course, level) : state.unlockAll || Boolean(course.pick) || level === 0 || state.completed.includes(course.id) || levelsDone(course).includes(level - 1); }
+function levelOpen(course, level) { return isModern(course) ? modernLevelOpen(course, level) : state.unlockAll || Boolean(course.pick) || level === 0 || (course.levels[level].challenge && unitPassed(course)) || state.completed.includes(course.id) || (!course.levels[level].challenge && levelsDone(course).includes(level - 1)); }
 // A unit to pick from (course.pick) counts as finished after course.passAt lessons, in any order.
-function unitPassed(course) { return isModern(course) ? modernPassed(course) : course.passAt ? levelsDone(course).length >= course.passAt : nextLevel(course) === -1; }
+function unitPassed(course) { return isModern(course) ? modernPassed(course) : course.passAt ? levelsDone(course).length >= course.passAt : course.levels.every((level, i) => level.challenge || levelsDone(course).includes(i)); }
+// The challenges after the levels of a unit are extra. They open together when the levels are done, or when the unit already was.
+function lessonCount(course) { return course.levels.filter((level) => !level.challenge).length; }
 function nextLevel(course) { return course.levels.findIndex((_, i) => !levelsDone(course).includes(i)); }
 function completedCount(id) { return state.completed.includes(id) ? 1 : 0; }
 function setActiveView(view) {
@@ -264,7 +266,7 @@ function renderHome() {
             const done = state.completed.includes(course.id);
             const unlocked = unitOpen(index);
             const isCurrent = currentCourse.id === course.id;
-            const label = done ? "Complete" : isCurrent ? (course.pick ? "Pick what to learn" : course.levels ? `Level ${nextLevel(course) + 1} of ${course.levels.length}` : "Ready to learn") : unlocked ? course.subtitle : "Complete the lesson before this one to unlock";
+            const label = done ? "Complete" : isCurrent ? (course.pick ? "Pick what to learn" : course.levels ? `Level ${nextLevel(course) + 1} of ${lessonCount(course)}` : "Ready to learn") : unlocked ? course.subtitle : "Complete the lesson before this one to unlock";
             return `<div class="path-stop ${unlocked ? "unlocked" : "locked"} ${done ? "done" : ""} ${isCurrent ? "current" : ""}">
               <button class="path-node" ${unlocked ? `data-start="${course.id}"` : "disabled"} aria-label="${unlocked ? `Start ${course.title}` : `${course.title} locked`}">${done ? "Go" : unlocked ? (isCurrent ? "Go" : "→") : "<span>Almost<br />there</span>"}</button>
               <div class="path-stop-label"><span>UNIT ${index + 1}</span><strong>${course.title}</strong><small>${label}</small></div>
@@ -468,7 +470,7 @@ document.addEventListener("animationstart", (event) => { if (event.animationName
 // With animations turned off the coin just appears, so the clink plays straight away.
 function playStillCoin(name) { if (matchMedia("(prefers-reduced-motion: reduce)").matches) playCoin(0, name); }
 function showXp() { document.getElementById("xp-count").textContent = state.xp - pendingCoins; }
-function lessonName() { return isModern(activeCourse) ? activeCourse.levels[activeLevel].title : activeCourse.pick ? tanachTitle(tanachLevels[activeLevel]) : `Level ${activeLevel + 1}`; }
+function lessonName() { return isModern(activeCourse) ? activeCourse.levels[activeLevel].title : activeCourse.pick ? tanachTitle(tanachLevels[activeLevel]) : activeCourse.levels?.[activeLevel]?.challenge ? `Challenge: ${activeCourse.levels[activeLevel].title}` : `Level ${activeLevel + 1}`; }
 function renderLesson() {
   document.getElementById("app-view").className = "view-wrap lesson-view";
   const question = lesson[questionIndex];
@@ -525,9 +527,9 @@ function renderLevels() {
     const done = levelsDone(openUnit).includes(i);
     const open = levelOpen(openUnit, i);
     const current = i === next && !done;
-    return `<div class="path-stop ${open ? "unlocked" : "locked"} ${done ? "done" : ""} ${current ? "current" : ""}">
-      <button class="path-node" ${open ? `data-start="${openUnit.id}" data-level="${i}"` : "disabled"} aria-label="${open ? `Start level ${i + 1}, ${level.title}` : `Level ${i + 1}, ${level.title}, locked`}">${done ? "✓" : !open ? "<span>Almost<br />there</span>" : current ? "Go" : i + 1}</button>
-      <div class="path-stop-label"><span>LEVEL ${i + 1}</span><strong>${level.title}</strong><small lang="he" dir="rtl">${level.preview || level.letters.map((letter) => letter.ch).join(" ")}</small></div>
+    return `<div class="path-stop ${open ? "unlocked" : "locked"} ${done ? "done" : ""} ${current ? "current" : ""} ${level.challenge ? "challenge" : ""}">
+      <button class="path-node" ${open ? `data-start="${openUnit.id}" data-level="${i}"` : "disabled"} aria-label="${open ? `Start ${level.challenge ? "challenge" : `level ${i + 1}`}, ${level.title}` : `${level.challenge ? "Challenge" : `Level ${i + 1}`}, ${level.title}, locked`}">${done ? "✓" : !open ? "<span>Almost<br />there</span>" : current ? "Go" : level.challenge ? "★" : i + 1}</button>
+      <div class="path-stop-label"><span>${level.challenge ? `CHALLENGE ${i + 1 - lessonCount(openUnit)}` : `LEVEL ${i + 1}`}</span><strong>${level.title}</strong><small lang="he" dir="rtl">${level.preview || level.letters.map((letter) => letter.ch).join(" ")}</small></div>
       ${sillyAt(i, openUnit.levels.length)}
     </div>`;
   });
@@ -541,7 +543,7 @@ function renderComplete() {
   document.getElementById("app-view").className = "view-wrap";
   const count = lesson.length;
   const firstTry = count - missed.length;
-  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : activeCourse.pick || isModern(activeCourse) ? `: ${lessonName()}` : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="xp-math"><span>Right answers <b>+${lessonXp - BONUS_COINS + lostCoins}</b></span>${lostCoins ? `<span class="lost">${lostCoins === 1 ? "Mistake" : "Mistakes"} <b>−${lostCoins}</b></span>` : ""}<span>Finishing bonus <b>+${BONUS_COINS}</b></span></div><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><p class="total-line">${lostTotal ? `<b>−${lostTotal} XP</b> taken from your total for mistakes. ` : ""}Your total is now <strong>${state.xp} XP</strong>.</p>${isModern(activeCourse) ? `${activeLevel < CHECK_LEVEL ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next step</button> ` : activeLevel === CHECK_LEVEL && modernCourses[activeCourse.gradeIndex + 1] ? `<button class="check-button" data-modern-grade="${activeCourse.gradeIndex + 1}">On to ${gradeTitle(activeCourse.gradeIndex + 1)}</button> ` : `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel}">More</button> `}<button class="check-button quiet" data-modern-grade="${activeCourse.gradeIndex}">Back to ${activeCourse.title}</button>` : activeCourse.pick ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel}">Play again</button> <button class="check-button quiet" data-start="${activeCourse.id}">Pick another</button>` : activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : isHistory(activeCourse) ? `<button class="check-button" data-view="history">Back to the map</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
+  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : activeCourse.pick || isModern(activeCourse) ? `: ${lessonName()}` : activeCourse.levels[activeLevel].challenge ? `, challenge: ${activeCourse.levels[activeLevel].title}` : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="xp-math"><span>Right answers <b>+${lessonXp - BONUS_COINS + lostCoins}</b></span>${lostCoins ? `<span class="lost">${lostCoins === 1 ? "Mistake" : "Mistakes"} <b>−${lostCoins}</b></span>` : ""}<span>Finishing bonus <b>+${BONUS_COINS}</b></span></div><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><p class="total-line">${lostTotal ? `<b>−${lostTotal} XP</b> taken from your total for mistakes. ` : ""}Your total is now <strong>${state.xp} XP</strong>.</p>${isModern(activeCourse) ? `${activeLevel < CHECK_LEVEL ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next step</button> ` : activeLevel === CHECK_LEVEL && modernCourses[activeCourse.gradeIndex + 1] ? `<button class="check-button" data-modern-grade="${activeCourse.gradeIndex + 1}">On to ${gradeTitle(activeCourse.gradeIndex + 1)}</button> ` : `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel}">More</button> `}<button class="check-button quiet" data-modern-grade="${activeCourse.gradeIndex}">Back to ${activeCourse.title}</button>` : activeCourse.pick ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel}">Play again</button> <button class="check-button quiet" data-start="${activeCourse.id}">Pick another</button>` : activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : isHistory(activeCourse) ? `<button class="check-button" data-view="history">Back to the map</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
 }
 function render() {
   refreshDay();
@@ -612,7 +614,7 @@ function startLesson(id, level = null) {
   lesson = course.makeLesson ? course.makeLesson(level) : course.lesson;
   queue = lesson.map((_, i) => i);
   // The first time through follows the teaching order; after that the order is mixed up.
-  if (state.completed.includes(course.id) && !isModern(course)) queue = shuffled(queue);
+  if (state.completed.includes(course.id) && !isModern(course) && lesson[0].kind !== "race") queue = shuffled(queue);
   missed = [];
   questionIndex = queue[0];
   selectedAnswer = null;

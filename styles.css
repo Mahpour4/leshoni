@@ -12,6 +12,10 @@
   --line: #e9ede6;
   --gold: #efb746;
 }
+/* Phones paint a blue box over whatever is tapped. The buttons show a press in their own way, so it is off everywhere. The outline that
+   shows where a keyboard is stays on. Holding a button down does not select its words in blue either. */
+html { -webkit-tap-highlight-color: transparent; }
+button, summary, [role="button"], .nav-item { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; min-height: 100vh; }

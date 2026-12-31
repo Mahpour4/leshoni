@@ -20,8 +20,10 @@ function keriahCourse() { return courses.find((course) => course.id === "keriah"
 function keriahLevels() {
   const set = keriahSet();
   const levels = keriahSets[set].map((level, i) => ({ ...level, bank: [...level.words, ...keriahMore[set][i]] }));
+  // The Gemara level has its own big bank, which Review mix leaves out so that it does not take over.
+  const gemara = (level) => [...level.words, ...gemaraBank.filter(([word]) => !level.words.some((mine) => mine[0] === word)).map(([word, meaning]) => [word, meaning, "", "Gemara"])];
   return levels.map((level) => {
-    const bank = level.title === "Review mix" ? [...level.words, ...levels.slice(0, -1).flatMap((other) => other.bank).filter((word) => !level.words.some((mine) => mine[0] === word[0]))] : level.bank;
+    const bank = level.title === "Review mix" ? [...level.words, ...levels.slice(0, -1).flatMap((other) => other.bank).filter((word) => !level.words.some((mine) => mine[0] === word[0]))] : level.title === "Gemara words" ? gemara(level) : level.bank;
     return {
       title: level.title, focus: level.focus, preview: level.words.slice(0, 3).map((word) => word[0]).join("  "),
       words: inWording(bank.map(([hebrew, meaning, category, from]) => ({ hebrew, meaning, category, from })))
@@ -71,8 +73,12 @@ function gradeChip() { return `<button class="age-chip" data-action="change-grad
 function wordCard(i) {
   const word = openUnit.levels[activeLevel].words[i];
   const read = keriahRead.has(i);
-  const about = [word.meaning, word.category, word.from && word.from !== "Gemara" ? `Parashat ${word.from}` : word.from].filter(Boolean).join(" · ");
-  return `<button class="word-box" data-word="${i}" aria-pressed="${read}"><span lang="he" dir="rtl">${word.hebrew}</span><small>${read ? about : "&nbsp;"}</small></button>`;
+  const from = word.from && word.from !== "Gemara" ? `Parashat ${word.from}` : ""; // Gemara words show no source.
+  // How many letters the longest word has, so that the type can be as big as fits the card.
+  const longest = Math.max(3, ...word.hebrew.split(" ").map((part) => part.replace(/[^\u05d0-\u05ea]/g, "").length));
+  const whole = word.hebrew.replace(/[^\u05d0-\u05ea ]/g, "").length;
+  const letters = whole <= 9 ? Math.max(longest, whole) : longest; // A short phrase stays on one line.
+  return `<button class="word-box" data-word="${i}" aria-pressed="${read}"><span lang="he" dir="rtl" style="--letters:${letters}">${word.hebrew}</span>${read && word.meaning ? `<strong>${word.meaning}</strong>` : ""}${read && from ? `<small>${from}</small>` : ""}</button>`;
 }
 function renderReading() {
   document.getElementById("app-view").className = "view-wrap reading-view";
@@ -83,6 +89,7 @@ function renderReading() {
     <div class="unit-heading levels-heading"><div><span class="unit-kicker">KERIAH · GRADE ${state.grade} · LEVEL ${activeLevel + 1}</span><h2>${level.title}</h2><p>${level.focus}</p></div><button class="guide-button" data-action="reading-back">Back</button></div>
     <div class="reading-tools"><span>${done ? "<b>Level passed!</b>" : `Read each word out loud, then tap it · <b>${keriahRead.size} of ${keriahOrder.length}</b>`}</span><button class="teacher-button" data-action="shuffle-words">Shuffle</button></div>
     <div class="word-boxes" dir="rtl">${keriahOrder.map(wordCard).join("")}</div>
+    ${level.title === "Gemara words" ? `<p class="word-credit">Gemara text vocalized by Dicta: The Israel Center for Text Analysis (www.dicta.org.il), CC BY-SA</p>` : ""}
     ${done ? `<button class="primary-button" data-action="${next ? "next-reading" : "reading-back"}">${next ? "Next level" : "Back to the trail"}</button>` : ""}
   </section>`;
 }

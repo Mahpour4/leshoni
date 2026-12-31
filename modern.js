@@ -5,7 +5,9 @@ const isModernSide = () => state.side === "modern";
 const isModern = (course) => Boolean(course?.modern);
 const plainHebrew = (text) => text.replace(/[\u0591-\u05c7]/g, "");
 const modernGradeIds = ["k", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
-const gradeTitle = (i) => (i === 0 ? "Kindergarten" : `Grade ${i}`);
+// Students see Lesson 1 to Lesson 13. Only the teacher’s lesson plans say which school grade each one is made for.
+const gradeTitle = (i) => `Lesson ${i + 1}`;
+const schoolLevel = (i) => (i === 0 ? "kindergarten level" : `grade ${i} level`);
 // Where each city is on the drawn map, in percent. The drawing is not to scale.
 const modernCities = [
   ["Metula", "מְטוּלָה", 66, 5.5, "🏔️"], ["Tzfat", "צְפַת", 52, 12.5, "🎨"], ["Akko", "עַכּוֹ", 25, 19.5, "⛵"], ["Haifa", "חֵיפָה", 20, 27, "🚢"],
@@ -33,12 +35,12 @@ function readUnits(text) {
   });
 }
 const STEPS = [["Words", "🔤"], ["Sentences", "🧩"], ["Talk", "💬"]];
-const CHECK_LEVEL = 15, BANK_LEVEL = 16, TENSE_LEVEL = 17;
+const CHECK_LEVEL = 15, BANK_LEVEL = 16, TENSE_LEVEL = 17, READ_LEVEL = 18;
 const modernCourses = modernGradeIds.map((id, i) => {
   const units = readUnits(modernPlans[id]);
   const levels = units.flatMap((unit) => STEPS.map(([step]) => ({ title: `${unit.title} · ${step}` })));
-  levels.push({ title: "Grade check" }, { title: "New words" });
-  if (i >= 3) levels.push({ title: "Verbs in time" });
+  levels.push({ title: "Final check" }, { title: "New words" });
+  if (i >= 3) levels.push({ title: "Verbs in time" }, { title: "Without nekudos" });
   return { id: `modern-${id}`, modern: true, gradeIndex: i, title: gradeTitle(i), subtitle: units.map((unit) => unit.title).join(", "), icon: modernCities[i][4], tone: "blue", units, levels, makeLesson: (level) => makeModernLesson(i, level) };
 });
 let modernGrade = 0; // the grade whose page is open
@@ -81,7 +83,9 @@ function verbTable(entry) {
 // A dictionary word the way the lessons use words: Hebrew, meaning, (no source), kind, how it sounds, picture.
 const shortMeaning = (entry) => entry.m.split("; ")[0];
 const lessonWord = (entry) => [entry.v && !entry.v.includes("/") ? entry.v : entry.p, shortMeaning(entry), "", entry.k, entry.r, ""];
-const dictionaryShare = (grade) => dictionary.filter((entry) => entry.g === grade && shortMeaning(entry).split(" ").length <= 5);
+// Words that can be looked up but do not belong in a lesson for children.
+const harsh = /\b(kill|die|dead|death|shoot|shot|stab|strangle|drown|hang|bomb|gun|rifle|weapon|blood|wound|hate|curse|cursed|poison|slaughter|burn alive|beat|torment|abuse|assault|attack|rob|robbery|explode|explosion|coffin|grave|hostage|drunk|beer|smoke|cigarette|gamble|casino|idiot|stupid|fool|imbecile|dying|robber|robbed|died|murder|corpse)(s|d|ed|er|ers|ing|ly)?\b/i;
+const dictionaryShare = (grade) => dictionary.filter((entry) => entry.g === grade && !harsh.test(entry.m) && shortMeaning(entry).split(" ").length <= 5);
 // The next words of a grade’s share. All of them come up before any comes back.
 function nextDictionaryWords(grade, count) {
   const share = dictionaryShare(grade);
@@ -189,6 +193,7 @@ function makeModernLesson(grade, level) {
   const { units } = modernCourses[grade];
   if (level === BANK_LEVEL) return bankLesson(grade);
   if (level === TENSE_LEVEL) return tenseLesson(grade);
+  if (level === READ_LEVEL) return readingLesson(grade);
   if (level === CHECK_LEVEL) return checkLesson(grade);
   const n = Math.floor(level / 3), unit = units[n], bank = gradeWords(grade, n);
   if (level % 3 === 0) return wordsLesson(grade, unit, bank);
@@ -256,7 +261,7 @@ const tenseNames = { PST: "Past", PRS: "Present", FUT: "Future", IMP: "Command" 
 const tensesFor = (grade) => (grade < 5 ? ["PRS"] : grade < 7 ? ["PRS", "PST"] : grade < 9 ? ["PRS", "PST", "FUT"] : ["PRS", "PST", "FUT", "IMP"]);
 const slotsOf = (table, tense) => Object.keys(verbPeople).filter((slot) => slot.startsWith(tense) && table[slot]);
 function nextVerbs(grade, count) {
-  const all = dictionary.map((entry, i) => [entry, i]).filter(([entry]) => entry.t >= 0 && entry.g <= grade && entry.v && allowedWord(lessonWord(entry)));
+  const all = dictionary.map((entry, i) => [entry, i]).filter(([entry]) => entry.t >= 0 && entry.g <= grade && entry.v && !harsh.test(entry.m) && allowedWord(lessonWord(entry)));
   const seen = state.verbSeen || [];
   let fresh = all.filter(([, i]) => !seen.includes(i));
   if (fresh.length < count) { state.verbSeen = []; fresh = all; }
@@ -313,10 +318,11 @@ function talkLines(question, hide) {
 function modernBoard(question) {
   if (question.kind === "meet") return `<ul class="meet">${question.words.map(wordCardModern).join("")}</ul>`;
   if (question.kind === "learn") return `<p class="learn-text">${question.explain}</p><ul class="learn-lines">${question.lines.map(([he, en]) => `<li><b lang="he" dir="rtl">${he}</b><span>${en}</span>${sayButton(he)}</li>`).join("")}</ul>`;
+  if (question.kind === "aloud") return aloudBoard(question);
   if (question.kind === "tenses") return tenseTable(question.entry, question.tenses);
   return talkLines(question, question.kind === "say");
 }
-const passiveReady = (question) => question.kind !== "say" || question.talk.every((line, i) => line.who === "A" || game.said?.includes(i));
+const passiveReady = (question) => question.kind === "aloud" ? question.lines.every((_, i) => game.said?.includes(i)) : question.kind !== "say" || question.talk.every((line, i) => line.who === "A" || game.said?.includes(i));
 
 /* ---------- Pages ---------- */
 function applySide() {
@@ -339,8 +345,8 @@ function renderModernHome() {
     const [x0, y0] = route[i].split(" ").map(Number), [x1, y1] = point.split(" ").map(Number);
     return `${path} C${x0} ${(y0 + y1) / 2} ${x1} ${(y0 + y1) / 2} ${x1} ${y1}`;
   }, `M${route[0]}`);
-  return `<section class="modern-head"><div><p class="eyebrow">MODERN HEBREW · עִבְרִית</p><h1>Speak your way through Israel</h1><p>Every grade is a city. Learn the words, build sentences, talk, and travel on.</p></div><button class="check-button" data-modern-grade="${now}">${levelsDone(modernCourses[now]).length ? "Keep going" : "Start"}: ${gradeTitle(now)}</button></section>
-    <div class="land-map" aria-label="Map of the grades">
+  return `<section class="modern-head"><div><p class="eyebrow">MODERN HEBREW · עִבְרִית</p><h1>Speak your way through Israel</h1><p>Every lesson is a city. Learn the words, build sentences, talk, and travel on.</p></div><button class="check-button" data-modern-grade="${now}">${levelsDone(modernCourses[now]).length ? "Keep going" : "Start"}: ${gradeTitle(now)}</button></section>
+    <div class="land-map" aria-label="Map of the lessons">
       <svg viewBox="0 0 600 1500" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d08a"/><stop offset=".34" stop-color="#c9dd97"/><stop offset=".58" stop-color="#ecdcA0"/><stop offset="1" stop-color="#e3b878"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f8fc4"/><stop offset="1" stop-color="#7cc6e6"/></linearGradient></defs>
         <rect width="600" height="1500" fill="url(#sea)"/>
@@ -365,9 +371,9 @@ function renderModernGrade() {
     const done = levelsDone(course).includes(level), open = modernLevelOpen(course, level);
     return `<button class="step ${done ? "done" : open ? "open" : "locked"} ${level === next ? "now" : ""}" ${open ? `data-start="${course.id}" data-level="${level}"` : "disabled"}><span aria-hidden="true">${open ? picture : "🔒"}</span><b>${label}</b><small>${done ? "Done ★" : level === next ? "Start here" : open ? "Open" : "Locked"}</small></button>`;
   };
-  return `<div class="unit-heading levels-heading"><div><span class="unit-kicker">${name.toUpperCase()} · ${he}</span><h2>${gradeTitle(modernGrade)}</h2><p>${course.units.length} units. Finish each lesson to open the next one.</p></div><button class="guide-button" data-view="home">Map</button></div>
-    ${course.units.map((unit, n) => `<section class="simple-card unit-card"><div class="unit-top"><div><span>UNIT ${n + 1}</span><h3>${unit.title} <b lang="he" dir="rtl">${unit.he}</b></h3><p>${unit.goal}</p></div><button class="teacher-button" data-plan="${modernGrade}-${n}">Lesson plan</button></div><div class="steps">${STEPS.map(([label, picture], step) => node(n * 3 + step, label, picture)).join("")}</div></section>`).join("")}
-    <section class="simple-card unit-card extra"><div class="unit-top"><div><span>EXTRA</span><h3>Finish and keep growing</h3><p>The grade check opens the next city. The other two give you new words and verbs every time.</p></div></div><div class="steps">${node(CHECK_LEVEL, "Grade check", "🏁")}${node(BANK_LEVEL, "New words", "📖")}${modernGrade >= 3 ? node(TENSE_LEVEL, "Verbs in time", "⏳") : ""}</div></section>`;
+  return `<div class="unit-heading levels-heading"><div><span class="unit-kicker">${name.toUpperCase()} · ${he}</span><h2>${gradeTitle(modernGrade)}</h2><p>${course.units.length} parts. Finish each step to open the next one.</p></div><button class="guide-button" data-view="home">Map</button></div>
+    ${course.units.map((unit, n) => `<section class="simple-card unit-card"><div class="unit-top"><div><span>PART ${n + 1}</span><h3>${unit.title} <b lang="he" dir="rtl">${unit.he}</b></h3><p>${unit.goal}</p></div><button class="teacher-button" data-plan="${modernGrade}-${n}">Lesson plan</button></div><div class="steps">${STEPS.map(([label, picture], step) => node(n * 3 + step, label, picture)).join("")}</div></section>`).join("")}
+    <section class="simple-card unit-card extra"><div class="unit-top"><div><span>EXTRA</span><h3>Finish and keep growing</h3><p>The final check opens the next city. ${modernGrade >= 3 ? "The others give you new words, verbs and reading every time." : "New words gives you different words every time."}</p></div></div><div class="steps">${node(CHECK_LEVEL, "Final check", "🏁")}${node(BANK_LEVEL, "New words", "📖")}${modernGrade >= 3 ? node(TENSE_LEVEL, "Verbs in time", "⏳") + node(READ_LEVEL, "Without nekudos", "👓") : ""}</div></section>`;
 }
 let planOpen = null;
 const planTimes = (i) => (i < 3 ? [5, 7, 8, 5] : i < 6 ? [5, 10, 12, 8] : [5, 12, 15, 10]);
@@ -376,13 +382,13 @@ function renderPlans() {
   const i = planOpen ? planOpen[0] : modernGrade, course = modernCourses[i], times = planTimes(i);
   const units = planOpen && planOpen[1] >= 0 ? [course.units[planOpen[1]]] : course.units;
   return `<div class="grid-top"><div><p class="eyebrow">FOR THE TEACHER</p><h1>Lesson plans</h1><p>The app’s lessons are made from these plans, in the same order.</p></div><button class="check-button quiet" data-modern="print">Print</button></div>
-    <div class="plan-grades" role="group" aria-label="Choose a grade">${modernGradeIds.map((id, n) => `<button class="teacher-button" data-plan="${n}--1" aria-pressed="${n === i}">${n === 0 ? "K" : id}</button>`).join("")}</div>
-    <h2 class="plan-title">${gradeTitle(i)}${units.length === 1 ? ` <button class="teacher-button" data-plan="${i}--1">All 5 units</button>` : ""}</h2>
+    <div class="plan-grades" role="group" aria-label="Choose a lesson">${modernGradeIds.map((id, n) => `<button class="teacher-button" data-plan="${n}--1" aria-pressed="${n === i}">${n + 1}</button>`).join("")}</div>
+    <h2 class="plan-title">${gradeTitle(i)} <small>${schoolLevel(i)}</small>${units.length === 1 ? ` <button class="teacher-button" data-plan="${i}--1">All 5 parts</button>` : ""}</h2>
     ${units.map((unit) => {
       const words = unit.words.filter(allowedWord);
       return `<article class="simple-card plan"><h3>${course.units.indexOf(unit) + 1}. ${unit.title} <b lang="he" dir="rtl">${unit.he}</b></h3>
       <p><strong>Goal:</strong> students can ${unit.goal[0].toLowerCase()}${unit.goal.slice(1)}.</p>
-      <h4>1. Open (${times[0]} minutes)</h4><p>Greet the class in Hebrew. ${course.units.indexOf(unit) ? `Ask two or three questions from the last unit, “${course.units[course.units.indexOf(unit) - 1].title}.”` : i ? "Ask what they remember from last year." : "Say שָׁלוֹם to each child and wait for an answer."}</p>
+      <h4>1. Open (${times[0]} minutes)</h4><p>Greet the class in Hebrew. ${course.units.indexOf(unit) ? `Ask two or three questions from the last part, “${course.units[course.units.indexOf(unit) - 1].title}.”` : i ? "Ask what they remember from the lesson before." : "Say שָׁלוֹם to each child and wait for an answer."}</p>
       <h4>2. New words (${times[1]} minutes) · app lesson “Words”</h4><p>${i < 3 ? "Say each word, show the picture or the real thing, and have everyone repeat it." : "Say each word in a short sentence. Students repeat, then use it themselves."}</p><table class="plan-words">${words.map((word) => `<tr><td lang="he" dir="rtl">${word[0]}</td><td>${word[4]}</td><td>${meaningOf(word)}</td></tr>`).join("")}</table>
       <h4>3. How it works (${times[2]} minutes) · app lesson “Sentences”</h4><p><strong>${unit.point}.</strong> ${unit.explain}</p><ul>${unit.sentences.map(([hebrew, en]) => `<li><b lang="he" dir="rtl">${hebrew}</b> ${en}</li>`).join("")}</ul>
       <h4>4. Conversation (${times[3]} minutes) · app lesson “Talk”</h4><p>Read it to the class, read it together, then have pairs act it out and switch parts.</p><ol class="plan-talk">${unit.talk.map((line) => `<li><small>${unit.people[line.who === "A" ? 0 : 1]}</small> <b lang="he" dir="rtl">${line.he}</b> <span>${line.en}</span></li>`).join("")}</ol>
@@ -448,7 +454,7 @@ function renderDictionary() {
   if (!dictionary) { loadDictionary(render); return `<div class="simple-card"><p>Opening the dictionary…</p></div>`; }
   const option = (value, label, chosen) => `<option value="${value}" ${String(chosen) === String(value) ? "selected" : ""}>${label}</option>`;
   return `<div class="grid-top"><div><p class="eyebrow">MODERN HEBREW</p><h1>Dictionary</h1><p>Look up a word in Hebrew or English. Tap it for its forms, its tenses and a sentence.</p></div></div>
-    <div class="dictionary-search"><input id="dictionary-text" type="search" autocomplete="off" spellcheck="false" placeholder="Hebrew or English" aria-label="Look up a word" value="${escapeText(search.text)}" /><select id="dictionary-kind" aria-label="Kind of word">${option("", "All kinds", search.kind)}${Object.entries(dictionaryKinds).map(([id, label]) => option(id, label, search.kind)).join("")}</select><select id="dictionary-grade" aria-label="Grade">${option("", "All grades", search.grade)}${modernGradeIds.map((_, i) => option(i, gradeTitle(i), search.grade)).join("")}</select></div>
+    <div class="dictionary-search"><input id="dictionary-text" type="search" autocomplete="off" spellcheck="false" placeholder="Hebrew or English" aria-label="Look up a word" value="${escapeText(search.text)}" /><select id="dictionary-kind" aria-label="Kind of word">${option("", "All kinds", search.kind)}${Object.entries(dictionaryKinds).map(([id, label]) => option(id, label, search.kind)).join("")}</select><select id="dictionary-grade" aria-label="Lesson">${option("", "All lessons", search.grade)}${modernGradeIds.map((_, i) => option(i, gradeTitle(i), search.grade)).join("")}</select></div>
     <div id="dictionary-results">${dictionaryResults()}</div>
     <p class="word-credit">Words and forms from <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> contributors and <a href="https://github.com/unimorph/heb" target="_blank" rel="noopener">UniMorph</a>, CC BY-SA; word frequency from OpenSubtitles by hermitdave. Chosen and shortened for Leshoni.</p>`;
 }
@@ -478,7 +484,7 @@ function handleModernClick(target) {
     return true;
   }
   if (grade !== undefined) {
-    if (!modernOpen(Number(grade))) { showToast(`Finish ${gradeTitle(Number(grade) - 1)} first. A teacher can also choose the starting grade in Settings.`); return true; }
+    if (!modernOpen(Number(grade))) { showToast(`Finish ${gradeTitle(Number(grade) - 1)} first. A teacher can also choose the starting lesson in Settings.`); return true; }
     modernGrade = Number(grade);
     activeCourse = null;
     activeView = "modern-grade";

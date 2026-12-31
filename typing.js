@@ -27,8 +27,8 @@ const typingLevels = [];
     if (NEW_KEYS[i + 1]?.[0] !== stage && stage !== "Marks") typingLevels.push({ stage, title: `${stage} review`, kind: "words", keys: "", known, long: true });
   });
   const all = known;
-  modernGradeIds.forEach((_, i) => typingLevels.push({ stage: "Words by grade", title: gradeTitle(i), kind: "grade", grade: i, known: all }));
-  modernGradeIds.forEach((_, i) => typingLevels.push({ stage: "Sentences by grade", title: gradeTitle(i), kind: "sentences", grade: i, known: all }));
+  modernGradeIds.forEach((_, i) => typingLevels.push({ stage: "Words by lesson", title: gradeTitle(i), kind: "grade", grade: i, known: all }));
+  modernGradeIds.forEach((_, i) => typingLevels.push({ stage: "Sentences by lesson", title: gradeTitle(i), kind: "sentences", grade: i, known: all }));
   [["One minute", 60], ["Two minutes", 120], ["Three minutes", 180]].forEach(([title, seconds]) => typingLevels.push({ stage: "Speed tests", title, kind: "test", seconds, known: all }));
 }
 const typingDone = (i) => state.typing[i]?.stars || 0;
@@ -39,7 +39,7 @@ let typing = null; // the lesson being typed
 const finalsLast = (letters) => [...letters.filter((letter) => !finals.includes(letter)), ...letters.filter((letter) => finals.includes(letter))].join("");
 function typeableWords(known, needs, count) {
   const fits = (word) => word.length >= 2 && word.length <= 7 && [...word].every((letter) => known.includes(letter)) && (!needs || [...needs].some((key) => word.includes(key)));
-  const list = [...new Set(dictionary.filter((entry) => entry.g < 9 && fits(entry.p) && allowedMeaning(entry.m)).map((entry) => entry.p))];
+  const list = [...new Set(dictionary.filter((entry) => entry.g < 9 && !harsh.test(entry.m) && fits(entry.p) && allowedMeaning(entry.m)).map((entry) => entry.p))];
   return shuffled(list).slice(0, count);
 }
 function typingText(level) {

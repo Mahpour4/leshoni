@@ -216,7 +216,7 @@ function makeGemaraQuestions(level) {
 let game = {}; // what the learner has done on this question
 function startGame() {
   const question = lesson[questionIndex];
-  if (question.passive && question.kind !== "say") selectedAnswer = 0;
+  if (question.passive && !["say", "aloud"].includes(question.kind)) selectedAnswer = 0;
   game = { said: [], pairs: {}, held: null, order: question.order?.slice(), built: [], sorted: {}, typed: "" };
 }
 const tidy = (text) => tokens(text).filter((word) => !["a", "an", "the"].includes(word)).join(" ");
@@ -270,7 +270,7 @@ function handleGameClick(target) {
   if (!move || answered || !activeCourse) return false;
   const question = lesson[questionIndex];
   const i = Number(move.slice(1));
-  if (question.kind === "say") game.said.push(i);
+  if (question.passive) game.said.push(i);
   else if (question.kind === "match") {
     const hebrew = move[0] === "h";
     const owner = hebrew ? (i in game.pairs ? String(i) : undefined) : Object.keys(game.pairs).find((key) => game.pairs[key] === i);

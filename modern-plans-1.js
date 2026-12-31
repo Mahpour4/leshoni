@@ -146,7 +146,7 @@ B לֹא, רַק הָרֹאשׁ|No, only my head
 A בּוֹאִי, תִּשְׁתִּי מַיִם|Come, drink some water
 T “Ayil says”: play Simon Says with parts of the body in Hebrew.
 # Food|אֹכֶל|Ask for food and say what you want
-G I want = אֲנִי רוֹצֶה, אֲנִי רוֹצָה|A boy says אֲנִי רוֹצֶה (rotzeh) and a girl says אֲנִי רוֹצָה (rotzah). The letters are the same.
+G I want = אֲנִי רוֹצֶה, אֲנִי רוֹצָה|“He” says אֲנִי רוֹצֶה (rotzeh) and “she” says אֲנִי רוֹצָה (rotzah). The letters are the same.
 W לֶחֶם|bread|lechem|m|🍞
 W מַיִם|water|mayim|m|💧
 W חָלָב|milk|chalav|m|🥛
@@ -186,7 +186,7 @@ B הַחָתוּל עַל הַמִּטָּה!|The cat is on the bed!
 A אוֹי, חָתוּל!|Oh no, cat!
 T Hide a toy in the room. The class asks “eifo…?” and the hider answers “ba…”
 # How do you feel?|מָה שְׁלוֹמְךָ|Ask how someone is and answer
-G Boy words and girl words|Describing words change for a girl, usually with ה at the end: שָׂמֵחַ, שְׂמֵחָה. עָיֵף, עֲיֵפָה.
+G He-words and she-words|Describing words change for “she,” usually with ה at the end: שָׂמֵחַ, שְׂמֵחָה. עָיֵף, עֲיֵפָה.
 W שָׂמֵחַ|happy|same’ach|a|😊
 W עָצוּב|sad|atzuv|a|😢
 W עָיֵף|tired|ayef|a|😴
@@ -251,7 +251,7 @@ B הִיא פֹּה, בַּתִּיק|It’s here, in the bag
 A יֹפִי, בּוֹא נֵצֵא|Great, let’s go out
 T Weather reporter: each day one child stands at the window and tells the class the weather in Hebrew.
 # Clothes|בְּגָדִים|Say what you are wearing
-G He wears, she wears|A boy says אֲנִי לוֹבֵשׁ and a girl says אֲנִי לוֹבֶשֶׁת. Many action words change this way.
+G He wears, she wears|“He” says אֲנִי לוֹבֵשׁ and “she” says אֲנִי לוֹבֶשֶׁת. Many action words change this way.
 W חֻלְצָה|shirt|chultza|f|👕
 W מִכְנָסַיִם|pants|michnasayim|m|👖
 W שִׂמְלָה|dress|simla|f|👗
@@ -317,7 +317,7 @@ T Set a Shabbat table together and name each thing as it goes on.
 `,
 3: `
 # My day|הַיּוֹם שֶׁלִּי|Tell what you do every day
-G Now-words: he does, she does|The present has four forms: אוֹכֵל, אוֹכֶלֶת, אוֹכְלִים, אוֹכְלוֹת (he, she, they, they for girls).
+G Now-words: he does, she does|The present has four forms: אוֹכֵל, אוֹכֶלֶת, אוֹכְלִים, אוֹכְלוֹת (he, she, they, they feminine).
 W קָם|gets up|kam|v|⏰
 W אוֹכֵל|eats|ochel|v|🍴
 W שׁוֹתֶה|drinks|shoteh|v|🥤
@@ -362,7 +362,7 @@ B הַחוּג מַתְחִיל בְּאַרְבַּע וָחֵצִי|The club b
 A יֹפִי, יֵשׁ לָנוּ זְמַן|Great, we have time
 T Human clock: two children are the hands. The class says the time they make.
 # My neighborhood|הַשְּׁכוּנָה שֶׁלִּי|Ask for directions and give them
-G Turn! Go!|To tell a boy what to do: לֵךְ, פְּנֵה. To a girl: לְכִי, פְּנִי.
+G Turn! Go!|To tell someone what to do, masculine: לֵךְ, פְּנֵה. Feminine: לְכִי, פְּנִי.
 W רְחוֹב|street|rechov|m|🛣️
 W חֲנוּת|store|chanut|f|🏪
 W גַּן|park|gan|m|🌳
@@ -500,7 +500,7 @@ A בַּתַּחֲנָה הָאַחֲרוֹנָה|At the last stop
 B תּוֹדָה, נְסִיעָה טוֹבָה!|Thanks, have a good trip!
 T Turn chairs into a bus. Take turns being the driver and passengers who ask where to get off.
 # At the doctor|אֵצֶל הָרוֹפֵא|Tell a doctor how you feel
-G I need to = אֲנִי צָרִיךְ|A boy says צָרִיךְ and a girl says צְרִיכָה, and then the “to” form: אֲנִי צָרִיךְ לָנוּחַ.
+G I need to = אֲנִי צָרִיךְ|“He” says צָרִיךְ and “she” says צְרִיכָה, and then the “to” form: אֲנִי צָרִיךְ לָנוּחַ.
 W רוֹפֵא|doctor|rofeh|m|👨‍⚕️
 W תְּרוּפָה|medicine|trufa|f|💊
 W חֹם|fever|chom|m|🌡️
@@ -523,7 +523,7 @@ A אַתָּה צָרִיךְ לָנוּחַ וְלִשְׁתּוֹת הַרְב
 B תּוֹדָה, רוֹפֵא|Thank you, doctor
 T Clinic role-play: patients describe what hurts, and doctors say “ata tzarich…” or “at tzricha…”
 # School life|בְּבֵית הַסֵּפֶר|Talk about subjects and what we do in class
-G We, they|For “we” and “they” add ים, or וֹת for girls: אֲנַחְנוּ לוֹמְדִים, הֵן לוֹמְדוֹת.
+G We, they|For “we” and “they” add ים, or וֹת for the feminine: אֲנַחְנוּ לוֹמְדִים, הֵן לוֹמְדוֹת.
 W מוֹרֶה|teacher|moreh|m|👨‍🏫
 W תַּלְמִיד|student|talmid|m|🧑‍🎓
 W מִבְחָן|test|mivchan|m|📝
@@ -615,7 +615,7 @@ A וּבַסּוֹף?|And in the end?
 B הוּא בָּא וְאָמַר תּוֹדָה רַבָּה|He came and said thank you very much
 T Story chain: each student adds one sentence, starting with a story word from the list.
 # Messages|הוֹדָעוֹת|Write a short message or letter
-G To me, to you|לִי to me, לְךָ to you (boy), לָךְ to you (girl), לוֹ to him, לָהּ to her, לָנוּ to us.
+G To me, to you|לִי to me, לְךָ to you (masculine), לָךְ to you (feminine), לוֹ to him, לָהּ to her, לָנוּ to us.
 W מִכְתָּב|letter|michtav|m|✉️
 W הוֹדָעָה|message|hoda’a|f|💬
 W לִשְׁלֹחַ|to send|lishlo’ach|v|📤
@@ -637,7 +637,7 @@ B אֲנִי בָּאָה! מָה לְהָבִיא?|I’m coming! What should I 
 A רַק חִיּוּךְ!|Only a smile!
 T Write an invitation in Hebrew to a classmate and answer the one you get.
 # At the restaurant|בַּמִּסְעָדָה|Order a meal
-G I would like = הָיִיתִי רוֹצֶה|A polite way to ask. A boy says הָיִיתִי רוֹצֶה and a girl says הָיִיתִי רוֹצָה.
+G I would like = הָיִיתִי רוֹצֶה|A polite way to ask. “He” says הָיִיתִי רוֹצֶה and “she” says הָיִיתִי רוֹצָה.
 W תַּפְרִיט|menu|tafrit|m|📋
 W מֶלְצַר|waiter|meltzar|m|🤵
 W מָרָק|soup|marak|m|🍲

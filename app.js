@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update and add a row to VERSIONS.md, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.25";
+const APP_VERSION = "1.26";
 const APP_UPDATED = "December 31, 2026";
 const courseText = [
   {
@@ -59,7 +59,7 @@ const wordText = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema {minah|minoh||minnoh}", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, gemaraSeen: {}, tanachSeen: {}, tanachPick: {}, typesOff: [], reportButton: true, side: "lashon", modernStart: 0, dictionarySeen: {}, verbSeen: [], typing: {}, typingFrom: 0, typingHints: true, tznius: "", tzniusWords: "", teacherCode: "" };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, gemaraSeen: {}, tanachSeen: {}, tanachPick: {}, typesOff: [], reportButton: true, side: "lashon", modernStart: 0, dictionarySeen: {}, linesSeen: {}, verbSeen: [], typing: {}, typingFrom: 0, typingHints: true, tznius: "", tzniusWords: "", teacherCode: "" };
 let state = loadState();
 // The order here is the order of the choices inside {a|b|c|d}.
 const pronunciations = ["standard", "ashkenaz", "sephardi", "teimani"];

@@ -195,3 +195,4 @@
 .college-card strong { font-size: 18px; }
 .college-card b { margin-left: auto; font-size: 18px; }
 .college-card.locked { opacity: .7; }
+.meet-lines { margin: 20px 0 8px; font-size: 15px; color: #155a80; }

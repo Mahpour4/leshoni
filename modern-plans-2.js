@@ -25,7 +25,7 @@ A בֶּטַח|Of course
 B תַּגִּידִי לוֹ שֶׁהִתְקַשַּׁרְתִּי, בְּבַקָּשָׁה|Tell him that I called, please
 T Sit back to back so you can’t see each other, and make a phone call to set a time to study together.
 # Helping at home|לַעֲזֹר בַּבַּיִת|Ask someone for help and agree or refuse politely
-G Asking nicely|Use תּוּכַל (to a boy) or תּוּכְלִי (to a girl) and the “to” form: תּוּכַל לַעֲזֹר לִי? means “Could you help me?”
+G Asking nicely|Use תּוּכַל (masculine) or תּוּכְלִי (feminine) and the “to” form: תּוּכַל לַעֲזֹר לִי? means “Could you help me?”
 W לַעֲזֹר|to help|la’azor|v
 W לְנַקּוֹת|to clean|lenakot|v
 W לִשְׁטֹף|to wash|lishtof|v
@@ -231,7 +231,7 @@ T Every student invites two classmates. One must say yes gladly, and one must tu
 `,
 8: `
 # In my opinion|לְדַעְתִּי|Give an opinion and a reason
-G I think that = אֲנִי חוֹשֵׁב שֶׁ|A girl says אֲנִי חוֹשֶׁבֶת שֶׁ. You can also open with לְדַעְתִּי, “in my opinion.”
+G I think that = אֲנִי חוֹשֵׁב שֶׁ|The feminine is אֲנִי חוֹשֶׁבֶת שֶׁ. You can also open with לְדַעְתִּי, “in my opinion.”
 W לְדַעְתִּי|in my opinion|leda’ati|o
 W חוֹשֵׁב|thinks|choshev|v
 W מַסְכִּים|agrees|maskim|v
@@ -275,7 +275,7 @@ B וְאִם יִהְיֶה זְמַן, נֵלֵךְ לַשּׁוּק?|And if th
 A בְּוַדַּאי! אַחֲרֵי הַכֹּתֶל|Certainly! After the Kotel
 T Be the guide: prepare a two-minute stop about one place in Jerusalem, and answer two questions.
 # Jobs|מִקְצוֹעוֹת|Talk about work and what you want to be
-G I want to be = לִהְיוֹת|אֲנִי רוֹצֶה לִהְיוֹת רוֹפֵא. Job words change for a woman: מוֹרָה, רוֹפְאָה, מְהַנְדֶּסֶת.
+G I want to be = לִהְיוֹת|אֲנִי רוֹצֶה לִהְיוֹת רוֹפֵא. Job words have a feminine form: מוֹרָה, רוֹפְאָה, מְהַנְדֶּסֶת.
 W מִקְצוֹעַ|profession|miktzo’a|m
 W עֲבוֹדָה|work, job|avoda|f
 W מְהַנְדֵּס|engineer|mehandes|m
@@ -387,7 +387,7 @@ B לְהִשְׁתַּמֵּשׁ בְּבַקְבּוּק רַב־פַּעֲמִ
 A בּוֹאִי נַצִּיעַ אֶת זֶה לַמְּנַהֶלֶת|Let’s suggest it to the principal
 T Choose one problem at school. In groups, write a proposal of six sentences with “kedei” and “bimkom.”
 # Healthy living|אֹרַח חַיִּים בָּרִיא|Give advice
-G Advice|כְּדַאי לְךָ it’s worthwhile for you, מֻמְלָץ it is recommended, תְּנַסֶּה try (to a boy), תְּנַסִּי (to a girl).
+G Advice|כְּדַאי לְךָ it’s worthwhile for you, מֻמְלָץ it is recommended, תְּנַסֶּה try (masculine), תְּנַסִּי (feminine).
 W עֵצָה|advice|etza|f
 W מֻמְלָץ|recommended|mumlatz|a
 W לְנַסּוֹת|to try|lenasot|v

@@ -271,6 +271,9 @@ function teacherCard() {
     <h3>Question types</h3>
     <p>Turn a type off to leave it out of the lessons. Aleph-beis, nikud and the short lessons are always multiple choice.</p>
     <div class="type-options">${questionTypes.map(({ id, label, where }) => `<button class="type-option" data-type="${id}" role="switch" aria-checked="${typeOn(id)}" ${locked ? "disabled" : ""}><span><strong>${label}</strong><small>${where}</small></span><b>${typeOn(id) ? "ON" : "OFF"}</b></button>`).join("")}</div>
+    <h3>Reporting questions</h3>
+    <p>Puts “Something wrong with this question?” under each lesson question, where students can write what is wrong.</p>
+    <div class="type-options"><button class="type-option" data-action="report-switch" role="switch" aria-checked="${state.reportButton}" ${locked ? "disabled" : ""}><span><strong>Report button</strong><small>Every lesson</small></span><b>${state.reportButton ? "ON" : "OFF"}</b></button></div>
     <div class="teacher-lock">${locked
       ? `<span>Locked by the teacher.</span>${code}<button class="teacher-button" data-action="teacher-unlock">Unlock</button>`
       : state.teacherCode
@@ -286,6 +289,14 @@ function handleTeacherClick(target) {
     saveState();
     render();
     document.querySelector(`[data-type="${type}"]`).focus({ preventScroll: true });
+    return true;
+  }
+  if (action === "report-switch") {
+    if (teacherLocked()) return true;
+    state.reportButton = !state.reportButton;
+    saveState();
+    render();
+    document.querySelector("[data-action=report-switch]").focus({ preventScroll: true });
     return true;
   }
   if (wording) {

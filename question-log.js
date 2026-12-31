@@ -5,7 +5,7 @@
 const LOG_KEY = "leshoni-question-log";
 const MISSED_KEPT = 200; // The newest ones. Marked questions are all kept.
 const logLists = {
-  fix: { name: "Marked to fix", empty: "Nothing is marked yet. In a lesson, tap “Something wrong with this question?” under a question to add it here." },
+  fix: { name: "Marked to fix", empty: "Nothing is marked yet. In a lesson, tap “Something wrong with this question?” under a question to add it here. The teacher settings can turn that button on or off." },
   missed: { name: "Answered wrong", empty: "No wrong answers yet. A question lands here by itself when it is answered wrong in a lesson." }
 };
 let logList = "fix";
@@ -79,6 +79,7 @@ function logMissed() {
 /* The button under each question */
 function fixBox(entry) { return `<label class="log-fix"><span>What is wrong, or what should it say?</span><textarea data-log-note="${entry.id}" rows="2" maxlength="500" placeholder="You can leave this empty">${escapeText(entry.fix)}</textarea></label>`; }
 function markRow() {
+  if (!state.reportButton) return ""; // Turned off in the teacher settings.
   const entry = logged("fix");
   return `<div class="mark-row"><button class="mark-button" data-action="log-mark" aria-pressed="${Boolean(entry)}"><span aria-hidden="true">⚑</span> ${entry ? "Marked to fix. Tap to undo" : "Something wrong with this question?"}</button>${entry ? fixBox(entry) : ""}</div>`;
 }

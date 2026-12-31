@@ -18,7 +18,8 @@
 .city.now .city-node { outline: 4px solid #ffc93d; outline-offset: 2px; }
 .city-ayil { position: absolute; top: -46px; left: 6px; width: 56px; height: 48px; pointer-events: none; }
 .city.left .city-ayil { left: auto; right: 6px; }
-.city-ayil .ayil-head { width: 56px; height: 48px; margin: 0; background-size: auto 100%; }
+.city-ayil .ayil-head { width: 56px; height: 48px; margin: 0; }
+.city-ayil { overflow: hidden; border: 2px solid #ffc93d; border-radius: 50%; background: #fff; }
 .unit-card { max-width: 760px; box-sizing: border-box; margin-top: 14px; padding: 18px 20px; }
 .unit-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
 .unit-top span { color: #a08a5a; font-size: 12px; font-weight: 800; letter-spacing: .05em; }

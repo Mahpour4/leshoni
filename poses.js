@@ -3,9 +3,6 @@
 const POSE_LISTS = {
   laugh: { frames: 30, length: 2.9, steps: Array.from({ length: 30 }, (_, i) => [i * .092 + (i > 26 ? .1 : 0), i]), melt: 60 },
   rest: { frames: 30, length: 9, steps: [[0, 0], [5.5, 28], [5.62, 27], [5.74, 26], [7.4, 27], [7.52, 28], [7.64, 0]], melt: 90 },
-  wait: { frames: 7, length: 7, steps: [[0, 0], [4.8, 1], [5.2, 5], [5.7, 1], [6.1, 0]] },
-  cheer: { frames: 7, length: 2.4, steps: [[0, 1], [.34, 2], [.58, 1], [.8, 2], [1.06, 1], [1.28, 3], [1.54, 4], [2.02, 5]] },
-  grin: { frames: 7, length: 3.6, steps: [[0, 5], [.9, 1], [1.6, 2], [2.2, 1], [2.7, 5]] },
   explore: { frames: 6, length: 12, steps: [[0, 3], [4.1, 2], [7.2, 4], [9.8, 3]] },
   walk: { frames: 6, length: 2, steps: [[0, 1], [.25, 0], [.5, 1], [.75, 0], [1, 1], [1.25, 0], [1.5, 1], [1.75, 0]], melt: 90 },
   party: { frames: 6, length: 2.4, steps: [[0, 5], [1.8, 0]] },
@@ -51,8 +48,6 @@ function startPoses() {
   if (calmMotion()) return;
   document.querySelectorAll(".ayil-path-buddy .ayil-figure:not(.film)").forEach((ayil) => playPoses(ayil, ["rest"], true));
   document.querySelectorAll(".silly [data-poses]").forEach((ayil) => playPoses(ayil, [ayil.dataset.poses], true));
-  document.querySelectorAll(".ayil-head.cheering").forEach((ayil) => playPoses(ayil, ["cheer", "grin"], true));
-  document.querySelectorAll(".ayil-tip .ayil-head:not(.cheering, .worried)").forEach((ayil) => playPoses(ayil, ["wait"], true));
   document.querySelectorAll("#app-view .explorer").forEach((ayil) => playPoses(ayil, ayil.matches(".walk") ? ["walk", "explore"] : ayil.matches(".party") ? ["party"] : ayil.matches(".searching") ? ["search"] : ["explore"], true));
 }
 // The big Ayil is a real film, cut out of the Leshoni laughing video: ayil-laugh.webm, with ayil-still.webp for when he stands.

@@ -502,18 +502,13 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
 @media (max-width: 600px) { .coin-pop { scale: .78; } }
 @media (prefers-reduced-motion: reduce) { .celebration { display: none; } .stack-coin.falling { animation: none; } .stack-coin.leaving { display: none; } .answer-option:has(.celebration)::after { animation: none; } }
 
-/* Ayil's head: seven drawings side by side. Calm, five of laughing and winking, then worried. */
-.ayil-head { display: block; flex: none; aspect-ratio: 228 / 196; background: url("ayil-heads.webp") 0 0 / 700% 100% no-repeat; transform-origin: 50% 100%; }
-.ayil-head.worried { background-position-x: 100%; animation: ayil-droop .5s ease-out; }
-.ayil-head.cheering { background-position-x: 83.333%; animation: ayil-bob 2.4s ease-in-out; }
-@keyframes ayil-bob { 0%, 14%, 33%, 53%, 74%, 100% { transform: none; } 7% { transform: translateY(-4%) scale(.98, 1.03); } 19%, 39% { transform: translateY(-3%) rotate(-3deg); } 28%, 47% { transform: scale(1.03, .97) rotate(1deg); } 64% { transform: rotate(3deg) scale(1.04); } }
+/* Ayil's head is the owner's own GIF, used just as it is: it laughs and winks by itself. Only the part with Ayil shows, and its white
+   background blends into the page. After a wrong answer he has the worried drawing, the last of the seven in ayil-heads.webp. */
+.ayil-head { display: block; flex: none; aspect-ratio: 372 / 320; background: url("ayil-head.gif") 53.7% 42.5% / 172% auto no-repeat; mix-blend-mode: multiply; transform-origin: 50% 100%; }
+.ayil-head.worried { aspect-ratio: 228 / 196; background: url("ayil-heads.webp") 100% 0 / 700% 100% no-repeat; mix-blend-mode: normal; animation: ayil-droop .5s ease-out; }
 @keyframes ayil-droop { 0% { transform: translateY(-6%); } 60% { transform: scale(1.03, .96); } 100% { transform: none; } }
-/* On question pages Ayil keeps moving: he looks around and winks while waiting, keeps grinning after a right answer, and sways sadly after a miss. */
-.ayil-tip .ayil-head { animation: ayil-wait 7s ease-in-out infinite; }
-.ayil-tip .ayil-head.cheering { animation: ayil-bob 2.4s ease-in-out, ayil-grin-bob 3.6s 2.4s ease-in-out infinite; }
+/* After a wrong answer he sways sadly. */
 .ayil-tip .ayil-head.worried { animation: ayil-droop .5s ease-out, ayil-sad 4s .5s ease-in-out infinite; }
-@keyframes ayil-wait { 0%, 32%, 64%, 90%, 100% { transform: none; } 8%, 40% { transform: scale(1.015, .98); } 16% { transform: rotate(-4deg); } 24% { transform: rotate(-4deg) scale(.99, 1.02); } 48%, 56% { transform: rotate(4deg); } 70% { transform: translateY(-4%) scale(.98, 1.03); } 77% { transform: rotate(-3deg); } }
-@keyframes ayil-grin-bob { 0%, 25%, 60%, 100% { transform: none; } 12% { transform: rotate(3deg); } 38% { transform: translateY(-3%) scale(.98, 1.03); } 50% { transform: scale(1.03, .97); } 80% { transform: rotate(-3deg); } }
 @keyframes ayil-sad { 0%, 100% { transform: none; } 25% { transform: rotate(-4deg) scale(1.01, .98); } 50% { transform: scale(1.02, .96); } 75% { transform: rotate(4deg) scale(1.01, .98); } }
 /* Ayil's laugh: thirty drawings side by side in one image, shown one at a time. */
 .ayil-figure { flex: none; aspect-ratio: 150 / 204; background: url("ayil-laugh30.webp") 0 0 / 3000% 100% no-repeat; cursor: pointer; transform-origin: 50% 100%; }
@@ -546,6 +541,7 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
 .home-view .released { animation: button-bounce .32s ease-out; }
 @keyframes button-bounce { 0% { translate: 0 var(--depth); } 45% { translate: 0 -4px; } 75% { translate: 0 1px; } 100% { translate: 0 0; } }
 @media (prefers-reduced-motion: reduce) {
+  .ayil-head:not(.worried) { background: url("ayil-heads.webp") 0 0 / 700% 100% no-repeat; mix-blend-mode: normal; } /* With animations turned off he holds still. */
   .ayil-head, .ayil-figure, .home-view button, .home-view .path-node::before, .check-button, .answer-option, .sidebar .nav-item { transition: none; animation: none !important; }
 }
 

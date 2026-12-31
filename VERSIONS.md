@@ -29,7 +29,8 @@ Times are New York time.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
-| **1.20** | Dec 31, 2026, 10:55 | this commit | Round buttons: the press follows the owner’s 40-frame sheet (down, hold, up, sparks, burst, peak glow, pulse, fade) and takes 0.6 seconds instead of 0.9. The motion lines are gone. In `glow.css` and `pressRound` in `app.js`. |
+| **1.21** | Dec 31, 2026, 11:00 | this commit | Round buttons: the press now plays the 40 pictures of the owner’s sheet itself (`press-button.webp`, `press-glow.webp`), in 0.67 seconds. Do not redraw them in code. |
+| 1.20 | Dec 31, 2026, 10:55 | `bbb971d` | Round buttons: the press follows the owner’s 40-frame sheet (down, hold, up, sparks, burst, peak glow, pulse, fade) and takes 0.6 seconds instead of 0.9. The motion lines are gone. In `glow.css` and `pressRound` in `app.js`. |
 | 1.19 | Dec 31, 2026, 10:45 | `c411f67` | Question log: mark a question as wrong, write what to change, and copy or download the list. Questions answered wrong are listed too. The teacher can turn the report button off. This version log. |
 | 1.18 | Dec 31, 2026, 10:33 | `a249fd9` | Eight-frame button press, "Go" instead of a check mark on the front page, sources in Hebrew letters |
 | 1.17 | Dec 31, 2026, 10:26 | `fefa47e` | Chumash, Navi & Rashi: pick a parasha, a sefer or Rashi. 8,000 Chumash words, 8,000 Navi words, 119 Rashi terms. Also has the Dikduk underlines, Dikduk question types and on/off switches from the other 1.16. |

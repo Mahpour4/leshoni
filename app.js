@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update and add a row to VERSIONS.md, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.20";
+const APP_VERSION = "1.21";
 const APP_UPDATED = "December 31, 2026";
 const courseText = [
   {
@@ -695,7 +695,7 @@ function showToast(message) {
 }
 // Home page buttons finish their press animation before the page changes.
 const PRESS_MS = 240; // Long enough to see the glow flare up.
-const PRESS_ROUND_MS = 600; // The 40 frames of a round button; the same as --press in glow.css.
+const PRESS_ROUND_MS = 667; // The 40 frames of a round button, 60 a second; the same as --press in glow.css.
 document.addEventListener("click", (event) => {
   const target = event.target.closest("button, a[data-view], [data-start], .path-card");
   if (!target) return;
@@ -712,15 +712,29 @@ document.addEventListener("click", (event) => {
     if (target.isConnected) handleClick(target);
   }, PRESS_MS);
 });
-// Plays the whole press, and then opens the lesson.
+// The two pictures of the press, loaded at the start so that the first press is on time.
+let pressReady = false;
+const pressArt = ["press-button.webp", "press-glow.webp"].map((src) => Object.assign(new Image(), { src }));
+Promise.all(pressArt.map((picture) => picture.decode())).then(() => { pressReady = true; }).catch(() => {});
+// Plays the 40 frames over the button, and then opens the lesson. See glow.css.
 function pressRound(button) {
-  const part = (name, parent) => { const piece = document.createElement("i"); piece.className = name; piece.setAttribute("aria-hidden", "true"); parent.append(piece); return piece; };
-  const pieces = [part("press-burst", button.parentElement), part("press-ring", button)];
+  if (!pressReady) { handleClick(button); return; }
+  const stop = button.parentElement, box = button.getBoundingClientRect(), from = stop.getBoundingClientRect();
+  // A frame is 156 by 200, and the button in it is 98 wide with its middle at 78, 100.
+  const size = box.width * 1.06 / 98;
+  const films = ["light", "button"].map((name) => {
+    const film = document.createElement("i");
+    film.className = `press-film ${name}`;
+    film.setAttribute("aria-hidden", "true");
+    film.style.cssText = `width:${156 * size}px;height:${200 * size}px;left:${box.left + box.width / 2 - from.left - 78 * size}px;top:${box.top + box.height / 2 + 2 - from.top - 100 * size}px`;
+    stop.append(film);
+    return film;
+  });
   button.classList.remove("released");
   button.classList.add("pressed");
   setTimeout(() => {
     button.classList.remove("pressed");
-    pieces.forEach((piece) => piece.remove());
+    films.forEach((film) => film.remove());
     if (button.isConnected) handleClick(button);
   }, PRESS_ROUND_MS);
 }

@@ -7,6 +7,7 @@
     <meta name="description" content="Little by little, learn to read and understand Torah, Rashi, and Gemara." />
     <title>Leshoni — Learn the language of Torah</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="history.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -18,6 +19,7 @@
         <p class="nav-label">LAYOUT</p>
         <nav class="main-nav">
           <button class="nav-item active" data-view="home"><span class="nav-icon">♧</span>Learn</button>
+          <button class="nav-item" data-view="history"><span class="nav-icon">🧩</span>History</button>
           <button class="nav-item" data-view="words"><span class="nav-icon">⟳</span>Chazara</button>
           <button class="nav-item" data-view="leagues"><span class="nav-icon">⌂</span>Leagues</button>
           <button class="nav-item" data-view="profile"><span class="nav-icon">♙</span>Profile</button>
@@ -43,13 +45,16 @@
       </main>
       <nav class="mobile-nav" aria-label="Mobile navigation">
         <button class="nav-item active" data-view="home"><span class="nav-icon">♧</span><span>Learn</span></button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">🧩</span><span>History</span></button>
         <button class="nav-item" data-view="words"><span class="nav-icon">⟳</span><span>Chazara</span></button>
         <button class="nav-item" data-view="progress"><span class="nav-icon">▣</span><span>Quests</span></button><button class="nav-item" data-view="settings"><span class="nav-icon">☼</span>Settings</button>
       </nav>
     </div>
     <dialog id="age-dialog" class="age-dialog" aria-label="Change your age"></dialog>
+    <dialog id="history-dialog" class="history-dialog" aria-label="Jewish History Adventure"></dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="letters.js"></script>
+    <script src="history.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

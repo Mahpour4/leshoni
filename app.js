@@ -72,12 +72,12 @@ const wordText = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema {minah|minoh||minnoh}", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", wording: "standard" };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", wording: "standard", sound: true, historyPrompt: -1 };
 let state = loadState();
 // The order here is the order of the choices inside {a|b|c|d}.
 const wordings = [{ id: "standard", label: "Standard" }, { id: "ashkenaz", label: "Ashkenaz" }, { id: "sephardi", label: "Sephardi" }, { id: "teimani", label: "Teimani" }];
 // All lesson content in the wording the learner chose. Refilled whenever the choice changes.
-let letterLevels, courses, wordBank;
+let letterLevels, courses, wordBank, historyUnits;
 applyWording();
 function inWording(value) {
   if (typeof value === "string") return value.replace(/\{([^{}]*\|[^{}]*)\}/g, (_, all) => {
@@ -91,6 +91,7 @@ function inWording(value) {
 function applyWording() {
   letterLevels = inWording(letterText);
   courses = inWording(courseText);
+  historyUnits = inWording(historyText);
   wordBank = inWording(wordText);
   document.body.dataset.wording = state.wording;
 }
@@ -249,7 +250,7 @@ document.addEventListener("animationend", (event) => {
   if (event.animationName === "ayil-frames") event.target.classList.remove("laughing");
 });
 function renderHome() {
-  const completedLessons = state.completed.length;
+  const completedLessons = courses.filter((course) => state.completed.includes(course.id)).length;
   const currentCourse = courses.find((course, index) => !state.completed.includes(course.id) && index <= state.unlockedThrough && (!state.skipBasics || index >= 2)) || courses[0];
   const progressPercent = Math.min(100, Math.round((state.todayXp / 20) * 100));
   const reviewCount = Math.min(8, 4 + completedLessons);
@@ -375,6 +376,42 @@ function countCoins() {
     };
   }), 1100 + bonus * 130);
 }
+// The clink of a coin landing, made in the browser, so there is no sound file to load.
+let audio = null;
+// Browsers allow sound only after a click or key press, so this runs on every one until it is ready.
+function wakeAudio() {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!state.sound || !Audio) return;
+  if (!audio) audio = new Audio();
+  if (audio.state !== "running") audio.resume().catch(() => {});
+}
+// One strike: a few high ringing tones that are not in tune with each other, which is what makes it sound like metal.
+function strike(ctx, at, volume, pitch) {
+  [[2230, .5, .30], [3480, .34, .22], [5150, .22, .14], [7340, .12, .08]].forEach(([frequency, level, length]) => {
+    const tone = ctx.createOscillator();
+    const gain = ctx.createGain();
+    tone.frequency.value = frequency * pitch;
+    gain.gain.setValueAtTime(0, at);
+    gain.gain.linearRampToValueAtTime(volume * level, at + .002);
+    gain.gain.exponentialRampToValueAtTime(.0001, at + length);
+    tone.connect(gain).connect(ctx.destination);
+    tone.start(at);
+    tone.stop(at + length + .02);
+  });
+}
+// The coin hits the stack, then settles with a softer second tap. Times match the coin-drop animation in styles.css.
+function coinSound(ctx, landsIn) {
+  const at = ctx.currentTime + landsIn;
+  const pitch = .96 + Math.random() * .08;
+  strike(ctx, at, .22, pitch);
+  strike(ctx, at + .285, .08, pitch * 1.06);
+}
+function playCoin(landsIn) { if (state.sound && audio && audio.state === "running") coinSound(audio, landsIn); }
+document.addEventListener("pointerup", wakeAudio);
+document.addEventListener("keydown", wakeAudio);
+document.addEventListener("animationstart", (event) => { if (event.animationName === "coin-drop") playCoin(.465); });
+// With animations turned off the coin just appears, so the clink plays straight away.
+function playStillCoin() { if (matchMedia("(prefers-reduced-motion: reduce)").matches) playCoin(0); }
 function showXp() { document.getElementById("xp-count").textContent = state.xp - pendingCoins; }
 function renderLesson() {
   document.getElementById("app-view").className = "view-wrap lesson-view";
@@ -399,7 +436,7 @@ function renderWords() {
 function renderProgress() {
   document.getElementById("app-view").className = "view-wrap";
   return `<div class="welcome-row"><div><p class="eyebrow">EVERY WORD ADDS UP</p><h1>Your progress</h1><p class="welcome-subtitle">Keep showing up, and the page gets clearer.</p></div></div>
-    <div class="progress-tiles"><div class="progress-tile"><strong>${state.xp}</strong><span>Total XP earned</span></div><div class="progress-tile"><strong>${state.streak} 🔥</strong><span>Day streak</span></div><div class="progress-tile"><strong>${state.completed.length} / ${courses.length}</strong><span>Lessons complete</span></div></div>
+    <div class="progress-tiles"><div class="progress-tile"><strong>${state.xp}</strong><span>Total XP earned</span></div><div class="progress-tile"><strong>${state.streak} 🔥</strong><span>Day streak</span></div><div class="progress-tile"><strong>${courses.filter((course) => state.completed.includes(course.id)).length} / ${courses.length}</strong><span>Lessons complete</span></div></div>
     <div class="simple-card"><h2 style="margin:0 0 16px;font-size:16px">Learning path</h2><div class="path-list">${courses.map((course, index) => {
       const done = state.completed.includes(course.id);
       const unlocked = index <= state.unlockedThrough || done;
@@ -417,7 +454,7 @@ function renderProfile() {
 }
 function renderSettings() {
   document.getElementById("app-view").className = "view-wrap";
-  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div>`;
+  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Coin sound</strong><span>Plays a clink when a coin lands on your stack.</span></div><button class="sound-switch" data-action="toggle-sound" role="switch" aria-checked="${state.sound}" aria-label="Coin sound">${state.sound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div>`;
 }
 function renderAge() {
   document.getElementById("app-view").className = "view-wrap";
@@ -437,7 +474,7 @@ function renderComplete() {
   document.getElementById("app-view").className = "view-wrap";
   const count = lesson.length;
   const firstTry = count - missed.length;
-  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="xp-math"><span>Right answers <b>+${lessonXp - BONUS_COINS + lostCoins}</b></span>${lostCoins ? `<span class="lost">${lostCoins === 1 ? "Mistake" : "Mistakes"} <b>−${lostCoins}</b></span>` : ""}<span>Finishing bonus <b>+${BONUS_COINS}</b></span></div><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><p class="total-line">${lostTotal ? `<b>−${lostTotal} XP</b> taken from your total for mistakes. ` : ""}Your total is now <strong>${state.xp} XP</strong>.</p>${activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
+  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="xp-math"><span>Right answers <b>+${lessonXp - BONUS_COINS + lostCoins}</b></span>${lostCoins ? `<span class="lost">${lostCoins === 1 ? "Mistake" : "Mistakes"} <b>−${lostCoins}</b></span>` : ""}<span>Finishing bonus <b>+${BONUS_COINS}</b></span></div><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><p class="total-line">${lostTotal ? `<b>−${lostTotal} XP</b> taken from your total for mistakes. ` : ""}Your total is now <strong>${state.xp} XP</strong>.</p>${activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : isHistory(activeCourse) ? `<button class="check-button" data-view="history">Back to the map</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
 }
 function render() {
   refreshDay();
@@ -446,6 +483,7 @@ function render() {
   if (activeCourse) root.innerHTML = questionIndex >= lesson.length ? renderComplete() : renderLesson();
   else if (activeView === "age") root.innerHTML = renderAge();
   else if (activeView === "levels") root.innerHTML = renderLevels();
+  else if (activeView === "history") root.innerHTML = renderHistory();
   else if (activeView === "words") root.innerHTML = renderWords();
   else if (activeView === "progress") root.innerHTML = renderProgress();
   else if (activeView === "leagues") root.innerHTML = renderLeagues();
@@ -454,12 +492,14 @@ function render() {
   else root.innerHTML = renderHome();
   showXp();
   document.getElementById("streak-count").textContent = state.streak;
+  if (activeView === "history" && !activeCourse) afterHistory();
 }
 function startLesson(id, level = null) {
-  const course = courses.find((item) => item.id === id);
+  const course = [...courses, ...historyUnits].find((item) => item.id === id);
   if (!course) return;
+  document.getElementById("history-dialog").close();
   const index = courses.indexOf(course);
-  if (index > state.unlockedThrough && !state.completed.includes(course.id)) {
+  if (isHistory(course) ? !historyOpen(historyUnits.indexOf(course)) : index > state.unlockedThrough && !state.completed.includes(course.id)) {
     showToast("Finish the previous lesson to unlock this one.");
     return;
   }
@@ -479,7 +519,7 @@ function startLesson(id, level = null) {
     window.scrollTo(0, 0);
     return;
   }
-  activeView = course.levels ? "levels" : "home";
+  activeView = isHistory(course) ? "history" : course.levels ? "levels" : "home";
   openUnit = course;
   activeCourse = course;
   activeLevel = level;
@@ -528,6 +568,7 @@ function checkAnswer() {
   }
   saveState();
   render();
+  if (coinChange > 0) playStillCoin();
   flashXpLoss();
 }
 function nextQuestion() {
@@ -544,7 +585,10 @@ function nextQuestion() {
   if (questionIndex >= lesson.length) {
     if (activeLevel !== null) state.levelsDone[activeCourse.id] = [...new Set([...levelsDone(activeCourse), activeLevel])];
     if (activeLevel === null || nextLevel(activeCourse) === -1) {
-      if (!state.completed.includes(activeCourse.id)) state.completed.push(activeCourse.id);
+      if (!state.completed.includes(activeCourse.id)) {
+        state.completed.push(activeCourse.id);
+        if (isHistory(activeCourse)) justCompleted = activeCourse.id;
+      }
       state.unlockedThrough = Math.max(state.unlockedThrough, courses.indexOf(activeCourse) + 1);
     }
     earnXp(BONUS_COINS);
@@ -552,7 +596,7 @@ function nextQuestion() {
     saveState();
   } else shuffleOptions();
   render();
-  if (questionIndex >= lesson.length) countCoins();
+  if (questionIndex >= lesson.length) { playStillCoin(); countCoins(); }
 }
 function showToast(message) {
   const toast = document.getElementById("toast");
@@ -587,8 +631,17 @@ function handleClick(target) {
     return;
   }
   if (target.dataset.age) { saveAge(target.dataset.age); return; }
+  if (target.dataset.action === "toggle-sound") {
+    state.sound = !state.sound;
+    saveState();
+    render();
+    document.querySelector(".sound-switch").focus({ preventScroll: true });
+    if (state.sound) { wakeAudio(); playCoin(0); }
+    return;
+  }
   if (target.dataset.action === "change-age") { openAgeDialog(); return; }
   if (target.dataset.action === "close-age") { document.getElementById("age-dialog").close(); return; }
+  if (handleHistoryClick(target)) return;
   if (target.dataset.view) { setActiveView(target.dataset.view); return; }
   if (target.dataset.start) { startLesson(target.dataset.start, target.dataset.level === undefined ? null : Number(target.dataset.level)); return; }
   if (target.dataset.answer !== undefined) { answerQuestion(Number(target.dataset.answer)); return; }

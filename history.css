@@ -1,0 +1,94 @@
+/* The Jewish History page. */
+.history-view { max-width: 1320px; padding: 16px 26px 40px; }
+.main-content:has(.history-view) { background: linear-gradient(180deg, #fffaf0, #fbefd8); }
+.era-nav { display: flex; width: max-content; max-width: 100%; margin: 0 auto 14px; padding: 4px; overflow-x: auto; border-radius: 99px; background: #fff; box-shadow: 0 2px 7px rgba(90,70,30,.16); scrollbar-width: none; }
+.era-pill { flex: none; padding: 9px 19px; border: 0; border-radius: 99px; background: transparent; color: #104c70; font-size: 14px; font-weight: 800; cursor: pointer; }
+.era-pill:hover { background: #f4efe2; }
+.era-pill[aria-pressed="true"] { color: #fff; background: linear-gradient(180deg, #2f7199, #104f73 55%, #0d4566); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+.history-heading { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 640px; margin: 0 auto; padding: 15px 24px; border-radius: 26px; color: #fff; background: #104f73; box-shadow: 0 5px 0 #073b59; }
+.history-heading span { color: #f3d98c; font-size: 12px; font-weight: 800; }
+.history-heading h1 { margin: 2px 0; color: #fff; font-size: 23px; letter-spacing: -.4px; }
+.history-heading p { margin: 0; color: #d9e8ec; font-size: 14px; }
+.history-heading .guide-button { padding: 11px 18px; border-radius: 22px; background: linear-gradient(180deg, #5b9dbd, #2b6f92 48%, #1f5f80 52%, #2b6d8e); box-shadow: 0 4px 0 #0a3450; font-size: 13px; text-shadow: 0 1px 2px rgba(0,30,50,.5); }
+.history-heading .guide-button:active { translate: 0 3px; box-shadow: 0 1px 0 #0a3450; }
+
+/* The map. On small screens it is wider than the page and scrolls sideways. */
+.map-scroll { margin: 0 -26px; padding: 0 26px; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.map-scroll:focus-visible { outline: 3px solid #2f7199; outline-offset: -3px; }
+.history-map { position: relative; min-width: 920px; max-width: calc((100vh - 250px) * 2.2); margin: 0 auto; padding-bottom: 34px; container-type: inline-size; }
+.history-map svg { display: block; width: 100%; height: auto; overflow: visible; }
+.map-piece { transform: translate(calc(var(--step) * 9px), calc(var(--step) * 5px)); }
+.map-piece.done { transform: none; }
+.map-piece.locked .piece-scene { opacity: .42; filter: grayscale(.35); }
+.map-piece.locked .piece-top { fill-opacity: .4; stroke: #9a8363; stroke-dasharray: 11 8; }
+.map-piece.locked .piece-side { display: none; }
+.piece-glow { fill: none; stroke: #ffc83d; stroke-width: 6; stroke-linejoin: round; filter: drop-shadow(0 0 5px #ffd75e); animation: joint-glow 3s ease-in-out infinite; }
+.map-piece.snapping { animation: piece-snap 1s cubic-bezier(.3,.9,.4,1) both; }
+@keyframes piece-snap { 0% { transform: translate(-22px, -34px) rotate(-1.5deg); } 60% { transform: translate(0, 5px); } 78% { transform: translate(0, -2px); } 100% { transform: none; } }
+@keyframes joint-glow { 50% { stroke: #ffe493; filter: drop-shadow(0 0 11px #ffcf45); } }
+
+.map-stop { position: absolute; left: var(--x); top: 67%; display: grid; justify-items: center; width: 20cqw; translate: -50% 0; }
+.map-node { display: grid; place-items: center; width: 7.6cqw; height: 6.7cqw; border: 0; border-radius: 50%; color: #fff; background: radial-gradient(ellipse at 38% 18%, rgba(255,255,255,.75), transparent 34%), linear-gradient(180deg, #4fd0c3, #18a69b 50%, #0f8a81); box-shadow: 0 .65cqw 0 #096764, 0 .9cqw 0 .25cqw #e0a83a, 0 1.5cqw 1.3cqw rgba(60,40,10,.35); font-size: 2.3cqw; font-weight: 900; text-shadow: 0 2px 3px rgba(0,60,56,.55); cursor: pointer; transition: translate .12s, box-shadow .12s; }
+.map-node:active:not(:disabled) { translate: 0 .5cqw; box-shadow: 0 .15cqw 0 #096764, 0 .4cqw 0 .25cqw #e0a83a; }
+.map-stop.open .map-node { animation: go-glow 1.9s ease-in-out infinite; }
+.map-stop.locked .map-node { color: #7d6538; background: linear-gradient(180deg, #f8ebcd, #e8d3a2); box-shadow: 0 .5cqw 0 #c9b07c; cursor: not-allowed; }
+@keyframes go-glow { 50% { filter: drop-shadow(0 0 1.1cqw rgba(64,224,208,.95)); } }
+.map-label { display: grid; gap: 1px; justify-items: center; min-width: 14.5cqw; margin-top: 1.7cqw; padding: .7cqw 1.2cqw .9cqw; border: 2px solid #5fc7d0; border-radius: 1cqw; background: linear-gradient(180deg, #17618a, #0d4566); color: #fff; box-shadow: 0 3px 8px rgba(30,40,50,.3); text-align: center; }
+.map-label span { color: #f3d98c; font-size: max(10px, 1.05cqw); font-weight: 800; }
+.map-label strong { font-size: max(13px, 1.5cqw); white-space: nowrap; }
+.map-label small { color: #d5e6ea; font-size: max(11px, 1.08cqw); }
+.map-stop.done .map-label { border-color: #ffc83d; }
+.map-stop.locked .map-label { border-color: #bda77c; background: #f6ead0; color: #6b5330; }
+.map-stop.locked .map-label :is(span, small) { color: #806842; }
+.map-badge { position: absolute; bottom: calc(100% + 23.6cqw); padding: 5px 12px; border: 2px solid #b87a12; border-radius: 99px; background: linear-gradient(180deg, #ffe48a, #f7b92f); color: #6a4204; font-size: max(11px, 1.1cqw); font-weight: 900; white-space: nowrap; box-shadow: 0 3px 0 #b87a12; }
+
+/* Ayil: six poses side by side. 0 standing, 1 walking, 2 map, 3 pointing, 4 spyglass, 5 cheering. */
+.explorer { width: 100%; aspect-ratio: 264 / 310; background: var(--outfit) 60% 0 / 600% 100% no-repeat; transform-origin: 50% 100%; animation: explorer-pose 12s step-end infinite, explorer-breathe 3s ease-in-out infinite; }
+.explorer.walk { animation: explorer-walk .5s step-end 4, explorer-hop .5s ease-in-out 4, explorer-pose 12s 2s step-end infinite, explorer-breathe 3s 2s ease-in-out infinite; }
+.explorer.party { background-position-x: 100%; animation: explorer-party 2.4s step-end infinite, explorer-hop 1.2s ease-in-out infinite; }
+.explorer.searching { background-position-x: 80%; animation: explorer-search 6s step-end infinite, explorer-breathe 3s ease-in-out infinite; }
+.explorer.still { animation: none; }
+@keyframes explorer-pose { 0% { background-position-x: 60%; } 34% { background-position-x: 40%; } 60% { background-position-x: 80%; } 82%, 100% { background-position-x: 60%; } }
+@keyframes explorer-search { 0% { background-position-x: 80%; } 50%, 100% { background-position-x: 40%; } }
+@keyframes explorer-party { 0% { background-position-x: 100%; } 75%, 100% { background-position-x: 0%; } }
+@keyframes explorer-walk { 0% { background-position-x: 20%; } 50%, 100% { background-position-x: 0%; } }
+@keyframes explorer-breathe { 50% { transform: scale(1.012, .985); } }
+@keyframes explorer-hop { 50% { transform: translateY(-4%) rotate(2deg); } }
+.map-guide { position: absolute; z-index: 2; left: var(--x); bottom: 5.8cqw; width: 12.8cqw; translate: -50% 0; pointer-events: none; }
+.map-guide.walking { animation: guide-walk 2s linear both; }
+@keyframes guide-walk { from { left: var(--from); } to { left: var(--x); } }
+
+/* Eras that are not open yet. */
+.era-soon { display: flex; align-items: center; justify-content: center; gap: 28px; max-width: 720px; margin: 40px auto; padding: 34px; border: 3px dashed #cdb588; border-radius: 28px; background: rgba(255,253,247,.8); }
+.era-soon .explorer { width: 210px; flex: none; }
+.era-soon p { margin: 8px 0 18px; color: #5e6d70; font-size: 15px; line-height: 1.5; }
+
+/* The parchment prompt. */
+.history-dialog { width: min(540px, calc(100vw - 28px)); padding: 24px 26px 26px; border: 3px solid #c98d3d; border-radius: 16px; background: radial-gradient(circle at 0 0, #e5bd76 0 15px, transparent 16px), radial-gradient(circle at 100% 0, #e5bd76 0 15px, transparent 16px), radial-gradient(circle at 0 100%, #e5bd76 0 15px, transparent 16px), radial-gradient(circle at 100% 100%, #e5bd76 0 15px, transparent 16px), linear-gradient(180deg, #fffaec, #fbeccb); color: #3f3023; text-align: center; box-shadow: inset 0 0 0 5px #fff5dc, inset 0 0 0 6px #e0b570, 0 20px 50px rgba(50,35,10,.4); }
+.history-dialog::backdrop { background: rgba(70,55,30,.5); }
+.history-dialog h2 { margin: 24px 0 14px; color: #6d3f17; font-size: 22px; line-height: 1.2; text-transform: uppercase; }
+.prompt-skip { position: absolute; top: 13px; right: 18px; padding: 7px 9px; border: 0; background: transparent; color: #7c6238; font-size: 13px; font-weight: 700; cursor: pointer; }
+.prompt-body { display: flex; align-items: center; gap: 18px; text-align: left; }
+.prompt-body p { margin: 0 0 9px; font-size: 15px; line-height: 1.45; }
+.prompt-badge { flex: none; width: 118px; height: 118px; overflow: hidden; border: 4px solid #d99c35; border-radius: 50%; background: #8fd3cf; }
+.prompt-badge .explorer { width: 190px; margin: 2px 0 0 -40px; }
+.prompt-start { margin-top: 14px; padding: 13px 30px; border: 3px solid #e2a83c; border-radius: 99px; color: #fff; background: linear-gradient(180deg, #4fd0c3, #18a69b 48%, #0f8a81 54%, #18a69b); box-shadow: 0 5px 0 #9a6a17, 0 0 18px rgba(64,224,208,.6); font-size: 17px; font-weight: 900; text-shadow: 0 1px 2px rgba(0,60,56,.6); cursor: pointer; }
+.prompt-start:active { translate: 0 4px; box-shadow: 0 1px 0 #9a6a17; }
+
+@media (max-width: 760px) {
+  .history-view { padding: 12px 14px 30px; }
+  .era-nav { justify-content: flex-start; }
+  .era-pill { padding: 8px 14px; font-size: 13px; }
+  .history-heading { padding: 13px 17px; }
+  .history-heading h1 { font-size: 19px; }
+  .history-heading p { font-size: 13px; }
+  .map-scroll { margin: 0 -14px; padding: 0 14px; }
+  .era-soon { flex-direction: column; margin: 16px auto; padding: 22px; text-align: center; }
+  .prompt-badge { width: 88px; height: 88px; }
+  .prompt-badge .explorer { width: 142px; margin-left: -30px; }
+  .history-dialog h2 { font-size: 18px; }
+  .mobile-nav .nav-item { min-width: 54px; padding-inline: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .explorer, .explorer.walk, .explorer.searching, .map-guide.walking, .map-piece.snapping, .piece-glow, .map-stop.open .map-node { animation: none; }
+}

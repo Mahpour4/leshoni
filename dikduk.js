@@ -2,7 +2,8 @@
 // its 50 words in dikduk-words.js. The questions go through all 50 before any word comes back.
 // {a|b|c|d} gives the Standard, Ashkenaz, Sephardi and Teimani wording, as in the rest of the lessons.
 const DIKDUK_ROUND = 10;
-const dikdukSefer = ["{Bereishit|Bereishis||}", "{Shemot|Shemos||}", "Vayikra", "Bamidbar", "Devarim"];
+const dikdukSefer = ["{Bereishit|Bereishis||Bereshith}", "{Shemot|Shemos||Shemoth}", "Vayikra", "Bamidbar", "Devarim"];
+const dikdukBooks = ["Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy"];
 const he = (text) => `<span class="dikduk-he" lang="he" dir="rtl">${text}</span>`;
 const tropHe = (text) => `<span class="dikduk-he trop-word" lang="he" dir="rtl">${text}</span>`;
 const tropKey = (marks) => `<span class="trop-key">${marks.map(([mark, name]) => `<span>${tropHe(mark)} ${name}</span>`).join("")}</span>`;
@@ -52,12 +53,12 @@ const binyanim = {
   p: ["Pi’el", "Often a strong or repeated action. The middle root letter has a dot, or a longer vowel before it when it cannot take one."],
   P: ["Pu’al", "The passive of Pi’el. Look for the “oo” vowel, a kubutz, under the first root letter."],
   h: ["Hif’il", "Often “made it happen.” Look for a ה in front in the past, and an “ee” or “eh” sound near the end."],
-  H: ["Huf’al", "The passive of Hif’il. Look for an “oo” or {kamatz|komatz} katan sound right at the front."],
+  H: ["Huf’al", "The passive of Hif’il. Look for an “oo” or {kamatz|komatz} {katan|koton||koton} sound right at the front."],
   t: ["{Hitpa’el|Hispa’el||Hithpa’el}", "Often something done to oneself or back and forth. Look for a ת after the first letter: הִתְ, יִתְ or אֶתְ."]
 };
 const vowels = {
-  kamatz: ["{Kamatz|Komatz} gadol", "long"], tzere: ["{Tzere|Tzeirei}", "long"], chirikM: ["Chirik malei (with a yud)", "long"], cholam: ["Cholam", "long"], shuruk: ["Shuruk", "long"],
-  patach: ["Patach", "short"], segol: ["Segol", "short"], chirik: ["Chirik chaser (no yud)", "short"], katan: ["{Kamatz|Komatz} katan", "short"], kubutz: ["Kubutz", "short"]
+  kamatz: ["{Kamatz|Komatz} {gadol|godol||godol}", "long"], tzere: ["{Tzere|Tzeirei}", "long"], chirikM: ["Chirik malei (with a yud)", "long"], cholam: ["Cholam", "long"], shuruk: ["Shuruk", "long"],
+  patach: ["Patach", "short"], segol: ["Segol", "short"], chirik: ["Chirik chaser (no yud)", "short"], katan: ["{Kamatz|Komatz} {katan|koton||koton}", "short"], kubutz: ["Kubutz", "short"]
 };
 const vowelMixups = {
   kamatz: ["patach", "segol"], tzere: ["segol", "chirik"], chirikM: ["chirik", "tzere"], cholam: ["shuruk", "katan"], shuruk: ["cholam", "kubutz"],
@@ -116,7 +117,7 @@ const dikdukConcepts = [
     tag: ([, , , key]) => prefixes[key][0]
   },
   {
-    id: "gender", title: "Masculine, feminine, one, many", about: "Zachar and nekeivah, yachid and rabim",
+    id: "gender", title: "Masculine, feminine, one, many", about: "{Zachar and nekevah|Zochor and nekeivoh||Zokhor and nekevoh}, {yachid|yochid||yohid} and rabim",
     rule: "Every Hebrew noun is <b>masculine or feminine</b>, and either <b>one or many</b>. The ending is your best clue, but some words break the pattern.",
     points: ["־ָה or ת at the end: usually one, feminine", "־ִים at the end: usually many, masculine", "־וֹת at the end: usually many, feminine", "Exceptions have to be learned. אָבוֹת (fathers) is masculine, and עָרִים (cities) is feminine."],
     examples: [["מִשְׁפָּחָה", "family: one, feminine"], ["בָּנִים", "sons: many, masculine"], ["נָשִׁים", "women: many, feminine"]],
@@ -133,7 +134,7 @@ const dikdukConcepts = [
     tag: ([, , , key]) => owners[key]
   },
   {
-    id: "past", title: "Avar: the past", about: "The ending tells you who",
+    id: "past", title: "{Avar|Ovor||Ovor}: the past", about: "The ending tells you who",
     rule: "In the <b>past tense</b>, the root comes first and the <b>ending</b> tells you who did it.",
     points: ["תִּי = I", "תָּ = you (one man)", "no ending = he", "ָה = she", "נוּ = we", "תֶּם = you (many)", "וּ = they"],
     examples: [["שָׁמַרְתִּי", "I guarded"], ["שָׁמַר", "he guarded"], ["שָׁמְרוּ", "they guarded"]],
@@ -141,7 +142,7 @@ const dikdukConcepts = [
     tag: ([, , , key]) => who[key]
   },
   {
-    id: "future", title: "Asid: the future", about: "The first letter tells you who",
+    id: "future", title: "{Atid|Osid||Othid}: the future", about: "The first letter tells you who",
     rule: "In the <b>future tense</b>, a letter in <b>front</b> tells you who will do it. The four letters are א, י, ת and נ, often remembered as אֵיתָן.",
     points: ["א = I will", "ת = you will (one man), or she will", "י = he will", "נ = we will", "ת with וּ at the end = you will (many)", "י with וּ at the end = they will"],
     examples: [["אֶשְׁמֹר", "I will guard"], ["יִשְׁמֹר", "he will guard"], ["יִשְׁמְרוּ", "they will guard"]],
@@ -149,12 +150,12 @@ const dikdukConcepts = [
     tag: ([, , , key]) => futureWho[key]
   },
   {
-    id: "vav", title: "Vav hahipuch", about: "The vav that flips the tense",
-    rule: "A vav in front can do more than say “and.” The <b>vav hahipuch</b> flips a verb: future becomes past, and past becomes future.",
-    points: ["וַ with a dot in the next letter, before a future form, makes it past. Before א it is וָ.", "וְ before a past form makes it future.", "Before a noun, vav just means “and.” That is the vav hachibur.", "Look at the vowel: וַיֹּאמֶר is “and he said,” while וְיֹאמַר is “and he will say.”"],
+    id: "vav", title: "{Vav|||Waw} hahipuch", about: "The vav that flips the tense",
+    rule: "A vav in front can do more than say “and.” The <b>{vav|||waw} hahipuch</b> flips a verb: future becomes past, and past becomes future.",
+    points: ["וַ with a dot in the next letter, before a future form, makes it past. Before א it is וָ.", "וְ before a past form makes it future.", "Before a noun, vav just means “and.” That is the {vav|||waw} hachibur.", "Look at the vowel: וַיֹּאמֶר is “and he said,” while וְיֹאמַר is “and he will say.”"],
     examples: [["יִשְׁמֹר", "he will guard"], ["וַיִּשְׁמֹר", "and he guarded"], ["וְאָהַבְתָּ", "and you will love (from Shema)"]],
     kinds: { past: "Flips the future to past", future: "Flips the past to future", and: "Just means “and”" },
-    notes: { past: "וַ (or וָ before א) in front of a future form turns it into the past.", future: "וְ in front of a past form turns it into the future.", and: "The word after the vav is a noun, so there is no tense to flip. This is a vav hachibur." },
+    notes: { past: "וַ (or וָ before א) in front of a future form turns it into the past.", future: "וְ in front of a past form turns it into the future.", and: "The word after the vav is a noun, so there is no tense to flip. This is a {vav|||waw} hachibur." },
     ask: ([, , , key], concept) => ({ prompt: "What does the vav do here?", options: choose(concept.kinds, key, (id) => concept.kinds[id]), note: concept.notes[key] }),
     tag: ([, , , key], concept) => concept.kinds[key]
   },
@@ -167,10 +168,10 @@ const dikdukConcepts = [
     tag: ([, , , key]) => binyanim[key][0]
   },
   {
-    id: "vowel", title: "Long and short vowels", about: "Tenuah gedolah and tenuah ketanah",
+    id: "vowel", title: "Long and short vowels", about: "{Tenuah gedolah and tenuah ketanah|Tenuoh gedoloh and tenuoh ketanoh||Tenuoh gedoloh and tenuoh ketanoh}",
     rule: "There are <b>five long vowels and five short ones</b>. You need to know which is which before you can tell a shva na from a shva nach.",
-    points: ["<b>Long:</b> {kamatz|komatz} gadol, {tzere|tzeirei}, chirik with a yud, cholam, shuruk", "<b>Short:</b> patach, segol, chirik with no yud, {kamatz|komatz} katan, kubutz", "{Kamatz|Komatz} katan looks just like {kamatz|komatz} gadol. It usually comes before a silent shva in a syllable that is not stressed, as in חָכְמָה."],
-    examples: [["אָב", "{kamatz|komatz} gadol: long"], ["בַּת", "patach: short"], ["חָכְמָה", "{kamatz|komatz} katan under the ח: short"]],
+    points: ["<b>Long:</b> {kamatz|komatz} {gadol|godol||godol}, {tzere|tzeirei}, chirik with a yud, cholam, shuruk", "<b>Short:</b> patach, segol, chirik with no yud, {kamatz|komatz} {katan|koton||koton}, kubutz", "{Kamatz|Komatz} {katan|koton||koton} looks just like {kamatz|komatz} {gadol|godol||godol}. It usually comes before a silent shva in a syllable that is not stressed, as in חָכְמָה."],
+    examples: [["אָב", "{kamatz|komatz} {gadol|godol||godol}: long"], ["בַּת", "patach: short"], ["חָכְמָה", "{kamatz|komatz} {katan|koton||koton} under the ח: short"]],
     ask: ([, , , key, letter]) => ({ prompt: `What is the first vowel in this word, with the ${he(letter)}?`, options: [key, ...vowelMixups[key]].map((id) => `${vowels[id][0]} · ${vowels[id][1]}`), note: `It is ${vowels[key][0]}, a ${vowels[key][1]} vowel.` }),
     tag: ([, , , key]) => `${vowels[key][0]} · ${vowels[key][1]}`
   },
@@ -206,11 +207,11 @@ const dikdukConcepts = [
     tag: ([, , , key, letter]) => `${he(letter)} · ${shvaDebates[key][0]}`
   },
   {
-    id: "hei", title: "Mapik hei and patach genuvah", about: "Special endings",
+    id: "hei", title: "Mapik hei and patach {genuvah|genuvoh||genuvoh}", about: "Special endings",
     rule: "The end of a word has two things to watch for: a <b>hei with a dot</b>, and a <b>patach that is read before its letter</b>.",
-    points: ["<b>Mapik hei</b> (הּ): the dot means you sound the hei. It often means “her.”", "<b>Silent hei</b> (ה): with no dot, the hei at the end is not sounded.", "<b>Patach genuvah:</b> a patach under a ח, ע or הּ at the very end is said before the letter: רוּחַ is ru-ach, not ru-cha."],
-    examples: [["בֵּיתָהּ", "her house: sound the hei"], ["שָׁנָה", "year: silent hei"], ["רוּחַ", "wind: ru-ach"]],
-    kinds: { genuva: "Patach genuvah", mapik: "Mapik hei: sounded", silent: "Silent hei" },
+    points: ["<b>Mapik hei</b> (הּ): the dot means you sound the hei. It often means “her.”", "<b>Silent hei</b> (ה): with no dot, the hei at the end is not sounded.", "<b>Patach {genuvah|genuvoh||genuvoh}:</b> a patach under a ח, ע or הּ at the very end is said before the letter: רוּחַ is {ru-ach||ru-aḥ|ru-aḥ}, not {ru-cha||ru-ḥa|ru-ḥa}."],
+    examples: [["בֵּיתָהּ", "her house: sound the hei"], ["שָׁנָה", "year: silent hei"], ["רוּחַ", "wind: {ru-ach||ru-aḥ|ru-aḥ}"]],
+    kinds: { genuva: "Patach {genuvah|genuvoh||genuvoh}", mapik: "Mapik hei: sounded", silent: "Silent hei" },
     notes: { genuva: "The patach under the last letter is said before that letter.", mapik: "The dot in the last hei means it is sounded. Here it means “her.”", silent: "The last hei has no dot, so it is not sounded." },
     ask: ([, , , key], concept) => ({ prompt: "What is special about the last letter?", options: choose(concept.kinds, key, (id) => concept.kinds[id]), note: concept.notes[key] }),
     tag: ([, , , key], concept) => concept.kinds[key]
@@ -218,8 +219,8 @@ const dikdukConcepts = [
   {
     id: "stress", title: "Mil’el and milra", about: "Which syllable is stressed", trop: true,
     rule: "Every word has one syllable that is said more strongly. <b>Milra</b> means the last syllable, and <b>mil’el</b> means the one before it. The trop mark usually sits on the stressed syllable.",
-    points: ["Most words are milra.", "The stress can change the meaning. בָּאָה is “she came” when it is mil’el (BA-ah) and “she is coming” when it is milra (ba-AH). Rashi points this out on {Bereishit|Bereishis||} 29:6.", "Vav hahipuch often moves the stress to the end: אָהַבְתָּ (a-HAV-ta) is “you loved,” and וְאָהַבְתָּ (ve-a-hav-TA) is “you will love.”", "A few marks, such as pashta, segol and telisha, always sit at the start or end of the word, so they do not show the stress. None of the words here use them."],
-    examples: [["מֶ֣לֶךְ", "mil’el: ME-lech"], ["דָּבָ֖ר", "milra: da-VAR"]],
+    points: ["Most words are milra.", "The stress can change the meaning. בָּאָה is “she came” when it is mil’el ({BA-ah|BO-oh||BO-oh}) and “she is coming” when it is milra ({ba-AH|bo-OH||bo-OH}). Rashi points this out on {Bereishit|Bereishis||Bereshith} 29:6.", "{Vav|||Waw} hahipuch often moves the stress to the end: אָהַבְתָּ ({a-HAV-ta|o-HAV-to||o-HAV-to}) is “you loved,” and וְאָהַבְתָּ ({ve-a-hav-TA|ve-o-hav-TO||we-o-hav-TO}) is “you will love.”", "A few marks, such as pashta, segol and telisha, always sit at the start or end of the word, so they do not show the stress. None of the words here use them."],
+    examples: [["מֶ֣לֶךְ", "mil’el: {ME-lech|||MA-lakh}"], ["דָּבָ֖ר", "milra: {da-VAR|do-VOR||do-VOR}"]],
     kinds: { milel: "Mil’el: next to last", milra: "Milra: the last one" },
     ask: ([, , , key, letter], concept) => ({ prompt: "Find the trop. Which syllable is stressed?", options: [key, key === "milel" ? "milra" : "milel"].map((id) => concept.kinds[id]), note: `The trop is on the ${he(letter)}, in the ${key === "milel" ? "syllable before the last" : "last syllable"}.` }),
     tag: ([, , , key]) => (key === "milel" ? "Mil’el" : "Milra")
@@ -244,7 +245,7 @@ const dikdukLevels = dikdukConcepts.map((concept) => ({
 }));
 function dikdukRef(ref) {
   const [sefer, perek, pasuk] = ref.split(".");
-  return `${dikdukSefer[sefer]} ${perek}:${pasuk}`;
+  return `${(communityStyle().id === "conservative" ? dikdukBooks : dikdukSefer)[sefer]} ${perek}:${pasuk}`;
 }
 // Ten words that have not come up yet, spread over the different answers. When all 50 have been used, they start again.
 function dealDikduk(level) {
@@ -269,7 +270,7 @@ function makeDikdukQuestions(level) {
   return inWording(dealDikduk(level).map((word) => {
     const question = concept.ask(word, concept);
     const term = concept.trop ? `<span class="trop-word">${word[0]}</span>` : word[0];
-    return { ...question, term, correct: 0, note: `${question.note} <span class="dikduk-source">${concept.trop ? tropHe(word[0]) : he(word[0])} “${word[1]}” · ${dikdukRef(word[2])}</span>` };
+    return { ...question, term, correct: 0, note: `${question.note} <span class="dikduk-source">${concept.trop ? tropHe(word[0]) : he(word[0])} “${styleMeaning(word[1])}” · ${dikdukRef(word[2])}</span>` };
   }));
 }
 let dikdukLevel = 0;
@@ -299,7 +300,7 @@ function renderDikduk() {
       <ul>${concept.points.map((point) => `<li>${point}</li>`).join("")}</ul>
       ${open ? `<button class="check-button" data-action="dikduk-practice">Practice ${DIKDUK_ROUND} words</button>` : `<p class="dikduk-locked">Finish the lessons before this one to practice it.</p>`}
     </div>
-    <details class="dikduk-bank"><summary>See all ${words.length} words</summary><div>${words.map((word) => `<div class="dikduk-row">${show(word[0])}<div><strong>${word[1]}</strong><span>${inWording(concept.tag(word, concept))}</span><small>${inWording(dikdukRef(word[2]))}</small></div></div>`).join("")}</div></details>
+    <details class="dikduk-bank"><summary>See all ${words.length} words</summary><div>${words.map((word) => `<div class="dikduk-row">${show(word[0])}<div><strong>${styleMeaning(word[1])}</strong><span>${inWording(concept.tag(word, concept))}</span><small>${inWording(dikdukRef(word[2]))}</small></div></div>`).join("")}</div></details>
     <p class="word-credit">Words and grammar from the Open Scriptures Hebrew Bible, CC BY 4.0</p>
   </section>`;
 }

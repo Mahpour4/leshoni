@@ -67,19 +67,24 @@ const wordText = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema {minah|minoh||minnoh}", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {} };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, teacherCode: "" };
 let state = loadState();
 // The order here is the order of the choices inside {a|b|c|d}.
-const wordings = [{ id: "standard", label: "Standard" }, { id: "ashkenaz", label: "Ashkenaz" }, { id: "sephardi", label: "Sephardi" }, { id: "teimani", label: "Teimani" }];
+const pronunciations = ["standard", "ashkenaz", "sephardi", "teimani"];
 // All lesson content in the wording the learner chose. Refilled whenever the choice changes.
 let letterLevels, courses, wordBank, historyUnits;
 applyWording();
-function inWording(value) {
-  if (typeof value === "string") return value.replace(/\{([^{}]*\|[^{}]*)\}/g, (_, all) => {
+// Only the spelling of the pronunciation, from {a|b|c|d}.
+function inBase(text) {
+  return text.replace(/\{([^{}]*\|[^{}]*)\}/g, (_, all) => {
     const choices = all.split("|");
-    return choices[wordings.findIndex((wording) => wording.id === state.wording)] || choices[0];
+    return choices[pronunciations.indexOf(communityStyle().base)] || choices[0];
   });
-  if (Array.isArray(value)) return value.filter((item) => !item.only || item.only.includes(state.wording)).map(inWording);
+}
+// The pronunciation, and the names as the community writes them.
+function inWording(value) {
+  if (typeof value === "string") return styleNames(inBase(value));
+  if (Array.isArray(value)) return value.filter((item) => !item.only || item.only.includes(communityStyle().base)).map(inWording);
   if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, inWording(item)]));
   return value;
 }
@@ -89,11 +94,7 @@ function applyWording() {
   keriahCourse().levels = keriahLevels();
   historyUnits = inWording(historyText);
   wordBank = inWording(wordText);
-  document.body.dataset.wording = state.wording;
-}
-function wordingToggle() {
-  const choices = wordings.map(({ id, label }) => `<button class="wording-option" data-wording="${id}" aria-pressed="${state.wording === id}">${label}</button>`).join("");
-  return `<div class="wording-row"><span id="wording-label">Hebrew wording</span><div class="wording-switch" role="group" aria-labelledby="wording-label">${choices}</div></div>`;
+  document.body.dataset.wording = communityStyle().base;
 }
 let activeView = "home";
 let activeCourse = null;
@@ -263,7 +264,6 @@ function renderHome() {
         <div class="opening-banner">Double limud <span>·</span> Opening week</div>
         <button class="review-banner" data-view="words"><strong>${reviewCount} words ready for chazara</strong><span>Review words →</span></button>
         <button class="skip-banner" data-action="skip-basics">I already read Hebrew — skip ${inWording("aleph-{beis||bet|beth} and {nikud|nekudos}")}</button>
-        ${wordingToggle()}
         <div class="unit-heading"><div><span class="unit-kicker">UNIT ${courses.indexOf(currentCourse) + 1}</span><h2>${currentCourse.title}</h2><p>${currentCourse.subtitle}</p></div><button class="guide-button" data-action="guide">Guide</button></div>
         <div class="path-map" aria-label="Course learning path">
           ${courses.map((course, index) => {
@@ -516,7 +516,7 @@ function renderProfile() {
 }
 function renderSettings() {
   document.getElementById("app-view").className = "view-wrap";
-  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Coin sound</strong><span>Plays a clink when a coin lands on your stack.</span></div><div class="sound-buttons">${state.sound ? `<button class="sound-test" data-action="test-sound">▶ Test</button>` : ""}<button class="sound-switch" data-action="toggle-sound" role="switch" aria-checked="${state.sound}" aria-label="Coin sound">${state.sound ? "ON" : "OFF"}</button></div></div><div class="simple-card settings-card"><div><strong>Button sound</strong><span>Plays when you press a button on the trail.</span></div><button class="sound-switch" data-action="toggle-button-sound" role="switch" aria-checked="${state.buttonSound}" aria-label="Button sound">${state.buttonSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Ayil’s laugh</strong><span>Plays when you point at Ayil or tap him.</span></div><button class="sound-switch" data-action="toggle-laugh-sound" role="switch" aria-checked="${state.laughSound}" aria-label="Ayil’s laugh">${state.laughSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div><div class="simple-card settings-card testing-card"><div><strong>Unlock everything <em>Temporary</em></strong><span>For testing: opens every unit and level. Turn it off to see the normal locks again.</span></div><button class="sound-switch" data-action="toggle-unlock" role="switch" aria-checked="${state.unlockAll}" aria-label="Unlock everything">${state.unlockAll ? "ON" : "OFF"}</button></div><p class="app-version">Leshoni version <b>${APP_VERSION}</b> · ${APP_UPDATED}</p>`;
+  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div>${teacherCard()}<div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Coin sound</strong><span>Plays a clink when a coin lands on your stack.</span></div><div class="sound-buttons">${state.sound ? `<button class="sound-test" data-action="test-sound">▶ Test</button>` : ""}<button class="sound-switch" data-action="toggle-sound" role="switch" aria-checked="${state.sound}" aria-label="Coin sound">${state.sound ? "ON" : "OFF"}</button></div></div><div class="simple-card settings-card"><div><strong>Button sound</strong><span>Plays when you press a button on the trail.</span></div><button class="sound-switch" data-action="toggle-button-sound" role="switch" aria-checked="${state.buttonSound}" aria-label="Button sound">${state.buttonSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Ayil’s laugh</strong><span>Plays when you point at Ayil or tap him.</span></div><button class="sound-switch" data-action="toggle-laugh-sound" role="switch" aria-checked="${state.laughSound}" aria-label="Ayil’s laugh">${state.laughSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div><div class="simple-card settings-card testing-card"><div><strong>Unlock everything <em>Temporary</em></strong><span>For testing: opens every unit and level. Turn it off to see the normal locks again.</span></div><button class="sound-switch" data-action="toggle-unlock" role="switch" aria-checked="${state.unlockAll}" aria-label="Unlock everything">${state.unlockAll ? "ON" : "OFF"}</button></div><p class="app-version">Leshoni version <b>${APP_VERSION}</b> · ${APP_UPDATED}</p>`;
 }
 function renderAge() {
   document.getElementById("app-view").className = "view-wrap";
@@ -703,14 +703,7 @@ document.addEventListener("click", (event) => {
   }, PRESS_MS);
 });
 function handleClick(target) {
-  if (target.dataset.wording) {
-    state.wording = target.dataset.wording;
-    saveState();
-    applyWording();
-    render();
-    document.querySelector(`.wording-option[data-wording="${state.wording}"]`)?.focus({ preventScroll: true });
-    return;
-  }
+  if (handleTeacherClick(target)) return;
   if (target.dataset.age) { saveAge(target.dataset.age); return; }
   if (target.dataset.action === "toggle-button-sound") {
     state.buttonSound = !state.buttonSound;

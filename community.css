@@ -1,0 +1,15 @@
+.teacher-card { margin-bottom: 14px; }
+.teacher-card h2 { margin: 0 0 5px; font-size: 18px; }
+.teacher-card p { margin: 0 0 14px; color: #5f6e74; font-size: 14px; line-height: 1.45; }
+.style-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 9px; }
+.style-option { display: grid; gap: 3px; align-content: start; padding: 12px 14px; border: 2px solid #dbe4e6; border-radius: 14px; background: #fff; color: #2b3c44; text-align: left; cursor: pointer; }
+.style-option strong { font-size: 16px; }
+.style-option span { color: #5f6e74; font-size: 13px; line-height: 1.35; }
+.style-option em { color: #174d6c; font-size: 13px; font-style: normal; font-weight: 600; line-height: 1.35; }
+.style-option:hover:not(:disabled) { border-color: #7fb2d3; }
+.style-option[aria-pressed="true"] { border-color: #155a80; background: #e6f2f9; }
+.style-option:disabled { cursor: not-allowed; }
+.style-option:disabled:not([aria-pressed="true"]) { opacity: .5; }
+.style-option:focus-visible, #teacher-code:focus-visible { outline: 3px solid #f0a92b; outline-offset: 2px; }
+.teacher-lock { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; color: #40585f; font-size: 14px; }
+#teacher-code { width: 110px; padding: 9px 12px; border: 1px solid #c9d5d8; border-radius: 10px; font-size: 16px; }

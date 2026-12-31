@@ -1,0 +1,208 @@
+// The style of each community: how Hebrew is spelled out, how names are written, and which words a translation uses.
+// The teacher picks one in Settings. base is the pronunciation it uses in {Standard|Ashkenaz|Sephardi|Teimani} text.
+const communityStyles = [
+  { id: "standard", base: "standard", label: "Standard", about: "Hebrew names, plain English translation" },
+  { id: "yeshivish", base: "ashkenaz", label: "Yeshivish", about: "Ashkenaz pronunciation, with the Hebrew term beside the English" },
+  { id: "ashkenaz", base: "ashkenaz", label: "Ashkenaz", about: "Ashkenaz pronunciation, plain English translation" },
+  { id: "modern-orthodox", base: "standard", label: "Modern Orthodox", about: "Israeli-style pronunciation, with common Hebrew terms" },
+  { id: "conservative", base: "standard", label: "Conservative", about: "Israeli-style pronunciation, English names and terms" },
+  { id: "sephardi", base: "sephardi", label: "Sephardi", about: "Sephardi pronunciation and Hebrew names" },
+  { id: "teimani", base: "teimani", label: "Teimani", about: "Teimani pronunciation and names" }
+];
+function communityStyle() { return communityStyles.find((style) => style.id === state.wording) || communityStyles[0]; }
+// How the lessons write a word (more than one way is split by /), then the word in each style, in the order above.
+// An empty one is the same as Standard.
+const nameTable = `
+Avraham|Avraham|Avrohom|Avrohom||Abraham||Avrohom
+Avram|Avram|Avrom|Avrom||Abram||Avrom
+Yitzchak|Yitzchak|Yitzchok|Yitzchok||Isaac||Yishoq
+Yaakov|Yaakov||||Jacob||Ya’aqov
+Joseph/Yosef|Yosef||||Joseph||
+Moshe|Moshe||||Moses||
+Aharon|Aharon||||Aaron||
+Sarah|Sarah|Soroh|Soroh||||Soroh
+Sarai|Sarai|Sorai|Sorai||||Sorai
+Rivkah|Rivkah||||Rebecca||Rivqoh
+Rachel|Rachel|Rochel|Rochel||||Rohel
+Leah|Leah||||||Le’oh
+Kayin|Kayin||||Cain||Qayin
+Hevel|Hevel||||Abel||
+Chavah|Chavah||||Eve||Hawoh
+Esav|Esav|Eisav|Eisav||Esau||Esow
+Noah/Noach|Noach||||Noah||Noah
+Cham|Cham||||Ham||Ham
+Yefet|Yefet|Yefes|Yefes||Japheth||Yefeth
+Sheis|Shet|Sheis|Sheis||Seth||Sheth
+Cheis|Chet|Cheis|Cheis||Heth||Heth
+Chanoch|Chanoch||||Enoch||Hanokh
+Lemech|Lemech||||Lamech||
+Efrayim|Efrayim||||Ephraim||
+Menashe|Menashe||||Manasseh||
+Yehudah|Yehudah||||Judah||
+Reuven|Reuven||||Reuben||
+Binyamin|Binyamin|Binyomin|Binyomin||Benjamin||Binyomin
+Naftali|Naftali|Naftoli|Naftoli||||
+Zevulun|Zevulun||||Zebulun||
+Leviim/Levi’im|Levi’im||||Levites||
+Kalev|Kalev|Kolev|Kolev||Caleb||
+Korach|Korach||||Korah||
+Bilam|Bilam|Bilom|Bilom||Balaam||
+Yehoshua|Yehoshua||||Joshua||
+Elazar|Elazar||||Eleazar||
+Itamar|Itamar|Isomor|Isomor||Ithamar||
+Avihu|Avihu||||Abihu||
+Netanel|Netanel|Nesanel|Nesanel||Nethanel||Nethanel
+Avimelech|Avimelech||||Abimelech||
+Sedom|Sedom||||Sodom||
+Moav|Moav||||Moab||
+Gilad|Gilad|Gilod|Gilod||Gilead||
+Kenaan|Kenaan||||Canaan||
+Pharaoh|Pharaoh|Paroh|||||
+Yisro|Yitro|Yisro|Yisro||Jethro||Yithro
+Bavel|Bavel||||Babylonia||
+Shabbat/Shabbos|Shabbat|Shabbos|Shabbos||||Shabboth
+Pesach|Pesach||||Passover||
+Hashem|Hashem||||God||
+God|God|Hashem|Hashem|Hashem||Hashem|Hashem
+kohen/Kohen|kohen||||priest||
+kohanim|kohanim||||priests||
+mitzvah|mitzvah||||commandment||misvah
+pasuk|pasuk||||verse||
+rebbe|rabbi|rebbe|rebbe||||mori
+Rabbis|Rabbis|||||Hachamim|
+Our tradition teaches|Our tradition teaches|Chazal teach|||||
+our first Patriarch|our first Patriarch|the first of our Avos|||||
+four Matriarchs|four Matriarchs|four Imahos|||||
+`;
+// Used only for the meanings in the word banks. The English stays beside a Hebrew term, so that every word is still translated.
+const termTable = `
+commandment|commandment|mitzvah (commandment)||mitzvah (commandment)||mitzvah (commandment)|misvah (commandment)
+commandments|commandments|mitzvos (commandments)||mitzvot (commandments)||mitzvot (commandments)|misvoth (commandments)
+blessing|blessing|brachah (blessing)||berachah (blessing)||berachah (blessing)|berokhoh (blessing)
+blessings|blessings|brachos (blessings)||berachot (blessings)||berachot (blessings)|berokhoth (blessings)
+covenant|covenant|bris (covenant)||brit (covenant)||berit (covenant)|berith (covenant)
+prayer|prayer|tefillah (prayer)||tefillah (prayer)||tefillah (prayer)|tefilloh (prayer)
+prays|prays|davens (prays)|||||
+verse|verse|pasuk (verse)||pasuk (verse)||pasuk (verse)|pasuq (verse)
+verses|verses|pesukim (verses)||pesukim (verses)||pesukim (verses)|pesuqim (verses)
+burnt offering|burnt offering|olah (burnt offering)|||||
+burnt offerings|burnt offerings|olos (burnt offerings)|||||
+rising offering|rising offering|olah (rising offering)|||||
+rising offerings|rising offerings|olos (rising offerings)|||||
+sin offering|sin offering|chatas (sin offering)|||||
+guilt offering|guilt offering|asham (guilt offering)|||||
+flour offering|flour offering|minchah (flour offering)|||||
+peace offerings|peace offerings|shelamim (peace offerings)|||||
+drink offerings|drink offerings|nesachim (drink offerings)|||||
+fire offering|fire offering|isheh (fire offering)|||||
+Pesach offering|Pesach offering|korban Pesach (Pesach offering)||korban Pesach (Pesach offering)|||
+offering|offering|korban (offering)||korban (offering)|||
+offerings|offerings|korbanos (offerings)||korbanot (offerings)|||
+altar|altar|mizbei’ach (altar)|||||
+altars|altars|mizbechos (altars)|||||
+ark|ark|teivah (ark)|||||
+statute|statute|chok (statute)|||||
+statutes|statutes|chukim (statutes)|||||
+tribe|tribe|shevet (tribe)|||||
+angel|angel|malach (angel)|||||
+prophet|prophet|navi (prophet)|||||
+stranger|stranger|ger (stranger)|||||
+tithe|tithe|maaser (tithe)|||||
+impure|impure|tamei (impure)|||||
+pure|pure|tahor (pure)|||||
+righteousness|righteousness|tzedakah (righteousness)|||||
+`;
+// The parshiyos keep their Hebrew names in every style; only the Teimani spelling is different.
+const parashaTeimani = { "Bereishit": "Bereshith", "Shemot": "Shemoth", "Toldot": "Toldoth", "Bechukotai": "Bechukothai", "Acharei Mot": "Acharei Moth", "Matot": "Matoth", "Chukat": "Chukath", "Vezot Haberachah": "Vezoth Haberachah", "Yitro": "Yithro" };
+const parashaAshkenaz = { "Yitro": "Yisro", "Beha’alotcha": "Beha’aloscha", "Va’etchanan": "Va’eschanan", "Ki Tisa": "Ki Sisa", "Ki Teitzei": "Ki Seitzei", "Ki Tavo": "Ki Savo" };
+function styleTable(text) {
+  const words = new Map();
+  text.trim().split("\n").forEach((line) => {
+    const [forms, ...styles] = line.split("|");
+    forms.split("/").forEach((form) => words.set(form, communityStyles.map((_, i) => styles[i] || styles[0])));
+  });
+  // Longer ones first, so that “burnt offering” is found before “offering.”
+  const all = [...words.keys()].sort((a, b) => b.length - a.length).join("|");
+  // An “a” or “an” in front is changed to suit the new word.
+  return { words, find: new RegExp(`(\\b[Aa]n? )?(?<![\\w’])(${all})(?![\\w])`, "g") };
+}
+const styledNames = styleTable(nameTable);
+const styledTerms = styleTable(termTable);
+function restyle(text, table) {
+  const i = communityStyles.indexOf(communityStyle());
+  return text.replace(table.find, (whole, article, word) => {
+    const now = table.words.get(word)[i];
+    if (now === word) return whole;
+    return (article ? `${article[0]}${/^[aeiou]/i.test(now) ? "n" : ""} ` : "") + now;
+  });
+}
+function styleNames(text) { return restyle(text, styledNames); }
+// The meaning of a word in one of the word banks.
+function styleMeaning(text) {
+  return styleNames(restyle(text, styledTerms))
+    .replace(/\(([^()]*) \([^()]*\)\)/g, "($1)") // “made (a bris (covenant))” is only “made (a bris)”
+    .replace(/ \(([^()]*)\) of\b/g, " of ($1 of)"); // “korban (offering) of” is “korban of (offering of)”
+}
+function styleParasha(name) {
+  const { base } = communityStyle();
+  return (base === "teimani" ? parashaTeimani[name] : base === "ashkenaz" ? parashaAshkenaz[name] : "") || name;
+}
+function parashaTitle(name) { return `${{ ashkenaz: "Parshas", teimani: "Parashath" }[communityStyle().base] || "Parashat"} ${styleParasha(name)}`; }
+
+/* ---------- Teacher settings ---------- */
+// The code only keeps students from changing the style by accident. It is saved on this device and is not a real password.
+// If it is forgotten, open the app with #reset-teacher-code at the end of the address.
+let teacherOpen = false;
+if (location.hash === "#reset-teacher-code") {
+  try {
+    const saved = JSON.parse(localStorage.getItem("leshoni-progress"));
+    if (saved) localStorage.setItem("leshoni-progress", JSON.stringify({ ...saved, teacherCode: "" }));
+  } catch { /* nothing saved */ }
+}
+function teacherLocked() { return Boolean(state.teacherCode) && !teacherOpen; }
+function styleSample(id) {
+  const saved = state.wording;
+  state.wording = id;
+  const sample = [styleNames("Yitzchak"), styleNames("Moshe"), styleNames("Shabbat"), styleMeaning("covenant")].join(" · ");
+  state.wording = saved;
+  return sample;
+}
+function teacherCard() {
+  const locked = teacherLocked();
+  const code = `<input id="teacher-code" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4 numbers" aria-label="Teacher code" />`;
+  return `<div class="simple-card teacher-card"><h2>Teacher settings</h2>
+    <p>Choose your group’s style. It sets the pronunciation, names and translations in every lesson on this device.</p>
+    <div class="style-options" role="group" aria-label="Community style">${communityStyles.map((style) => `<button class="style-option" data-wording="${style.id}" aria-pressed="${state.wording === style.id}" ${locked ? "disabled" : ""}><strong>${style.label}</strong><span>${style.about}</span><em>${styleSample(style.id)}</em></button>`).join("")}</div>
+    <div class="teacher-lock">${locked
+      ? `<span>Locked by the teacher.</span>${code}<button class="teacher-button" data-action="teacher-unlock">Unlock</button>`
+      : state.teacherCode
+        ? `<span>Unlocked for now.</span><button class="teacher-button" data-action="teacher-relock">Lock again</button><button class="teacher-button" data-action="teacher-remove">Remove the code</button>`
+        : `<span>Keep students from changing this:</span>${code}<button class="teacher-button" data-action="teacher-lock">Lock with a code</button>`}</div></div>`;
+}
+function handleTeacherClick(target) {
+  const { action, wording } = target.dataset;
+  if (wording) {
+    if (teacherLocked()) return true;
+    state.wording = wording;
+    applyWording();
+    showToast(`Style: ${communityStyle().label}`);
+  } else if (action === "teacher-lock") {
+    const code = document.getElementById("teacher-code").value.trim();
+    if (!/^\d{4}$/.test(code)) { showToast("Choose a code of 4 numbers."); return true; }
+    state.teacherCode = code;
+    teacherOpen = false;
+    showToast("Locked. Keep the code somewhere safe.");
+  } else if (action === "teacher-unlock") {
+    if (document.getElementById("teacher-code").value.trim() !== state.teacherCode) { showToast("That is not the code."); return true; }
+    teacherOpen = true;
+  } else if (action === "teacher-relock") teacherOpen = false;
+  else if (action === "teacher-remove") { state.teacherCode = ""; teacherOpen = false; }
+  else return false;
+  saveState();
+  render();
+  if (wording) document.querySelector(`.style-option[data-wording="${wording}"]`)?.focus({ preventScroll: true });
+  return true;
+}
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && event.target.id === "teacher-code") document.querySelector("[data-action=teacher-unlock], [data-action=teacher-lock]")?.click();
+});

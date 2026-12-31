@@ -26,7 +26,7 @@ function keriahLevels() {
     const bank = level.title === "Review mix" ? [...level.words, ...levels.slice(0, -1).flatMap((other) => other.bank).filter((word) => !level.words.some((mine) => mine[0] === word[0]))] : level.title === "Gemara words" ? gemara(level) : level.bank;
     return {
       title: level.title, focus: level.focus, preview: level.words.slice(0, 3).map((word) => word[0]).join("  "),
-      words: inWording(bank.map(([hebrew, meaning, category, from]) => ({ hebrew, meaning, category, from })))
+      words: bank.map(([hebrew, meaning, category, from]) => ({ hebrew, meaning: styleMeaning(meaning), category, from: from && inBase(from) }))
     };
   });
 }
@@ -73,7 +73,7 @@ function gradeChip() { return `<button class="age-chip" data-action="change-grad
 function wordCard(i) {
   const word = openUnit.levels[activeLevel].words[i];
   const read = keriahRead.has(i);
-  const from = word.from && word.from !== "Gemara" ? `Parashat ${word.from}` : ""; // Gemara words show no source.
+  const from = word.from && word.from !== "Gemara" ? parashaTitle(word.from) : ""; // Gemara words show no source.
   // How many letters the longest word has, so that the type can be as big as fits the card.
   const longest = Math.max(3, ...word.hebrew.split(" ").map((part) => part.replace(/[^\u05d0-\u05ea]/g, "").length));
   const whole = word.hebrew.replace(/[^\u05d0-\u05ea ]/g, "").length;

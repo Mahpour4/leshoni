@@ -1,5 +1,4 @@
-// Draws the winding path as one ribbon that has broken into pieces. The ribbon swells and narrows at random, and each break is a
-// random wavy line shared by both sides, so the crest on one piece always faces the trough on the next.
+// Draws the winding path as a trail of green rocks: big boulders, middling ones and clusters of small stones.
 // Every bend looks different, but stays the same each time the page is drawn.
 function pathRandom(seed) {
   let n = seed * 2654435761 >>> 0;
@@ -21,56 +20,67 @@ function brokenBend(w, h, seed, size) {
     if (i) long += Math.hypot(x - spine[i - 1].x, y - spine[i - 1].y);
     spine.push({ x, y, nx: -slope(1) / turn, ny: slope(0) / turn, s: long });
   }
-  // Where the breaks fall: a mix of short, middling and long pieces.
-  const breaks = [0];
-  while (breaks.at(-1) < long) {
-    const kind = random();
-    breaks.push(breaks.at(-1) + size * (kind < .35 ? between(17, 25) : kind < .75 ? between(28, 42) : between(48, 66)));
-  }
-  breaks.pop();
-  if (long - breaks.at(-1) < 16 * size) breaks.pop();
-  breaks.push(long);
-  // How fat the ribbon is at each break and at the middle of each piece, joined smoothly.
-  const knots = breaks.flatMap((s, i) => i ? [[(s + breaks[i - 1]) / 2, size * (random() < .4 ? between(13.5, 17.5) : between(7.5, 12))], [s, size * between(8.5, 12.5)]] : [[s, size * 10.5]]);
-  const fat = (s) => {
-    const i = Math.max(1, knots.findIndex((knot) => knot[0] >= s));
-    const [a, b] = [knots[i - 1], knots[i]];
-    const t = Math.max(0, Math.min(1, (s - a[0]) / (b[0] - a[0])));
-    return a[1] + (b[1] - a[1]) * t * t * (3 - 2 * t);
-  };
-  const point = (s, across) => {
+  // The spot and direction at a distance along the curve.
+  const spot = (s) => {
     const at = Math.max(0, Math.min(long, s));
-    let i = spine.findIndex((p) => p.s >= at);
-    i = Math.max(1, i);
-    const a = spine[i - 1], b = spine[i], t = (at - a.s) / (b.s - a.s || 1), reach = across * fat(at);
-    return [a.x + (b.x - a.x) * t + a.nx * reach, a.y + (b.y - a.y) * t + a.ny * reach];
+    const i = Math.max(1, spine.findIndex((p) => p.s >= at));
+    const a = spine[i - 1], b = spine[i], t = (at - a.s) / (b.s - a.s || 1);
+    return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, nx: a.nx, ny: a.ny };
   };
-  // One wavy break: how far forward or back it runs at each place across the ribbon.
-  const waves = breaks.map((s, i) => {
-    const room = Math.min(s - (breaks[i - 1] ?? s - 99), (breaks[i + 1] ?? s + 99) - s);
-    const tall = Math.min(7 * size, room * .24) * between(.75, 1.1), bumps = between(1.1, 2.1), start = between(0, 6.28), lean = between(-.5, .5);
-    return (across) => tall * (Math.sin(across * bumps * 1.9 + start) + across * lean);
-  });
-  const across = [-1, -.75, -.5, -.25, 0, .25, .5, .75, 1];
-  const gap = 4.9 * size;
-  const greens = [["#1f883d", "#125c27", "#46b364"], ["#23924a", "#145f2b", "#52bd70"], ["#1b7c36", "#0f5223", "#3fa95c"]];
+  const rocks = [];
+  // One lumpy rock: a few corners at uneven distances from its middle, a little longer along the path than across it.
+  const rock = (s, across, along, wide) => {
+    const p = spot(s), corners = 6 + Math.floor(random() * 4), turned = between(0, 6.28);
+    rocks.push(Array.from({ length: corners }, (_, i) => {
+      const angle = turned + (i + between(-.28, .28)) / corners * Math.PI * 2, reach = between(.8, 1.18);
+      const u = Math.cos(angle) * along * reach, v = Math.sin(angle) * wide * reach;
+      return [p.x + p.ny * u + p.nx * (across + v), p.y - p.nx * u + p.ny * (across + v)];
+    }));
+  };
+  // Big boulders, middling rocks and clusters of small stones follow one another in no set order.
+  let done = 0, last = "";
+  while (done < long) {
+    let kind = random() < .34 ? "boulder" : random() < .55 ? "rock" : "stones";
+    if (kind === last && kind !== "rock") kind = "rock";
+    last = kind;
+    if (kind === "stones") {
+      const r = size * between(6.5, 10), side = random() < .5 ? -1 : 1;
+      rock(done + r, side * r * .9, r, r * between(.85, 1.05));
+      rock(done + r * between(1.1, 1.9), -side * r * between(.8, 1.2), r * between(.6, .9), r * between(.55, .8));
+      done += r * 2.5 + size * 2;
+    } else {
+      const r = size * (kind === "boulder" ? between(23, 31) : between(13, 18));
+      rock(done + r, size * between(-3.5, 3.5), r, r * between(.7, .92));
+      done += r * 2 + size * between(1, 3.5);
+    }
+  }
   const line = (points) => `M${points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L")}Z`;
-  let shadow = "", side = "", top = "", shine = "";
-  for (let k = 1; k < breaks.length; k += 1) {
-    const from = breaks[k - 1] + gap, to = breaks[k] - gap;
-    const first = across.map((v) => point(from + waves[k - 1](v), v));
-    const last = across.map((v) => point(to + waves[k](v), v));
-    const edge = (v) => { const a = from + waves[k - 1](v), b = to + waves[k](v); return [.17, .33, .5, .67, .83].map((t) => point(a + (b - a) * t, v)); };
-    const outline = [...first, ...edge(1), ...last.reverse(), ...edge(-1).reverse()];
-    const cx = outline.reduce((sum, p) => sum + p[0], 0) / outline.length, cy = outline.reduce((sum, p) => sum + p[1], 0) / outline.length;
-    const [face, dark, light] = greens[Math.floor(random() * greens.length)];
+  // Shades from the side facing the light (top left) to the side facing away.
+  const shades = ["#62c67d", "#48b064", "#319a4e", "#25893f", "#1b7533", "#135f29"];
+  let shadow = "", base = "", faces = "";
+  for (const outline of rocks) {
+    const n = outline.length;
+    const cx = outline.reduce((sum, p) => sum + p[0], 0) / n, cy = outline.reduce((sum, p) => sum + p[1], 0) / n;
+    const turn = Math.sign(outline.reduce((sum, p, i) => sum + p[0] * outline[(i + 1) % n][1] - outline[(i + 1) % n][0] * p[1], 0));
+    const crown = outline.map(([x, y]) => { const keep = between(.42, .66); return [cx + (x - cx) * keep - 1.2 * size, cy + (y - cy) * keep - 2 * size]; });
     const shape = line(outline);
     shadow += `<path d="${shape}"/>`;
-    side += `<path d="${shape}" fill="${dark}" stroke="${dark}"/>`;
-    top += `<path d="${shape}" fill="${face}" stroke="${face}"/>`;
-    shine += `<path d="${line(outline.map(([x, y]) => [cx + (x - cx) * .62, cy + (y - cy) * .55 - 1.6 * size]))}" fill="${light}" stroke="${light}"/>`;
+    base += `<path d="${shape}"/>`;
+    faces += `<path d="${shape}" fill="#25893f" stroke="#1b7533" stroke-width="${1.6 * size}"/>`;
+    outline.forEach((p, i) => {
+      const q = outline[(i + 1) % n], length = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+      const lit = turn * ((q[1] - p[1]) * -.6 - (q[0] - p[0]) * -.8) / length;
+      const shade = shades[Math.max(0, Math.min(5, Math.round((1 - lit) * 2.5)))];
+      faces += `<path d="${line([p, q, crown[(i + 1) % n], crown[i]])}" fill="${shade}" stroke="${shade}" stroke-width=".6"/>`;
+    });
+    const top = ["#319a4e", "#3aa657", "#2b9348"][Math.floor(random() * 3)];
+    faces += `<path d="${line(crown)}" fill="${top}" stroke="${top}" stroke-width=".8"/>`;
+    for (let i = 0; i < 3; i += 1) {
+      const [x, y] = crown[Math.floor(random() * n)], near = between(.25, .7);
+      faces += `<circle cx="${(x + (cx - x) * near).toFixed(1)}" cy="${(y + (cy - y) * near).toFixed(1)}" r="${(between(.7, 1.8) * size).toFixed(1)}" fill="${i ? "#1b7533" : "#62c67d"}" opacity=".7"/>`;
+    }
   }
-  return `<g stroke-width="${3.4 * size}" stroke-linejoin="round"><g transform="translate(0 ${6.5 * size})" fill="#0c3d1b" stroke="#0c3d1b" opacity=".15">${shadow}</g><g transform="translate(0 ${4 * size})">${side}</g>${top}<g opacity=".6">${shine}</g></g>`;
+  return `<g stroke-linejoin="round"><g transform="translate(0 ${7 * size})" fill="#0c3d1b" opacity=".16">${shadow}</g><g transform="translate(0 ${4.5 * size})" fill="#0f5223" stroke="#0f5223" stroke-width="${1.6 * size}">${base}</g>${faces}</g>`;
 }
 function drawPath() {
   document.querySelectorAll(".path-map").forEach((map, m) => {

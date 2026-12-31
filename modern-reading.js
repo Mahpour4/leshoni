@@ -59,7 +59,7 @@ function readingLesson(grade) {
     cue: "Let the sentence help", prompt: `Here, how do you read <b lang="he" dir="rtl">${word}</b>?`, term: heLine(sentence.split(" ").map((item) => (item.replace(/[,?]/g, "") === word ? `<u class="asked">${item}</u>` : item)).join(" ")),
     options: readings.map(([reading, says]) => `${hebrewKey(reading)} ${says}`), note: `${hebrewKey(readings[0][0])} ${readings[0][1]}. ${meaning}.`
   });
-  const near = (word) => shuffled(words.filter((other) => other[0] !== word[0] && !tooClose(other[1], word[1]))).sort((a, b) => Math.abs(everyday(a[0]).length - everyday(word[0]).length) - Math.abs(everyday(b[0]).length - everyday(word[0]).length)).slice(0, 3);
+  const near = (word) => shuffled(words.filter((other, i) => other[0] !== word[0] && !tooClose(other[1], word[1]) && words.findIndex((same) => same[0] === other[0]) === i)).sort((a, b) => Math.abs(everyday(a[0]).length - everyday(word[0]).length) - Math.abs(everyday(b[0]).length - everyday(word[0]).length)).slice(0, 3);
   const dealt = shuffled(words);
   const pair = (word) => ({ cue: "Find it with nekudos", prompt: "Which one is the same word?", term: everyday(word[0]), options: [word, ...near(word)].map((item) => item[0]), letters: true, note: wordNote(word) });
   const mean = (word) => ({ cue: "Read it without nekudos", prompt: "What does this word mean?", term: everyday(word[0]), options: [word, ...near(word)].map(meaningOf), note: wordNote(word) });

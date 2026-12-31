@@ -16,17 +16,21 @@
 /* The halo waits, wide and clear. Pressing puts it on the edge, and letting go sends it out again. */
 :is(.check-button:not(.quiet), .guide-button, .primary-button, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node)::after {
   content: ""; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none;
-  box-shadow: 0 0 0 15px rgba(212,175,55,0), 0 0 26px 15px rgba(255,205,70,0); transition: box-shadow .5s ease-out;
+  box-shadow: 0 0 0 26px rgba(212,175,55,0), 0 0 60px 34px rgba(255,205,70,0); transition: box-shadow .5s ease-out;
 }
 :is(.check-button:not(.quiet), .guide-button, .primary-button, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node):is(:active, .pressed):not(:disabled) {
   --glow: 1; scale: .95; translate: 0 3px; filter: none;
   box-shadow: inset 0 3px 8px rgba(0,20,8,.55), 0 1px 0 #7d6116 !important;
 }
 :is(.check-button:not(.quiet), .guide-button, .primary-button, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node):is(:active, .pressed):not(:disabled)::after {
-  box-shadow: 0 0 0 4px rgba(212,175,55,.85), 0 0 14px 5px rgba(255,205,70,.7); transition: none;
+  box-shadow: 0 0 0 6px rgba(212,175,55,.9), 0 0 26px 10px rgba(255,205,70,.8); transition: none;
 }
 @media (hover: hover) {
-  :is(.check-button:not(.quiet), .guide-button, .primary-button, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node):hover:not(:disabled, :active, .pressed) { --glow: .8; filter: none; }
+  :is(.check-button:not(.quiet), .guide-button, .primary-button, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node):hover:not(:disabled, :active, .pressed) { --glow: 1; filter: none; }
+  /* The halo on hover: a gold ring, and a wide soft light around it. To change its size, change the 9px, 46px and 20px. */
+  :is(.check-button:not(.quiet), .guide-button, .primary-button, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node):hover:not(:disabled, :active, .pressed)::after {
+    box-shadow: 0 0 0 9px rgba(212,175,55,.42), 0 0 46px 20px rgba(255,200,60,.72); transition: box-shadow .22s ease-out;
+  }
 }
 /* A finished lesson is the deep green. One that is open and waiting is brighter. */
 :is(.path-stop, .map-stop):not(.locked, .done) > :is(.path-node, .map-node), .city:not(.locked, .done) .city-node { --top: #57c878; --mid: #24833f; --low: #155c2b; }

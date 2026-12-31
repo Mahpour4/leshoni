@@ -1,7 +1,7 @@
 /* The forest button: deep green gloss, an antique gold border, a gold glow behind the label that follows the pointer, and a press that
    scales down and sends out a gold halo. All CSS, no pictures, and it takes any label. app.js only sets --x and --y, where the pointer is.
    It is on every main button and on the round lesson buttons. White ("quiet") buttons and locked lessons stay as they were. */
-.check-button:not(.quiet), .guide-button, .primary-button, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node {
+.check-button:not(.quiet), .guide-button, .primary-button, .forest, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node {
   --gold: #d4af37; --top: #2f8f4d; --mid: #165a2d; --low: #0c4120; --glow: 0;
   position: relative; color: #fff; text-shadow: 0 1px 2px rgba(0,25,10,.75);
   border: 2px solid var(--gold) !important;
@@ -14,30 +14,30 @@
 }
 .home-view .guide-button, .guide-button { border-radius: 18px; }
 /* The halo waits, wide and clear. Pressing puts it on the edge, and letting go sends it out again. */
-:is(.check-button:not(.quiet), .guide-button, .primary-button, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node)::after {
+:is(.check-button:not(.quiet), .guide-button, .primary-button, .forest, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node)::after {
   content: ""; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none;
   box-shadow: 0 0 0 26px rgba(212,175,55,0), 0 0 60px 34px rgba(255,205,70,0); transition: box-shadow .5s ease-out;
 }
-:is(.check-button:not(.quiet), .guide-button, .primary-button, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node):is(:active, .pressed):not(:disabled) {
+:is(.check-button:not(.quiet), .guide-button, .primary-button, .forest, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node):is(:active, .pressed):not(:disabled) {
   --glow: 1; scale: .95; translate: 0 3px; filter: none;
   box-shadow: inset 0 3px 8px rgba(0,20,8,.55), 0 1px 0 #7d6116 !important;
 }
-:is(.check-button:not(.quiet), .guide-button, .primary-button, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node):is(:active, .pressed):not(:disabled)::after {
+:is(.check-button:not(.quiet), .guide-button, .primary-button, .forest, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node):is(:active, .pressed):not(:disabled)::after {
   box-shadow: 0 0 0 6px rgba(212,175,55,.9), 0 0 26px 10px rgba(255,205,70,.8); transition: none;
 }
 @media (hover: hover) {
-  :is(.check-button:not(.quiet), .guide-button, .primary-button, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node):hover:not(:disabled, :active, .pressed) { --glow: 1; filter: none; }
+  :is(.check-button:not(.quiet), .guide-button, .primary-button, .forest, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node):hover:not(:disabled, :active, .pressed) { --glow: 1; filter: none; }
   /* The halo on hover: a gold ring, and a wide soft light around it. To change its size, change the 9px, 46px and 20px. */
-  :is(.check-button:not(.quiet), .guide-button, .primary-button, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node):hover:not(:disabled, :active, .pressed)::after {
+  :is(.check-button:not(.quiet), .guide-button, .primary-button, .forest, .path-stop:not(.locked) > .path-node, .map-stop:not(.locked) .map-node, .city:not(.locked) .city-node):hover:not(:disabled, :active, .pressed)::after {
     box-shadow: 0 0 0 9px rgba(212,175,55,.42), 0 0 46px 20px rgba(255,200,60,.72); transition: box-shadow .22s ease-out;
   }
 }
 /* A finished lesson is the deep green. One that is open and waiting is brighter. */
-:is(.path-stop, .map-stop):not(.locked, .done) > :is(.path-node, .map-node), .city:not(.locked, .done) .city-node { --top: #57c878; --mid: #24833f; --low: #155c2b; }
+:is(.path-stop, .map-stop):not(.locked, .done) > :is(.path-node, .map-node), .city:not(.locked, .done) .city-node, .forest.open { --top: #57c878; --mid: #24833f; --low: #155c2b; }
 .check-button:not(.quiet):disabled, .guide-button:disabled, .primary-button:disabled {
   color: #66736a; text-shadow: none; background: #e3e8df !important; border-color: #c9cfc0 !important; box-shadow: none !important; cursor: not-allowed; opacity: 1;
 }
-:is(.check-button, .guide-button, .primary-button, .path-node, .map-node, .city-node):focus-visible { outline: 3px solid #155a80; outline-offset: 3px; }
+:is(.check-button, .guide-button, .primary-button, .forest, .path-node, .map-node, .city-node):focus-visible { outline: 3px solid #155a80; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
-  :is(.check-button, .guide-button, .primary-button, .path-node, .map-node, .city-node), :is(.check-button, .guide-button, .primary-button, .path-node, .map-node, .city-node)::after { transition: none !important; }
+  :is(.check-button, .guide-button, .primary-button, .forest, .path-node, .map-node, .city-node), :is(.check-button, .guide-button, .primary-button, .forest, .path-node, .map-node, .city-node)::after { transition: none !important; }
 }

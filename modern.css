@@ -17,23 +17,58 @@
 .city-label small { color: #4f6168; font-size: 11px; }
 .land-sheet .city.now:not(.locked) .city-node { outline: 3px solid #ffc93d; outline-offset: 2px; background: #fff !important; }
 .city.now .ayil-head { width: 46px; height: 40px; margin: 0; }
-.unit-card { max-width: 760px; box-sizing: border-box; margin-top: 14px; padding: 18px 20px; }
-.unit-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
-.unit-top span { color: #a08a5a; font-size: 12px; font-weight: 800; letter-spacing: .05em; }
-.unit-top h3 { margin: 2px 0 4px; color: #154f70; font-size: 20px; }
-.unit-top h3 b { margin-inline-start: 6px; color: #1c2f3a; font-weight: 700; }
-.unit-top p { margin: 0; color: #4f6168; font-size: 15px; line-height: 1.4; }
-.unit-top .teacher-button { flex: none; }
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
-.step { display: grid; justify-items: center; gap: 2px; padding: 12px 6px 10px; border: 2px solid #cfe0ea; border-radius: 16px; background: #fff; box-shadow: 0 4px 0 #cfe0ea; color: #1c2f3a; cursor: pointer; transition: translate .12s ease-out, box-shadow .12s ease-out; }
-.step:active:not(:disabled) { translate: 0 4px; box-shadow: 0 0 0 #cfe0ea; }
-.step span { font-size: 24px; line-height: 1.2; }
-.step b { font-size: 14px; overflow-wrap: anywhere; }
-.step small { color: #5f6e74; font-size: 12px; }
-.step.done { border-color: #7dbd8c; background: #effaf1; box-shadow: 0 4px 0 #7dbd8c; }
-.step.now { border-color: #1f6fb0; box-shadow: 0 4px 0 #1f6fb0; }
-.step.now small { color: #155a80; font-weight: 800; }
-.step.locked { background: #f7f3e8; border-color: #e6dcc2; box-shadow: 0 4px 0 #e6dcc2; cursor: not-allowed; }
+/* A lesson: its city on top, then a parchment card for every part, in the style of the map. */
+.city-hero, .part-card { position: relative; max-width: 760px; box-sizing: border-box; border: 2px solid #a9834b; border-radius: 20px; background: #fffaee; box-shadow: inset 0 0 0 4px #fffaee, inset 0 0 0 5px #dcc393, 0 6px 16px rgba(90,65,25,.13); }
+.city-hero { display: flex; align-items: center; min-height: 252px; overflow: hidden; }
+.hero-land { position: absolute; inset: 6px; border-radius: 14px; background: url("israel-map.png") calc((var(--fx) * 1.7 - .74) / .7 * 100%) calc((var(--fy) * 6.85 - .5) / 5.85 * 100%) / 170% auto no-repeat; }
+.hero-land::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #fffaee 38%, rgba(255,250,238,.86) 50%, rgba(255,250,238,0) 66%); }
+.hero-land i { position: absolute; z-index: 1; left: 74%; top: 50%; display: grid; place-items: center; width: 66px; height: 66px; translate: -50% -50%; border: 3px solid #d4af37; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #ffc93d, 0 5px 14px rgba(40,40,20,.4); }
+.hero-land .ayil-head { width: 56px; height: 48px; margin: 0; }
+.hero-words { position: relative; z-index: 1; width: 56%; box-sizing: border-box; padding: 24px 12px 24px 30px; }
+.hero-words > p { margin: 0; color: #8a6526; font-size: 15px; font-weight: 700; }
+.hero-words h2 { margin: 0 0 12px; color: #154f70; font-size: 21px; line-height: 1.15; }
+.hero-words h2 b { display: block; width: fit-content; color: #1c2f3a; font-size: 42px; line-height: 1.25; }
+.hero-bar { height: 12px; overflow: hidden; border: 1px solid #cdb27b; border-radius: 8px; background: #f3e7c9; }
+.hero-bar i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(180deg, #57c878, #1f7a3b); }
+.hero-words small { display: block; margin: 5px 0 14px; color: #5d6a5e; font-size: 13px; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.part-card { --tint: #2f7fa8; --wash: #e4f1f7; margin-top: 26px; padding: 20px 24px 18px; }
+.part-card::before { content: ""; position: absolute; left: 50%; top: -25px; height: 22px; border-left: 4px dotted #a9834b; }
+.tint-1 { --tint: #3b7f46; --wash: #e6f3e2; } .tint-2 { --tint: #a8651c; --wash: #fbecd2; } .tint-3 { --tint: #a33f3c; --wash: #fbe6e1; } .tint-4 { --tint: #65549a; --wash: #ece7f6; }
+.part-card header { display: flex; align-items: flex-start; gap: 16px; }
+.part-card header > div { flex: 1; min-width: 0; }
+.part-picture { flex: none; display: grid; place-items: center; width: 76px; height: 76px; border: 2px solid var(--tint); border-radius: 50%; background: radial-gradient(circle at 40% 32%, #fff, var(--wash) 72%); font-size: 38px; line-height: 1; }
+.part-ribbon { display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px; border-radius: 9px; background: var(--tint); color: #fff; font-size: 13px; font-weight: 700; }
+.part-ribbon em { color: #ffe08a; font-style: normal; letter-spacing: 1px; }
+.part-card h3 { margin: 7px 0 3px; color: #154f70; font-size: 23px; line-height: 1.25; }
+.part-card h3 b { margin-inline-start: 8px; color: var(--tint); font-size: 26px; font-weight: 700; }
+.part-card header p, .gate-words p { margin: 0; color: #4f6168; font-size: 16px; line-height: 1.4; }
+.part-card .teacher-button { flex: none; }
+.part-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.part-words li { padding: 4px 13px 6px; border-radius: 12px; background: var(--wash); color: #1c2f3a; font-size: 19px; font-weight: 600; }
+.trail { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; }
+.trail-line { position: absolute; left: 0; top: 0; width: 100%; height: 100px; }
+.trail-line path { fill: none; stroke: #ead9b2; stroke-width: 13; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.trail-line path + path { stroke: #a9834b; stroke-width: 4; stroke-dasharray: 1 11; }
+.trail .stop:nth-of-type(2) { padding-top: 30px; }
+.stop { position: relative; display: grid; justify-items: center; align-content: start; gap: 1px; text-align: center; }
+.stop > :is(b, small) { position: relative; z-index: 1; }
+.stop > b { margin-top: 9px; color: #1c2f3a; font-size: 16px; }
+.stop > small { color: #5f6e74; font-size: 13px; }
+.stop.now > small { color: #14602f; font-weight: 800; }
+.step { display: grid; place-items: center; width: 74px; height: 74px; padding: 0; border-radius: 50%; font-size: 30px; line-height: 1; cursor: pointer; }
+.step b { font-size: 28px; font-weight: 700; }
+.step.now { width: 84px; height: 84px; margin: -5px 0; outline: 4px solid #ffc93d; outline-offset: 3px; }
+.step.locked { border: 2px solid #c9b684; background: #f3ead3; box-shadow: 0 4px 0 #c9b684; color: #8b7a4c; cursor: not-allowed; }
+.step.locked span { opacity: .55; filter: grayscale(.8); }
+.gate { --tint: #154f70; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 168px; overflow: visible; }
+.gate-land { position: absolute; inset: 6px; border-radius: 14px; background: url("israel-map.png") calc((var(--fx) * 1.7 - .6) / .7 * 100%) calc((var(--fy) * 10 - .5) / 9 * 100%) / 170% auto no-repeat; }
+.gate-land::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #fffaee 34%, rgba(255,250,238,.72) 56%, rgba(255,250,238,.3) 72%, rgba(255,250,238,.82) 86%); }
+.gate-words { position: relative; max-width: 60%; }
+.gate .stop { flex: none; width: 150px; }
+.practice { --tint: #7a5a1e; }
+.practice-stops { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 18px 10px; margin-top: 18px; }
+.practice .stop { width: 150px; }
 .say-button { display: inline-grid; place-items: center; flex: none; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: #e2f0f9; color: #155a80; font-size: 17px; cursor: pointer; }
 .say-button::before { content: "🔊"; }
 .say-button.big { width: 92px; height: 92px; font-size: 40px; background: #1f6fb0; box-shadow: 0 5px 0 #124a78; }
@@ -143,7 +178,12 @@
 .teacher-card label.rule { display: block; margin-top: 12px; color: #40585f; font-size: 14px; }
 :is(.city-node, .step, .say-button, .talk-cover, .entry-top, .typing-level, .key):focus-visible { outline: 3px solid #f0a92b; outline-offset: 2px; }
 @media (max-width: 640px) {
-  .unit-card { padding: 16px 14px; } .unit-top { flex-direction: column; gap: 8px; }
+  .city-hero { display: block; } .hero-land { inset: 6px 6px auto; height: 176px; background-size: 230% auto; background-position: calc((var(--fx) * 2.3 - .5) / 1.3 * 100%) calc((var(--fy) * 6 - .5) / 5 * 100%); }
+  .hero-land::after { background: linear-gradient(180deg, rgba(255,250,238,0) 62%, #fffaee); } .hero-land i { left: 50%; }
+  .hero-words { width: auto; padding: 184px 20px 22px; } .hero-words h2 b { font-size: 36px; }
+  .part-card { padding: 18px 14px 16px; } .part-card header { flex-wrap: wrap; gap: 12px; } .part-picture { width: 60px; height: 60px; font-size: 30px; } .part-card header > div { flex: 1 1 200px; }
+  .part-card h3 { font-size: 20px; } .part-card h3 b { font-size: 23px; } .part-card .teacher-button { position: absolute; top: 14px; right: 14px; padding: 5px 11px; min-height: 0; font-size: 12px; } .part-words li { font-size: 17px; padding: 3px 10px 5px; }
+  .gate { gap: 6px; } .gate-words { max-width: 56%; } .gate .stop { width: 112px; } .practice-stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .practice .stop { width: auto; }
   .dictionary-search { grid-template-columns: 1fr 1fr; } .dictionary-search input { grid-column: 1 / -1; }
   .entry-top { grid-template-columns: 1fr; gap: 2px; } .entry-top > b { text-align: left; }
   .keyboard { gap: 6px; padding: 8px 4px; } .key-row { gap: 3px; } .key-row.r1, .key-row.r2 { padding-left: 0; }
@@ -189,3 +229,4 @@
 .college-card b { margin-left: auto; font-size: 18px; }
 .college-card.locked { opacity: .7; }
 .meet-lines { margin: 20px 0 8px; font-size: 15px; color: #155a80; }
+@media (max-width: 370px) { .part-card .part-picture { width: 48px; height: 48px; font-size: 25px; } .part-card header { gap: 9px; } .part-ribbon { padding: 3px 8px; gap: 5px; font-size: 12px; } .part-card .teacher-button { right: 10px; padding: 4px 8px; font-size: 11px; } }

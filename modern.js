@@ -435,16 +435,34 @@ function collegeCard() {
   const course = modernCourses[COLLEGE], open = modernOpen(COLLEGE), done = state.completed.includes(course.id), count = levelsDone(course).filter((level) => level <= CHECK_LEVEL).length;
   return `<button class="simple-card college-card ${open ? "" : "locked"}" data-modern-grade="${COLLEGE}"><span aria-hidden="true">${open ? "🎓" : "🔒"}</span><span><strong>${gradeTitle(COLLEGE)}: College</strong><small>${done ? "Finished ★" : open ? `${count} of ${CHECK_LEVEL + 1} steps` : `Opens after ${gradeTitle(COLLEGE - 1)}`}</small></span><b lang="he" dir="rtl">${modernCities[COLLEGE][1]}</b></button>`;
 }
+// One picture for each part, by lesson.
+const topicPictures = ["👋 🏡 🎨 🔢 🐾", "✏️ 👂 🍎 🏠 😊", "📅 ⛅ 🧥 ⚽ 🕯️", "🌅 ⏰ 🏘️ 🤝 🛒", "🎸 🏙️ 🚌 🩺 🏫", "🕰️ 🥾 📜 ✉️ 🍽️", "☎️ 🧹 🏃 🌲 🧳", "🗓️ 💻 🏷️ 💙 🎉", "💭 🏛️ 🛠️ 💰 ⚖️", "📰 ♻️ 🥗 💡 🧁", "✈️ 🔑 🤲 📝 🔀", "🗣️ 📚 💎 💼 🔬", "🏦 🎓 🧭 🎤 🌟", "🎓 🧠 📊 📈 ✒️"].map((line) => line.split(" "));
+// Where a lesson is on the owner's map, as a part of its width and height. College is in Jerusalem.
+const cityPlace = (i) => { const [, , x, y] = modernCities[i === COLLEGE ? 8 : i]; return `--fx:${(x / MAP_SIZE[0]).toFixed(4)};--fy:${(y / MAP_SIZE[1]).toFixed(4)}`; };
 function renderModernGrade() {
   document.getElementById("app-view").className = "view-wrap modern-grade";
-  const course = modernCourses[modernGrade], next = modernNext(course), [name, he] = modernCities[modernGrade];
-  const node = (level, label, picture) => {
-    const done = levelsDone(course).includes(level), open = modernLevelOpen(course, level);
-    return `<button class="step ${done ? "done" : open ? "open" : "locked"} ${level === next ? "now" : ""}" ${open ? `data-start="${course.id}" data-level="${level}"` : "disabled"}><span aria-hidden="true">${open ? picture : "🔒"}</span><b>${label}</b><small>${done ? "Done ★" : level === next ? "Start here" : open ? "Open" : "Locked"}</small></button>`;
+  const course = modernCourses[modernGrade], next = modernNext(course), [name, he] = modernCities[modernGrade], after = modernCities[modernGrade + 1];
+  const finished = levelsDone(course), count = finished.filter((level) => level <= CHECK_LEVEL).length, all = CHECK_LEVEL + 1;
+  const stop = (level, label, picture) => {
+    const done = finished.includes(level), open = modernLevelOpen(course, level), now = level === next;
+    return `<div class="stop ${done ? "done" : open ? "open" : "locked"} ${now ? "now" : ""}"><button class="step ${open ? "forest" : ""} ${done ? "done" : open ? "open" : "locked"} ${now ? "now" : ""}" ${open ? `data-start="${course.id}" data-level="${level}"` : "disabled"} aria-label="${label}${done ? ", done" : open ? "" : ", locked"}"><span aria-hidden="true">${picture}</span></button><b>${label}</b><small>${done ? "Done ★" : now ? "Start here" : open ? "Open" : "🔒 Locked"}</small></div>`;
   };
-  return `<div class="unit-heading levels-heading"><div><span class="unit-kicker">${name.toUpperCase()} · ${he}</span><h2>${gradeTitle(modernGrade)}</h2><p>${course.units.length} parts. Finish each step to open the next one.</p></div><button class="guide-button" data-view="home">Map</button></div>
-    ${course.units.map((unit, n) => `<section class="simple-card unit-card"><div class="unit-top"><div><span>PART ${n + 1}</span><h3>${unit.title} <b lang="he" dir="rtl">${unit.he}</b></h3><p>${unit.goal}</p></div><button class="teacher-button" data-plan="${modernGrade}-${n}">Lesson plan</button></div><div class="steps">${STEPS.map(([label, picture], step) => node(n * 3 + step, label, picture)).join("")}</div></section>`).join("")}
-    <section class="simple-card unit-card extra"><div class="unit-top"><div><span>EXTRA</span><h3>Finish and keep growing</h3><p>The final check opens the next city. ${modernGrade >= 3 ? "The others give you new words, verbs and reading every time." : "New words gives you different words every time."}</p></div></div><div class="steps">${node(CHECK_LEVEL, "Final check", "🏁")}${node(BANK_LEVEL, "New words", "📖")}${modernGrade >= 3 ? node(TENSE_LEVEL, "Verbs in time", "⏳") + node(READ_LEVEL, "Without nekudos", "👓") : ""}</div></section>`;
+  // Everything done: on to the next city, or new words when there is none.
+  const stepName = next === CHECK_LEVEL ? "Final check" : next >= 0 ? `${course.units[Math.floor(next / 3)].title}, ${STEPS[next % 3][0]}` : "";
+  const goOn = next >= 0 ? `<button class="check-button" data-start="${course.id}" data-level="${next}">${count ? "Keep going" : "Start"}: ${stepName}</button>` : after ? `<button class="check-button" data-modern-grade="${modernGrade + 1}">On to ${gradeTitle(modernGrade + 1)}</button>` : `<button class="check-button" data-start="${course.id}" data-level="${BANK_LEVEL}">New words</button>`;
+  const trail = `<svg class="trail-line" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><path d="M100 36C170 36 230 66 300 66S430 36 500 36"/><path d="M100 36C170 36 230 66 300 66S430 36 500 36"/></svg>`;
+  return `<section class="city-hero" style="${cityPlace(modernGrade)}"><div class="hero-land" aria-hidden="true"><i>${ayilHead("")}</i></div>
+      <div class="hero-words"><p>${name}</p><h2><b lang="he" dir="rtl">${he}</b> ${gradeTitle(modernGrade)}</h2>
+        <div class="hero-bar" role="img" aria-label="${count} of ${all} steps done"><i style="width:${(count / all) * 100}%"></i></div><small>${count} of ${all} steps</small>
+        <div class="hero-buttons">${goOn}<button class="check-button quiet" data-view="home">Map</button></div></div></section>
+    ${course.units.map((unit, n) => {
+      const stars = [0, 1, 2].map((step) => (finished.includes(n * 3 + step) ? "★" : "☆")).join("");
+      return `<section class="part-card tint-${n}"><header><span class="part-picture" aria-hidden="true">${topicPictures[modernGrade][n]}</span><div><span class="part-ribbon">Part ${n + 1} <em aria-hidden="true">${stars}</em></span><h3>${unit.title} <b lang="he" dir="rtl">${unit.he}</b></h3><p>${unit.goal}</p></div><button class="teacher-button" data-plan="${modernGrade}-${n}">Lesson plan</button></header>
+        <ul class="part-words" dir="rtl" lang="he" aria-label="Some of the words">${unit.words.filter(allowedWord).slice(0, 5).map((word) => `<li>${word[5] ? `<span aria-hidden="true">${word[5]}</span> ` : ""}${word[0]}</li>`).join("")}</ul>
+        <div class="trail">${trail}${stop(n * 3, "Words", `<b lang="he">אב</b>`)}${stop(n * 3 + 1, "Sentences", "🧩")}${stop(n * 3 + 2, "Talk", "💬")}</div></section>`;
+    }).join("")}
+    <section class="part-card gate" style="${cityPlace(modernGrade < COLLEGE ? modernGrade + 1 : modernGrade)}"><div class="gate-land" aria-hidden="true"></div><div class="gate-words"><span class="part-ribbon">Final check</span><h3>${after ? (modernGrade + 1 === COLLEGE ? "The road to College" : `The road to ${after[0]}`) : "The end of the road"} ${after ? `<b lang="he" dir="rtl">${after[1]}</b>` : ""}</h3><p>${after ? "Pass the check and the next stop opens." : "Show everything you know."}</p></div>${stop(CHECK_LEVEL, "Final check", "🏁")}</section>
+    <section class="part-card practice"><header><div><span class="part-ribbon">Any time</span><h3>Keep growing</h3><p>Something new every time you play.</p></div></header><div class="practice-stops">${stop(BANK_LEVEL, "New words", "📖")}${modernGrade >= 3 ? stop(TENSE_LEVEL, "Verbs in time", "⏳") + stop(READ_LEVEL, "Without nekudos", "👓") : ""}</div></section>`;
 }
 let planOpen = null;
 const planTimes = (i) => (i < 3 ? [5, 7, 8, 5] : i < 6 ? [5, 10, 12, 8] : [5, 12, 15, 10]);

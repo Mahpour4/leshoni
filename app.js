@@ -709,7 +709,7 @@ function showToast(message) {
 const PRESS_MS = 240; // Long enough to see the glow flare up.
 // The gold glow of the forest buttons (forest-button.css) sits where the pointer is.
 const lightButton = (event) => {
-  const button = event.target.closest?.(".check-button, .guide-button, .primary-button, .path-node, .map-node, .city-node");
+  const button = event.target.closest?.(".check-button, .guide-button, .primary-button, .forest, .path-node, .map-node, .city-node");
   if (!button) return;
   const box = button.getBoundingClientRect();
   button.style.setProperty("--x", `${Math.round(event.clientX - box.left)}px`);

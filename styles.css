@@ -262,8 +262,7 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
   .guide-button { min-width: 57px; padding: 8px 11px; border: 0; border-radius: 18px; color: white; background: #286483; box-shadow: 0 3px 0 #7797a7; font-size: 10px; font-weight: 800; cursor: pointer; }
   .path-map { --swing: clamp(30px, calc(22cqi - 30px), 120px); position: relative; max-width: 700px; min-height: 515px; margin: 0 auto; padding: 6px 0 30px; }
   /* Each stop draws the bend of path that leads down to the next one. */
-  .path-stop:has(+ .path-stop)::after { content: ""; position: absolute; z-index: -1; left: calc(50% - var(--swing) - 16px); top: 50%; width: calc(var(--swing) * 2 + 32px); height: 100%; background: url("path-wide.svg") center / 100% 100% no-repeat; pointer-events: none; }
-  .path-stop:nth-child(even)::after { transform: scaleX(-1); }
+  .path-bend { position: absolute; z-index: -1; left: 50%; top: 50%; max-width: none; overflow: visible; transform: translateX(-50%); pointer-events: none; }
   .path-stop { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) 74px minmax(0,1fr); align-items: center; min-height: 132px; }
   .path-node { grid-column: 2; grid-row: 1; justify-self: center; width: 70px; height: 70px; display: grid; place-items: center; border: 0; border-radius: 50%; color: #fff; background: #1f883d; box-shadow: 0 5px 0 #0f5422; font-size: 13px; font-weight: 800; cursor: pointer; }
   .path-stop.locked .path-node { color: #b58211; background: #f4e5c4; box-shadow: 0 4px 0 #d9c69e; font-size: 17px; cursor: not-allowed; }
@@ -621,11 +620,7 @@ body:not([data-wording="standard"]) .lesson-view .question-term { font-size: 58p
 .home-view .path-stop.mini .path-stop-label em { justify-self: start; padding: 2px 8px; border-radius: 99px; background: #cfe5f4; color: #124d72; font-size: 10px; font-style: normal; font-weight: 800; }
 .home-view .path-stop.mini:nth-child(even) .path-stop-label em { justify-self: end; }
 /* Narrow columns, on phones and beside the side panel: gentler bends, and the smaller drawing of the path. */
-@container learning-path (max-width: 580px) {
-  .path-stop:has(+ .path-stop)::after { background-image: url("path-mid.svg"); }
-}
 @container learning-path (max-width: 420px) {
-  .path-stop:has(+ .path-stop)::after { background-image: url("path-narrow.svg"); }
   .levels-view .path-stop-label [lang="he"] { font-size: 15px; word-spacing: -1px; }
 }
 @container learning-path (max-width: 320px) {

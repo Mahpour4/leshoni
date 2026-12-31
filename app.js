@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.4";
+const APP_VERSION = "1.5";
 const APP_UPDATED = "December 30, 2026";
 const courseText = [
   {
@@ -244,14 +244,17 @@ function leagueStandings() {
   ].sort((a, b) => b.xp - a.xp);
 }
 // Ayil standing. Hovering or tapping plays his laugh once, all the way through (drawings in ayil-laugh30.webp).
-function ayilFigure() { return `<div class="ayil-figure"></div>`; }
+function ayilFigure() {
+  if (!filmWorks) return `<div class="ayil-figure"></div>`;
+  return `<div class="ayil-figure film"><img src="ayil-still.webp" alt="" draggable="false" /><video src="ayil-laugh.webm?v=${APP_VERSION}" preload="auto" playsinline disablepictureinpicture></video></div>`;
+}
 // Ayil's head: calm by default, "cheering" laughs and winks, "worried" for a missed answer (frames in ayil-heads.webp).
 function ayilHead(mood) { return `<div class="ayil-head ${mood}"></div>`; }
 document.addEventListener("pointerover", (event) => {
-  const area = event.target.closest(".ayil-path-buddy, .silly, .ayil-figure");
+  const area = event.target.closest(".ayil-path-buddy, .ayil-figure");
   if (!area || area.contains(event.relatedTarget)) return;
   const ayil = area.matches(".ayil-figure") ? area : area.querySelector(".ayil-figure");
-  if (ayil) laugh(ayil);
+  if (ayil && !ayil.dataset.poses) laugh(ayil);
 });
 function renderHome() {
   const completedLessons = courses.filter((course) => state.completed.includes(course.id)).length;
@@ -277,8 +280,8 @@ function renderHome() {
             return `<div class="path-stop ${unlocked ? "unlocked" : "locked"} ${done ? "done" : ""} ${isCurrent ? "current" : ""}">
               <button class="path-node" ${unlocked ? `data-start="${course.id}"` : "disabled"} aria-label="${unlocked ? `Start ${course.title}` : `${course.title} locked`}">${done ? "✓" : unlocked ? (isCurrent ? "Go" : "→") : "<span>Almost<br />there</span>"}</button>
               <div class="path-stop-label"><span>UNIT ${index + 1}</span><strong>${course.title}</strong><small>${label}</small></div>
-              ${sillyAt(index, courses.length)}
-            </div>`;
+              ${sillyAt(index ? index + 1 : 0, courses.length + 1)}
+            </div>${course.id === "aleph-beis" ? gridSubLevel() : ""}`;
           }).join("")}
           <div class="ayil-path-buddy">${ayilFigure()}<span>I'm with you!<br /><strong>— Ayil</strong></span></div>
         </div>
@@ -317,7 +320,7 @@ function celebration(xp) {
   const stars = [[12, 21, .3, 34], [26.5, 47, .4, 24], [70.7, 47, .6, 24], [87.3, 81, .75, 34], [17.5, 2, .5, 14], [89.5, -8, .85, 16], [1, 38, .4, 10], [99, 62, .8, 10], [56, 92, .6, 9], [8, 101, .5, 10], [84, 104, .9, 10]];
   const coinArt = `<svg viewBox="0 0 120 124"><defs>
       <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a0"/><stop offset=".45" stop-color="#f6bd45"/><stop offset="1" stop-color="#d98a1e"/></linearGradient>
-      <radialGradient id="face" cx=".35" cy=".28" r=".85"><stop stop-color="#6fdcc9"/><stop offset=".5" stop-color="#27ad9c"/><stop offset="1" stop-color="#0c7f75"/></radialGradient></defs>
+      <radialGradient id="face" cx=".35" cy=".28" r=".85"><stop stop-color="#64cd81"/><stop offset=".5" stop-color="#2c9048"/><stop offset="1" stop-color="#13682a"/></radialGradient></defs>
       <circle cx="60" cy="65" r="57" fill="#a8641a"/><circle cx="60" cy="60" r="57" fill="url(#gold)" stroke="#a8641a" stroke-width="2"/>
       <circle cx="60" cy="60" r="45" fill="url(#face)" stroke="#a8641a" stroke-width="2.5"/><path d="M24 47A39 39 0 0 1 52 22" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
       <g class="coin-text" text-anchor="middle"><text x="59" y="60" font-size="39">+${xp}</text><text x="60" y="88" font-size="27">XP</text></g></svg>`;
@@ -335,7 +338,7 @@ function coinStack(count, falling, delay, losing = false) {
   const nudge = [0, 2, -1, 1, -2, 1, 0, -1];
   const coins = Array.from({ length: count + (losing ? 1 : 0) }, (_, i) => {
     const order = i - (count - falling);
-    return `<svg class="stack-coin ${i >= count ? "leaving" : order >= 0 ? "falling" : ""}" style="--i:${i};--n:${nudge[i % nudge.length]}px;--d:${(delay + Math.max(0, order) * .13).toFixed(2)}s" viewBox="0 0 60 30"><path d="M2 11V19A28 10 0 0 0 58 19V11Z" fill="#c67c1f" stroke="#8f5312" stroke-width="1.5"/><path d="M10 19V25M20 21V28M30 22V29M40 21V28M50 19V25" stroke="#f7c95c" stroke-width="2.2"/><ellipse cx="30" cy="11" rx="28" ry="10" fill="#f9c84f" stroke="#8f5312" stroke-width="1.5"/><ellipse cx="30" cy="11" rx="20" ry="6.6" fill="#27ad9c" stroke="#a8641a" stroke-width="1.2"/><path d="M15 9Q20 6 28 5.8" fill="none" stroke="#c9fff4" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+    return `<svg class="stack-coin ${i >= count ? "leaving" : order >= 0 ? "falling" : ""}" style="--i:${i};--n:${nudge[i % nudge.length]}px;--d:${(delay + Math.max(0, order) * .13).toFixed(2)}s" viewBox="0 0 60 30"><path d="M2 11V19A28 10 0 0 0 58 19V11Z" fill="#c67c1f" stroke="#8f5312" stroke-width="1.5"/><path d="M10 19V25M20 21V28M30 22V29M40 21V28M50 19V25" stroke="#f7c95c" stroke-width="2.2"/><ellipse cx="30" cy="11" rx="28" ry="10" fill="#f9c84f" stroke="#8f5312" stroke-width="1.5"/><ellipse cx="30" cy="11" rx="20" ry="6.6" fill="#2c9048" stroke="#a8641a" stroke-width="1.2"/><path d="M15 9Q20 6 28 5.8" fill="none" stroke="#c9fad7" stroke-width="1.6" stroke-linecap="round"/></svg>`;
   }).join("");
   return `<div class="coin-stack" style="--count:${Math.max(1, count)}" role="img" aria-label="${count} ${count === 1 ? "coin" : "coins"} collected">${coins}</div>`;
 }
@@ -538,12 +541,11 @@ function renderLevels() {
     const open = levelOpen(openUnit, i);
     const current = i === next && !done;
     return `<div class="path-stop ${open ? "unlocked" : "locked"} ${done ? "done" : ""} ${current ? "current" : ""}">
-      <button class="path-node" ${open ? `data-start="${openUnit.id}" data-level="${i}"` : "disabled"} aria-label="${open ? `Start level ${i + 1}, ${level.title}` : `Level ${i + 1}, ${level.title}, locked`}">${done ? "✓" : !open ? "🔒" : current ? "Go" : i + 1}</button>
+      <button class="path-node" ${open ? `data-start="${openUnit.id}" data-level="${i}"` : "disabled"} aria-label="${open ? `Start level ${i + 1}, ${level.title}` : `Level ${i + 1}, ${level.title}, locked`}">${done ? "✓" : !open ? "<span>Almost<br />there</span>" : current ? "Go" : i + 1}</button>
       <div class="path-stop-label"><span>LEVEL ${i + 1}</span><strong>${level.title}</strong><small lang="he" dir="rtl">${level.letters.map((letter) => letter.ch).join(" ")}</small></div>
       ${sillyAt(i, openUnit.levels.length)}
     </div>`;
   });
-  if (openUnit.id === "aleph-beis") stops.push(gridMiniLevel());
   return `<section class="landing-main">
     <div class="unit-heading levels-heading"><div><span class="unit-kicker">CHOOSE A LEVEL</span><h2>${openUnit.title}</h2><p>The questions change each time you play.</p></div><button class="guide-button" data-action="home">Back</button></div>
     <div class="path-map" aria-label="${openUnit.title} levels">${stops.join("")}<div class="ayil-path-buddy">${ayilFigure()}<span>I'm with you!<br /><strong>— Ayil</strong></span></div></div>

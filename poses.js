@@ -49,20 +49,37 @@ function playPoses(ayil, names, repeat, finished) {
 // Called whenever a page has been drawn.
 function startPoses() {
   if (calmMotion()) return;
-  document.querySelectorAll(".ayil-path-buddy .ayil-figure").forEach((ayil) => playPoses(ayil, ["rest"], true));
+  document.querySelectorAll(".ayil-path-buddy .ayil-figure:not(.film)").forEach((ayil) => playPoses(ayil, ["rest"], true));
   document.querySelectorAll(".silly [data-poses]").forEach((ayil) => playPoses(ayil, [ayil.dataset.poses], true));
   document.querySelectorAll(".ayil-head.cheering").forEach((ayil) => playPoses(ayil, ["cheer", "grin"], true));
   document.querySelectorAll(".ayil-tip .ayil-head:not(.cheering, .worried)").forEach((ayil) => playPoses(ayil, ["wait"], true));
   document.querySelectorAll("#app-view .explorer").forEach((ayil) => playPoses(ayil, ayil.matches(".walk") ? ["walk", "explore"] : ayil.matches(".party") ? ["party"] : ayil.matches(".searching") ? ["search"] : ["explore"], true));
 }
+// The big Ayil is a real film, cut out of the Leshoni laughing video: ayil-laugh.webm, with ayil-still.webp for when he stands.
+// Apple's browsers cannot show see-through video of this kind, so there he uses the thirty drawings instead.
+const filmWorks = (() => {
+  const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && (navigator.maxTouchPoints > 1 || !/Chrome|Firefox|Edg/.test(navigator.userAgent)));
+  return !apple && document.createElement("video").canPlayType('video/webm; codecs="vp9"') !== "";
+})();
+function playFilm(ayil) {
+  const film = ayil.querySelector("video");
+  const done = () => { ayil.classList.remove("showing"); setTimeout(() => ayil.classList.remove("laughing"), 260); };
+  film.currentTime = 0;
+  film.volume = .7;
+  film.muted = !state.laughSound;
+  film.onplaying = () => ayil.classList.add("showing");
+  film.onended = done;
+  // Before the first click on the page, browsers allow the film only without sound.
+  film.play().catch(() => { film.muted = true; return film.play(); }).catch(done);
+}
 // Hovering over or tapping the standing Ayil makes him laugh once, all the way through.
 function laugh(ayil) {
   if (calmMotion() || ayil.classList.contains("laughing")) return;
   ayil.classList.add("laughing");
+  if (ayil.matches(".film")) { playFilm(ayil); return; }
   playLaugh();
   playPoses(ayil, ["laugh"], false, () => {
     ayil.classList.remove("laughing");
-    if (ayil.dataset.poses) playPoses(ayil, [ayil.dataset.poses], true);
-    else if (ayil.closest(".ayil-path-buddy")) playPoses(ayil, ["rest"], true);
+    if (ayil.closest(".ayil-path-buddy")) playPoses(ayil, ["rest"], true);
   });
 }

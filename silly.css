@@ -5,12 +5,11 @@
 .silly .explorer { width: calc(var(--size) * .95); animation: none; }
 .silly svg { overflow: visible; }
 .silly:is(.carpet, .bounce) { right: calc(var(--size) * .14); }
-/* The space he stands in takes the mouse, not Ayil himself, so jumping past a still mouse does not start a new laugh. */
-.silly * { pointer-events: none; }
+.silly, .silly * { pointer-events: none; }
 
 /* Juggling pomegranates. */
 .juggle { padding-top: calc(var(--size) * .26); }
-.juggling { position: absolute; top: 0; left: 50%; width: 0; }
+.juggling { position: absolute; z-index: 2; top: 0; left: 50%; width: 0; }
 .pom { position: absolute; width: calc(var(--size) * .17); margin-left: calc(var(--size) * -.085); animation: juggle 1.8s linear infinite; }
 .pom:nth-child(2) { animation-delay: -.6s; }
 .pom:nth-child(3) { animation-delay: -1.2s; }
@@ -55,8 +54,16 @@
 .notes { position: absolute; inset: 0; }
 .notes b { position: absolute; top: 24%; left: 6%; color: #1f6fb0; font-size: calc(var(--size) * .2); opacity: 0; animation: note 3s ease-out infinite; }
 .notes b:nth-child(2) { left: 82%; color: #c98418; animation-delay: -1s; }
-.notes b:nth-child(3) { left: 44%; top: 6%; color: #17998c; animation-delay: -2s; }
+.notes b:nth-child(3) { left: 44%; top: 6%; color: #1e7e38; animation-delay: -2s; }
 @keyframes note { 0% { opacity: 0; transform: translateY(40%) rotate(-10deg); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-110%) rotate(14deg); } }
+
+/* The big Ayil: a still picture, with the laughing film on top while it plays. */
+.ayil-figure.film { background: none; }
+.film :is(img, video) { position: absolute; left: -13.8%; bottom: -1.3%; width: 126.8%; height: 102.9%; max-width: none; pointer-events: none; }
+.film video { opacity: 0; transition: opacity .22s; }
+.film img { transition: opacity .22s; }
+.film.showing video { opacity: 1; transition: none; }
+.film.showing img { opacity: 0; transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .silly * { animation: none !important; }

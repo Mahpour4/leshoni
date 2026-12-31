@@ -1,4 +1,4 @@
-// The reading grid for learners under 8, read aloud with a teacher. Every box has a different letter with the same vowel.
+// The reading grid, read aloud with a teacher. Every box has a different letter with the same vowel.
 // The letters are in five rows, by the part of the mouth that makes them. This is the traditional order, from Sefer Yetzirah.
 const mouthPlaces = [
   { id: "throat", name: "Throat", letters: "אהחע", tip: "Made deep at the back" },
@@ -23,7 +23,6 @@ let gridMixed = false;
 let gridOrder = {};
 let gridRead = new Set();
 
-function gridForYoung() { return state.ageGroup === "young"; }
 function gridLetters(place, vowel) {
   const all = letterLevels.flatMap((level) => level.letters).filter((letter) => place.letters.includes(letter.ch[0]) && !(vowel.skip || "").includes(letter.ch[0]));
   // Keeps each letter beside its own partner, such as the one with a dot and the one without.
@@ -47,11 +46,10 @@ function mouthPicture(place) {
     <g class="lip ${lit("lips")}"><path d="M22 53Q13 52 14 58Q18 62 26 60Z"/><path d="M26 64Q14 63 14 69Q17 74 25 72Z"/></g>
   </svg>`;
 }
-// The mini level on the Aleph-Beis path. It is always open, because the teacher decides when to use it.
-function gridMiniLevel() {
-  if (!gridForYoung()) return "";
+// The sub-level on the Learn page path, right after Aleph-Beis. It is always open, for every age.
+function gridSubLevel() {
   const passed = state.gridsPassed.length;
-  return `<div class="path-stop mini unlocked"><button class="path-node" data-action="open-grid" aria-label="Open the reading grid"><span lang="he">בָ</span></button><div class="path-stop-label"><em>MINI LEVEL</em><strong>Reading grid</strong><small>${passed ? `${passed} of ${gridVowelText.length} vowels passed` : "Read out loud with your teacher"}</small></div></div>`;
+  return `<div class="path-stop mini unlocked"><button class="path-node" data-action="open-grid" aria-label="Open the reading grid"><span lang="he">בָ</span></button><div class="path-stop-label"><em>SUB-LEVEL</em><strong>Reading grid</strong><small>${passed ? `${passed} of ${gridVowelText.length} vowels passed` : "Read out loud with your teacher"}</small></div></div>`;
 }
 function renderGrid() {
   document.getElementById("app-view").className = "view-wrap grid-view";
@@ -64,7 +62,7 @@ function renderGrid() {
     return `<section class="grid-row" aria-label="${place.name}"><div class="grid-place">${mouthPicture(place.id)}<div><strong>${place.name}</strong><small>${place.tip}</small></div></div>
       <div class="grid-boxes" lang="he" dir="rtl">${letters.map((letter) => `<button class="grid-box" data-read="${letter.ch}" aria-pressed="${gridRead.has(letter.ch)}">${letter.ch}${vowel.mark}</button>`).join("")}</div></section>`;
   }).join("");
-  return `<div class="grid-top"><div><p class="eyebrow">${openUnit.title.toUpperCase()} · MINI LEVEL</p><h1>Reading grid</h1><p>Read each box out loud to your teacher, then tap it. It turns blue.</p></div><button class="check-button quiet" data-action="close-grid">Back to levels</button></div>
+  return `<div class="grid-top"><div><p class="eyebrow">WITH YOUR TEACHER</p><h1>Reading grid</h1><p>Read each box out loud to your teacher, then tap it. It turns blue.</p></div><button class="check-button quiet" data-action="close-grid">Back to learning</button></div>
     <div class="vowel-row" role="group" aria-label="Choose the vowel">${vowels.map((item, i) => `<button class="vowel-chip" data-vowel="${i}" aria-pressed="${i === gridVowel}"><b lang="he">א${item.mark}</b><span>${item.name}</span>${state.gridsPassed.includes(item.id) ? `<em aria-label="passed">★</em>` : ""}</button>`).join("")}</div>
     <p class="vowel-now">Every box says <b>“${vowel.sound}”</b></p>
     <div class="reading-grid">${rows}</div>
@@ -92,7 +90,7 @@ function handleGridClick(target) {
   const redraw = () => { render(); document.querySelector(focus)?.focus({ preventScroll: true }); };
   if (target.dataset.vowel) { gridVowel = Number(target.dataset.vowel); clearGrid(); redraw(); return true; }
   if (action === "open-grid") { clearGrid(); activeView = "grid"; render(); window.scrollTo(0, 0); return true; }
-  if (action === "close-grid") { activeView = "levels"; render(); window.scrollTo(0, 0); return true; }
+  if (action === "close-grid") { setActiveView("home"); window.scrollTo(0, 0); return true; }
   if (action === "grid-clear") { clearGrid(); redraw(); return true; }
   if (action === "grid-mix") { gridMixed = !gridMixed; clearGrid(); redraw(); return true; }
   if (action === "grid-pass") {

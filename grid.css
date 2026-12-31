@@ -1,4 +1,4 @@
-/* The under-8 reading grid. */
+/* The reading grid. */
 .grid-view { max-width: 980px; padding-top: 18px; padding-bottom: 24px; }
 .grid-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .grid-top h1 { margin: 2px 0 4px; }

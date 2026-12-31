@@ -1,9 +1,13 @@
 .mark-row { display: grid; justify-items: center; gap: 10px; margin-top: 18px; }
 .mark-button { padding: 9px 14px; border: 1px solid #dcd6c6; border-radius: 99px; background: transparent; color: #6a6451; font-size: 13px; font-weight: 700; cursor: pointer; }
 .mark-button:hover { background: #fff; }
-.mark-button[aria-pressed="true"] { border-color: #b4541f; background: #fdeee3; color: #8c3c10; }
+.log-form { display: grid; gap: 12px; width: 100%; box-sizing: border-box; padding: 16px; border: 1px solid #dbe4e6; border-radius: 14px; background: #fff; }
+.log-form > div { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.log-form .check-button { margin: 0 0 5px; }
+.mark-done { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 0; color: #1b6b33; font-size: 15px; }
+.log-fix em { margin-left: 6px; color: #5f6e74; font-style: normal; font-weight: 400; }
 .log-fix { display: grid; gap: 5px; width: 100%; color: #40585f; font-size: 13px; font-weight: 700; }
-.log-fix textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #c9d5d8; border-radius: 10px; background: #fff; color: #2b3c44; font: inherit; font-size: 16px; font-weight: 400; line-height: 1.4; resize: vertical; }
+.log-fix textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #c9d5d8; border-radius: 10px; background: #fff; color: #2b3c44; font: inherit; font-size: 16px; font-weight: 400; line-height: 1.4; resize: vertical; field-sizing: content; min-height: 84px; max-height: 320px; }
 :is(.mark-button, .log-fix textarea):focus-visible { outline: 3px solid #f0a92b; outline-offset: 2px; }
 .settings-card .teacher-button { flex: none; }
 .teacher-button:disabled { opacity: .5; cursor: not-allowed; }

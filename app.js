@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update and add a row to VERSIONS.md, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.21";
+const APP_VERSION = "1.22";
 const APP_UPDATED = "December 31, 2026";
 const courseText = [
   {
@@ -223,6 +223,7 @@ function unitPassed(course) { return course.passAt ? levelsDone(course).length >
 function nextLevel(course) { return course.levels.findIndex((_, i) => !levelsDone(course).includes(i)); }
 function completedCount(id) { return state.completed.includes(id) ? 1 : 0; }
 function setActiveView(view) {
+  leaveQuestion();
   activeView = view;
   activeCourse = null;
   document.querySelectorAll(".nav-item[data-view]").forEach((el) => el.classList.toggle("active", el.dataset.view === view));
@@ -660,6 +661,7 @@ function checkAnswer() {
 }
 function nextQuestion() {
   if (!answered) return;
+  leaveQuestion();
   const wasRight = selectedAnswer === lesson[questionIndex].correct;
   queue.shift();
   if (!wasRight) queue.push(questionIndex);
@@ -712,29 +714,46 @@ document.addEventListener("click", (event) => {
     if (target.isConnected) handleClick(target);
   }, PRESS_MS);
 });
-// The two pictures of the press, loaded at the start so that the first press is on time.
+// The pictures of the press, loaded at the start so that the first press is on time.
 let pressReady = false;
-const pressArt = ["press-button.webp", "press-glow.webp"].map((src) => Object.assign(new Image(), { src }));
+const pressArt = ["press-green.webp", "press-white.webp", "press-blue.webp", "press-glow.webp"].map((src) => Object.assign(new Image(), { src }));
 Promise.all(pressArt.map((picture) => picture.decode())).then(() => { pressReady = true; }).catch(() => {});
-// Plays the 40 frames over the button, and then opens the lesson. See glow.css.
+// Plays the 40 frames over the button, in its own colour and with its own word on it, and then opens the lesson. See glow.css.
 function pressRound(button) {
   if (!pressReady) { handleClick(button); return; }
   const stop = button.parentElement, box = button.getBoundingClientRect(), from = stop.getBoundingClientRect();
   // A frame is 156 by 200, and the button in it is 98 wide with its middle at 78, 100.
   const size = box.width * 1.06 / 98;
-  const films = ["light", "button"].map((name) => {
+  const color = stop.matches(".path-stop.mini") ? "blue" : stop.matches(".path-stop:not(.done)") ? "white" : "green";
+  const pieces = [];
+  ["light", `button ${color}`].forEach((name) => {
     const film = document.createElement("i");
     film.className = `press-film ${name}`;
     film.setAttribute("aria-hidden", "true");
     film.style.cssText = `width:${156 * size}px;height:${200 * size}px;left:${box.left + box.width / 2 - from.left - 78 * size}px;top:${box.top + box.height / 2 + 2 - from.top - 100 * size}px`;
+    if (name !== "light") {
+      const word = document.createElement("span"), look = getComputedStyle(button);
+      word.className = "press-word";
+      word.setAttribute("aria-hidden", "true");
+      word.innerHTML = button.innerHTML;
+      Object.assign(word.style, { color: look.color, fontFamily: look.fontFamily, fontSize: look.fontSize, fontWeight: look.fontWeight, textShadow: look.textShadow });
+      // The word starts where it is on the button.
+      const inside = document.createRange();
+      inside.selectNodeContents(button);
+      const at = inside.getBoundingClientRect();
+      Object.assign(word.style, { width: film.style.width, height: film.style.height, left: film.style.left, top: `${at.top + at.height / 2 - from.top - 100 * size}px` });
+      stop.append(film, word);
+      pieces.push(film, word);
+      return;
+    }
     stop.append(film);
-    return film;
+    pieces.push(film);
   });
   button.classList.remove("released");
   button.classList.add("pressed");
   setTimeout(() => {
     button.classList.remove("pressed");
-    films.forEach((film) => film.remove());
+    pieces.forEach((piece) => piece.remove());
     if (button.isConnected) handleClick(button);
   }, PRESS_ROUND_MS);
 }
@@ -779,7 +798,7 @@ function handleClick(target) {
   if (target.dataset.answer !== undefined) { answerQuestion(Number(target.dataset.answer)); return; }
   if (target.dataset.action === "check") { checkAnswer(); return; }
   if (target.dataset.action === "next") { nextQuestion(); return; }
-  if (target.dataset.action === "exit") { activeCourse = null; render(); return; }
+  if (target.dataset.action === "exit") { leaveQuestion(); activeCourse = null; render(); return; }
   if (target.dataset.action === "home") { activeCourse = null; setActiveView("home"); }
   if (target.dataset.action === "skip-basics") {
     state.skipBasics = true;

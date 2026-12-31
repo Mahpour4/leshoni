@@ -77,11 +77,34 @@ function logMissed() {
 }
 
 /* The button under each question */
-function fixBox(entry) { return `<label class="log-fix"><span>What is wrong, or what should it say?</span><textarea data-log-note="${entry.id}" rows="2" maxlength="500" placeholder="You can leave this empty">${escapeText(entry.fix)}</textarea></label>`; }
+// Nothing is reported until Submit is pressed. "draft" is the open box: the question it is about, and what is written so far.
+const REMARK_LENGTH = 3000;
+let draft = null;
+const remarkBox = (text, attribute) => `<textarea ${attribute} rows="3" maxlength="${REMARK_LENGTH}" placeholder="Write it here">${escapeText(text)}</textarea>`;
 function markRow() {
   if (!state.reportButton) return ""; // Turned off in the teacher settings.
   const entry = logged("fix");
-  return `<div class="mark-row"><button class="mark-button" data-action="log-mark" aria-pressed="${Boolean(entry)}"><span aria-hidden="true">⚑</span> ${entry ? "Marked to fix. Tap to undo" : "Something wrong with this question?"}</button>${entry ? fixBox(entry) : ""}</div>`;
+  if (draft?.question === lesson[questionIndex]) {
+    return `<div class="mark-row"><div class="log-form"><label class="log-fix"><span>What is wrong, or what should it say?</span>${remarkBox(draft.text, `id="log-draft"`)}</label>
+      <div><button class="check-button" data-action="log-submit">Submit</button><button class="teacher-button" data-action="log-cancel">Cancel</button>${entry ? `<button class="teacher-button" data-action="log-unmark">Delete this report</button>` : ""}</div></div></div>`;
+  }
+  return entry
+    ? `<div class="mark-row"><p class="mark-done" role="status"><b>✓ Reported. Thank you!</b><button class="teacher-button" data-action="log-mark">Change</button></p></div>`
+    : `<div class="mark-row"><button class="mark-button" data-action="log-mark"><span aria-hidden="true">⚑</span> Something wrong with this question?</button></div>`;
+}
+function submitReport() {
+  readLog();
+  const old = logged("fix");
+  const entry = addToLog("fix", { ...questionCopy(), ...(answered ? { given: givenAnswer(lesson[questionIndex]) } : {}) });
+  entry.fix = draft.text.trim();
+  if (old) entry.times = 1;
+  draft = null;
+  saveLog();
+}
+// Going on without pressing Submit keeps what was written.
+function leaveQuestion() {
+  if (activeCourse && draft && draft.question === lesson[questionIndex] && draft.text.trim()) { submitReport(); showToast("Your report was saved."); }
+  draft = null;
 }
 
 /* The log page and its card in Settings */
@@ -97,7 +120,7 @@ function logEntry(entry) {
   return `<li class="simple-card log-entry"><p class="log-where">${escapeText([entry.unit, entry.level, entry.type].filter(Boolean).join(" · "))}</p>
     <h2>${escapeText(entry.prompt)}</h2>${entry.term ? `<p class="log-term" dir="auto">${escapeText(entry.term)}</p>` : ""}
     <dl>${line("Right answer", entry.right, "log-right")}${line("Their answer", entry.given, entry.given === entry.right ? "" : "log-wrong")}${line("Other choices", others.join(" · "))}${line("Note", entry.note)}</dl>
-    ${entry.list === "fix" ? fixBox(entry) : ""}
+    ${entry.list === "fix" ? `<label class="log-fix"><span>What is wrong, or what should it say? <em>Saves as you type</em></span>${remarkBox(entry.fix, `data-log-note="${entry.id}"`)}</label>` : ""}
     <div class="log-foot"><span>${shownWhen(entry)}${entry.list === "missed" && entry.times > 1 ? ` · ${entry.times} times` : ""} · ${escapeText(entry.style)} · version ${entry.version}</span>${entry.list === "missed" && !logged("fix", entry) ? `<button class="teacher-button" data-action="log-move" data-entry="${entry.id}">⚑ Mark to fix</button>` : ""}<button class="teacher-button" data-action="log-remove" data-entry="${entry.id}">Remove</button></div></li>`;
 }
 function renderLog() {
@@ -139,13 +162,16 @@ function handleLogClick(target) {
   const { action, list, entry: id } = target.dataset;
   if (!action?.startsWith("log-")) return false;
   readLog();
-  if (action === "log-mark") {
+  if (["log-mark", "log-submit", "log-cancel", "log-unmark"].includes(action)) {
     const entry = logged("fix");
-    if (entry?.fix.trim() && !confirmUndo(target)) return true;
-    if (entry) { questionLog = questionLog.filter((item) => item !== entry); saveLog(); }
-    else addToLog("fix", { ...questionCopy(), given: answered ? givenAnswer(lesson[questionIndex]) : "" });
+    if (action === "log-mark") draft = { question: lesson[questionIndex], text: entry?.fix || "" };
+    else if (action === "log-submit") submitReport();
+    else {
+      if (action === "log-unmark") { questionLog = questionLog.filter((item) => item !== entry); saveLog(); }
+      draft = null;
+    }
     render();
-    document.querySelector("[data-action=log-mark]").focus({ preventScroll: true });
+    document.querySelector("#log-draft, [data-action=log-mark]").focus({ preventScroll: action !== "log-mark" });
     return true;
   }
   if (teacherLocked()) return true;
@@ -170,14 +196,8 @@ function handleLogClick(target) {
   document.querySelector(`[data-action="${action}"]${list ? `[data-list="${list}"]` : ""}`)?.focus({ preventScroll: true });
   return true;
 }
-// A mark with something written in it is not thrown away by one tap.
-function confirmUndo(button) {
-  if (button.dataset.sure) return true;
-  button.dataset.sure = "yes";
-  button.lastChild.textContent = " Tap again to undo and erase the note";
-  return false;
-}
 document.addEventListener("input", (event) => {
+  if (event.target.id === "log-draft" && draft) { draft.text = event.target.value; return; }
   if (!event.target.dataset?.logNote) return;
   readLog();
   const entry = questionLog.find((item) => item.id === event.target.dataset.logNote);

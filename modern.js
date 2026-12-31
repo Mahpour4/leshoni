@@ -67,12 +67,26 @@ function loadDictionary(then = () => {}) {
       const verb = k === "v" && /^\d+$/.test(x);
       return { p, v: v || (r ? "" : p), r, k, g: parseInt(g, 13), m, f: verb || !x ? [] : x.split(","), t: verb ? Number(x) : -1 };
     });
+    addOwnWords();
     const waiting = dictionaryWaiting;
     dictionaryWaiting = [];
     waiting.forEach((run) => run());
   };
   script.onerror = () => { dictionaryWaiting = []; showToast("The dictionary did not load. Check that dictionary.js is in the folder."); };
   document.head.append(script);
+}
+// Every word that the lesson plans and the college typing levels teach can be looked up too. "own" ones do not come up again as extra words.
+function addOwnWords() {
+  const known = new Set(dictionary.flatMap((entry) => [entry.p, plainHebrew(entry.v), ...entry.f.map(plainHebrew)]));
+  verbForms.split(/[\n,]/).forEach((form) => { if (form) { known.add(plainHebrew(form)); known.add(fullSpelling(form)); } });
+  const add = (he, en, kind, sound, grade) => {
+    const plain = everyday(he);
+    if (known.has(plain) || known.has(plainHebrew(he))) return;
+    known.add(plain);
+    dictionary.push({ p: plain, v: plain === he ? "" : he, r: sound, k: { m: "n", f: "n", v: "v", a: "a" }[kind] || (he.includes(" ") ? "x" : "d"), g: grade, m: en, f: [], t: -1, own: true });
+  };
+  modernCourses.forEach((course, i) => course.units.forEach((unit) => unit.words.forEach(([he, en, , kind, sound]) => add(he, en, kind, sound, i))));
+  collegeWords.forEach(([he, en]) => add(he, en, "m", "", 12));
 }
 let verbLines = null;
 function verbTable(entry) {
@@ -85,7 +99,7 @@ const shortMeaning = (entry) => entry.m.split("; ")[0];
 const lessonWord = (entry) => [entry.v && !entry.v.includes("/") ? entry.v : entry.p, shortMeaning(entry), "", entry.k, entry.r, ""];
 // Words that can be looked up but do not belong in a lesson for children.
 const harsh = /\b(kill|die|dead|death|shoot|shot|stab|strangle|drown|hang|bomb|gun|rifle|weapon|blood|wound|hate|curse|cursed|poison|slaughter|burn alive|beat|torment|abuse|assault|attack|rob|robbery|explode|explosion|coffin|grave|hostage|drunk|beer|smoke|cigarette|gamble|casino|idiot|stupid|fool|imbecile|dying|robber|robbed|died|murder|corpse)(s|d|ed|er|ers|ing|ly)?\b/i;
-const dictionaryShare = (grade) => dictionary.filter((entry) => entry.g === grade && !harsh.test(entry.m) && shortMeaning(entry).split(" ").length <= 5);
+const dictionaryShare = (grade) => dictionary.filter((entry) => entry.g === grade && !entry.own && !harsh.test(entry.m) && shortMeaning(entry).split(" ").length <= 5);
 // The next words of a grade’s share. All of them come up before any comes back.
 function nextDictionaryWords(grade, count) {
   const share = dictionaryShare(grade);
@@ -414,9 +428,33 @@ function findWords() {
     const rank = ([entry, i]) => (entry.p === key || plainHebrew(entry.v) === key ? 0 : byForm.has(i) || entry.f.some((form) => plainHebrew(form) === key) ? 1 : entry.p.startsWith(key) ? 2 : entry.p.includes(key) ? 3 : 9);
     return found.map((item) => [rank(item), item]).filter(([order]) => order < 9).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
   }
-  const word = new RegExp(`(^|[^a-z])${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i");
-  const rank = ([entry]) => { const all = entry.m.toLowerCase().split(/[;,] */); return all.some((item) => item === text || item === `to ${text}`) ? 0 : word.test(entry.m) ? 1 : entry.r.toLowerCase().startsWith(text) ? 2 : 9; };
-  return found.map((item) => [rank(item), item]).filter(([order]) => order < 9).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
+  const bases = englishBases(text), start = (item) => new RegExp(`(^|[^a-z])${item.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i"), word = start(text);
+  const whole = (item) => new RegExp(`(^|[^a-z])${item}([^a-z]|$)`, "i");
+  const rank = ([entry]) => {
+    const all = entry.m.toLowerCase().split(/[;,] */), is = (item) => all.some((meaning) => meaning === item || meaning === `to ${item}`);
+    return is(text) ? 0 : bases.some((base) => all[0] === `to ${base}`) ? .5 : bases.some(is) ? 1 : word.test(entry.m) ? 2 : bases.some((base) => whole(base).test(entry.m)) ? 3 : entry.r.toLowerCase().startsWith(text) ? 4 : 9;
+  };
+  const sorted = found.map((item) => [rank(item), item]).filter(([order]) => order < 9).sort((x, y) => x[0] - y[0]).map(([, item]) => item);
+  if (sorted.length || text.length < 4) return sorted;
+  // Nothing at all: words that are one letter away, for a slip in the spelling.
+  return found.filter(([entry]) => entry.m.toLowerCase().split(/[^a-z]+/).some((item) => item.length > 3 && oneOff(item, text)));
+}
+// English words that change: “sunk” and “sank” are looked up as “sink.” The first word of each group is the one in the dictionary.
+const englishGroups = "sink sank sunk|go went gone|be was were been am is are|have had has|do did done does|say said|eat ate eaten|drink drank drunk|see saw seen|come came|take took taken|give gave given|get got gotten|make made|know knew known|think thought|find found|tell told|write wrote written|speak spoke spoken|read|run ran|swim swam swum|sing sang sung|ring rang rung|begin began begun|break broke broken|bring brought|build built|burn burnt|buy bought|catch caught|choose chose chosen|cost|cut|dig dug|draw drew drawn|dream dreamt|drive drove driven|fall fell fallen|feed fed|feel felt|fight fought|fly flew flown|forget forgot forgotten|forgive forgave forgiven|freeze froze frozen|grow grew grown|hang hung|hear heard|hide hid hidden|hold held|hurt|keep kept|lead led|lean leant|learn learnt|leave left|lend lent|let|lie lay lain|light lit|lose lost|mean meant|meet met|pay paid|put|quit|ride rode ridden|rise rose risen|sell sold|send sent|set|shake shook shaken|shine shone|shoot shot|show shown|shrink shrank shrunk|shut|sit sat|sleep slept|slide slid|smell smelt|spend spent|spin spun|split|spread|stand stood|steal stole stolen|stick stuck|sting stung|strike struck|swear swore sworn|sweep swept|swing swung|teach taught|tear tore torn|throw threw thrown|understand understood|wake woke woken|wear wore worn|weave wove woven|weep wept|win won|wind wound|child children|foot feet|tooth teeth|mouse mice|goose geese|person people|knife knives|leaf leaves|life lives|wife wives|wolf wolves|half halves|shelf shelves|good better best|bad worse worst".split("|").map((group) => group.split(" "));
+function englishBases(text) {
+  const word = text.replace(/^(to|i|you|he|she|it|we|they|has|have|had|was|were|is|are|a|an|the) (?=[a-z])/g, "").replace(/^(has|have|had|was|were|is|are|been) /, "");
+  if (!/^[a-z]+$/.test(word)) return word === text ? [] : [word];
+  const bases = new Set(englishGroups.filter((group) => group.includes(word)).map((group) => group[0]));
+  const add = (stem) => { if (stem.length > 2) { bases.add(stem); bases.add(`${stem}e`); if (/([^aeiouls])\1$/.test(stem)) bases.add(stem.slice(0, -1)); } };
+  if (/ies$/.test(word) || /ied$/.test(word)) bases.add(`${word.slice(0, -3)}y`);
+  if (/(ing)$/.test(word)) add(word.slice(0, -3));
+  if (/ed$/.test(word)) add(word.slice(0, -2));
+  if (/es$/.test(word)) add(word.slice(0, -2));
+  if (/[^s]s$/.test(word)) add(word.slice(0, -1));
+  if (/(er|est)$/.test(word)) { const stem = word.replace(/(er|est)$/, ""); add(stem); if (/i$/.test(stem)) bases.add(`${stem.slice(0, -1)}y`); }
+  if (word !== text) bases.add(word);
+  bases.delete(text);
+  return [...bases];
 }
 // The way a word is spelled without nekudos: with a ו for an “oo” or “oh,” and a י for an “ee” before a dagesh.
 function fullSpelling(word) {
@@ -447,6 +485,7 @@ function dictionaryEntry([entry, i]) {
 }
 function dictionaryResults() {
   const found = findWords();
+  if (!found.length) return `<p class="entry-count">0 words</p><div class="simple-card"><p class="log-empty">Nothing found for “${escapeText(search.text.trim())}.” Try a simpler word, or another word with the same meaning.${tzniusOn() ? " The tznius rules leave some words out." : ""}</p></div>`;
   return `<p class="entry-count">${found.length.toLocaleString("en-US")} ${found.length === 1 ? "word" : "words"}</p><ul class="entries">${found.slice(0, search.shown).map(dictionaryEntry).join("")}</ul>${found.length > search.shown ? `<button class="check-button quiet" data-modern="more-words">Show more</button>` : ""}`;
 }
 function renderDictionary() {

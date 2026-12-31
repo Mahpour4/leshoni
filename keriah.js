@@ -16,19 +16,42 @@ const gradeAbout = {
 function gradeInfo() { return grades.find((grade) => grade.id === state.grade); }
 function keriahSet() { return gradeInfo()?.set || "early"; }
 function keriahCourse() { return courses.find((course) => course.id === "keriah"); }
+// Each level has 15 words to start with, and a bigger bank that Shuffle deals new ones from.
 function keriahLevels() {
-  return keriahSets[keriahSet()].map((level) => ({
-    title: level.title, focus: level.focus, preview: level.words.slice(0, 3).map((word) => word[0]).join("  "),
-    words: inWording(level.words.map(([hebrew, meaning, category, from]) => ({ hebrew, meaning, category, from })))
-  }));
+  const set = keriahSet();
+  const levels = keriahSets[set].map((level, i) => ({ ...level, bank: [...level.words, ...keriahMore[set][i]] }));
+  return levels.map((level) => {
+    const bank = level.title === "Review mix" ? [...level.words, ...levels.slice(0, -1).flatMap((other) => other.bank).filter((word) => !level.words.some((mine) => mine[0] === word[0]))] : level.bank;
+    return {
+      title: level.title, focus: level.focus, preview: level.words.slice(0, 3).map((word) => word[0]).join("  "),
+      words: inWording(bank.map(([hebrew, meaning, category, from]) => ({ hebrew, meaning, category, from })))
+    };
+  });
 }
-let keriahOrder = [];
+const KERIAH_PAGE = 15;
+let keriahOrder = []; // the words on the page, by their place in the level's bank
 let keriahRead = new Set();
+let keriahSeen = new Set(); // already dealt, so that Shuffle gets through the whole bank before repeating
+function dealKeriah() {
+  const all = openUnit.levels[activeLevel].words.map((_, i) => i);
+  const fresh = shuffled(all.filter((i) => !keriahSeen.has(i))).slice(0, KERIAH_PAGE);
+  if (fresh.length < KERIAH_PAGE) {
+    // The bank is used up: start it again, without the words that are on the page now.
+    const left = all.filter((i) => !fresh.includes(i));
+    const again = [...shuffled(left.filter((i) => !keriahOrder.includes(i))), ...shuffled(left.filter((i) => keriahOrder.includes(i)))];
+    fresh.push(...again.slice(0, KERIAH_PAGE - fresh.length));
+    keriahSeen = new Set();
+  }
+  fresh.forEach((i) => keriahSeen.add(i));
+  keriahOrder = fresh;
+  keriahRead = new Set();
+}
 function openKeriahLevel(index) {
   openUnit = keriahCourse();
   activeLevel = index;
   activeView = "reading";
-  keriahOrder = openUnit.levels[index].words.map((_, i) => i);
+  keriahOrder = openUnit.levels[index].words.map((_, i) => i).slice(0, KERIAH_PAGE);
+  keriahSeen = new Set(keriahOrder);
   keriahRead = new Set();
   render();
   window.scrollTo(0, 0);
@@ -54,11 +77,11 @@ function wordCard(i) {
 function renderReading() {
   document.getElementById("app-view").className = "view-wrap reading-view";
   const level = openUnit.levels[activeLevel];
-  const done = keriahRead.size === level.words.length;
+  const done = keriahRead.size === keriahOrder.length;
   const next = activeLevel + 1 < openUnit.levels.length;
   return `<section class="reading">
     <div class="unit-heading levels-heading"><div><span class="unit-kicker">KERIAH · GRADE ${state.grade} · LEVEL ${activeLevel + 1}</span><h2>${level.title}</h2><p>${level.focus}</p></div><button class="guide-button" data-action="reading-back">Back</button></div>
-    <div class="reading-tools"><span>${done ? "<b>Level passed!</b>" : `Read each word out loud, then tap it · <b>${keriahRead.size} of ${level.words.length}</b>`}</span><button class="teacher-button" data-action="shuffle-words">Shuffle</button></div>
+    <div class="reading-tools"><span>${done ? "<b>Level passed!</b>" : `Read each word out loud, then tap it · <b>${keriahRead.size} of ${keriahOrder.length}</b>`}</span><button class="teacher-button" data-action="shuffle-words">Shuffle</button></div>
     <div class="word-boxes" dir="rtl">${keriahOrder.map(wordCard).join("")}</div>
     ${done ? `<button class="primary-button" data-action="${next ? "next-reading" : "reading-back"}">${next ? "Next level" : "Back to the trail"}</button>` : ""}
   </section>`;
@@ -91,12 +114,11 @@ function handleKeriahClick(target) {
   } else if (target.dataset.word) {
     const i = Number(target.dataset.word);
     if (!keriahRead.delete(i)) keriahRead.add(i);
-    if (keriahRead.size === openUnit.levels[activeLevel].words.length) passKeriahLevel();
+    if (keriahRead.size === keriahOrder.length) passKeriahLevel();
     render();
     document.querySelector(`[data-word="${i}"]`).focus({ preventScroll: true });
   } else if (target.dataset.action === "shuffle-words") {
-    const before = [...keriahOrder];
-    do keriahOrder = shuffled(before); while (keriahOrder.some((word, i) => word === before[i]));
+    dealKeriah();
     render();
   } else if (target.dataset.action === "change-grade") openGrade();
   else if (target.dataset.action === "reading-back") { activeView = "levels"; render(); window.scrollTo(0, 0); }

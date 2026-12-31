@@ -1,7 +1,7 @@
 // Shown in the sidebar and in Settings. Raise it with every update, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.12";
-const APP_UPDATED = "December 30, 2026";
+const APP_VERSION = "1.13";
+const APP_UPDATED = "December 31, 2026";
 const courseText = [
   {
     id: "aleph-beis", title: "Aleph-{Beis||Bet|Beth}", subtitle: "Meet your first Hebrew letters", icon: "א", tone: "yellow",
@@ -20,11 +20,7 @@ const courseText = [
   },
   {
     id: "dikduk", title: "Dikduk", subtitle: "Roots, patterns & how words work", icon: "✳", tone: "yellow",
-    lesson: [
-      { prompt: "What does שָׁמַרְתִּי mean?", term: "שָׁמַרְתִּי", options: ["I guarded", "He guards", "They guarded"], correct: 0, note: "The ending תִּי often marks “I” in a past-tense Hebrew verb." },
-      { prompt: "Which letters are the root of שָׁמַרְתִּי?", term: "שָׁמַרְתִּי", options: ["ש־מ־ר", "מ־ר־ת", "ש־ת־י"], correct: 0, note: "ש־מ־ר (sh-m-r) is the root, carrying the idea of guarding." },
-      { prompt: "In שָׁמַרְתִּי, what does the ending תִּי tell you?", term: "תִּי", options: ["I (past)", "You (future)", "They (plural)"], correct: 0, note: "A first-person past-tense verb commonly ends in תִּי: “I guarded.”" }
-    ]
+    levels: dikdukLevels, makeLesson: makeDikdukQuestions
   },
   {
     id: "chumash", title: "{Chumash||Humash|Humash} & Rashi", subtitle: "Open up the words on the page", icon: "📜", tone: "blue",
@@ -71,7 +67,7 @@ const wordText = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema {minah|minoh||minnoh}", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [] };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {} };
 let state = loadState();
 // The order here is the order of the choices inside {a|b|c|d}.
 const wordings = [{ id: "standard", label: "Standard" }, { id: "ashkenaz", label: "Ashkenaz" }, { id: "sephardi", label: "Sephardi" }, { id: "teimani", label: "Teimani" }];
@@ -496,6 +492,7 @@ function renderWords() {
   document.getElementById("app-view").className = "view-wrap";
   return `<div class="welcome-row"><div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h1>Word bank</h1><p class="welcome-subtitle">Words and phrases from your learning path.</p></div><div class="goal-pill"><span>▤</span> ${wordBank.length} starter words</div></div>
     <div class="simple-card"><div class="bank-list">${wordBank.map((word) => `<div class="bank-item"><div><div class="hebrew" lang="he" dir="rtl">${word.hebrew}</div><div class="word-translit">${word.transliteration}</div></div><div class="meaning">${word.meaning}</div></div>`).join("")}</div></div>
+    ${dikdukBankCard()}
     <div class="support-grid"><article class="support-card"><span>🔊</span><div><h3>Say it out loud</h3><p>Practice sounding out each word before checking its meaning.</p></div></article><article class="support-card"><span>✍️</span><div><h3>Look for the pattern</h3><p>Notice roots and endings as new words appear.</p></div></article><article class="support-card"><span>📖</span><div><h3>Meet it in context</h3><p>Words become easier when you find them on the page.</p></div></article></div>`;
 }
 function renderProgress() {
@@ -539,7 +536,7 @@ function renderLevels() {
     </div>`;
   });
   return `<section class="landing-main">
-    <div class="unit-heading levels-heading"><div><span class="unit-kicker">CHOOSE A LEVEL</span><h2>${openUnit.title}</h2><p>${openUnit.id === "keriah" ? "Read out loud with your teacher." : "The questions change each time you play."}</p>${openUnit.id === "keriah" ? gradeChip() : ""}</div><button class="guide-button" data-action="home">Back</button></div>
+    <div class="unit-heading levels-heading"><div><span class="unit-kicker">CHOOSE A LEVEL</span><h2>${openUnit.title}</h2><p>${openUnit.id === "keriah" ? "Read out loud with your teacher." : openUnit.id === "dikduk" ? "Learn a rule, then practice it on words from the Torah." : "The questions change each time you play."}</p>${openUnit.id === "keriah" ? gradeChip() : ""}</div><button class="guide-button" data-action="home">Back</button></div>
     <div class="path-map" aria-label="${openUnit.title} levels">${stops.join("")}<div class="ayil-path-buddy">${ayilFigure()}<span>I'm with you!<br /><strong>— Ayil</strong></span></div></div>
   </section>`;
 }
@@ -556,6 +553,7 @@ function render() {
   if (activeCourse) root.innerHTML = questionIndex >= lesson.length ? renderComplete() : renderLesson();
   else if (activeView === "age") root.innerHTML = renderAge();
   else if (activeView === "levels") root.innerHTML = renderLevels();
+  else if (activeView === "dikduk") root.innerHTML = renderDikduk();
   else if (activeView === "grade") root.innerHTML = renderGrade();
   else if (activeView === "reading") root.innerHTML = renderReading();
   else if (activeView === "grid") { root.innerHTML = renderGrid(); countGrid(); }
@@ -599,6 +597,7 @@ function startLesson(id, level = null) {
     return;
   }
   if (id === "keriah") { openKeriahLevel(level); return; }
+  if (id === "dikduk" && !dikdukReady) { openDikduk(level); return; }
   activeView = isHistory(course) ? "history" : course.levels ? "levels" : "home";
   openUnit = course;
   activeCourse = course;
@@ -745,7 +744,7 @@ function handleClick(target) {
   }
   if (target.dataset.action === "change-age") { openAgeDialog(); return; }
   if (target.dataset.action === "close-age") { document.getElementById("age-dialog").close(); return; }
-  if (handleHistoryClick(target) || handleGridClick(target) || handleKeriahClick(target)) return;
+  if (handleHistoryClick(target) || handleGridClick(target) || handleKeriahClick(target) || handleDikdukClick(target)) return;
   if (target.dataset.view) { setActiveView(target.dataset.view); return; }
   if (target.dataset.start) { startLesson(target.dataset.start, target.dataset.level === undefined ? null : Number(target.dataset.level)); return; }
   if (target.dataset.answer !== undefined) { answerQuestion(Number(target.dataset.answer)); return; }

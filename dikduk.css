@@ -1,0 +1,30 @@
+.dikduk { width: min(760px, 100%); margin: 0 auto; }
+.dikduk-card { margin: 14px 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: #2b3c44; font-size: 16px; line-height: 1.5; }
+.dikduk-card p { margin: 0 0 14px; }
+.dikduk-card ul { margin: 0 0 18px; padding-left: 20px; }
+.dikduk-card li { margin-bottom: 7px; }
+.dikduk-he { font-family: var(--hebrew-font, system-ui), system-ui, "Noto Sans Hebrew", "Arial", sans-serif; font-size: 1.25em; line-height: 1.3; }
+.trop-word { font-family: "Noto Serif Hebrew Only", "Noto Serif Hebrew", serif; }
+.dikduk-examples { display: grid; gap: 8px; margin-bottom: 16px; }
+.dikduk-examples > div { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 14px; border-radius: 12px; background: #eef6fa; }
+.dikduk-examples > div > .dikduk-he { flex: none; order: 2; font-size: 30px; font-weight: 700; line-height: 1.5; }
+.dikduk-locked { font-weight: 700; color: #6a6451; }
+.dikduk-bank { border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.dikduk-bank summary { padding: 16px 20px; color: #174d6c; font-size: 16px; font-weight: 700; cursor: pointer; }
+.dikduk-bank > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 0 20px; padding: 0 20px 14px; }
+.dikduk-row { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid #e8eeee; }
+.dikduk-row > .dikduk-he { flex: none; color: #1c2f3a; font-size: 28px; font-weight: 700; line-height: 1.5; }
+.dikduk-row > div { display: grid; gap: 1px; min-width: 0; font-size: 14px; line-height: 1.35; color: #40585f; }
+.dikduk-row strong { color: #1c2f3a; font-size: 15px; }
+.dikduk-row small { font-size: 12px; color: #6b7f86; }
+.dikduk-source { display: block; margin-top: 6px; }
+.question-term .trop-word { line-height: 1.6; }
+.dikduk-list { margin-top: 18px; }
+.dikduk-list h2 { margin: 0 0 5px; font-size: 16px; }
+.dikduk-list p { margin: 0 0 14px; color: #66747a; font-size: 14px; }
+.dikduk-list > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.dikduk-list .teacher-button { border-radius: 14px; text-align: left; }
+.levels-view .path-stop-label [lang="he"] .trop-word { font-size: 1.05em; }
+.trop-key { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.trop-key > span { padding: 2px 12px; border-radius: 10px; background: #eef6fa; white-space: nowrap; }
+.trop-key .dikduk-he { font-size: 1.6em; }

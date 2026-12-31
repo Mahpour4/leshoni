@@ -244,7 +244,7 @@ function ayilFigure() {
   if (!filmWorks) return `<div class="ayil-figure"></div>`;
   return `<div class="ayil-figure film"><img src="ayil-still.webp" alt="" draggable="false" /><video src="ayil-laugh.webm?v=${APP_VERSION}" preload="auto" playsinline disablepictureinpicture></video></div>`;
 }
-// Ayil's head: the GIF ayil-head.gif, or the "worried" drawing after a missed answer.
+// Ayil's head: the GIF ayil-head.gif, the GIF ayil-excited.gif when "cheering," or the "worried" drawing after a missed answer.
 function ayilHead(mood) { return `<div class="ayil-head ${mood}"></div>`; }
 document.addEventListener("pointerover", (event) => {
   const area = event.target.closest(".ayil-path-buddy, .ayil-figure");
@@ -793,7 +793,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 document.getElementById("sidebar-version").textContent = `Version ${APP_VERSION}`;
-["ayil-head.gif", "ayil-heads.webp", "ayil-laugh30.webp"].forEach((src) => { new Image().src = src; });
+["ayil-head.gif", "ayil-excited.gif", "ayil-heads.webp", "ayil-laugh30.webp"].forEach((src) => { new Image().src = src; });
 applySide();
 render();
 

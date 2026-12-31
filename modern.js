@@ -11,11 +11,13 @@ const gradeTitle = (i) => `Lesson ${i + 1}`;
 const schoolLevel = (i) => (i === 0 ? "kindergarten level" : i === COLLEGE ? "college level" : `grade ${i} level`);
 // Where each city is on the drawn map, in percent. The drawing is not to scale.
 const modernCities = [
-  ["Metula", "מְטוּלָה", 66, 5.5, "🏔️"], ["Tzfat", "צְפַת", 52, 12.5, "🎨"], ["Akko", "עַכּוֹ", 25, 19.5, "⛵"], ["Haifa", "חֵיפָה", 20, 27, "🚢"],
-  ["Tiberias", "טְבֶרְיָה", 66, 34.5, "🐟"], ["Afula", "עֲפוּלָה", 42, 41.5, "🌾"], ["Netanya", "נְתַנְיָה", 20, 48.5, "🌊"], ["Tel Aviv", "תֵּל אָבִיב", 16, 55.5, "🏙️"],
-  ["Jerusalem", "יְרוּשָׁלַיִם", 60, 62.5, "🕍"], ["Ashdod", "אַשְׁדּוֹד", 20, 69, "⚓"], ["Be’er Sheva", "בְּאֵר שֶׁבַע", 38, 77, "🐪"], ["Mitzpe Ramon", "מִצְפֵּה רָמוֹן", 46, 86, "🌌"], ["Eilat", "אֵילַת", 56, 95, "🐠"],
+  ["Metula", "מְטוּלָה", 612, 96, "🏔️"], ["Tzfat", "צְפַת", 580, 170, "🎨"], ["Akko", "עַכּוֹ", 487, 166, "⛵"], ["Haifa", "חֵיפָה", 442, 232, "🚢"],
+  ["Tiberias", "טְבֶרְיָה", 602, 245, "🐟"], ["Afula", "עֲפוּלָה", 522, 288, "🌾"], ["Netanya", "נְתַנְיָה", 418, 356, "🌊"], ["Tel Aviv", "תֵּל אָבִיב", 404, 434, "🏙️"],
+  ["Jerusalem", "יְרוּשָׁלַיִם", 545, 500, "🕍"], ["Ashdod", "אַשְׁדּוֹד", 356, 538, "⚓"], ["Be’er Sheva", "בְּאֵר שֶׁבַע", 392, 655, "🐪"], ["Mitzpe Ramon", "מִצְפֵּה רָמוֹן", 412, 812, "🌌"], ["Eilat", "אֵילַת", 430, 1046, "🐠"],
   ["Mount Scopus", "הַר הַצּוֹפִים", 0, 0, "🎓"] // The college lesson. It has a card under the map.
 ];
+// The owner's picture, israel-map.png, is 864 by 1152. The numbers of a city are its place in it. These have their name on the left, where there is room.
+const MAP_SIZE = [864, 1152], nameOnLeft = ["Akko", "Haifa", "Afula"];
 const kindNames = { m: "naming words", f: "naming words", n: "naming words", v: "action words", a: "describing words" };
 
 /* The plans, read into units */
@@ -409,29 +411,25 @@ function applySide() {
 function renderModernHome() {
   document.getElementById("app-view").className = "view-wrap modern-home";
   const now = modernCurrent();
-  const route = modernCities.slice(0, COLLEGE).map(([, , x, y]) => `${x * 6} ${y * 15}`);
+  const route = modernCities.slice(0, COLLEGE).map(([, , x, y]) => `${x} ${y}`);
   const curve = route.slice(1).reduce((path, point, i) => {
     const [x0, y0] = route[i].split(" ").map(Number), [x1, y1] = point.split(" ").map(Number);
     return `${path} C${x0} ${(y0 + y1) / 2} ${x1} ${(y0 + y1) / 2} ${x1} ${y1}`;
   }, `M${route[0]}`);
   return `<section class="modern-head"><div><p class="eyebrow">MODERN HEBREW · עִבְרִית</p><h1>Speak your way through Israel</h1><p>Every lesson is a city. Learn the words, build sentences, talk, and travel on.</p></div><button class="check-button" data-modern-grade="${now}">${levelsDone(modernCourses[now]).length ? "Keep going" : "Start"}: ${gradeTitle(now)}</button></section>
-    <div class="land-map" aria-label="Map of the lessons">
-      <svg viewBox="0 0 600 1500" preserveAspectRatio="none" aria-hidden="true">
-        <defs><linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d08a"/><stop offset=".34" stop-color="#c9dd97"/><stop offset=".58" stop-color="#ecdcA0"/><stop offset="1" stop-color="#e3b878"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f8fc4"/><stop offset="1" stop-color="#7cc6e6"/></linearGradient></defs>
-        <rect width="600" height="1500" fill="url(#sea)"/>
-        <path d="M205 0C190 110 150 170 140 250C80 300 100 350 92 420C78 560 62 680 48 800C36 900 20 980 0 1040L0 1500L600 1500L600 0Z" fill="#fff" opacity=".55" transform="translate(-9 0)"/>
-        <path d="M205 0C190 110 150 170 140 250C80 300 100 350 92 420C78 560 62 680 48 800C36 900 20 980 0 1040L0 1500L600 1500L600 0Z" fill="url(#land)"/>
-        <g fill="#8fbd74" opacity=".75"><path d="M300 90l45-62 45 62zM350 100l38-52 40 52zM450 190l34-46 36 46z"/><path d="M250 560l36-44 38 44zM440 660l40-50 42 50z" fill="#b6c983"/></g>
-        <g fill="#d39f5c" opacity=".55"><path d="M120 1230l56-80 60 80zM190 1240l48-64 50 64zM400 1120l52-74 54 74zM330 1360l54-78 58 78zM120 1420l60-84 62 84z"/></g>
-        <path d="M462 475C440 505 446 565 470 581C496 573 502 511 484 479Z" fill="#4aa9d8"/><path d="M470 581C452 680 490 760 474 905" fill="none" stroke="#6cbbe0" stroke-width="7" stroke-linecap="round"/>
-        <path d="M466 905C440 965 448 1095 478 1145C504 1095 512 965 492 909Z" fill="#3f93bf"/><path d="M300 1500C312 1472 352 1466 372 1500Z" fill="#3c9ccc"/>
-        <path d="${curve}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".85"/><path d="${curve}" fill="none" stroke="#155a80" stroke-width="4" stroke-dasharray="2 15" stroke-linecap="round"/>
-      </svg>
-      ${modernCities.slice(0, COLLEGE).map(([name, he, x, y, picture], i) => {
+    <div class="land-map"><div class="land-sheet">
+      <img src="israel-map.png" width="${MAP_SIZE[0]}" height="${MAP_SIZE[1]}" alt="Illustrated map of Israel" onload="centerMap(this)" />
+      <svg viewBox="0 0 ${MAP_SIZE.join(" ")}" aria-hidden="true"><path d="${curve}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/><path d="${curve}" fill="none" stroke="#155a80" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round"/></svg>
+      ${modernCities.slice(0, COLLEGE).map(([name, he, x, y], i) => {
         const course = modernCourses[i], open = modernOpen(i), done = state.completed.includes(course.id), count = levelsDone(course).filter((level) => level <= CHECK_LEVEL).length;
-        return `<div class="city ${done ? "done" : open ? "open" : "locked"} ${i === now ? "now" : ""} ${x > 50 ? "left" : ""}" style="left:${x}%;top:${y}%"><button class="city-node" data-modern-grade="${i}" aria-label="${gradeTitle(i)}, ${name}${open ? "" : ", locked"}">${open ? picture : "🔒"}</button><div class="city-label"><strong>${gradeTitle(i)}</strong><span lang="he" dir="rtl">${he}</span><small>${done ? "Finished ★" : open ? `${name} · ${count} of ${CHECK_LEVEL + 1}` : name}</small></div>${i === now ? `<div class="city-ayil">${ayilHead("")}</div>` : ""}</div>`;
+        return `<div class="city ${done ? "done" : open ? "open" : "locked"} ${i === now ? "now" : ""} ${nameOnLeft.includes(name) ? "left" : ""}" style="left:${(x / MAP_SIZE[0]) * 100}%;top:${(y / MAP_SIZE[1]) * 100}%"><button class="city-node" data-modern-grade="${i}" aria-label="${gradeTitle(i)}, ${name}${done ? ", finished" : open ? `, ${count} of ${CHECK_LEVEL + 1} steps` : ", locked"}">${i === now ? ayilHead("") : i + 1}</button><div class="city-label"><span lang="he" dir="rtl">${he}</span><small>${gradeTitle(i)}${done ? " ★" : open ? "" : " 🔒"}</small></div></div>`;
       }).join("")}
-    </div>${collegeCard()}`;
+    </div></div>${collegeCard()}`;
+}
+// On a phone the map is wider than the screen, so it opens on the country and slides sideways.
+function centerMap(picture) {
+  const frame = picture.closest(".land-map"), sheet = picture.parentElement;
+  if (sheet.offsetWidth > frame.clientWidth) frame.scrollLeft = sheet.offsetWidth * .33;
 }
 function collegeCard() {
   const course = modernCourses[COLLEGE], open = modernOpen(COLLEGE), done = state.completed.includes(course.id), count = levelsDone(course).filter((level) => level <= CHECK_LEVEL).length;

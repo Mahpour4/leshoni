@@ -1,0 +1,29 @@
+.mark-row { display: grid; justify-items: center; gap: 10px; margin-top: 18px; }
+.mark-button { padding: 9px 14px; border: 1px solid #dcd6c6; border-radius: 99px; background: transparent; color: #6a6451; font-size: 13px; font-weight: 700; cursor: pointer; }
+.mark-button:hover { background: #fff; }
+.mark-button[aria-pressed="true"] { border-color: #b4541f; background: #fdeee3; color: #8c3c10; }
+.log-fix { display: grid; gap: 5px; width: 100%; color: #40585f; font-size: 13px; font-weight: 700; }
+.log-fix textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #c9d5d8; border-radius: 10px; background: #fff; color: #2b3c44; font: inherit; font-size: 16px; font-weight: 400; line-height: 1.4; resize: vertical; }
+:is(.mark-button, .log-fix textarea):focus-visible { outline: 3px solid #f0a92b; outline-offset: 2px; }
+.settings-card .teacher-button { flex: none; }
+.teacher-button:disabled { opacity: .5; cursor: not-allowed; }
+.log-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; max-width: 760px; margin: 18px 0 14px; }
+.log-tools > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.log-tools .log-sure { border-color: #b4541f; background: #fdeee3; color: #8c3c10; }
+.log-entries { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.log-view .simple-card { max-width: 760px; box-sizing: border-box; }
+.log-entry { padding: 18px; }
+.log-entry h2 { margin: 0; font-size: 17px; line-height: 1.35; }
+.log-where { margin: 0 0 6px; color: #5f6e74; font-size: 13px; }
+.log-term { margin: 8px 0 0; color: #154f70; font-size: 28px; line-height: 1.4; overflow-wrap: anywhere; text-align: start; }
+.log-entry dl { display: grid; gap: 6px; margin: 12px 0 0; }
+.log-entry dl div { display: grid; grid-template-columns: 105px 1fr; gap: 10px; font-size: 15px; line-height: 1.45; }
+.log-entry dt { color: #5f6e74; font-size: 13px; line-height: 1.65; }
+.log-entry dd { margin: 0; overflow-wrap: anywhere; text-align: left; }
+.log-right dd { color: #1b6b33; font-weight: 700; }
+.log-wrong dd { color: #a33a12; font-weight: 700; }
+.log-entry .log-fix { margin-top: 14px; }
+.log-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.log-foot span { flex: 1 1 200px; color: #5f6e74; font-size: 12px; }
+.log-empty { margin: 0; color: #5f6e74; font-size: 15px; line-height: 1.5; }
+@media (max-width: 480px) { .log-entry dl div { grid-template-columns: 1fr; gap: 0; } }

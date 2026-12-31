@@ -1,6 +1,6 @@
-// Shown in the sidebar and in Settings. Raise it with every update, together with the ?v= numbers in index.html,
+// Shown in the sidebar and in Settings. Raise it with every update and add a row to VERSIONS.md, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.18";
+const APP_VERSION = "1.19";
 const APP_UPDATED = "December 31, 2026";
 const courseText = [
   {
@@ -485,6 +485,7 @@ function renderLesson() {
         ${answered ? `<div class="feedback ${selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? "Correct! " : "Not quite. "}${question.note}</div>` : ""}
         <div class="check-row">${lessonXp || coinChange < 0 ? coinStack(lessonXp, coinChange > 0 ? 1 : 0, celebrateNow ? 2.4 : .1, coinChange < 0) : ""}<button class="check-button" data-action="${answered ? "next" : "check"}" ${!answered && selectedAnswer === null ? "disabled" : ""}>${answered ? (queue.length === 1 && selectedAnswer === question.correct ? "Finish lesson" : "Continue") : "Check answer"}</button></div>
       </div>
+      ${markRow()}
       <div class="lesson-age">${ageChip()}</div>
     </section>`;
 }
@@ -516,7 +517,7 @@ function renderProfile() {
 }
 function renderSettings() {
   document.getElementById("app-view").className = "view-wrap";
-  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div>${teacherCard()}<div class="simple-card settings-card"><div><strong>Type of Hebrew</strong><span>Every lesson is in lashon hakodesh, the Hebrew of the Torah. Modern Hebrew lessons are not ready yet.</span></div><div class="language-switch" role="group" aria-label="Type of Hebrew"><button class="language-option" disabled>Modern</button><button class="language-option selected" aria-pressed="true">Lashon</button></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Coin sound</strong><span>Plays when a coin lands on your stack, with a jingle for the first right answer of a lesson.</span></div><div class="sound-buttons">${state.sound ? `<button class="sound-test" data-action="test-sound">▶ Test</button>` : ""}<button class="sound-switch" data-action="toggle-sound" role="switch" aria-checked="${state.sound}" aria-label="Coin sound">${state.sound ? "ON" : "OFF"}</button></div></div><div class="simple-card settings-card"><div><strong>Button sound</strong><span>Plays when you press a button on the trail.</span></div><button class="sound-switch" data-action="toggle-button-sound" role="switch" aria-checked="${state.buttonSound}" aria-label="Button sound">${state.buttonSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Ayil’s laugh</strong><span>Plays when you point at Ayil or tap him.</span></div><button class="sound-switch" data-action="toggle-laugh-sound" role="switch" aria-checked="${state.laughSound}" aria-label="Ayil’s laugh">${state.laughSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div><div class="simple-card settings-card testing-card"><div><strong>Unlock everything <em>Temporary</em></strong><span>For testing: opens every unit and level. Turn it off to see the normal locks again.</span></div><button class="sound-switch" data-action="toggle-unlock" role="switch" aria-checked="${state.unlockAll}" aria-label="Unlock everything">${state.unlockAll ? "ON" : "OFF"}</button></div><p class="app-version">Leshoni version <b>${APP_VERSION}</b> · ${APP_UPDATED}</p>`;
+  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div>${teacherCard()}${logCard()}<div class="simple-card settings-card"><div><strong>Type of Hebrew</strong><span>Every lesson is in lashon hakodesh, the Hebrew of the Torah. Modern Hebrew lessons are not ready yet.</span></div><div class="language-switch" role="group" aria-label="Type of Hebrew"><button class="language-option" disabled>Modern</button><button class="language-option selected" aria-pressed="true">Lashon</button></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Coin sound</strong><span>Plays when a coin lands on your stack, with a jingle for the first right answer of a lesson.</span></div><div class="sound-buttons">${state.sound ? `<button class="sound-test" data-action="test-sound">▶ Test</button>` : ""}<button class="sound-switch" data-action="toggle-sound" role="switch" aria-checked="${state.sound}" aria-label="Coin sound">${state.sound ? "ON" : "OFF"}</button></div></div><div class="simple-card settings-card"><div><strong>Button sound</strong><span>Plays when you press a button on the trail.</span></div><button class="sound-switch" data-action="toggle-button-sound" role="switch" aria-checked="${state.buttonSound}" aria-label="Button sound">${state.buttonSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Ayil’s laugh</strong><span>Plays when you point at Ayil or tap him.</span></div><button class="sound-switch" data-action="toggle-laugh-sound" role="switch" aria-checked="${state.laughSound}" aria-label="Ayil’s laugh">${state.laughSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div><div class="simple-card settings-card testing-card"><div><strong>Unlock everything <em>Temporary</em></strong><span>For testing: opens every unit and level. Turn it off to see the normal locks again.</span></div><button class="sound-switch" data-action="toggle-unlock" role="switch" aria-checked="${state.unlockAll}" aria-label="Unlock everything">${state.unlockAll ? "ON" : "OFF"}</button></div><p class="app-version">Leshoni version <b>${APP_VERSION}</b> · ${APP_UPDATED}</p>`;
 }
 function renderAge() {
   document.getElementById("app-view").className = "view-wrap";
@@ -564,6 +565,7 @@ function render() {
   else if (activeView === "progress") root.innerHTML = renderProgress();
   else if (activeView === "leagues") root.innerHTML = renderLeagues();
   else if (activeView === "profile") root.innerHTML = renderProfile();
+  else if (activeView === "log") root.innerHTML = renderLog();
   else if (activeView === "settings") root.innerHTML = renderSettings();
   else root.innerHTML = renderHome();
   showXp();
@@ -642,6 +644,7 @@ function checkAnswer() {
     state.todayExercises += 1;
   } else {
     if (!missed.includes(questionIndex)) missed.push(questionIndex);
+    logMissed();
     coinChange = -Math.min(ageRule().take, lessonXp);
     if (coinChange) loseCoins(-coinChange);
     totalChange = Math.min(ageRule().takeTotal, Math.max(0, state.xp - lessonXp));
@@ -722,7 +725,7 @@ function pressRound(button) {
   }, PRESS_ROUND_MS);
 }
 function handleClick(target) {
-  if (handleTeacherClick(target)) return;
+  if (handleTeacherClick(target) || handleLogClick(target)) return;
   if (target.dataset.age) { saveAge(target.dataset.age); return; }
   if (target.dataset.action === "toggle-button-sound") {
     state.buttonSound = !state.buttonSound;

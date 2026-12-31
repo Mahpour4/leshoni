@@ -1,0 +1,66 @@
+# Leshoni version log
+
+Every chat or person who changes Leshoni reads this first and adds a row for each new version. The newest version is the top row.
+
+## Which version is which
+
+| Question | Where to look |
+|---|---|
+| What is committed on main? | The top row of the table below, on the `main` branch. `git fetch origin main`, then `git show origin/main:VERSIONS.md` |
+| What is running on a computer? | The number at the bottom of the app's Settings page. It comes from `APP_VERSION` in `app.js`. |
+| Is the computer behind? | If Settings shows a lower number than the top row on main, run `git checkout main`, then `git pull origin main`, and press Ctrl + F5 in the browser. |
+| Is something waiting on a branch? | `git branch -r --no-merged origin/main` after `git fetch origin` |
+
+## Making a new version
+
+Several chats work on Leshoni, sometimes at the same time.
+
+1. **Before starting:** `git fetch origin`, and start from the newest `origin/main`.
+2. **Before committing:** fetch again. If main moved, bring it in and keep both sets of changes.
+3. **Take the next number** after the top row on main. If another chat used your number first, take the one after it. Never use a number twice.
+4. **Raise the number everywhere:** `APP_VERSION` and `APP_UPDATED` in `app.js`, and every `?v=` in `index.html`.
+5. **Add a row** at the top of the table, with "this commit" in the Commit column. Replace the "this commit" of the row below it with that version's commit id (`git log --oneline origin/main`).
+6. **Test,** then push. Never force-push main.
+7. **Push to main only when the owner has said yes.** Until then push a branch, so the table on main lists only what is really on main.
+
+## Versions on main
+
+Times are New York time.
+
+| Version | Date | Commit | What changed |
+|---|---|---|---|
+| **1.19** | Dec 31, 2026 | this commit | Question log: mark a question as wrong, write what to change, and copy or download the list. Questions answered wrong are listed too. This version log. |
+| 1.18 | Dec 31, 2026, 10:33 | `a249fd9` | Eight-frame button press, "Go" instead of a check mark on the front page, sources in Hebrew letters |
+| 1.17 | Dec 31, 2026, 10:26 | `fefa47e` | Chumash, Navi & Rashi: pick a parasha, a sefer or Rashi. 8,000 Chumash words, 8,000 Navi words, 119 Rashi terms. Also has the Dikduk underlines, Dikduk question types and on/off switches from the other 1.16. |
+| 1.16 | Dec 31, 2026, 10:20 | `5589621` | Gold glow on buttons, two parts of the mouth at once in the Nikud grid. (Two chats used 1.16. The other one, `abc0efe`, reached main as part of 1.17.) |
+| 1.15 | Dec 31, 2026, 09:56 | `630b9fd` | New button click and coin sounds, a jingle for the first right answer |
+| 1.14 | Dec 31, 2026, 09:38 | `1d7f2d5` | Modern / Lashon switch moved to Settings; Gemara unit rebuilt with ten question types from the 2,000-word bank |
+| 1.13 | Dec 31, 2026, 07:33 | `9d74bf0` | Dikduk unit with 750 words, a level for debated shvas, and a style for each community set by the teacher |
+| 1.12 | Dec 30, 2026, 23:57 | `4331cf2` | Definitions on every Keriah word, bigger type, 2,000-word Gemara bank |
+| 1.11 | Dec 30, 2026, 23:47 | `f48c523` | Shuffle deals a new set of Keriah words |
+| 1.10 | Dec 30, 2026, 23:35 | `bd14a66` | Keriah words by grade on ten levels; click sound only on trail buttons. (There is no 1.9 on main.) |
+| 1.8 | Dec 30, 2026, 23:08 | `c0e822d` | The path drawn as green rocks |
+| 1.7 | Dec 30, 2026, 23:03 | `2e54a4f` | The path broken into random pieces |
+| 1.6 | Dec 30, 2026, 22:52 | `185ac76` | Nikud grid, Shuffle button, metallic coin sounds |
+| 1.5 | Dec 30, 2026, 22:32 | `e568d47` | Laughing film for the big Ayil, reading grid on the main path, green instead of teal |
+| 1.4 | Dec 30, 2026, 22:11 | `aaa322b` | Windier path, white unfinished buttons, "Almost there," silly Ayils along the way |
+| 1.3 | Dec 30, 2026, 21:56 | `9c1beba` | Reading grid with a teacher for under 8, winding paths, Ayil's laugh |
+| 1.2 | Dec 30, 2026, 20:17 | `5a2b6d7` | Button sound, and a temporary switch that unlocks everything |
+| 1.1 | Dec 30, 2026, 20:04 | `1408dd9` | Real coin sounds, smoother animation, and the first version number |
+| (none) | Dec 28 to 30, 2026 | `6383df9` to `7d4038c` | First app, scoring and streaks, Ayil, coins, age groups, Hebrew wording switch, Jewish History map |
+
+## Fixing questions from the question log
+
+The app's question log (Settings, Question log) gives a list of questions with "WHAT TO CHANGE." The app cannot edit its own files, so the changes are made here:
+
+| Unit | File |
+|---|---|
+| Aleph-Beis, Nikud | `letters.js` |
+| Keriah | `keriah-words.js`, `keriah.js` |
+| Dikduk | `dikduk-words.js` (words), `dikduk.js` (questions) |
+| Chumash, Navi | `chumash-bank.js`, `navi-bank.js` (words and meanings), `tanach.js` (questions) |
+| Rashi | `rashi-bank.js` |
+| Gemara | `gemara-bank.js` (words), `gemara-games.js` (questions) |
+| Jewish History | `history.js` |
+| Other short lessons | `app.js` |
+| Names and terms by community | `community.js` |

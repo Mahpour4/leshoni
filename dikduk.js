@@ -1,4 +1,4 @@
-// The Dikduk unit: 14 concepts, one on each level. A level opens on a page that teaches the rule, then asks questions made from
+// The Dikduk unit: 15 concepts, one on each level. A level opens on a page that teaches the rule, then asks questions made from
 // its 50 words in dikduk-words.js. The questions go through all 50 before any word comes back.
 // {a|b|c|d} gives the Standard, Ashkenaz, Sephardi and Teimani wording, as in the rest of the lessons.
 const DIKDUK_ROUND = 10;
@@ -73,6 +73,14 @@ const dageshWhy = {
 const shvaWhy = {
   start: "A shva at the beginning of a word is na.", dagesh: "A shva under a letter with a dagesh chazak is na.", second: "When two shvas come together in the middle of a word, the second is na.",
   long: "A shva after a long vowel that is not stressed is na.", short: "A shva after a short vowel closes the syllable, so it is nach.", first: "When two shvas come together in the middle of a word, the first is nach.", end: "A shva at the end of a word is nach."
+};
+// Shvas that the authorities disagree about: why each kind is debated, and what each side says. The app does not decide between them.
+const shvaDebates = {
+  prefix: ["After an added בְּ, כְּ or לְ", "The word began with a shva, and adding בְּ, כְּ or לְ gave the prefix a chirik.", "The Gra and most others say <b>nach</b>, because it follows a short vowel. R’ Zalman Henna says <b>na</b>, because that chirik only stands in for a shva."],
+  soft: ["The next letter has no dagesh", "It follows a short vowel, so it looks nach. But then the next letter, one of ב ג ד כ פ ת, should have a dagesh kal, and it does not.", "Most say <b>nach</b> and count these words as exceptions. R’ Zalman Henna says <b>na</b>, because the vowel before it is an extra light one."],
+  shuruk: ["It follows וּ at the start", "The וּ that means “and” comes right before it.", "Many say <b>nach</b>, because this וּ stands in for a shva and does not count as long. Others say <b>na</b>, because a shuruk is a long vowel. Some go by whether the וּ has a meteg beside it."],
+  twin: ["The next letter is the same", "It is under the first of two letters that are the same, after a short vowel.", "Most say <b>na</b>, so that both letters are heard. Others keep it <b>nach</b>."],
+  lost: ["A dagesh chazak is missing", "After הַ or וַ this letter should have a dagesh chazak, but letters such as י, ל and מ often lose it before a shva.", "Many say <b>na</b>, as if the dagesh were still there. Others say <b>nach</b>, because it is not there and the vowel before it is short."]
 };
 const tropNames = {
   etnachta: "{etnachta|esnachta||ethnachta}", sof: "sof pasuk", zakef: "zakef katon", tipcha: "tipcha", revia: "revi’i", pashta: "pashta", tevir: "tevir",
@@ -178,11 +186,24 @@ const dikdukConcepts = [
   {
     id: "shva", title: "Shva na and shva nach", about: "Sounded or silent",
     rule: "A <b>shva na</b> is sounded, a quick “eh” that starts a syllable. A <b>shva nach</b> is silent and closes one.",
-    points: ["<b>Na:</b> at the start of a word", "<b>Na:</b> the second of two shvas in a row", "<b>Na:</b> under a letter with a dagesh chazak", "<b>Na:</b> after a long vowel that is not stressed", "<b>Na:</b> under the first of two letters that are the same, by most opinions", "<b>Nach:</b> after a short vowel, and at the end of a word", "Some shvas are debated. Those were left out of the questions, so ask your teacher about them."],
+    points: ["<b>Na:</b> at the start of a word", "<b>Na:</b> the second of two shvas in a row", "<b>Na:</b> under a letter with a dagesh chazak", "<b>Na:</b> after a long vowel that is not stressed", "<b>Nach:</b> after a short vowel, and at the end of a word", "Some shvas are debated. They are left out here and have their own level, which comes next."],
     examples: [["בְּנִי", "na: it starts the word"], ["יִשְׁמְרוּ", "the first is nach and the second is na"], ["שָׁמְרוּ", "na: it follows a long vowel"]],
     kinds: { na: "Shva na: sounded", nach: "Shva nach: silent" },
     ask: ([, , , key, detail], concept) => ({ prompt: `What kind of shva is under the ${he(detail[0])}?`, options: [key, key === "na" ? "nach" : "na"].map((id) => concept.kinds[id]), note: shvaWhy[detail.slice(1)] }),
     tag: ([, , , key, detail]) => `${he(detail[0])} shva ${key}`
+  },
+  {
+    id: "debate", title: "Debated shvas", about: "Where the authorities disagree",
+    rule: "Some shvas are <b>na</b> by one opinion and <b>nach</b> by another. The ones that seem to be in between are often called <b>shva merachef</b>, a “hovering” shva. Here you learn to spot them and to know why they are debated.",
+    points: [...Object.values(shvaDebates).map(([name, why, sides]) => `<b>${name}.</b> ${why} ${sides}`), "This level does not say who is right. <b>Read the way your rebbe, teacher or community does.</b>"],
+    examples: [["בִּדְבַר", "after an added בְּ"], ["וּבְנֵי", "after וּ"], ["הִנְנִי", "two of the same letter"], ["הַמְדַבֵּר", "a missing dagesh"], ["מַלְכֵי", "no dagesh in the כ"]],
+    ask: ([word, , , key, letter]) => {
+      // A soft letter often follows the other kinds too, so that answer is offered only where it is clearly wrong.
+      const softNext = new RegExp(`${letter}[^א-ת]*\u05b0[^א-ת]*[בגדכפת]`).test(word);
+      const table = Object.fromEntries(Object.entries(shvaDebates).filter(([id]) => id === key || id !== "soft" || !softNext));
+      return { prompt: `Why is the shva under the ${he(letter)} debated?`, options: choose(table, key, (id) => shvaDebates[id][0]), note: `${shvaDebates[key][1]} ${shvaDebates[key][2]}` };
+    },
+    tag: ([, , , key, letter]) => `${he(letter)} · ${shvaDebates[key][0]}`
   },
   {
     id: "hei", title: "Mapik hei and patach genuvah", about: "Special endings",

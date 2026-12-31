@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update and add a row to VERSIONS.md, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.19";
+const APP_VERSION = "1.20";
 const APP_UPDATED = "December 31, 2026";
 const courseText = [
   {
@@ -695,7 +695,7 @@ function showToast(message) {
 }
 // Home page buttons finish their press animation before the page changes.
 const PRESS_MS = 240; // Long enough to see the glow flare up.
-const PRESS_ROUND_MS = 900; // The eight frames of a round button; the same as --press in glow.css.
+const PRESS_ROUND_MS = 600; // The 40 frames of a round button; the same as --press in glow.css.
 document.addEventListener("click", (event) => {
   const target = event.target.closest("button, a[data-view], [data-start], .path-card");
   if (!target) return;
@@ -715,7 +715,7 @@ document.addEventListener("click", (event) => {
 // Plays the whole press, and then opens the lesson.
 function pressRound(button) {
   const part = (name, parent) => { const piece = document.createElement("i"); piece.className = name; piece.setAttribute("aria-hidden", "true"); parent.append(piece); return piece; };
-  const pieces = [part("press-burst", button.parentElement), part("press-ring", button), part("press-lines", button)];
+  const pieces = [part("press-burst", button.parentElement), part("press-ring", button)];
   button.classList.remove("released");
   button.classList.add("pressed");
   setTimeout(() => {

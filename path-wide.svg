@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 124" preserveAspectRatio="none" fill="none">
+  <!-- One bend of the winding path, drawn as a tube with a groove down the middle. -->
+  <defs><path id="p" d="M144 -1V0C144 69 16 55 16 124V125"/></defs>
+  <use href="#p" stroke="#0b5d55" stroke-opacity=".2" stroke-width="24"/>
+  <use href="#p" stroke="#0e9488" stroke-width="22"/>
+  <use href="#p" stroke="#13a496" stroke-width="19"/>
+  <use href="#p" stroke="#35bdae" stroke-width="13.500"/>
+  <use href="#p" stroke="#16a698" stroke-width="7.500"/>
+  <use href="#p" stroke="#0a8176" stroke-width="2.200"/>
+</svg>

@@ -260,24 +260,24 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
   .unit-heading h2 { margin: 3px 0 1px; font-size: 17px; letter-spacing: -.3px; }
   .unit-heading p { margin: 0; color: #f4e3a8; font: 13px system-ui, sans-serif; }
   .guide-button { min-width: 57px; padding: 8px 11px; border: 0; border-radius: 18px; color: white; background: #286483; box-shadow: 0 3px 0 #7797a7; font-size: 10px; font-weight: 800; cursor: pointer; }
-  .path-map { position: relative; max-width: 520px; min-height: 515px; margin: 0 auto; padding: 6px 0 30px; }
+  .path-map { --swing: 64px; position: relative; max-width: 520px; min-height: 515px; margin: 0 auto; padding: 6px 0 30px; }
   /* Each stop draws the bend of path that leads down to the next one. */
-  .path-stop:has(+ .path-stop)::after { content: ""; position: absolute; z-index: -1; left: calc(50% - 30px); top: 50%; width: 60px; height: 100%; background: url("path.svg") center / 100% 100% no-repeat; pointer-events: none; }
+  .path-stop:has(+ .path-stop)::after { content: ""; position: absolute; z-index: -1; left: calc(50% - var(--swing) - 16px); top: 50%; width: calc(var(--swing) * 2 + 32px); height: 100%; background: url("path-wide.svg") center / 100% 100% no-repeat; pointer-events: none; }
   .path-stop:nth-child(even)::after { transform: scaleX(-1); }
   .path-stop { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) 74px minmax(0,1fr); align-items: center; min-height: 124px; }
   .path-node { grid-column: 2; grid-row: 1; justify-self: center; width: 70px; height: 70px; display: grid; place-items: center; border: 0; border-radius: 50%; color: #fff; background: #18a69b; box-shadow: 0 5px 0 #096764; font-size: 13px; font-weight: 800; cursor: pointer; }
   .path-stop.locked .path-node { color: #b58211; background: #f4e5c4; box-shadow: 0 4px 0 #d9c69e; font-size: 17px; cursor: not-allowed; }
   .path-stop.done .path-node { font-size: 24px; }
-  .path-stop-label { grid-column: 1; grid-row: 1; display: grid; gap: 3px; padding: 0 10px; text-align: right; }
-  .path-stop:nth-child(even) .path-stop-label { grid-column: 3; text-align: left; }
+  .path-stop-label { grid-column: 3; grid-row: 1; display: grid; gap: 3px; padding: 0 0 0 calc(var(--swing) + 10px); text-align: left; }
+  .path-stop:nth-child(even) .path-stop-label { grid-column: 1; padding: 0 calc(var(--swing) + 10px) 0 0; text-align: right; }
   .path-stop-label span { color: #ac9159; font-size: 9px; font-weight: 800; }
   .path-stop-label strong { color: #124f71; font-size: 12px; }
   .path-stop-label small { color: #7c837d; font-size: 9px; line-height: 1.35; }
-  .path-stop:nth-child(odd) .path-node { transform: translateX(13px); }
-  .path-stop:nth-child(even) .path-node { transform: translateX(-13px); }
+  .path-stop:nth-child(odd) .path-node { transform: translateX(var(--swing)); }
+  .path-stop:nth-child(even) .path-node { transform: translateX(calc(var(--swing) * -1)); }
   .path-stop.done .path-stop-label small { color: #538266; }
-  /* Ayil stands level with the third stop. Here he is as big as the gap between the lesson names allows. */
-  .ayil-path-buddy { position: absolute; top: 316px; right: 0; z-index: 1; display: grid; justify-items: center; gap: 4px; color: #155071; font-size: 11px; text-align: center; translate: 0 -50%; }
+  /* Ayil stands level with the second stop, on the side the path bends away from. Here he is as big as the gap between the lesson names allows. */
+  .ayil-path-buddy { position: absolute; top: 192px; right: 0; z-index: 1; display: grid; justify-items: center; gap: 4px; color: #155071; font-size: 11px; text-align: center; translate: 0 -50%; }
   .ayil-path-buddy .ayil-figure { height: min(125px, calc((50cqi - 52px) * 1.36)); }
   /* Enough room beside the lesson names: he moves out there and grows with the window, about a fifth of its height,
      as long as he fits between the names and the right-hand cards (540px = half of both side columns, the names and a margin). */
@@ -364,7 +364,7 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
     .dashboard-rail { display: none; }
     .path-map { min-height: 540px; }
     .path-stop { min-height: 116px; }
-    .ayil-path-buddy { top: 296px; }
+    .ayil-path-buddy { top: 180px; }
     .mobile-nav { position: fixed; z-index: 5; inset: auto 0 0; display: flex; justify-content: space-around; padding: 7px 10px max(7px, env(safe-area-inset-bottom)); }
     .mobile-nav .nav-item { display: grid; justify-items: center; gap: 2px; min-width: 66px; padding: 5px 10px; font-size: 9px; }
     .mobile-nav .nav-icon { font-size: 19px; }
@@ -378,8 +378,10 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
     .opening-banner, .review-banner, .skip-banner { font-size: 10px; }
     .review-banner { padding: 0 11px; }
     .unit-heading { border-radius: 18px; }
-    .path-map { max-width: 400px; }
-    .path-stop-label { padding: 0 4px; }
+    .path-map { --swing: 40px; max-width: 400px; }
+    .path-stop:has(+ .path-stop)::after { background-image: url("path-narrow.svg"); }
+    .path-stop-label { padding-left: calc(var(--swing) + 6px); }
+    .path-stop:nth-child(even) .path-stop-label { padding-right: calc(var(--swing) + 6px); }
     .path-stop-label strong { font-size: 11px; }
     .path-stop-label small { max-width: 120px; }
     .path-node { width: 62px; height: 62px; }
@@ -609,3 +611,29 @@ body:not([data-wording="standard"]) .lesson-view .question-term { font-size: 58p
 .sidebar-bottom .app-version { margin: 8px 8px 0; font-size: 11px; }
 .testing-card { border-style: dashed; border-color: #d9b56a; background: #fffaf0; }
 .testing-card em { margin-left: 6px; padding: 2px 8px; border-radius: 99px; background: #ffe69d; color: #7a5510; font-size: 10px; font-style: normal; }
+
+/* The levels of a unit, on the same winding path. */
+.levels-heading { margin-bottom: 14px; }
+.levels-view .path-stop-label [lang="he"] { color: #40585f; font-size: 17px; line-height: 1.4; }
+.home-view .path-stop.mini.unlocked .path-node { --edge: #124a78; width: 60px; height: 60px; padding-bottom: 6px; background: linear-gradient(160deg, #6fb4e0, #2f7fb8 45%, #1f6fb0); font-size: 24px; text-shadow: 0 2px 3px rgba(0,30,60,.5); }
+.home-view .path-stop.mini.unlocked .path-node::before { background: radial-gradient(ellipse 13% 8% at 27% 15%, rgba(255,255,255,.95), rgba(255,255,255,0)), radial-gradient(circle at 46% 26%, rgba(255,255,255,.1), rgba(255,255,255,.22) 39%, rgba(255,255,255,0) 41%), linear-gradient(165deg, #4a9ad0, #1f6fb0 60%, #2a7cbd); box-shadow: inset 0 0 0 1px rgba(170,215,245,.5), 0 var(--rise) 0 #185a90, 0 calc(var(--rise) + 1px) 0 1px #124a78; }
+.levels-view .path-stop.mini .path-stop-label em { justify-self: start; padding: 2px 8px; border-radius: 99px; background: #cfe5f4; color: #124d72; font-size: 10px; font-style: normal; font-weight: 800; }
+.levels-view .path-stop.mini:nth-child(even) .path-stop-label em { justify-self: end; }
+/* Narrow columns, on phones and beside the side panel: gentler bends, and the smaller drawing of the path. */
+@container learning-path (max-width: 420px) {
+  .path-map { --swing: 40px; }
+  .path-stop:has(+ .path-stop)::after { background-image: url("path-narrow.svg"); }
+  .levels-view .path-stop-label [lang="he"] { font-size: 15px; word-spacing: -1px; }
+}
+@container learning-path (max-width: 320px) {
+  .path-map { --swing: 28px; }
+  .path-stop-label { padding-left: calc(var(--swing) + 4px); }
+  .path-stop:nth-child(even) .path-stop-label { padding-right: calc(var(--swing) + 4px); }
+  .path-stop-label small { font-size: 8.5px; }
+  .ayil-path-buddy .ayil-figure { height: 84px; }
+  .ayil-path-buddy { gap: 0; }
+}
+@container learning-path (max-width: 440px) {
+  .wording-row { flex-wrap: wrap; gap: 6px 10px; }
+  .wording-option { padding: 7px 8px; font-size: 11px; }
+}

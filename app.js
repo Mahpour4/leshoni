@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.2";
+const APP_VERSION = "1.3";
 const APP_UPDATED = "December 30, 2026";
 const courseText = [
   {
@@ -76,7 +76,7 @@ const wordText = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema {minah|minoh||minnoh}", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", wording: "standard", sound: true, buttonSound: true, historyPrompt: -1, unlockAll: false };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [] };
 let state = loadState();
 // The order here is the order of the choices inside {a|b|c|d}.
 const wordings = [{ id: "standard", label: "Standard" }, { id: "ashkenaz", label: "Ashkenaz" }, { id: "sephardi", label: "Sephardi" }, { id: "teimani", label: "Teimani" }];
@@ -388,10 +388,10 @@ let audio = null;
 // Browsers allow sound only after a click or key press, so this runs on every one until it is ready.
 function wakeAudio() {
   const Audio = window.AudioContext || window.webkitAudioContext;
-  if (!(state.sound || state.buttonSound) || !Audio) return;
+  if (!(state.sound || state.buttonSound || state.laughSound) || !Audio) return;
   if (!audio) {
     audio = new Audio();
-    ["button", "drop", "payout"].forEach((name) => prepareCoin(audio, name)); // Ready before the first coin lands.
+    ["button", "laugh", "drop", "payout"].forEach((name) => prepareCoin(audio, name)); // Ready before the first coin lands.
   }
   if (audio.state !== "running") audio.resume().catch(() => {});
 }
@@ -460,6 +460,20 @@ function playButton() {
   }).catch(() => {});
 }
 const BUTTON_VOLUME = .35;
+// Ayil's laugh, started by laugh() in poses.js. Browsers stay silent until the first click on the page.
+function playLaugh() {
+  if (!state.laughSound || !audio) return;
+  const asked = performance.now();
+  Promise.all([prepareCoin(audio, "laugh"), audio.resume()]).then(([{ buffer, start }]) => {
+    if (performance.now() - asked > 500) return;
+    const voice = audio.createBufferSource();
+    const volume = audio.createGain();
+    voice.buffer = buffer;
+    volume.gain.value = .6;
+    voice.connect(volume).connect(audio.destination);
+    voice.start(audio.currentTime + .12, start);
+  }).catch(() => {});
+}
 document.addEventListener("pointerup", wakeAudio);
 document.addEventListener("keydown", wakeAudio);
 document.addEventListener("animationstart", (event) => { if (event.animationName === "coin-drop") playCoin(.465); });
@@ -507,21 +521,29 @@ function renderProfile() {
 }
 function renderSettings() {
   document.getElementById("app-view").className = "view-wrap";
-  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Coin sound</strong><span>Plays a clink when a coin lands on your stack.</span></div><div class="sound-buttons">${state.sound ? `<button class="sound-test" data-action="test-sound">▶ Test</button>` : ""}<button class="sound-switch" data-action="toggle-sound" role="switch" aria-checked="${state.sound}" aria-label="Coin sound">${state.sound ? "ON" : "OFF"}</button></div></div><div class="simple-card settings-card"><div><strong>Button sound</strong><span>Plays a ding when you press a button.</span></div><button class="sound-switch" data-action="toggle-button-sound" role="switch" aria-checked="${state.buttonSound}" aria-label="Button sound">${state.buttonSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div><div class="simple-card settings-card testing-card"><div><strong>Unlock everything <em>Temporary</em></strong><span>For testing: opens every unit and level. Turn it off to see the normal locks again.</span></div><button class="sound-switch" data-action="toggle-unlock" role="switch" aria-checked="${state.unlockAll}" aria-label="Unlock everything">${state.unlockAll ? "ON" : "OFF"}</button></div><p class="app-version">Leshoni version <b>${APP_VERSION}</b> · ${APP_UPDATED}</p>`;
+  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Coin sound</strong><span>Plays a clink when a coin lands on your stack.</span></div><div class="sound-buttons">${state.sound ? `<button class="sound-test" data-action="test-sound">▶ Test</button>` : ""}<button class="sound-switch" data-action="toggle-sound" role="switch" aria-checked="${state.sound}" aria-label="Coin sound">${state.sound ? "ON" : "OFF"}</button></div></div><div class="simple-card settings-card"><div><strong>Button sound</strong><span>Plays a ding when you press a button.</span></div><button class="sound-switch" data-action="toggle-button-sound" role="switch" aria-checked="${state.buttonSound}" aria-label="Button sound">${state.buttonSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Ayil’s laugh</strong><span>Plays when you point at Ayil or tap him.</span></div><button class="sound-switch" data-action="toggle-laugh-sound" role="switch" aria-checked="${state.laughSound}" aria-label="Ayil’s laugh">${state.laughSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div><div class="simple-card settings-card testing-card"><div><strong>Unlock everything <em>Temporary</em></strong><span>For testing: opens every unit and level. Turn it off to see the normal locks again.</span></div><button class="sound-switch" data-action="toggle-unlock" role="switch" aria-checked="${state.unlockAll}" aria-label="Unlock everything">${state.unlockAll ? "ON" : "OFF"}</button></div><p class="app-version">Leshoni version <b>${APP_VERSION}</b> · ${APP_UPDATED}</p>`;
 }
 function renderAge() {
   document.getElementById("app-view").className = "view-wrap";
   return `<div class="lesson-content simple-card complete-card age-card">${ayilHead("")}<h1>How old are you?</h1><p>Ayil uses this to make the coins fair for you. It stays on this device, and you can change it any time.</p>${ageButtons()}</div>`;
 }
 function renderLevels() {
-  document.getElementById("app-view").className = "view-wrap";
+  document.getElementById("app-view").className = "view-wrap home-view levels-view";
   const next = nextLevel(openUnit);
-  return `<div class="welcome-row"><div><p class="eyebrow">CHOOSE A LEVEL</p><h1>${openUnit.title}</h1><p class="welcome-subtitle">Replay any level you’ve opened. The questions change each time.</p></div></div>
-    <div class="simple-card"><div class="path-list">${openUnit.levels.map((level, i) => {
-      const done = levelsDone(openUnit).includes(i);
-      const open = levelOpen(openUnit, i);
-      return `<article class="path-card ${open ? "" : "locked"} ${i === next ? "next-level" : ""}" ${open ? `data-start="${openUnit.id}" data-level="${i}" role="button" tabindex="0"` : ""}><div class="path-icon tone-${openUnit.tone}">${i + 1}</div><div class="path-info"><h3>${level.title}</h3><p class="level-letters" lang="he" dir="rtl">${level.letters.map((letter) => letter.ch).join(" ")}</p></div><span class="path-arrow">${done ? "✓" : open ? "›" : "🔒"}</span></article>`;
-    }).join("")}</div></div><button class="check-button quiet" data-action="home">Back to learning</button>`;
+  const stops = openUnit.levels.map((level, i) => {
+    const done = levelsDone(openUnit).includes(i);
+    const open = levelOpen(openUnit, i);
+    const current = i === next && !done;
+    return `<div class="path-stop ${open ? "unlocked" : "locked"} ${done ? "done" : ""} ${current ? "current" : ""}">
+      <button class="path-node" ${open ? `data-start="${openUnit.id}" data-level="${i}"` : "disabled"} aria-label="${open ? `Start level ${i + 1}, ${level.title}` : `Level ${i + 1}, ${level.title}, locked`}">${done ? "✓" : !open ? "🔒" : current ? "Go" : i + 1}</button>
+      <div class="path-stop-label"><span>LEVEL ${i + 1}</span><strong>${level.title}</strong><small lang="he" dir="rtl">${level.letters.map((letter) => letter.ch).join(" ")}</small></div>
+    </div>`;
+  });
+  if (openUnit.id === "aleph-beis") stops.push(gridMiniLevel());
+  return `<section class="landing-main">
+    <div class="unit-heading levels-heading"><div><span class="unit-kicker">CHOOSE A LEVEL</span><h2>${openUnit.title}</h2><p>The questions change each time you play.</p></div><button class="guide-button" data-action="home">Back</button></div>
+    <div class="path-map" aria-label="${openUnit.title} levels">${stops.join("")}<div class="ayil-path-buddy">${ayilFigure()}<span>I'm with you!<br /><strong>— Ayil</strong></span></div></div>
+  </section>`;
 }
 function renderComplete() {
   document.getElementById("app-view").className = "view-wrap";
@@ -536,6 +558,7 @@ function render() {
   if (activeCourse) root.innerHTML = questionIndex >= lesson.length ? renderComplete() : renderLesson();
   else if (activeView === "age") root.innerHTML = renderAge();
   else if (activeView === "levels") root.innerHTML = renderLevels();
+  else if (activeView === "grid") { root.innerHTML = renderGrid(); countGrid(); }
   else if (activeView === "history") root.innerHTML = renderHistory();
   else if (activeView === "words") root.innerHTML = renderWords();
   else if (activeView === "progress") root.innerHTML = renderProgress();
@@ -695,6 +718,13 @@ function handleClick(target) {
     playButton();
     return;
   }
+  if (target.dataset.action === "toggle-laugh-sound") {
+    state.laughSound = !state.laughSound;
+    saveState();
+    render();
+    document.querySelector("[data-action=toggle-laugh-sound]").focus({ preventScroll: true });
+    return;
+  }
   if (target.dataset.action === "toggle-unlock") {
     state.unlockAll = !state.unlockAll;
     saveState();
@@ -713,7 +743,7 @@ function handleClick(target) {
   }
   if (target.dataset.action === "change-age") { openAgeDialog(); return; }
   if (target.dataset.action === "close-age") { document.getElementById("age-dialog").close(); return; }
-  if (handleHistoryClick(target)) return;
+  if (handleHistoryClick(target) || handleGridClick(target)) return;
   if (target.dataset.view) { setActiveView(target.dataset.view); return; }
   if (target.dataset.start) { startLesson(target.dataset.start, target.dataset.level === undefined ? null : Number(target.dataset.level)); return; }
   if (target.dataset.answer !== undefined) { answerQuestion(Number(target.dataset.answer)); return; }

@@ -54,6 +54,7 @@ function startPoses() {
 function laugh(ayil) {
   if (calmMotion() || ayil.classList.contains("laughing")) return;
   ayil.classList.add("laughing");
+  playLaugh();
   playPoses(ayil, ["laugh"], false, () => {
     ayil.classList.remove("laughing");
     if (ayil.closest(".ayil-path-buddy")) playPoses(ayil, ["rest"], true);

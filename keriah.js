@@ -1,0 +1,106 @@
+// Keriah: the learner says their grade, and that decides which words are on the ten levels. Each level is read out loud
+// with a teacher: tap a word after reading it and it turns blue. The words are in keriah-words.js.
+const grades = [
+  { id: "K", set: "k" }, { id: "1", set: "first" }, { id: "2", set: "early" }, { id: "3", set: "early" }, { id: "4", set: "early" },
+  { id: "5", set: "fifth" }, { id: "6", set: "middle" }, { id: "7", set: "middle" }, { id: "8", set: "middle" },
+  { id: "9", set: "high" }, { id: "10", set: "high" }, { id: "11", set: "high" }, { id: "12", set: "high" }
+];
+const gradeAbout = {
+  k: "Mouth warm-up sounds, then easy words up to Parashat Mishpatim",
+  first: "Words from {Bereishit|Bereishis||} and Noach",
+  early: "Words up to Parashat Mishpatim",
+  fifth: "Words up to Parashat Mishpatim, then Gemara words",
+  middle: "Words from the end of {Shemot|Shemos||}, Vayikra and Bamidbar, then Gemara words",
+  high: "Words from Devarim, then Gemara words"
+};
+function gradeInfo() { return grades.find((grade) => grade.id === state.grade); }
+function keriahSet() { return gradeInfo()?.set || "early"; }
+function keriahCourse() { return courses.find((course) => course.id === "keriah"); }
+function keriahLevels() {
+  return keriahSets[keriahSet()].map((level) => ({
+    title: level.title, focus: level.focus, preview: level.words.slice(0, 3).map((word) => word[0]).join("  "),
+    words: inWording(level.words.map(([hebrew, meaning, category, from]) => ({ hebrew, meaning, category, from })))
+  }));
+}
+let keriahOrder = [];
+let keriahRead = new Set();
+function openKeriahLevel(index) {
+  openUnit = keriahCourse();
+  activeLevel = index;
+  activeView = "reading";
+  keriahOrder = openUnit.levels[index].words.map((_, i) => i);
+  keriahRead = new Set();
+  render();
+  window.scrollTo(0, 0);
+}
+function openGrade() {
+  activeCourse = null;
+  activeView = "grade";
+  render();
+  window.scrollTo(0, 0);
+}
+function renderGrade() {
+  document.getElementById("app-view").className = "view-wrap";
+  const buttons = grades.map((grade) => `<button class="age-button ${grade.id === state.grade ? "selected" : ""}" data-grade="${grade.id}">${grade.id === "K" ? "Kindergarten" : `Grade ${grade.id}`}</button>`).join("");
+  return `<div class="lesson-content simple-card complete-card age-card grade-card">${ayilHead("")}<h1>What grade are you in?</h1><p>Ayil picks your Keriah words from it. You can change it any time.</p><div class="grade-buttons">${buttons}</div><button class="text-button" data-action="home">Back</button></div>`;
+}
+function gradeChip() { return `<button class="age-chip" data-action="change-grade">Grade ${state.grade} · <b>Change</b></button>`; }
+function wordCard(i) {
+  const word = openUnit.levels[activeLevel].words[i];
+  const read = keriahRead.has(i);
+  const about = [word.meaning, word.category, word.from && word.from !== "Gemara" ? `Parashat ${word.from}` : word.from].filter(Boolean).join(" · ");
+  return `<button class="word-box" data-word="${i}" aria-pressed="${read}"><span lang="he" dir="rtl">${word.hebrew}</span><small>${read ? about : "&nbsp;"}</small></button>`;
+}
+function renderReading() {
+  document.getElementById("app-view").className = "view-wrap reading-view";
+  const level = openUnit.levels[activeLevel];
+  const done = keriahRead.size === level.words.length;
+  const next = activeLevel + 1 < openUnit.levels.length;
+  return `<section class="reading">
+    <div class="unit-heading levels-heading"><div><span class="unit-kicker">KERIAH · GRADE ${state.grade} · LEVEL ${activeLevel + 1}</span><h2>${level.title}</h2><p>${level.focus}</p></div><button class="guide-button" data-action="reading-back">Back</button></div>
+    <div class="reading-tools"><span>${done ? "<b>Level passed!</b>" : `Read each word out loud, then tap it · <b>${keriahRead.size} of ${level.words.length}</b>`}</span><button class="teacher-button" data-action="shuffle-words">Shuffle</button></div>
+    <div class="word-boxes" dir="rtl">${keriahOrder.map(wordCard).join("")}</div>
+    ${done ? `<button class="primary-button" data-action="${next ? "next-reading" : "reading-back"}">${next ? "Next level" : "Back to the trail"}</button>` : ""}
+  </section>`;
+}
+// The first time every word on a level has been read, the level counts, and pays the same bonus as a finished lesson.
+function passKeriahLevel() {
+  const course = openUnit;
+  if (levelsDone(course).includes(activeLevel)) return;
+  state.levelsDone[progressKey(course)] = [...levelsDone(course), activeLevel];
+  if (nextLevel(course) === -1) {
+    if (!state.completed.includes(course.id)) state.completed.push(course.id);
+    if (courses.indexOf(course) <= state.unlockedThrough) state.unlockedThrough = Math.max(state.unlockedThrough, courses.indexOf(course) + 1);
+  }
+  earnXp(BONUS_COINS);
+  pendingCoins = 0;
+  recordLessonDay();
+  saveState();
+  playStillCoin("hit");
+  showToast(`Level passed! +${BONUS_COINS} XP`);
+}
+function handleKeriahClick(target) {
+  if (target.dataset.grade) {
+    state.grade = target.dataset.grade;
+    saveState();
+    applyWording();
+    openUnit = keriahCourse();
+    activeView = "levels";
+    render();
+    window.scrollTo(0, 0);
+  } else if (target.dataset.word) {
+    const i = Number(target.dataset.word);
+    if (!keriahRead.delete(i)) keriahRead.add(i);
+    if (keriahRead.size === openUnit.levels[activeLevel].words.length) passKeriahLevel();
+    render();
+    document.querySelector(`[data-word="${i}"]`).focus({ preventScroll: true });
+  } else if (target.dataset.action === "shuffle-words") {
+    const before = [...keriahOrder];
+    do keriahOrder = shuffled(before); while (keriahOrder.some((word, i) => word === before[i]));
+    render();
+  } else if (target.dataset.action === "change-grade") openGrade();
+  else if (target.dataset.action === "reading-back") { activeView = "levels"; render(); window.scrollTo(0, 0); }
+  else if (target.dataset.action === "next-reading") openKeriahLevel(activeLevel + 1);
+  else return false;
+  return true;
+}

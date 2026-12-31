@@ -43,15 +43,11 @@
 .map-badge { position: absolute; bottom: calc(100% + 23.6cqw); padding: 5px 12px; border: 2px solid #b87a12; border-radius: 99px; background: linear-gradient(180deg, #ffe48a, #f7b92f); color: #6a4204; font-size: max(11px, 1.1cqw); font-weight: 900; white-space: nowrap; box-shadow: 0 3px 0 #b87a12; }
 
 /* Ayil: six poses side by side. 0 standing, 1 walking, 2 map, 3 pointing, 4 spyglass, 5 cheering. */
-.explorer { width: 100%; aspect-ratio: 264 / 310; background: var(--outfit) 60% 0 / 600% 100% no-repeat; transform-origin: 50% 100%; animation: explorer-pose 12s step-end infinite, explorer-breathe 3s ease-in-out infinite; }
-.explorer.walk { animation: explorer-walk .5s step-end 4, explorer-hop .5s ease-in-out 4, explorer-pose 12s 2s step-end infinite, explorer-breathe 3s 2s ease-in-out infinite; }
-.explorer.party { background-position-x: 100%; animation: explorer-party 2.4s step-end infinite, explorer-hop 1.2s ease-in-out infinite; }
-.explorer.searching { background-position-x: 80%; animation: explorer-search 6s step-end infinite, explorer-breathe 3s ease-in-out infinite; }
+.explorer { width: 100%; aspect-ratio: 264 / 310; background: var(--outfit) 60% 0 / 600% 100% no-repeat; transform-origin: 50% 100%; animation: explorer-breathe 3s ease-in-out infinite; }
+.explorer.walk { animation: explorer-hop .5s ease-in-out 4, explorer-breathe 3s 2s ease-in-out infinite; }
+.explorer.party { background-position-x: 100%; animation: explorer-hop 1.2s ease-in-out infinite; }
+.explorer.searching { background-position-x: 80%; animation: explorer-breathe 3s ease-in-out infinite; }
 .explorer.still { animation: none; }
-@keyframes explorer-pose { 0% { background-position-x: 60%; } 34% { background-position-x: 40%; } 60% { background-position-x: 80%; } 82%, 100% { background-position-x: 60%; } }
-@keyframes explorer-search { 0% { background-position-x: 80%; } 50%, 100% { background-position-x: 40%; } }
-@keyframes explorer-party { 0% { background-position-x: 100%; } 75%, 100% { background-position-x: 0%; } }
-@keyframes explorer-walk { 0% { background-position-x: 20%; } 50%, 100% { background-position-x: 0%; } }
 @keyframes explorer-breathe { 50% { transform: scale(1.012, .985); } }
 @keyframes explorer-hop { 50% { transform: translateY(-4%) rotate(2deg); } }
 .map-guide { position: absolute; z-index: 2; left: var(--x); bottom: 5.8cqw; width: 12.8cqw; translate: -50% 0; pointer-events: none; }

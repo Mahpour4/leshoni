@@ -1,3 +1,7 @@
+// Shown in the sidebar and in Settings. Raise it with every update, together with the ?v= numbers in index.html,
+// which make browsers load the new files instead of saved old ones.
+const APP_VERSION = "1.1";
+const APP_UPDATED = "December 30, 2026";
 const courseText = [
   {
     id: "aleph-beis", title: "Aleph-{Beis||Bet|Beth}", subtitle: "Meet your first Hebrew letters", icon: "א", tone: "yellow",
@@ -237,17 +241,13 @@ function leagueStandings() {
     { name: "Noam R.", xp: 20 }
   ].sort((a, b) => b.xp - a.xp);
 }
-// Ayil standing. Hovering or tapping plays his laugh once, all the way through (frames in ayil-laugh.webp).
+// Ayil standing. Hovering or tapping plays his laugh once, all the way through (drawings in ayil-laugh30.webp).
 function ayilFigure() { return `<div class="ayil-figure"></div>`; }
 // Ayil's head: calm by default, "cheering" laughs and winks, "worried" for a missed answer (frames in ayil-heads.webp).
 function ayilHead(mood) { return `<div class="ayil-head ${mood}"></div>`; }
 document.addEventListener("pointerover", (event) => {
   const area = event.target.closest(".ayil-path-buddy, .ayil-figure");
-  if (!area || area.contains(event.relatedTarget) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  (area.querySelector(".ayil-figure") || area).classList.add("laughing");
-});
-document.addEventListener("animationend", (event) => {
-  if (event.animationName === "ayil-frames") event.target.classList.remove("laughing");
+  if (area && !area.contains(event.relatedTarget)) laugh(area.querySelector(".ayil-figure") || area);
 });
 function renderHome() {
   const completedLessons = courses.filter((course) => state.completed.includes(course.id)).length;
@@ -357,61 +357,92 @@ function countCoins() {
   const bonus = coins.filter((coin) => coin.classList.contains("falling")).length;
   let counted = 0;
   tally.textContent = "+0 XP";
-  setTimeout(() => coins.forEach((coin, i) => {
-    if (!coin.isConnected) return;
-    const from = coin.getBoundingClientRect();
-    const to = tally.getBoundingClientRect();
-    const dx = to.left + to.width / 2 - from.left - from.width / 2;
-    const dy = to.top + to.height / 2 - from.top - from.height / 2;
-    coin.style.animation = "none";
-    coin.style.zIndex = 5;
-    coin.animate(flightPath(dx, dy, i), { duration: 1000, delay: i * 95, fill: "both" }).onfinish = () => {
+  setTimeout(() => {
+    if (!tally.isConnected) return;
+    // From the moment the first coin takes off until the last one is counted.
+    playCoin(0, "payout", (coins.length - 1) * .095 + 1);
+    coins.forEach((coin, i) => {
       if (!coin.isConnected) return;
-      coin.style.visibility = "hidden";
-      counted += 1;
-      pendingCoins = Math.max(0, pendingCoins - 1);
-      tally.textContent = `+${counted} XP`;
-      tally.parentElement.animate([{ transform: "scale(1)" }, { transform: "scale(1.1)", offset: .35 }, { transform: "scale(1)" }], { duration: 260, easing: "ease-in-out" });
-      showXp();
-    };
-  }), 1100 + bonus * 130);
+      const from = coin.getBoundingClientRect();
+      const to = tally.getBoundingClientRect();
+      const dx = to.left + to.width / 2 - from.left - from.width / 2;
+      const dy = to.top + to.height / 2 - from.top - from.height / 2;
+      coin.style.animation = "none";
+      coin.style.zIndex = 5;
+      coin.animate(flightPath(dx, dy, i), { duration: 1000, delay: i * 95, fill: "both" }).onfinish = () => {
+        if (!coin.isConnected) return;
+        coin.style.visibility = "hidden";
+        counted += 1;
+        pendingCoins = Math.max(0, pendingCoins - 1);
+        tally.textContent = `+${counted} XP`;
+        tally.parentElement.animate([{ transform: "scale(1)" }, { transform: "scale(1.1)", offset: .35 }, { transform: "scale(1)" }], { duration: 260, easing: "ease-in-out" });
+        showXp();
+      };
+    });
+  }, 1100 + bonus * 130);
 }
-// The clink of a coin landing, made in the browser, so there is no sound file to load.
+// The sound of coins landing.
 let audio = null;
 // Browsers allow sound only after a click or key press, so this runs on every one until it is ready.
 function wakeAudio() {
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (!state.sound || !Audio) return;
-  if (!audio) audio = new Audio();
+  if (!audio) {
+    audio = new Audio();
+    ["drop", "payout"].forEach((name) => prepareCoin(audio, name)); // Ready before the first coin lands.
+  }
   if (audio.state !== "running") audio.resume().catch(() => {});
 }
-// One strike: a few high ringing tones that are not in tune with each other, which is what makes it sound like metal.
-function strike(ctx, at, volume, pitch) {
-  [[2230, .5, .30], [3480, .34, .22], [5150, .22, .14], [7340, .12, .08]].forEach(([frequency, level, length]) => {
-    const tone = ctx.createOscillator();
-    const gain = ctx.createGain();
-    tone.frequency.value = frequency * pitch;
-    gain.gain.setValueAtTime(0, at);
-    gain.gain.linearRampToValueAtTime(volume * level, at + .002);
-    gain.gain.exponentialRampToValueAtTime(.0001, at + length);
-    tone.connect(gain).connect(ctx.destination);
-    tone.start(at);
-    tone.stop(at + length + .02);
-  });
+// The recordings are in coin-sounds.js: "drop" is one coin landing in the tray. "payout" is the shower while the coins are
+// counted at the end of a lesson; `length` is how long it runs before it fades.
+const COIN_VOLUME = .8;
+const coinBuffers = {};
+function prepareCoin(ctx, name) {
+  if (!coinBuffers[name]) {
+    const bytes = Uint8Array.from(atob(COIN_CLIPS[name]), (letter) => letter.charCodeAt(0));
+    coinBuffers[name] = ctx.decodeAudioData(bytes.buffer).then((buffer) => {
+      // Skip the short silence that MP3 files start with, so the clink is on time.
+      const start = buffer.getChannelData(0).findIndex((value) => Math.abs(value) > .02);
+      return { buffer, start: Math.max(0, start) / buffer.sampleRate };
+    });
+  }
+  return coinBuffers[name];
 }
-// The coin hits the stack, then settles with a softer second tap. Times match the coin-drop animation in styles.css.
-function coinSound(ctx, landsIn) {
+function coinSound(ctx, landsIn, name = "drop", length = 0) {
   const at = ctx.currentTime + landsIn;
-  const pitch = .96 + Math.random() * .08;
-  strike(ctx, at, .22, pitch);
-  strike(ctx, at + .285, .08, pitch * 1.06);
+  prepareCoin(ctx, name).then(({ buffer, start }) => {
+    const coin = ctx.createBufferSource();
+    const volume = ctx.createGain();
+    coin.buffer = buffer;
+    if (name === "drop") coin.playbackRate.value = .96 + Math.random() * .08; // No two coins sound quite the same.
+    volume.gain.value = COIN_VOLUME;
+    const from = Math.max(ctx.currentTime, at);
+    if (length) {
+      volume.gain.setValueAtTime(COIN_VOLUME, from + length);
+      volume.gain.linearRampToValueAtTime(0, from + length + .45);
+    }
+    coin.connect(volume).connect(ctx.destination);
+    coin.start(from, start);
+    if (length) coin.stop(from + length + .5);
+  }).catch(() => {});
 }
-function playCoin(landsIn) { if (state.sound && audio && audio.state === "running") coinSound(audio, landsIn); }
+function playCoin(landsIn, name, length) {
+  if (!state.sound) return;
+  wakeAudio();
+  if (!audio) return;
+  if (audio.state === "running") { coinSound(audio, landsIn, name, length); return; }
+  // Still waking up: play as soon as it is ready, unless that is too late to match the coin.
+  const asked = performance.now();
+  audio.resume().then(() => {
+    const late = (performance.now() - asked) / 1000;
+    if (late < landsIn + .5) coinSound(audio, Math.max(0, landsIn - late), name, length);
+  }).catch(() => {});
+}
 document.addEventListener("pointerup", wakeAudio);
 document.addEventListener("keydown", wakeAudio);
 document.addEventListener("animationstart", (event) => { if (event.animationName === "coin-drop") playCoin(.465); });
 // With animations turned off the coin just appears, so the clink plays straight away.
-function playStillCoin() { if (matchMedia("(prefers-reduced-motion: reduce)").matches) playCoin(0); }
+function playStillCoin(name, length) { if (matchMedia("(prefers-reduced-motion: reduce)").matches) playCoin(0, name, length); }
 function showXp() { document.getElementById("xp-count").textContent = state.xp - pendingCoins; }
 function renderLesson() {
   document.getElementById("app-view").className = "view-wrap lesson-view";
@@ -454,7 +485,7 @@ function renderProfile() {
 }
 function renderSettings() {
   document.getElementById("app-view").className = "view-wrap";
-  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Coin sound</strong><span>Plays a clink when a coin lands on your stack.</span></div><button class="sound-switch" data-action="toggle-sound" role="switch" aria-checked="${state.sound}" aria-label="Coin sound">${state.sound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div>`;
+  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Coin sound</strong><span>Plays a clink when a coin lands on your stack.</span></div><div class="sound-buttons">${state.sound ? `<button class="sound-test" data-action="test-sound">▶ Test</button>` : ""}<button class="sound-switch" data-action="toggle-sound" role="switch" aria-checked="${state.sound}" aria-label="Coin sound">${state.sound ? "ON" : "OFF"}</button></div></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div><p class="app-version">Leshoni version <b>${APP_VERSION}</b> · ${APP_UPDATED}</p>`;
 }
 function renderAge() {
   document.getElementById("app-view").className = "view-wrap";
@@ -493,6 +524,7 @@ function render() {
   showXp();
   document.getElementById("streak-count").textContent = state.streak;
   if (activeView === "history" && !activeCourse) afterHistory();
+  startPoses();
 }
 function startLesson(id, level = null) {
   const course = [...courses, ...historyUnits].find((item) => item.id === id);
@@ -596,7 +628,7 @@ function nextQuestion() {
     saveState();
   } else shuffleOptions();
   render();
-  if (questionIndex >= lesson.length) { playStillCoin(); countCoins(); }
+  if (questionIndex >= lesson.length) { playStillCoin("payout", 1.4); countCoins(); }
 }
 function showToast(message) {
   const toast = document.getElementById("toast");
@@ -631,12 +663,13 @@ function handleClick(target) {
     return;
   }
   if (target.dataset.age) { saveAge(target.dataset.age); return; }
+  if (target.dataset.action === "test-sound") { playCoin(0); return; }
   if (target.dataset.action === "toggle-sound") {
     state.sound = !state.sound;
     saveState();
     render();
     document.querySelector(".sound-switch").focus({ preventScroll: true });
-    if (state.sound) { wakeAudio(); playCoin(0); }
+    playCoin(0);
     return;
   }
   if (target.dataset.action === "change-age") { openAgeDialog(); return; }
@@ -671,7 +704,8 @@ document.addEventListener("keydown", (event) => {
     handleClick(event.target);
   }
 });
-["ayil-heads.webp", "ayil-laugh.webp"].forEach((src) => { new Image().src = src; });
+document.getElementById("sidebar-version").textContent = `Version ${APP_VERSION}`;
+["ayil-heads.webp", "ayil-laugh30.webp"].forEach((src) => { new Image().src = src; });
 render();
 
 function currentGuideTip() {

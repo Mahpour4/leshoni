@@ -278,12 +278,12 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
   .path-stop.done .path-stop-label small { color: #538266; }
   /* Ayil stands level with the third stop. Here he is as big as the gap between the lesson names allows. */
   .ayil-path-buddy { position: absolute; top: 316px; right: 0; z-index: 1; display: grid; justify-items: center; gap: 4px; color: #155071; font-size: 11px; text-align: center; translate: 0 -50%; }
-  .ayil-path-buddy .ayil-figure { height: min(125px, calc((50cqi - 52px) * 1.458)); }
+  .ayil-path-buddy .ayil-figure { height: min(125px, calc((50cqi - 52px) * 1.36)); }
   /* Enough room beside the lesson names: he moves out there and grows with the window, about a fifth of its height,
      as long as he fits between the names and the right-hand cards (540px = half of both side columns, the names and a margin). */
   @media (min-width: 1312px) {
     .ayil-path-buddy { right: auto; left: calc(50% + 248px); font-size: clamp(11px, 1.35vh, 14px); }
-    .ayil-path-buddy .ayil-figure { height: min(clamp(125px, 19vh, 220px), calc((50vw - 540px) * 1.458)); }
+    .ayil-path-buddy .ayil-figure { height: min(clamp(125px, 19vh, 220px), calc((50vw - 540px) * 1.36)); }
   }
   .ayil-path-buddy span { padding: 5px 8px; border-radius: 10px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
   .dashboard-rail { min-width: 0; padding: 14px 15px 25px; background: #fffdfa; border-left: 1px solid #eee8dd; }
@@ -385,7 +385,7 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
     .path-node { width: 62px; height: 62px; }
     .path-stop { grid-template-columns: minmax(0,1fr) 68px minmax(0,1fr); }
     .ayil-path-buddy { font-size: 10px; }
-    .ayil-path-buddy .ayil-figure { height: min(105px, calc((50cqi - 52px) * 1.458)); }
+    .ayil-path-buddy .ayil-figure { height: min(105px, calc((50cqi - 52px) * 1.36)); }
 }
 
 /* Hebrew letters inside an explanation, large enough to see the dot. */
@@ -517,31 +517,24 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
 /* Ayil's head: seven drawings side by side. Calm, five of laughing and winking, then worried. */
 .ayil-head { display: block; flex: none; aspect-ratio: 228 / 196; background: url("ayil-heads.webp") 0 0 / 700% 100% no-repeat; transform-origin: 50% 100%; }
 .ayil-head.worried { background-position-x: 100%; animation: ayil-droop .5s ease-out; }
-.ayil-head.cheering { background-position-x: 83.333%; animation: ayil-cheer 2.4s step-end, ayil-bob 2.4s ease-in-out; }
-@keyframes ayil-cheer {
-  0% { background-position-x: 0%; } 5% { background-position-x: 16.667%; } 14% { background-position-x: 33.333%; } 24% { background-position-x: 16.667%; } 33% { background-position-x: 33.333%; }
-  44% { background-position-x: 16.667%; } 53% { background-position-x: 50%; } 64% { background-position-x: 66.667%; } 84%, 100% { background-position-x: 83.333%; }
-}
+.ayil-head.cheering { background-position-x: 83.333%; animation: ayil-bob 2.4s ease-in-out; }
 @keyframes ayil-bob { 0%, 14%, 33%, 53%, 74%, 100% { transform: none; } 7% { transform: translateY(-4%) scale(.98, 1.03); } 19%, 39% { transform: translateY(-3%) rotate(-3deg); } 28%, 47% { transform: scale(1.03, .97) rotate(1deg); } 64% { transform: rotate(3deg) scale(1.04); } }
 @keyframes ayil-droop { 0% { transform: translateY(-6%); } 60% { transform: scale(1.03, .96); } 100% { transform: none; } }
 /* On question pages Ayil keeps moving: he looks around and winks while waiting, keeps grinning after a right answer, and sways sadly after a miss. */
-.ayil-tip .ayil-head { animation: ayil-wait-face 7s step-end infinite, ayil-wait 7s ease-in-out infinite; }
-.ayil-tip .ayil-head.cheering { animation: ayil-cheer 2.4s step-end, ayil-bob 2.4s ease-in-out, ayil-grin 3.6s 2.4s step-end infinite, ayil-grin-bob 3.6s 2.4s ease-in-out infinite; }
+.ayil-tip .ayil-head { animation: ayil-wait 7s ease-in-out infinite; }
+.ayil-tip .ayil-head.cheering { animation: ayil-bob 2.4s ease-in-out, ayil-grin-bob 3.6s 2.4s ease-in-out infinite; }
 .ayil-tip .ayil-head.worried { animation: ayil-droop .5s ease-out, ayil-sad 4s .5s ease-in-out infinite; }
-@keyframes ayil-wait-face { 0%, 86%, 100% { background-position-x: 0%; } 68% { background-position-x: 16.667%; } 74% { background-position-x: 83.333%; } 80% { background-position-x: 16.667%; } }
 @keyframes ayil-wait { 0%, 32%, 64%, 90%, 100% { transform: none; } 8%, 40% { transform: scale(1.015, .98); } 16% { transform: rotate(-4deg); } 24% { transform: rotate(-4deg) scale(.99, 1.02); } 48%, 56% { transform: rotate(4deg); } 70% { transform: translateY(-4%) scale(.98, 1.03); } 77% { transform: rotate(-3deg); } }
-@keyframes ayil-grin { 0% { background-position-x: 83.333%; } 25% { background-position-x: 16.667%; } 45% { background-position-x: 33.333%; } 60% { background-position-x: 16.667%; } 75%, 100% { background-position-x: 83.333%; } }
 @keyframes ayil-grin-bob { 0%, 25%, 60%, 100% { transform: none; } 12% { transform: rotate(3deg); } 38% { transform: translateY(-3%) scale(.98, 1.03); } 50% { transform: scale(1.03, .97); } 80% { transform: rotate(-3deg); } }
 @keyframes ayil-sad { 0%, 100% { transform: none; } 25% { transform: rotate(-4deg) scale(1.01, .98); } 50% { transform: scale(1.02, .96); } 75% { transform: rotate(4deg) scale(1.01, .98); } }
-/* Ayil's laugh: six drawings side by side in one image, shown one at a time. */
-.ayil-figure { flex: none; aspect-ratio: 240 / 350; background: url("ayil-laugh.webp") 0 0 / 600% 100% no-repeat; cursor: pointer; transform-origin: 50% 100%; }
-.ayil-figure.laughing { animation: ayil-frames 2.5s step-end, ayil-shake 2.5s ease-in-out; }
-@keyframes ayil-frames {
-  0% { background-position-x: 20%; } 9% { background-position-x: 40%; } 18% { background-position-x: 60%; } 31% { background-position-x: 80%; }
-  42% { background-position-x: 60%; } 53% { background-position-x: 80%; } 64% { background-position-x: 40%; } 73% { background-position-x: 20%; } 81%, 100% { background-position-x: 100%; }
-}
-@keyframes ayil-shake { 0%, 9%, 18%, 31%, 42%, 53%, 64%, 78%, 100% { transform: none; } 4% { transform: scale(1.015, .985); } 24%, 47% { transform: scale(.98, 1.03); } 36%, 58% { transform: scale(1.03, .97); } }
-
+/* Ayil's laugh: thirty drawings side by side in one image, shown one at a time. */
+.ayil-figure { flex: none; aspect-ratio: 150 / 204; background: url("ayil-laugh30.webp") 0 0 / 3000% 100% no-repeat; cursor: pointer; transform-origin: 50% 100%; }
+/* The thirty drawings of his laugh are played in poses.js. The movement is in the drawings, so his body stays put while he laughs. */
+.ayil-path-buddy .ayil-figure { animation: ayil-breathe 3.4s ease-in-out infinite; }
+.ayil-path-buddy .ayil-figure.laughing { animation: none; }
+@keyframes ayil-breathe { 50% { transform: scale(1.014, .982); } }
+.ayil-head, .ayil-figure, .explorer { position: relative; will-change: transform; }
+.pose-ghost { position: absolute; inset: 0; background-image: inherit; background-size: inherit; background-repeat: no-repeat; will-change: opacity; pointer-events: none; }
 /* The same gloss and thickness on the app's other buttons. */
 .home-view .guide-button { background: linear-gradient(180deg, #5b9dbd, #2b6f92 48%, #1f5f80 52%, #2b6d8e); text-shadow: 0 1px 2px rgba(0,30,50,.5); }
 .home-view .review-banner { background: linear-gradient(180deg, #fff, #fff 48%, #eef6f5 54%, #f8fcfb); }
@@ -610,3 +603,7 @@ body:not([data-wording="standard"]) .lesson-view .question-term { font-size: 58p
   .lesson-view .question-card { padding: 18px 16px; }
   .lesson-view .question-term, body:not([data-wording="standard"]) .lesson-view .question-term { font-size: 46px; }
 }
+.settings-card .sound-buttons { display: flex; flex: none; align-items: center; gap: 8px; }
+.sound-test { padding: 8px 13px; border: 1px solid #dfe8de; border-radius: 99px; background: #fff; color: #137a70; font-size: 12px; font-weight: 800; cursor: pointer; }
+.app-version { margin: 14px 4px 0; color: #7d7360; font-size: 12px; }
+.sidebar-bottom .app-version { margin: 8px 8px 0; font-size: 11px; }

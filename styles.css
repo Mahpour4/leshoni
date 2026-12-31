@@ -354,8 +354,6 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
     .mobile-brand { display: flex; align-items: center; gap: 5px; }
     .mobile-brand .brand-mascot { width: 38px; }
     .mobile-brand .brand-name { font-size: 16px; }
-    .language-switch { position: absolute; left: 50%; transform: translateX(-50%); }
-    .language-option { padding: 5px 9px; font-size: 9px; }
     .topbar .top-stats { display: flex; gap: 9px; }
     .streak-stat, .xp-stat { gap: 3px; font-size: 11px; }
     .view-wrap { padding: 24px 18px 36px; }
@@ -373,7 +371,6 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
   @media (max-width: 470px) {
     .topbar { padding-right: 8px; padding-left: 8px; }
     .mobile-brand .brand-name { display: none; }
-    .language-option { padding: 5px 7px; }
     .top-stats .streak-stat, .top-stats .xp-stat { font-size: 10px; }
     .landing-main { padding-right: 11px; padding-left: 11px; }
     .opening-banner, .review-banner, .skip-banner { font-size: 10px; }
@@ -641,3 +638,9 @@ body:not([data-wording="standard"]) .lesson-view .question-term { font-size: 58p
 .home-view .path-stop.unlocked:not(.done, .mini) .path-node::before { background: linear-gradient(165deg, #fff, #f7fbfa); box-shadow: inset 0 0 0 1.5px #a0cead, 0 var(--rise) 0 #bdd1c3, 0 calc(var(--rise) + 1px) 0 1px #a4bfac; }
 .home-view .path-stop.locked .path-node { font-size: 12px; line-height: 1.2; text-align: center; }
 @media (max-width: 470px) { .home-view .path-stop.locked .path-node { font-size: 11px; } }
+.top-stats { margin-left: auto; }
+.settings-card > .language-switch { display: flex; flex: none; gap: 0; }
+.settings-card .language-option { padding: 8px 14px; font-size: 13px; }
+.language-option:disabled { opacity: .5; cursor: not-allowed; }
+/* On a computer the top bar only holds the lesson counters, so it is hidden when there is no lesson. */
+@media (min-width: 901px) { .main-content:not(:has(.lesson-content)) > .topbar { display: none; } }

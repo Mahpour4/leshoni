@@ -434,7 +434,8 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
 }
 .home-view .path-stop.unlocked .path-node:is(:active, .pressed) { --rise: 1px; padding-top: 2px; }
 .home-view .path-stop.unlocked .path-node:is(:active, .pressed)::before { translate: 0 3px; transition-duration: .06s; }
-.home-view .path-stop.done .path-node { font-size: 26px; }
+.levels-view .path-stop.done .path-node { font-size: 26px; }
+.home-view:not(.levels-view) .path-stop.done .path-node { font-size: 20px; }
 /* Right-answer celebration (see celebration() in app.js). --d is when each piece starts, --s its size. */
 .answer-option:has(.celebration) { position: relative; z-index: 2; }
 .answer-option:has(.celebration)::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 0 0 1px #8df06f, 0 0 16px 3px rgba(120,235,90,.75); opacity: 0; pointer-events: none; animation: answer-glow 3s ease-in-out; }

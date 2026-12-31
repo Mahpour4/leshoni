@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.17";
+const APP_VERSION = "1.18";
 const APP_UPDATED = "December 31, 2026";
 const courseText = [
   {
@@ -271,7 +271,7 @@ function renderHome() {
             const isCurrent = currentCourse.id === course.id;
             const label = done ? "Complete" : isCurrent ? (course.pick ? "Pick what to learn" : course.levels ? `Level ${nextLevel(course) + 1} of ${course.levels.length}` : "Ready to learn") : unlocked ? course.subtitle : "Complete the lesson before this one to unlock";
             return `<div class="path-stop ${unlocked ? "unlocked" : "locked"} ${done ? "done" : ""} ${isCurrent ? "current" : ""}">
-              <button class="path-node" ${unlocked ? `data-start="${course.id}"` : "disabled"} aria-label="${unlocked ? `Start ${course.title}` : `${course.title} locked`}">${done ? "✓" : unlocked ? (isCurrent ? "Go" : "→") : "<span>Almost<br />there</span>"}</button>
+              <button class="path-node" ${unlocked ? `data-start="${course.id}"` : "disabled"} aria-label="${unlocked ? `Start ${course.title}` : `${course.title} locked`}">${done ? "Go" : unlocked ? (isCurrent ? "Go" : "→") : "<span>Almost<br />there</span>"}</button>
               <div class="path-stop-label"><span>UNIT ${index + 1}</span><strong>${course.title}</strong><small>${label}</small></div>
               ${sillyAt(index + (index > 0) + (index > 1), courses.length + 2)}
             </div>${course.id === "aleph-beis" ? gridSubLevel("letters") : course.id === "nikud" ? gridSubLevel("vowels") : ""}`;
@@ -692,6 +692,7 @@ function showToast(message) {
 }
 // Home page buttons finish their press animation before the page changes.
 const PRESS_MS = 240; // Long enough to see the glow flare up.
+const PRESS_ROUND_MS = 900; // The eight frames of a round button; the same as --press in glow.css.
 document.addEventListener("click", (event) => {
   const target = event.target.closest("button, a[data-view], [data-start], .path-card");
   if (!target) return;
@@ -699,6 +700,7 @@ document.addEventListener("click", (event) => {
   const animated = target.matches(".path-node, .map-node, .review-banner, .skip-banner, .guide-button");
   if (!animated || matchMedia("(prefers-reduced-motion: reduce)").matches) { handleClick(target); return; }
   if (target.classList.contains("pressed")) return;
+  if (target.matches(".path-node, .map-node")) { pressRound(target); return; }
   target.classList.remove("released");
   target.classList.add("pressed");
   setTimeout(() => {
@@ -707,6 +709,18 @@ document.addEventListener("click", (event) => {
     if (target.isConnected) handleClick(target);
   }, PRESS_MS);
 });
+// Plays the whole press, and then opens the lesson.
+function pressRound(button) {
+  const part = (name, parent) => { const piece = document.createElement("i"); piece.className = name; piece.setAttribute("aria-hidden", "true"); parent.append(piece); return piece; };
+  const pieces = [part("press-burst", button.parentElement), part("press-ring", button), part("press-lines", button)];
+  button.classList.remove("released");
+  button.classList.add("pressed");
+  setTimeout(() => {
+    button.classList.remove("pressed");
+    pieces.forEach((piece) => piece.remove());
+    if (button.isConnected) handleClick(button);
+  }, PRESS_ROUND_MS);
+}
 function handleClick(target) {
   if (handleTeacherClick(target)) return;
   if (target.dataset.age) { saveAge(target.dataset.age); return; }

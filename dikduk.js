@@ -219,7 +219,7 @@ const dikdukConcepts = [
   {
     id: "stress", title: "Mil’el and milra", about: "Which syllable is stressed", trop: true,
     rule: "Every word has one syllable that is said more strongly. <b>Milra</b> means the last syllable, and <b>mil’el</b> means the one before it. The trop mark usually sits on the stressed syllable.",
-    points: ["Most words are milra.", "The stress can change the meaning. בָּאָה is “she came” when it is mil’el ({BA-ah|BO-oh||BO-oh}) and “she is coming” when it is milra ({ba-AH|bo-OH||bo-OH}). Rashi points this out on {Bereishit|Bereishis||Bereshith} 29:6.", "{Vav|||Waw} hahipuch often moves the stress to the end: אָהַבְתָּ ({a-HAV-ta|o-HAV-to||o-HAV-to}) is “you loved,” and וְאָהַבְתָּ ({ve-a-hav-TA|ve-o-hav-TO||we-o-hav-TO}) is “you will love.”", "A few marks, such as pashta, segol and telisha, always sit at the start or end of the word, so they do not show the stress. None of the words here use them."],
+    points: ["Most words are milra.", "The stress can change the meaning. בָּאָה is “she came” when it is mil’el ({BA-ah|BO-oh||BO-oh}) and “she is coming” when it is milra ({ba-AH|bo-OH||bo-OH}). Rashi points this out on @0.29.6@.", "{Vav|||Waw} hahipuch often moves the stress to the end: אָהַבְתָּ ({a-HAV-ta|o-HAV-to||o-HAV-to}) is “you loved,” and וְאָהַבְתָּ ({ve-a-hav-TA|ve-o-hav-TO||we-o-hav-TO}) is “you will love.”", "A few marks, such as pashta, segol and telisha, always sit at the start or end of the word, so they do not show the stress. None of the words here use them."],
     examples: [["מֶ֣לֶךְ", "mil’el: {ME-lech|||MA-lakh}"], ["דָּבָ֖ר", "milra: {da-VAR|do-VOR||do-VOR}"]],
     kinds: { milel: "Mil’el: next to last", milra: "Milra: the last one" },
     ask: ([, , , key, letter], concept) => ({ prompt: "Find the trop. Which syllable is stressed?", options: [key, key === "milel" ? "milra" : "milel"].map((id) => concept.kinds[id]), note: `The trop is on the ${he(letter)}, in the ${key === "milel" ? "syllable before the last" : "last syllable"}.` }),
@@ -245,7 +245,7 @@ const dikdukLevels = dikdukConcepts.map((concept) => ({
 }));
 function dikdukRef(ref) {
   const [sefer, perek, pasuk] = ref.split(".");
-  return `${(communityStyle().id === "conservative" ? dikdukBooks : dikdukSefer)[sefer]} ${perek}:${pasuk}`;
+  return `${(communityStyle().id === "conservative" ? dikdukBooks : dikdukSefer)[sefer]} ${versePlace(perek, pasuk)}`;
 }
 /* ---------- The letter a question is about ---------- */
 // It is underlined in the word. Concepts that ask about the whole word have nothing underlined.
@@ -459,7 +459,7 @@ function renderDikduk() {
     <div class="dikduk-card">
       <p class="dikduk-rule">${concept.rule}</p>
       <div class="dikduk-examples">${concept.examples.map(([word, about]) => `<div>${show(word)}<span>${about}</span></div>`).join("")}</div>
-      <ul>${concept.points.map((point) => `<li>${point}</li>`).join("")}</ul>
+      <ul>${concept.points.map((point) => `<li>${point.replace(/@([\d.]+)@/g, (_, ref) => inWording(dikdukRef(ref)))}</li>`).join("")}</ul>
       ${open ? `<button class="check-button" data-action="dikduk-practice">Practice</button>` : `<p class="dikduk-locked">Finish the lessons before this one to practice it.</p>`}
     </div>
     <details class="dikduk-bank"><summary>See all ${words.length} words</summary><div>${words.map((word) => `<div class="dikduk-row">${show(showWord(word, concept))}<div><strong>${styleMeaning(word[1])}</strong><span>${inWording(concept.tag(word, concept))}</span><small>${inWording(dikdukRef(word[2]))}</small></div></div>`).join("")}</div></details>

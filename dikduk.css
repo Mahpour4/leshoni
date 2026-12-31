@@ -31,3 +31,5 @@
 /* The letter a question asks about. */
 .asked { padding-bottom: .06em; border-bottom: .09em solid #e07b12; text-decoration: none; }
 body[data-wording="ashkenaz"] .asked { padding-bottom: .16em; }
+/* The perek and pasuk in Hebrew letters, beside the name of the sefer. */
+.verse-place { display: inline-block; font-size: 1.12em; white-space: nowrap; }

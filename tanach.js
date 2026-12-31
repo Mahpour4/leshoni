@@ -51,7 +51,7 @@ function shortName(short) {
 }
 function tanachRef(ref) {
   const [short, perek, pasuk] = ref.split(".");
-  return `${shortName(short)} ${perek}:${pasuk}`;
+  return `${shortName(short)} ${versePlace(perek, pasuk)}`;
 }
 const sourceName = (source) => (englishNames() ? tanachSources[source].english : inBase(tanachSources[source].label));
 function tanachTitle({ source, sefer, mix, parts: [part] }) {
@@ -63,7 +63,7 @@ function tanachTitle({ source, sefer, mix, parts: [part] }) {
   const names = [];
   for (let i = 0; i < list.length; i += 3) {
     const whole = list.length > 3 || ["Jol", "Amo", "Mic"].includes(list[i]);
-    names.push(whole ? shortName(list[i]) : `${shortName(list[i])} ${list[i + 1]}–${list[i + 2]}`);
+    names.push(whole ? shortName(list[i]) : `${shortName(list[i])} ${perekName(list[i + 1])}–${perekName(list[i + 2])}`);
   }
   return names.join(", ");
 }

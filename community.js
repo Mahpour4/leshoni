@@ -229,6 +229,21 @@ function styleParasha(name) {
 }
 function parashaTitle(name) { return `${{ ashkenaz: "Parshas", teimani: "Parashath" }[communityStyle().base] || "Parashat"} ${styleParasha(name)}`; }
 
+// A number in Hebrew letters: 28 is כח. 15 and 16 are written טו and טז.
+function hebrewNumber(value) {
+  let left = Number(value), letters = "";
+  for (const [worth, letter] of [[100, "ק"], [90, "צ"], [80, "פ"], [70, "ע"], [60, "ס"], [50, "נ"], [40, "מ"], [30, "ל"], [20, "כ"], [10, "י"], [9, "ט"], [8, "ח"], [7, "ז"], [6, "ו"], [5, "ה"], [4, "ד"], [3, "ג"], [2, "ב"], [1, "א"]]) {
+    while (left >= worth) { letters += letter; left -= worth; }
+  }
+  return letters.replace(/יה$/, "טו").replace(/יו$/, "טז");
+}
+// Where a pasuk is. Conservative uses numbers, as in Genesis 28:20. Every other style uses letters, as in Bereishis כח:כ.
+function perekName(perek) { return communityStyle().id === "conservative" ? String(perek) : hebrewNumber(perek); }
+function versePlace(perek, pasuk) {
+  const place = `${perekName(perek)}:${perekName(pasuk)}`;
+  return communityStyle().id === "conservative" ? place : `<span class="verse-place" lang="he" dir="rtl">${place}</span>`;
+}
+
 /* ---------- Teacher settings ---------- */
 // The code only keeps students from changing these settings by accident. It is saved on this device and is not a real password.
 // If it is forgotten, open the app with #reset-teacher-code at the end of the address.

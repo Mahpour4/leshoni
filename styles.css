@@ -504,8 +504,8 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
 
 /* Ayil's head is the owner's own GIF, used just as it is: it laughs and winks by itself. Only the part with Ayil shows, and its white
    background blends into the page. After a wrong answer he has the worried drawing, the last of the seven in ayil-heads.webp. */
-.ayil-head { display: block; flex: none; aspect-ratio: 372 / 320; background: url("ayil-head.gif") 53.7% 42.5% / 172% auto no-repeat; mix-blend-mode: multiply; transform-origin: 50% 100%; }
-.ayil-head.worried { aspect-ratio: 228 / 196; background: url("ayil-heads.webp") 100% 0 / 700% 100% no-repeat; mix-blend-mode: normal; animation: ayil-droop .5s ease-out; }
+.ayil-head { display: block; flex: none; aspect-ratio: 372 / 320; background: url("ayil-head.gif") 53.7% 42.5% / 172% auto no-repeat; filter: brightness(1.025); mix-blend-mode: multiply; transform-origin: 50% 100%; }
+.ayil-head.worried { aspect-ratio: 228 / 196; background: url("ayil-heads.webp") 100% 0 / 700% 100% no-repeat; filter: none; mix-blend-mode: normal; animation: ayil-droop .5s ease-out; }
 @keyframes ayil-droop { 0% { transform: translateY(-6%); } 60% { transform: scale(1.03, .96); } 100% { transform: none; } }
 /* After a wrong answer he sways sadly. */
 .ayil-tip .ayil-head.worried { animation: ayil-droop .5s ease-out, ayil-sad 4s .5s ease-in-out infinite; }
@@ -541,7 +541,7 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
 .home-view .released { animation: button-bounce .32s ease-out; }
 @keyframes button-bounce { 0% { translate: 0 var(--depth); } 45% { translate: 0 -4px; } 75% { translate: 0 1px; } 100% { translate: 0 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .ayil-head:not(.worried) { background: url("ayil-heads.webp") 0 0 / 700% 100% no-repeat; mix-blend-mode: normal; } /* With animations turned off he holds still. */
+  .ayil-head:not(.worried) { background: url("ayil-heads.webp") 0 0 / 700% 100% no-repeat; filter: none; mix-blend-mode: normal; } /* With animations turned off he holds still. */
   .ayil-head, .ayil-figure, .home-view button, .home-view .path-node::before, .check-button, .answer-option, .sidebar .nav-item { transition: none; animation: none !important; }
 }
 

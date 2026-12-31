@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.5";
+const APP_VERSION = "1.6";
 const APP_UPDATED = "December 30, 2026";
 const courseText = [
   {
@@ -76,7 +76,7 @@ const wordText = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema {minah|minoh||minnoh}", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [] };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [] };
 let state = loadState();
 // The order here is the order of the choices inside {a|b|c|d}.
 const wordings = [{ id: "standard", label: "Standard" }, { id: "ashkenaz", label: "Ashkenaz" }, { id: "sephardi", label: "Sephardi" }, { id: "teimani", label: "Teimani" }];
@@ -280,8 +280,8 @@ function renderHome() {
             return `<div class="path-stop ${unlocked ? "unlocked" : "locked"} ${done ? "done" : ""} ${isCurrent ? "current" : ""}">
               <button class="path-node" ${unlocked ? `data-start="${course.id}"` : "disabled"} aria-label="${unlocked ? `Start ${course.title}` : `${course.title} locked`}">${done ? "✓" : unlocked ? (isCurrent ? "Go" : "→") : "<span>Almost<br />there</span>"}</button>
               <div class="path-stop-label"><span>UNIT ${index + 1}</span><strong>${course.title}</strong><small>${label}</small></div>
-              ${sillyAt(index ? index + 1 : 0, courses.length + 1)}
-            </div>${course.id === "aleph-beis" ? gridSubLevel() : ""}`;
+              ${sillyAt(index + (index > 0) + (index > 1), courses.length + 2)}
+            </div>${course.id === "aleph-beis" ? gridSubLevel("letters") : course.id === "nikud" ? gridSubLevel("vowels") : ""}`;
           }).join("")}
           <div class="ayil-path-buddy">${ayilFigure()}<span>I'm with you!<br /><strong>— Ayil</strong></span></div>
         </div>
@@ -367,8 +367,6 @@ function countCoins() {
   tally.textContent = "+0 XP";
   setTimeout(() => {
     if (!tally.isConnected) return;
-    // From the moment the first coin takes off until the last one is counted.
-    playCoin(0, "payout", (coins.length - 1) * .095 + 1);
     coins.forEach((coin, i) => {
       if (!coin.isConnected) return;
       const from = coin.getBoundingClientRect();
@@ -381,6 +379,8 @@ function countCoins() {
         if (!coin.isConnected) return;
         coin.style.visibility = "hidden";
         counted += 1;
+        // A rising row of ticks, then the big hit on the last coin.
+        if (counted === coins.length) playCoin(0, "hit", 1); else playCoin(0, "tick", 1 + counted * .035, .7);
         pendingCoins = Math.max(0, pendingCoins - 1);
         tally.textContent = `+${counted} XP`;
         tally.parentElement.animate([{ transform: "scale(1)" }, { transform: "scale(1.1)", offset: .35 }, { transform: "scale(1)" }], { duration: 260, easing: "ease-in-out" });
@@ -397,12 +397,12 @@ function wakeAudio() {
   if (!(state.sound || state.buttonSound || state.laughSound) || !Audio) return;
   if (!audio) {
     audio = new Audio();
-    ["button", "laugh", "drop", "payout"].forEach((name) => prepareCoin(audio, name)); // Ready before the first coin lands.
+    ["button", "laugh", "drop", "tick", "hit"].forEach((name) => prepareCoin(audio, name)); // Ready before the first coin lands.
   }
   if (audio.state !== "running") audio.resume().catch(() => {});
 }
-// The recordings are in coin-sounds.js: "drop" is one coin landing in the tray. "payout" is the shower while the coins are
-// counted at the end of a lesson; `length` is how long it runs before it fades.
+// The recordings are in coin-sounds.js: "drop" is a coin landing, "tick" is a coin being counted at the end of a lesson,
+// and "hit" is the big metallic hit when the last one is counted. rate raises the pitch; level is the loudness.
 const COIN_VOLUME = .8;
 const coinBuffers = {};
 function prepareCoin(ctx, name) {
@@ -416,34 +416,28 @@ function prepareCoin(ctx, name) {
   }
   return coinBuffers[name];
 }
-function coinSound(ctx, landsIn, name = "drop", length = 0) {
+function coinSound(ctx, landsIn, name = "drop", rate = .97 + Math.random() * .06, level = 1) {
   const at = ctx.currentTime + landsIn;
   prepareCoin(ctx, name).then(({ buffer, start }) => {
     const coin = ctx.createBufferSource();
     const volume = ctx.createGain();
     coin.buffer = buffer;
-    if (name === "drop") coin.playbackRate.value = .96 + Math.random() * .08; // No two coins sound quite the same.
-    volume.gain.value = COIN_VOLUME;
-    const from = Math.max(ctx.currentTime, at);
-    if (length) {
-      volume.gain.setValueAtTime(COIN_VOLUME, from + length);
-      volume.gain.linearRampToValueAtTime(0, from + length + .45);
-    }
+    coin.playbackRate.value = rate;
+    volume.gain.value = COIN_VOLUME * level;
     coin.connect(volume).connect(ctx.destination);
-    coin.start(from, start);
-    if (length) coin.stop(from + length + .5);
+    coin.start(Math.max(ctx.currentTime, at), start);
   }).catch(() => {});
 }
-function playCoin(landsIn, name, length) {
+function playCoin(landsIn, name, rate, level) {
   if (!state.sound) return;
   wakeAudio();
   if (!audio) return;
-  if (audio.state === "running") { coinSound(audio, landsIn, name, length); return; }
+  if (audio.state === "running") { coinSound(audio, landsIn, name, rate, level); return; }
   // Still waking up: play as soon as it is ready, unless that is too late to match the coin.
   const asked = performance.now();
   audio.resume().then(() => {
     const late = (performance.now() - asked) / 1000;
-    if (late < landsIn + .5) coinSound(audio, Math.max(0, landsIn - late), name, length);
+    if (late < landsIn + .5) coinSound(audio, Math.max(0, landsIn - late), name, rate, level);
   }).catch(() => {});
 }
 // The two-note ding of a button. A new one cuts the last one short, so quick tapping does not pile up.
@@ -482,9 +476,9 @@ function playLaugh() {
 }
 document.addEventListener("pointerup", wakeAudio);
 document.addEventListener("keydown", wakeAudio);
-document.addEventListener("animationstart", (event) => { if (event.animationName === "coin-drop") playCoin(.465); });
+document.addEventListener("animationstart", (event) => { if (event.animationName === "coin-drop") playCoin(.465, "drop", undefined, event.target.closest(".complete-card") ? .5 : 1); });
 // With animations turned off the coin just appears, so the clink plays straight away.
-function playStillCoin(name, length) { if (matchMedia("(prefers-reduced-motion: reduce)").matches) playCoin(0, name, length); }
+function playStillCoin(name) { if (matchMedia("(prefers-reduced-motion: reduce)").matches) playCoin(0, name); }
 function showXp() { document.getElementById("xp-count").textContent = state.xp - pendingCoins; }
 function renderLesson() {
   document.getElementById("app-view").className = "view-wrap lesson-view";
@@ -680,7 +674,7 @@ function nextQuestion() {
     saveState();
   } else shuffleOptions();
   render();
-  if (questionIndex >= lesson.length) { playStillCoin("payout", 1.4); countCoins(); }
+  if (questionIndex >= lesson.length) { playStillCoin("hit"); countCoins(); }
 }
 function showToast(message) {
   const toast = document.getElementById("toast");

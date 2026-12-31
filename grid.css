@@ -13,6 +13,14 @@
 .vowel-now { margin: 0 0 8px; color: #4f6168; font-size: 15px; }
 .vowel-now b { color: #174d6c; }
 
+.grid-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; }
+.grid-tools .vowel-now { flex: 1; min-width: 130px; margin: 0; }
+.grid-tools .shuffle-button { display: inline-flex; align-items: center; gap: 8px; min-width: 0; margin: 0 0 5px; font-size: 15px; }
+.shuffle-button svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.mixed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px 10px; padding: 14px; border: 1px solid #ece4d3; border-radius: 18px; background: #fffdf8; }
+.mixed-grid .grid-box { animation: deal .28s ease-out backwards; }
+@keyframes deal { from { opacity: 0; transform: scale(.7) rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) { .mixed-grid .grid-box { animation: none; } }
 .reading-grid { display: grid; gap: 8px; }
 .grid-row { display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 14px; padding: 6px 14px 9px; border: 1px solid #ece4d3; border-radius: 18px; background: #fffdf8; }
 .grid-place { display: flex; align-items: center; gap: 11px; color: #174d6c; }
@@ -48,8 +56,22 @@
 .teacher-buttons .check-button { min-width: 0; margin: 0 0 5px; }
 .teacher-buttons .check-button:disabled { opacity: .45; cursor: not-allowed; }
 
+/* The Nikud grid: one letter to a row, eight vowels across. */
+.vowel-chip .mouth { width: 54px; }
+.vowels-grid .grid-row { grid-template-columns: 128px 1fr; padding-block: 5px 9px; }
+.vowels-grid .grid-boxes, .grid-head > div { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.row-letter { width: 42px; font-size: 34px; font-weight: 600; line-height: 1.2; text-align: center; font-family: var(--hebrew-font, system-ui), system-ui, "Noto Sans Hebrew", "Arial", sans-serif; }
+.grid-head { display: grid; grid-template-columns: 128px 1fr; gap: 14px; padding: 0 15px; color: #64757b; font-size: 12px; text-align: center; }
+.grid-head b { display: block; color: #174d6c; font-size: 13px; }
+
 @media (max-width: 1050px) {
   .grid-row { grid-template-columns: 1fr; gap: 6px; }
+  .vowels-grid .grid-row { grid-template-columns: 92px 1fr; }
+  .grid-head { grid-template-columns: 92px 1fr; font-size: 11px; }
+  .row-letter { width: 30px; font-size: 28px; }
+  .vowels-grid .grid-place { gap: 5px; }
+  .vowels-grid .grid-place strong { font-size: 12px; }
+  .vowels-grid .grid-box { font-size: 32px; }
 }
 @media (max-width: 760px) {
   .grid-top { flex-direction: column-reverse; gap: 8px; }
@@ -58,6 +80,14 @@
   .grid-row { grid-template-columns: 1fr; gap: 8px; padding: 10px; }
   .mouth { width: 58px; }
   .grid-boxes { gap: 6px; }
+  .grid-head { display: none; }
+  .vowels-grid .grid-row { grid-template-columns: 62px 1fr; }
+  .vowels-grid .grid-place { flex-direction: column; text-align: center; }
+  .vowels-grid .grid-boxes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px; }
+  .vowels-grid .vowel-row { grid-template-columns: repeat(5, 1fr); }
+  .vowel-chip .mouth { width: 44px; }
+  .grid-tools .vowel-now { flex-basis: 100%; }
+  .mixed-grid { grid-template-columns: repeat(5, 1fr); gap: 8px 6px; padding: 10px; }
   .grid-box { min-height: 62px; border-radius: 12px; font-size: 32px; }
   .teacher-bar { gap: 8px; padding: 10px 12px; }
   .teacher-buttons > span { display: none; }

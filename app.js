@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update and add a row to VERSIONS.md, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.27";
+const APP_VERSION = "1.28";
 const APP_UPDATED = "December 31, 2026";
 const courseText = [
   {
@@ -9,11 +9,7 @@ const courseText = [
   },
   {
     id: "nikud", title: "{Nikud|Nekudos}", subtitle: "Hear the vowel sounds", icon: "◌", tone: "blue",
-    lesson: [
-      { prompt: "Which vowel sign gives אָ its “{ah|aw||aw}” sound?", term: "אָ", options: ["{Kamatz|Komatz}", "Segol", "Chirik"], correct: 0, note: "The {kamatz|komatz} under א gives the “{ah|aw||aw}” sound in this word." },
-      { prompt: "Which vowel sign is under the מ in מֶלֶךְ?", term: "מֶ", options: ["Segol", "{Kamatz|Komatz}", "Shuruk"], correct: 0, note: "The three-dot vowel is segol; here it sounds like {“eh.”|||a short “a,” the same as patach.}" },
-      { prompt: "What sound does the chirik usually make?", term: "חִירִיק", options: ["“ee”", "“ah”", "“oh”"], correct: 0, note: "Chirik is the small dot under a letter and usually makes an “ee” sound." }
-    ]
+    makeLesson: makeNikudQuestions
   },
   {
     id: "keriah", title: "Keriah", subtitle: "Read Hebrew with confidence", icon: "א", tone: "green"
@@ -39,12 +35,8 @@ const courseText = [
     ]
   },
   {
-    id: "onkelos", title: "Onkelos", subtitle: "Follow the Torah in its Aramaic translation", icon: "✡", tone: "teal",
-    lesson: [
-      { prompt: "In Onkelos, וַאֲמַר means…", term: "וַאֲמַר", options: ["And [he] said", "And [he] went", "And [he] saw"], correct: 0, note: "וַאֲמַר ({va’amar|||wa’amar}) means “and [he] said”—a familiar Aramaic form." },
-      { prompt: "What does בְּרֵאשִׁית mean in the Torah text?", term: "בְּרֵאשִׁית", options: ["In the beginning", "The heavens", "The earth"], correct: 0, note: "בְּרֵאשִׁית ({bereishit|bereishis||bereshith}) means “in the beginning.” Onkelos often keeps familiar words alongside Aramaic." },
-      { prompt: "Which language is Onkelos written in?", term: "אוּנְקְלוֹס", options: ["Aramaic", "Greek", "Modern Hebrew"], correct: 0, note: "Targum Onkelos is the classic Aramaic translation of the Torah." }
-    ]
+    id: "onkelos", title: "Onkelos", subtitle: "Pick a parasha and learn the Torah in Aramaic", icon: "✡", tone: "teal",
+    levels: tanachLevels.map(() => ({})), makeLesson: makeTanachQuestions, pick: () => openTanach("onkelos"), passAt: 3
   }
 ];
 
@@ -59,7 +51,7 @@ const wordText = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema {minah|minoh||minnoh}", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, gemaraSeen: {}, tanachSeen: {}, tanachPick: {}, typesOff: [], reportButton: true, side: "lashon", modernStart: 0, dictionarySeen: {}, linesSeen: {}, verbSeen: [], typing: {}, typingFrom: 0, typingHints: true, tznius: "", tzniusWords: "", teacherCode: "" };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, gemaraSeen: {}, tanachSeen: {}, onkelosSefer: "", tanachPick: {}, typesOff: [], reportButton: true, side: "lashon", modernStart: 0, dictionarySeen: {}, linesSeen: {}, verbSeen: [], typing: {}, typingFrom: 0, typingHints: true, tznius: "", tzniusWords: "", teacherCode: "" };
 let state = loadState();
 // The order here is the order of the choices inside {a|b|c|d}.
 const pronunciations = ["standard", "ashkenaz", "sephardi", "teimani"];
@@ -123,7 +115,7 @@ function ageChip() { return `<button class="age-chip" data-action="change-age"><
 // Opens over the page, so a lesson in progress stays exactly as it was. The new age counts from the next answer.
 function openAgeDialog() {
   const dialog = document.getElementById("age-dialog");
-  dialog.innerHTML = `<h2>Change your age</h2><p>Your age group decides what a wrong answer costs. It stays on this device.</p>${ageButtons()}<button class="text-button" data-action="close-age">Cancel</button>`;
+  dialog.innerHTML = `<h2>Change your age</h2><p>${inWording("Your age group decides what a wrong answer costs, and how many questions the {Nikud|Nekudos} lesson has.")} It stays on this device.</p>${ageButtons()}<button class="text-button" data-action="close-age">Cancel</button>`;
   dialog.showModal();
 }
 function saveAge(id) {

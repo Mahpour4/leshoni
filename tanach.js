@@ -1,5 +1,6 @@
 // Chumash, Navi & Rashi. The learner picks Chumash, Navi or Rashi, then a sefer, then a parasha or some perakim, or a mix.
 // Any of them can be learned in any order. The words are in chumash-bank.js, navi-bank.js and rashi-bank.js.
+// The Onkelos unit works the same way, by parasha, with the words of onkelos-bank.js. Its lessons are at the end of tanachLevels.
 // {a|b|c|d} gives the Standard, Ashkenaz, Sephardi and Teimani spelling. english is used by styles with English names.
 const tanachBooks = {
   bereishit: { name: "{Bereishit|Bereishis||Bereshith}", english: "Genesis" }, shemot: { name: "{Shemot|Shemos||Shemoth}", english: "Exodus" },
@@ -23,8 +24,11 @@ const rashiParts = ["How Rashi explains a word", "Rashi’s questions and proofs
 const tanachSources = {
   chumash: { label: "{Chumash||Humash|Humash}", english: "Chumash", bank: chumashBank, phrases: chumashPhrases },
   navi: { label: "Navi", english: "Prophets", bank: naviBank, phrases: naviPhrases },
-  rashi: { label: "Rashi", english: "Rashi", bank: rashiBank, phrases: [] }
+  rashi: { label: "Rashi", english: "Rashi", bank: rashiBank, phrases: [] },
+  onkelos: { label: "Onkelos", english: "Onkelos", bank: onkelosBank, phrases: onkelosPhrases }
 };
+// What each unit has to pick from.
+const unitSources = { chumash: ["chumash", "navi", "rashi"], onkelos: ["onkelos"] };
 // Every lesson that can be picked. parts: the places in the bank that its words come from. mix: "sefer" or "all" for a mixed one.
 const tanachLevels = (() => {
   const levels = [];
@@ -38,9 +42,11 @@ const tanachLevels = (() => {
   };
   let sefer = 0;
   const five = ["bereishit", "shemot", "vayikra", "bamidbar", "devarim"];
-  add("chumash", chumashParts.map((name) => five[name[0] === "*" ? (sefer += 1) : sefer]));
+  const parshiyos = chumashParts.map((name) => five[name[0] === "*" ? (sefer += 1) : sefer]);
+  add("chumash", parshiyos);
   add("navi", naviParts.map(([name]) => name));
   add("rashi", rashiParts.map(() => ""));
+  add("onkelos", parshiyos); // Always last: finished lessons are saved by their place in this list.
   return levels;
 })();
 const englishNames = () => communityStyle().id === "conservative";
@@ -58,7 +64,7 @@ function tanachTitle({ source, sefer, mix, parts: [part] }) {
   if (mix === "all") return `Mix of all ${sourceName(source)}`;
   if (mix === "sefer") return `Mix of ${seferName(sefer)}`;
   if (source === "rashi") return rashiParts[part];
-  if (source === "chumash") return inBase(chumashParts[part].replace("*", ""));
+  if (source === "chumash" || source === "onkelos") return inBase(chumashParts[part].replace("*", ""));
   const [, ...list] = naviParts[part];
   const names = [];
   for (let i = 0; i < list.length; i += 3) {
@@ -90,7 +96,7 @@ const tanachTypes = {
     const kind = /\b(he|she|they|you|I|we|it|will)\b/.test(meaning) ? "a" : "n";
     const others = deal.others([[words[blank], meaning, "", kind]], 3, (word) => !words.includes(word[0]) && clusters(word[0]).length >= 3);
     const shown = all.map((item, i) => `${hebrewKey(words[i])}${item === "·" ? "" : ` ${styleMeaning(item)}`}`).join(" · ");
-    return { cue: "Fill in the word", prompt: `Finish the words of the ${inWording("pasuk")}. The missing word means “${styleMeaning(meaning)}.”`, term: `<span class="phrase-term">${words.map((word, i) => (i === Number(blank) ? `<span class="game-blank wide" aria-label="missing word"></span>` : word)).join(" ")}</span>`, options: [words[blank], ...others.map((word) => word[0])], letters: true, note: `${shown} <span class="dikduk-source">${tanachRef(ref)}</span>` };
+    return { cue: "Fill in the word", prompt: `Finish the words of ${deal.onkelos ? "Onkelos" : `the ${inWording("pasuk")}`}. The missing word means “${styleMeaning(meaning)}.”`, term: `<span class="phrase-term">${words.map((word, i) => (i === Number(blank) ? `<span class="game-blank wide" aria-label="missing word"></span>` : word)).join(" ")}</span>`, options: [words[blank], ...others.map((word) => word[0])], letters: true, note: `${shown} <span class="dikduk-source">${tanachRef(ref)}</span>` };
   },
   sort(deal) {
     const groups = Math.random() < .3 ? ["a", "p"] : ["a", "n"];
@@ -105,6 +111,18 @@ const tanachTypes = {
     return { cue: "Odd one out", prompt: `Three of these are ${kindsText[kind]}. Which one is not?`, term: "", options: [word, ...same].map((item) => item[0]), letters: true, note: pairNote([word, ...same]) };
   }
 };
+// Onkelos has one more type: the word of the Torah and its word in Onkelos, asked either way. word[4] is the word of the Torah.
+const onkelosTypes = {
+  ...tanachTypes,
+  torah(deal) {
+    const fits = (word) => word[4] && clusters(word[4]).length >= 2 && word[4].replace(/[^א-ת]/g, "") !== word[0].replace(/[^א-ת]/g, "");
+    const [word] = deal.take(1, fits);
+    const others = deal.others([word], 3, (other) => fits(other) && other[4] !== word[4]);
+    const toOnkelos = Math.random() < .6;
+    const [from, to] = toOnkelos ? [4, 0] : [0, 4];
+    return { cue: "Onkelos and the Torah", prompt: toOnkelos ? "This is a word of the Torah. How does Onkelos say it?" : "This is a word of Onkelos. Which word of the Torah does it translate?", term: word[from], options: [word, ...others].map((item) => item[to]), letters: true, note: wordNote(word) };
+  }
+};
 function makeTanachQuestions(index) {
   const level = tanachLevels[index];
   const { source, parts } = level;
@@ -114,19 +132,21 @@ function makeTanachQuestions(index) {
   const pool = source === "rashi" ? bank.flatMap((_, i) => partWords(source, i)) : [...words, ...shuffled(bank.map((_, i) => i)).slice(0, 8).flatMap((i) => partWords(source, i))];
   const phrases = (parts.length > 4 ? shuffled(parts).slice(0, 4) : parts).flatMap((part) => partPhrases(source, part));
   const deal = dealWords(words, state.tanachSeen[index] || [], pool, phrases);
-  const made = makeWordQuestions(source === "rashi" ? wordTypes : tanachTypes, deal);
+  deal.onkelos = source === "onkelos";
+  const made = makeWordQuestions(source === "rashi" ? wordTypes : source === "onkelos" ? onkelosTypes : tanachTypes, deal);
   state.tanachSeen = { ...state.tanachSeen, [index]: deal.seen() };
   return made;
 }
 
 /* ---------- The page to pick from ---------- */
 function tanachPick() {
-  const { source = "chumash", sefer = "" } = state.tanachPick || {};
+  const only = openUnit?.id === "onkelos";
+  const { source = "chumash", sefer = "" } = only ? { source: "onkelos", sefer: state.onkelosSefer } : state.tanachPick || {};
   const sefers = [...new Set(tanachLevels.filter((level) => level.source === source && level.sefer).map((level) => level.sefer))];
   return { source, sefers, sefer: sefers.includes(sefer) ? sefer : sefers[0] || "" };
 }
-function openTanach() {
-  openUnit = courses.find((course) => course.id === "chumash");
+function openTanach(id = "chumash") {
+  openUnit = courses.find((course) => course.id === id);
   activeCourse = null;
   activeView = "tanach";
   render();
@@ -136,7 +156,7 @@ function tanachCard(level) {
   const done = levelsDone(openUnit).includes(index);
   const count = level.parts.reduce((sum, part) => sum + partWords(level.source, part).length, 0);
   const sample = level.mix ? "" : `<em lang="he" dir="rtl">${partWords(level.source, level.parts[0]).filter(([word]) => !word.includes(" ") && clusters(word).length > 3).slice(0, 3).map(([word]) => word).join(" · ")}</em>`;
-  return `<button class="tanach-card ${level.mix ? "mix" : ""} ${done ? "done" : ""}" data-start="chumash" data-level="${index}"><strong>${tanachTitle(level)}</strong><span>${count.toLocaleString("en")} words${done ? " · ✓ done" : ""}</span>${sample}</button>`;
+  return `<button class="tanach-card ${level.mix ? "mix" : ""} ${done ? "done" : ""}" data-start="${openUnit.id}" data-level="${index}"><strong>${tanachTitle(level)}</strong><span>${count.toLocaleString("en")} words${done ? " · ✓ done" : ""}</span>${sample}</button>`;
 }
 function renderTanach() {
   document.getElementById("app-view").className = "view-wrap tanach-view";
@@ -145,18 +165,19 @@ function renderTanach() {
   const total = (name) => tanachLevels.find((level) => level.source === name && level.mix === "all").parts.reduce((sum, part) => sum + partWords(name, part).length, 0);
   const tab = (name) => `<button class="tanach-tab" data-tanach="${name}" aria-pressed="${name === source}"><strong>${sourceName(name)}</strong><span>${total(name).toLocaleString("en")} words</span></button>`;
   return `<section class="tanach">
-    <div class="unit-heading levels-heading"><div><span class="unit-kicker">PICK WHAT TO LEARN</span><h2>${openUnit.title}</h2><p>Every lesson has new words and different kinds of questions.</p></div><button class="guide-button" data-action="home">Back</button></div>
-    <div class="tanach-tabs" role="group" aria-label="What to learn">${Object.keys(tanachSources).map(tab).join("")}</div>
+    <div class="unit-heading levels-heading"><div><span class="unit-kicker">PICK WHAT TO LEARN</span><h2>${openUnit.title}</h2><p>${source === "onkelos" ? `${total(source).toLocaleString("en")} words of Onkelos, by parasha. ` : ""}Every lesson has new words and different kinds of questions.</p></div><button class="guide-button" data-action="home">Back</button></div>
+    ${source === "onkelos" ? "" : `<div class="tanach-tabs" role="group" aria-label="What to learn">${unitSources.chumash.map(tab).join("")}</div>`}
     ${sefers.length ? `<div class="tanach-sefers" role="group" aria-label="Sefer">${sefers.map((name) => `<button class="tanach-sefer" data-sefer="${name}" aria-pressed="${name === sefer}">${seferName(name)}</button>`).join("")}</div>` : ""}
     <div class="tanach-cards">${levels.filter((level) => !sefer || level.sefer === sefer).sort((a, b) => (b.mix ? 1 : 0) - (a.mix ? 1 : 0)).map(tanachCard).join("")}</div>
     ${sefer ? `<div class="tanach-cards">${tanachCard(levels.find((level) => level.mix === "all"))}</div>` : ""}
-    ${source === "rashi" ? "" : `<p class="word-credit">Words and meanings from <a href="https://STEPBible.github.io/STEPBible-Data" target="_blank" rel="noopener">STEPBible.org</a>, based on work at Tyndale House, Cambridge, CC BY 4.0</p>`}
+    ${source === "rashi" ? "" : `<p class="word-credit">${source === "onkelos" ? `Text of Onkelos from <a href="https://www.sefaria.org" target="_blank" rel="noopener">Sefaria.org</a> (Metsudah, 2009), CC BY-SA. Word meanings` : "Words and meanings"} from <a href="https://STEPBible.github.io/STEPBible-Data" target="_blank" rel="noopener">STEPBible.org</a>, based on work at Tyndale House, Cambridge, CC BY 4.0</p>`}
   </section>`;
 }
 function handleTanachClick(target) {
   const { tanach, sefer } = target.dataset;
   if (!tanach && !sefer) return false;
-  state.tanachPick = tanach ? { ...state.tanachPick, source: tanach } : { ...tanachPick(), sefers: undefined, sefer };
+  if (openUnit?.id === "onkelos") state.onkelosSefer = sefer;
+  else state.tanachPick = tanach ? { ...state.tanachPick, source: tanach } : { ...tanachPick(), sefers: undefined, sefer };
   saveState();
   render();
   document.querySelector(tanach ? `[data-tanach="${tanach}"]` : `[data-sefer="${sefer}"]`)?.focus({ preventScroll: true });

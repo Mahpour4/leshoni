@@ -16,6 +16,7 @@
 .vowel-now { margin: 0 0 8px; color: #4f6168; font-size: 15px; }
 .vowel-now b { color: #174d6c; }
 
+.mix-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .grid-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; }
 .grid-tools .vowel-now { flex: 1; min-width: 130px; margin: 0; }
 .grid-tools .shuffle-button { display: inline-flex; align-items: center; gap: 8px; min-width: 0; margin: 0 0 5px; font-size: 15px; }
@@ -80,6 +81,7 @@
   .grid-top { flex-direction: column-reverse; gap: 8px; }
   .vowel-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .vowel-chip { min-width: 0; padding-inline: 2px; }
+  .mix-buttons { grid-column: 1 / -1; }
   .grid-row { grid-template-columns: 1fr; gap: 8px; padding: 10px; }
   .mouth { width: 58px; }
   .grid-boxes { gap: 6px; }

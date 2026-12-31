@@ -1,5 +1,6 @@
 // Two grids to read aloud with a teacher. The Reading grid keeps the vowel and changes the letter. The Nikud grid keeps the letter
-// and changes the vowel. In the Reading grid, every box has a different letter with the same vowel.
+// and changes the vowel. In the Reading grid, every box has a different letter with the same vowel, or, with “Mix nekudos” on, with any
+// of the vowels that are picked.
 // The letters are in five rows, by the part of the mouth that makes them. This is the traditional order, from Sefer Yetzirah.
 const mouthPlaces = [
   { id: "throat", name: "Throat", letters: "אהחע", tip: "Made deep at the back" },
@@ -23,6 +24,7 @@ let gridKind = "letters";
 let gridChoice = 0; // which vowel (Reading grid) or which part of the mouth (Nikud grid)
 let gridTwo = false; // the Nikud grid can mix the letters of two parts of the mouth
 let gridSecond = null; // the second part, when two are picked
+let gridMix = null; // the vowels that are mixed in the Reading grid, or null when it shows one vowel
 let gridOrder = []; // the boxes in shuffled order, or empty when they are in rows
 let gridRead = new Set();
 
@@ -36,7 +38,8 @@ const gridKinds = {
   letters: {
     title: () => "Reading grid", saved: "gridsPassed", icon: "בָ", about: "Same vowel, different letters",
     choices: () => inWording(gridVowelText).map((vowel) => ({ id: vowel.id, name: vowel.name, passed: `${vowel.name} passed!`, face: `<b lang="he">א${vowel.mark}</b>` })),
-    now: (choice) => `Every box says <b>“${inWording(gridVowelText)[choice].sound}”</b>`,
+    mix: true,
+    now: (choice) => !gridMix ? `Every box says <b>“${inWording(gridVowelText)[choice].sound}”</b>` : gridMix.length === 1 ? inWording("<b>Tap more {nikud|nekudos}</b> to mix them in") : `<b>Challenge!</b> ${gridMix.length} ${inWording("{nikud signs|nekudos}")} are mixed up`,
     rows: (choice) => mouthPlaces.map((place) => ({ label: place.name, side: `${mouthPicture(place.id)}<div><strong>${place.name}</strong><small>${place.tip}</small></div>`, boxes: lettersFrom(place).map((letter) => boxText(letter, gridVowelText[choice])) }))
   },
   vowels: {
@@ -49,11 +52,23 @@ const gridKinds = {
   }
 };
 // The parts picked now, in the order they are shown.
-function gridPicked() { return gridSecond === null ? [gridChoice] : [gridChoice, gridSecond].sort((a, b) => a - b); }
-function gridBoxes() { return gridKinds[gridKind].rows(gridChoice).flatMap((row) => row.boxes).filter(Boolean); }
+function gridPicked() { return gridMix ? gridMix : gridSecond === null ? [gridChoice] : [gridChoice, gridSecond].sort((a, b) => a - b); }
+function gridBoxes() { return gridMix ? gridOrder : gridKinds[gridKind].rows(gridChoice).flatMap((row) => row.boxes).filter(Boolean); }
 function clearGrid() { gridRead = new Set(); }
+// Every letter once, each with one of the picked vowels. The vowels come up about the same number of times.
+function dealMix() {
+  let deck = [];
+  gridOrder = shuffled(mouthPlaces.flatMap(lettersFrom)).map((letter) => {
+    const fits = (i) => boxText(letter, gridVowelText[i]);
+    if (!deck.some(fits)) deck = [...deck, ...shuffled(gridMix)];
+    const at = deck.findIndex(fits);
+    return at < 0 ? "" : boxText(letter, gridVowelText[deck.splice(at, 1)[0]]);
+  }).filter(Boolean);
+  clearGrid();
+}
 // A new order every time: no box stays where it was.
 function shuffleGrid() {
+  if (gridMix) { dealMix(); return; }
   const now = [...document.querySelectorAll(".grid-box")].map((box) => box.dataset.read);
   const deck = shuffled(now);
   for (let i = 0; i < deck.length; i += 1) {
@@ -91,8 +106,8 @@ function renderGrid() {
     ? `<div class="mixed-grid" lang="he" dir="rtl">${gridOrder.map(box).join("")}</div>`
     : `<div class="reading-grid">${grid.head ? `<div class="grid-head" aria-hidden="true"><i></i><div dir="rtl">${grid.head()}</div></div>` : ""}${grid.rows(gridChoice).map((row) => `<section class="grid-row" aria-label="${row.label}"><div class="grid-place">${row.side}</div><div class="grid-boxes" lang="he" dir="rtl">${row.boxes.map(box).join("")}</div></section>`).join("")}</div>`;
   return `<div class="grid-top"><div><p class="eyebrow">WITH YOUR TEACHER</p><h1>${grid.title()}</h1><p>Read each box out loud to your teacher, then tap it. It turns blue.</p></div><button class="check-button quiet" data-action="close-grid">Back to learning</button></div>
-    <div class="vowel-row" role="group" aria-label="Choose a grid">${grid.choices().map((item, i) => `<button class="vowel-chip" data-choice="${i}" aria-pressed="${gridPicked().includes(i)}">${item.face}<span>${item.name}</span>${state[grid.saved].includes(item.id) ? `<em aria-label="passed">★</em>` : ""}</button>`).join("")}${grid.two ? `<button class="teacher-button two-parts" data-action="grid-two" aria-pressed="${gridTwo}">Two parts at once</button>` : ""}</div>
-    <div class="grid-tools"><p class="vowel-now">${grid.now(gridChoice)}</p>${gridOrder.length ? `<button class="teacher-button" data-action="grid-sort">Back to rows</button>` : ""}<button class="check-button shuffle-button" data-action="grid-mix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.500c5 0 6 10 11 10H21M3 17h3.500c1.700 0 2.900-1.200 3.900-2.800M13.500 9.700C14.500 8.200 15.700 7 17.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Shuffle</button></div>
+    <div class="vowel-row" role="group" aria-label="Choose a grid">${grid.choices().map((item, i) => `<button class="vowel-chip" data-choice="${i}" aria-pressed="${gridPicked().includes(i)}">${item.face}<span>${item.name}</span>${state[grid.saved].includes(item.id) ? `<em aria-label="passed">★</em>` : ""}</button>`).join("")}${grid.two ? `<button class="teacher-button two-parts" data-action="grid-two" aria-pressed="${gridTwo}">Two parts at once</button>` : ""}${grid.mix ? `<div class="mix-buttons"><button class="teacher-button" data-action="grid-many" aria-pressed="${Boolean(gridMix)}">${inWording("Mix {nikud|nekudos}")}</button>${gridMix ? `<button class="teacher-button" data-action="grid-all" aria-pressed="${gridMix.length === gridVowelText.length}">Pick all ${gridVowelText.length}</button>` : ""}</div>` : ""}</div>
+    <div class="grid-tools"><p class="vowel-now">${grid.now(gridChoice)}</p>${gridOrder.length && !gridMix ? `<button class="teacher-button" data-action="grid-sort">Back to rows</button>` : ""}<button class="check-button shuffle-button" data-action="grid-mix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.500c5 0 6 10 11 10H21M3 17h3.500c1.700 0 2.900-1.200 3.900-2.800M13.500 9.700C14.500 8.200 15.700 7 17.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Shuffle</button></div>
     ${body}
     <div class="teacher-bar"><div class="teacher-count"><span id="grid-count" aria-live="polite"></span><div class="grid-progress"><i id="grid-progress"></i></div></div>
       <div class="teacher-buttons"><span>For the teacher</span><button class="teacher-button" data-action="grid-clear">Start over</button><button class="check-button" id="grid-pass" data-action="grid-pass" data-total="${gridBoxes().length}">✓ Passed</button></div></div>`;
@@ -113,7 +128,12 @@ function chooseGrid(choice, second = null) {
 }
 // With "Two parts at once" on, a tap adds a part or takes it away. A third part takes the place of the one picked first.
 function pickPart(choice) {
-  if (!gridTwo) chooseGrid(choice);
+  if (gridMix) {
+    // Any number can be mixed. The last one that is picked stays.
+    if (!gridMix.includes(choice)) gridMix = [...gridMix, choice].sort((a, b) => a - b);
+    else if (gridMix.length > 1) gridMix = gridMix.filter((i) => i !== choice);
+    dealMix();
+  } else if (!gridTwo) chooseGrid(choice);
   else if (gridSecond === null) { if (choice !== gridChoice) chooseGrid(gridChoice, choice); }
   else if (choice === gridChoice) chooseGrid(gridSecond);
   else if (choice === gridSecond) chooseGrid(gridChoice);
@@ -137,6 +157,7 @@ function handleGridClick(target) {
     const next = gridKinds[gridKind].choices().findIndex((item) => !state[gridKinds[gridKind].saved].includes(item.id));
     gridOrder = [];
     gridTwo = false;
+    gridMix = null;
     chooseGrid(Math.max(0, next));
     activeView = "grid";
     render();
@@ -150,9 +171,23 @@ function handleGridClick(target) {
     redraw("[data-action=grid-two]");
     return true;
   }
+  if (action === "grid-many") {
+    if (gridMix) { [gridChoice] = gridMix; gridMix = null; gridOrder = []; clearGrid(); } else { gridMix = [gridChoice]; dealMix(); }
+    redraw("[data-action=grid-many]");
+    return true;
+  }
+  if (action === "grid-all") { gridMix = gridVowelText.map((_, i) => i); dealMix(); redraw("[data-action=grid-all]"); return true; }
   if (action === "grid-clear") { clearGrid(); redraw("[data-action=grid-clear]"); return true; }
   if (action === "grid-mix") { shuffleGrid(); clearGrid(); redraw("[data-action=grid-mix]"); return true; }
   if (action === "grid-sort") { gridOrder = []; clearGrid(); redraw("[data-action=grid-mix]"); return true; }
+  if (action === "grid-pass" && gridMix) {
+    // A mix has only some of the letters with each vowel, so it does not give the vowels their stars. A new mix is dealt.
+    dealMix();
+    render();
+    window.scrollTo(0, 0);
+    showToast("Challenge passed! Beautiful reading. Here is a new mix.");
+    return true;
+  }
   if (action === "grid-pass") {
     const grid = gridKinds[gridKind];
     const choices = grid.choices();

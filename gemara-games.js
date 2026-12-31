@@ -4,17 +4,18 @@
 // whether they are right by setting selectedAnswer to 0 (right) or 1 (wrong).
 // The Dikduk unit uses the same types where they fit (see dikdukTypes in dikduk.js). The teacher can turn each one off in Settings.
 const questionTypes = [
-  { id: "choice", label: "Multiple choice", where: "Dikduk, Tanach, Rashi and Gemara" },
-  { id: "truth", label: "True or false", where: "Dikduk, Tanach, Rashi and Gemara" },
-  { id: "find", label: "Find the word", where: "Dikduk, Tanach, Rashi and Gemara" },
-  { id: "fill", label: "Fill in the letters", where: "Dikduk, Tanach, Rashi and Gemara" },
-  { id: "phrase", label: "Fill in the word", where: "Tanach and Gemara" },
-  { id: "match", label: "Matching", where: "Dikduk, Tanach, Rashi and Gemara" },
-  { id: "swap", label: "Swap", where: "Dikduk, Tanach, Rashi and Gemara" },
-  { id: "sort", label: "Sorting", where: "Dikduk and Tanach" },
-  { id: "build", label: "Build the word", where: "Dikduk, Tanach, Rashi and Gemara" },
-  { id: "odd", label: "Odd one out", where: "Dikduk, Tanach and Gemara" },
-  { id: "type", label: "Type the answer", where: "Tanach, Rashi and Gemara" },
+  { id: "choice", label: "Multiple choice", where: "Dikduk, Tanach, Onkelos, Rashi and Gemara" },
+  { id: "truth", label: "True or false", where: "Dikduk, Tanach, Onkelos, Rashi and Gemara" },
+  { id: "find", label: "Find the word", where: "Dikduk, Tanach, Onkelos, Rashi and Gemara" },
+  { id: "fill", label: "Fill in the letters", where: "Dikduk, Tanach, Onkelos, Rashi and Gemara" },
+  { id: "phrase", label: "Fill in the word", where: "Tanach, Onkelos and Gemara" },
+  { id: "match", label: "Matching", where: "Dikduk, Tanach, Onkelos, Rashi and Gemara" },
+  { id: "swap", label: "Swap", where: "Dikduk, Tanach, Onkelos, Rashi and Gemara" },
+  { id: "sort", label: "Sorting", where: "Dikduk and Tanach, Onkelos" },
+  { id: "build", label: "Build the word", where: "Dikduk, Tanach, Onkelos, Rashi and Gemara" },
+  { id: "odd", label: "Odd one out", where: "Dikduk, Tanach, Onkelos and Gemara" },
+  { id: "type", label: "Type the answer", where: "Tanach, Onkelos, Rashi and Gemara" },
+  { id: "torah", label: "Onkelos and the Torah", where: "Onkelos" },
   { id: "order", label: "Put it in order", where: "Sentences", modern: true },
   { id: "reply", label: "Choose the reply", where: "Conversations", modern: true },
   { id: "listen", label: "Listen and choose", where: "Needs a Hebrew voice on the device", modern: true }
@@ -133,13 +134,15 @@ function dealWords(words, seen, pool, phrases) {
 function makeWordQuestions(types, deal, count = 10) {
   const plan = planTypes(Object.keys(types), count);
   const made = [];
-  ["match", "swap", "sort", "type", "fill", "build", "choice", "truth", "find", "phrase", "odd"].forEach((type) => plan.forEach((planned, i) => {
+  ["match", "swap", "sort", "type", "fill", "build", "choice", "truth", "find", "phrase", "odd", "torah"].forEach((type) => plan.forEach((planned, i) => {
     if (planned === type) made[i] = { correct: 0, ...types[type](deal) };
   }));
   return made;
 }
 // A word, its meaning and, for words of Tanach, where it is.
-const wordNote = (word) => `${pairNote([word])}${word[2] ? ` <span class="dikduk-source">${tanachRef(word[2])}</span>` : ""}`;
+const wordNote = (word) => `${pairNote([word])}${word[2] ? ` <span class="dikduk-source">${tanachRef(word[2])}</span>` : ""}${torahWord(word) ? ` · In the Torah: ${hebrewKey(torahWord(word))}` : ""}`;
+// A word of Onkelos also has the word of the Torah that it translates.
+const torahWord = (word) => (/\.\d/.test(word[2] || "") && word[4]) || "";
 const gameItems = (words) => words.map((word) => ({ word: word[0], answer: meaningOf(word) }));
 const wordTypes = {
   choice(deal) {

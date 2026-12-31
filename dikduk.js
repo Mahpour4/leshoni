@@ -324,7 +324,8 @@ function dealDikduk(concept) {
   const used = new Set();
   function open(test) {
     if (all.every((i) => seen.has(i) || used.has(i))) seen = new Set();
-    const fits = all.filter((i) => test(words[i]));
+    const suits = all.filter((i) => test(words[i]));
+    const fits = suits.some((i) => allowedWord(words[i])) ? suits.filter((i) => allowedWord(words[i])) : suits;
     const fresh = fits.filter((i) => !used.has(i) && !seen.has(i));
     if (fresh.length) return shuffled(fresh);
     const unused = fits.filter((i) => !used.has(i));
@@ -351,7 +352,7 @@ function dealDikduk(concept) {
   };
 }
 // Other words of the bank, for wrong options. They do not count as asked.
-const bankWords = (concept, count, test) => shuffled(dikdukWords[concept.id].filter(test)).slice(0, count);
+const bankWords = (concept, count, test) => shuffled(dikdukWords[concept.id].filter((word) => test(word) && allowedWord(word))).slice(0, count);
 const answerList = (concept, words) => words.map((word) => `${(concept.trop ? tropHe : he)(showWord(word, concept))} ${nameOf(concept, word[3])}`).join(" · ");
 const dikdukTypes = {
   choice(deal, concept) {

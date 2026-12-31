@@ -26,7 +26,7 @@ function keriahLevels() {
     const bank = level.title === "Review mix" ? [...level.words, ...levels.slice(0, -1).flatMap((other) => other.bank).filter((word) => !level.words.some((mine) => mine[0] === word[0]))] : level.title === "Gemara words" ? gemara(level) : level.bank;
     return {
       title: level.title, focus: level.focus, preview: level.words.slice(0, 3).map((word) => word[0]).join("  "),
-      words: bank.map(([hebrew, meaning, category, from]) => ({ hebrew, meaning: styleMeaning(meaning), category, from: from && inBase(from) }))
+      words: (bank.some(allowedWord) ? bank.filter(allowedWord) : bank).map(([hebrew, meaning, category, from]) => ({ hebrew, meaning: styleMeaning(meaning), category, from: from && inBase(from) }))
     };
   });
 }

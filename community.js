@@ -244,6 +244,21 @@ function versePlace(perek, pasuk) {
   return communityStyle().id === "conservative" ? place : `<span class="verse-place" lang="he" dir="rtl">${place}</span>`;
 }
 
+/* ---------- Tznius rules ---------- */
+// When they are on, lessons, the dictionary and typing leave out words about touch and romance, and words like boy, girl, man and woman as a pair.
+// They turn on by themselves with the Yeshivish style, until the teacher chooses. The teacher can add words of their own, in English or Hebrew.
+const tzniusRule = /\b(kiss\w*|hug\w*|embrac\w*|cuddl\w*|caress\w*|fondl\w*|snuggl\w*|boys?|girls?|m[ae]n|wom[ae]n|lady|ladies|maidens?|damsels?|virgins?|young wom[ae]n|adult male|boyfriends?|girlfriends?|romance|romantic|in love|fall in love|lovers?|beloved|sweethearts?|darling|flirt\w*|dating|bachelor\w*|spinster|bride|bridal|concubines?|breasts?|bosoms?|bath(e|es|ed|ing)|actress|dancer|singer, female|policewoman|princess|adulter\w*|harlot\w*|prostitut\w*|lewd\w*|nakedness|naked)\b/i;
+function tzniusOn() { return state.tznius === "" ? communityStyle().id === "yeshivish" : state.tznius === "on"; }
+let ownRules = { from: null, words: [] };
+function allowedMeaning(meaning, hebrew = "") {
+  if (!tzniusOn()) return true;
+  if (ownRules.from !== state.tzniusWords) ownRules = { from: state.tzniusWords, words: state.tzniusWords.split(/[,\n]/).map((word) => word.trim().toLowerCase()).filter(Boolean) };
+  if (tzniusRule.test(meaning)) return false;
+  const plain = hebrew.replace(/[\u0591-\u05c7]/g, "");
+  return !ownRules.words.some((word) => (/[\u05d0-\u05ea]/.test(word) ? plain === word.replace(/[\u0591-\u05c7]/g, "") : ` ${meaning.toLowerCase().replace(/[^a-z']+/g, " ")} `.includes(` ${word} `)));
+}
+const allowedWord = (word) => allowedMeaning(word[1], word[0]);
+
 /* ---------- Teacher settings ---------- */
 // The code only keeps students from changing these settings by accident. It is saved on this device and is not a real password.
 // If it is forgotten, open the app with #reset-teacher-code at the end of the address.
@@ -270,7 +285,12 @@ function teacherCard() {
     <div class="style-options" role="group" aria-label="Community style">${communityStyles.map((style) => `<button class="style-option" data-wording="${style.id}" aria-pressed="${state.wording === style.id}" ${locked ? "disabled" : ""}><strong>${style.label}</strong><span>${style.about}</span><em>${styleSample(style.id)}</em></button>`).join("")}</div>
     <h3>Question types</h3>
     <p>Turn a type off to leave it out of the lessons. Aleph-beis, nikud and the short lessons are always multiple choice.</p>
-    <div class="type-options">${questionTypes.map(({ id, label, where }) => `<button class="type-option" data-type="${id}" role="switch" aria-checked="${typeOn(id)}" ${locked ? "disabled" : ""}><span><strong>${label}</strong><small>${where}</small></span><b>${typeOn(id) ? "ON" : "OFF"}</b></button>`).join("")}</div>
+    <div class="type-options">${questionTypes.filter((type) => isModernSide() || !type.modern).map(({ id, label, where }) => `<button class="type-option" data-type="${id}" role="switch" aria-checked="${typeOn(id)}" ${locked ? "disabled" : ""}><span><strong>${label}</strong><small>${where}</small></span><b>${typeOn(id) ? "ON" : "OFF"}</b></button>`).join("")}</div>
+    <h3>Tznius rules</h3>
+    <p>Leaves out words about touch and romance (kissed, hugged) and words like boy, girl, man and woman, on both sides of the app. On by itself with the Yeshivish style.</p>
+    <div class="type-options"><button class="type-option" data-action="tznius-switch" role="switch" aria-checked="${tzniusOn()}" ${locked ? "disabled" : ""}><span><strong>Tznius rules</strong><small>${state.tznius === "" ? "Following the style" : "Chosen by the teacher"}</small></span><b>${tzniusOn() ? "ON" : "OFF"}</b></button></div>
+    ${tzniusOn() ? `<label class="rule">Also leave out these words, with commas between them (English or Hebrew)<input id="tznius-words" class="rule-words" type="text" autocomplete="off" maxlength="1500" value="${escapeText(state.tzniusWords)}" placeholder="For example: dance, party" ${locked ? "disabled" : ""} /></label>` : ""}
+    ${isModernSide() ? `<h3>Starting grade</h3><p>Opens every grade up to this one, for a student who already knows some Hebrew.</p><div class="plan-grades" role="group" aria-label="Starting grade">${modernGradeIds.map((id, i) => `<button class="teacher-button" data-start-grade="${i}" aria-pressed="${state.modernStart === i}" ${locked ? "disabled" : ""}>${i ? id : "K"}</button>`).join("")}</div>` : ""}
     <h3>Reporting questions</h3>
     <p>Puts “Something wrong with this question?” under each lesson question, where students can write what is wrong.</p>
     <div class="type-options"><button class="type-option" data-action="report-switch" role="switch" aria-checked="${state.reportButton}" ${locked ? "disabled" : ""}><span><strong>Report button</strong><small>Every lesson</small></span><b>${state.reportButton ? "ON" : "OFF"}</b></button></div>
@@ -284,11 +304,27 @@ function handleTeacherClick(target) {
   const { action, wording, type } = target.dataset;
   if (type) {
     if (teacherLocked()) return true;
-    if (typeOn(type) && questionTypes.filter(({ id }) => typeOn(id)).length === 1) { showToast("Keep at least one type on."); return true; }
+    if (typeOn(type) && questionTypes.filter(({ id, modern }) => typeOn(id) && (isModernSide() || !modern)).length === 1) { showToast("Keep at least one type on."); return true; }
     state.typesOff = typeOn(type) ? [...state.typesOff, type] : state.typesOff.filter((id) => id !== type);
     saveState();
     render();
     document.querySelector(`[data-type="${type}"]`).focus({ preventScroll: true });
+    return true;
+  }
+  if (target.dataset.startGrade !== undefined) {
+    if (teacherLocked()) return true;
+    state.modernStart = Number(target.dataset.startGrade);
+    saveState();
+    render();
+    document.querySelector(`[data-start-grade="${state.modernStart}"]`).focus({ preventScroll: true });
+    return true;
+  }
+  if (action === "tznius-switch") {
+    if (teacherLocked()) return true;
+    state.tznius = tzniusOn() ? "off" : "on";
+    saveState();
+    render();
+    document.querySelector("[data-action=tznius-switch]").focus({ preventScroll: true });
     return true;
   }
   if (action === "report-switch") {
@@ -323,4 +359,10 @@ function handleTeacherClick(target) {
 }
 document.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && event.target.id === "teacher-code") document.querySelector("[data-action=teacher-unlock], [data-action=teacher-lock]")?.click();
+});
+document.addEventListener("change", (event) => {
+  if (event.target.id !== "tznius-words" || teacherLocked()) return;
+  state.tzniusWords = event.target.value;
+  saveState();
+  showToast("Saved. These words are left out from now on.");
 });

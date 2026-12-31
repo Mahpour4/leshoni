@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update and add a row to VERSIONS.md, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.23";
+const APP_VERSION = "1.24";
 const APP_UPDATED = "December 31, 2026";
 const courseText = [
   {
@@ -59,7 +59,7 @@ const wordText = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema {minah|minoh||minnoh}", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, gemaraSeen: {}, tanachSeen: {}, tanachPick: {}, typesOff: [], reportButton: true, teacherCode: "" };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, gemaraSeen: {}, tanachSeen: {}, tanachPick: {}, typesOff: [], reportButton: true, side: "lashon", modernStart: 0, dictionarySeen: {}, verbSeen: [], typing: {}, tznius: "", tzniusWords: "", teacherCode: "" };
 let state = loadState();
 // The order here is the order of the choices inside {a|b|c|d}.
 const pronunciations = ["standard", "ashkenaz", "sephardi", "teimani"];
@@ -217,13 +217,14 @@ function progressKey(course) { return course.id === "keriah" ? `keriah-${keriahS
 function levelsDone(course) { return state.levelsDone[progressKey(course)] || []; }
 // TEMPORARY, for testing: "Unlock everything" in Settings opens every unit and level without changing saved progress.
 function unitOpen(index) { return state.unlockAll || index <= state.unlockedThrough || state.completed.includes(courses[index].id); }
-function levelOpen(course, level) { return state.unlockAll || Boolean(course.pick) || level === 0 || state.completed.includes(course.id) || levelsDone(course).includes(level - 1); }
+function levelOpen(course, level) { return isModern(course) ? modernLevelOpen(course, level) : state.unlockAll || Boolean(course.pick) || level === 0 || state.completed.includes(course.id) || levelsDone(course).includes(level - 1); }
 // A unit to pick from (course.pick) counts as finished after course.passAt lessons, in any order.
-function unitPassed(course) { return course.passAt ? levelsDone(course).length >= course.passAt : nextLevel(course) === -1; }
+function unitPassed(course) { return isModern(course) ? modernPassed(course) : course.passAt ? levelsDone(course).length >= course.passAt : nextLevel(course) === -1; }
 function nextLevel(course) { return course.levels.findIndex((_, i) => !levelsDone(course).includes(i)); }
 function completedCount(id) { return state.completed.includes(id) ? 1 : 0; }
 function setActiveView(view) {
   leaveQuestion();
+  if (view !== "typing" && typing) { clearInterval(typing.clock); typing = null; }
   activeView = view;
   activeCourse = null;
   document.querySelectorAll(".nav-item[data-view]").forEach((el) => el.classList.toggle("active", el.dataset.view === view));
@@ -252,6 +253,7 @@ document.addEventListener("pointerover", (event) => {
   if (ayil && !ayil.dataset.poses) laugh(ayil);
 });
 function renderHome() {
+  if (isModernSide()) return renderModernHome();
   const completedLessons = courses.filter((course) => state.completed.includes(course.id)).length;
   const currentCourse = courses.find((course, index) => !state.completed.includes(course.id) && index <= state.unlockedThrough && (!state.skipBasics || index >= 2)) || courses[0];
   const progressPercent = Math.min(100, Math.round((state.todayXp / 20) * 100));
@@ -474,19 +476,19 @@ document.addEventListener("animationstart", (event) => { if (event.animationName
 // With animations turned off the coin just appears, so the clink plays straight away.
 function playStillCoin(name) { if (matchMedia("(prefers-reduced-motion: reduce)").matches) playCoin(0, name); }
 function showXp() { document.getElementById("xp-count").textContent = state.xp - pendingCoins; }
-function lessonName() { return activeCourse.pick ? tanachTitle(tanachLevels[activeLevel]) : `Level ${activeLevel + 1}`; }
+function lessonName() { return isModern(activeCourse) ? activeCourse.levels[activeLevel].title : activeCourse.pick ? tanachTitle(tanachLevels[activeLevel]) : `Level ${activeLevel + 1}`; }
 function renderLesson() {
   document.getElementById("app-view").className = "view-wrap lesson-view";
   const question = lesson[questionIndex];
   const count = lesson.length;
   return `<div class="lesson-top"><button class="close-lesson" data-action="exit" aria-label="Exit lesson">×</button><div class="lesson-progress"><span style="width:${Math.round((correctCount / count) * 100)}%"></span></div><span class="lesson-counter">${count - queue.length + 1}/${count}</span></div>
     <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}${activeLevel === null ? "" : ` · ${lessonName()}`}${missed.includes(questionIndex) && !(answered && selectedAnswer !== question.correct) ? ' <span class="retry-tag">Second look</span>' : ""}</p><div class="ayil-tip">${ayilHead(!answered ? "" : selectedAnswer === question.correct ? "cheering" : "worried")}<div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. We’ll come back to this one." + costNote()) : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
-      <div class="question-card"><p class="question-prompt">${question.cue ? `<span class="question-cue">${question.cue}</span>` : "Choose the best answer"}</p>${question.term ? `<div class="question-term" lang="he" dir="rtl">${question.term}</div>` : ""}
-        ${question.kind ? gameBoard(question) : `<div class="answer-list ${question.letters ? "letter-answers" : ""}">${optionOrder.map((i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${question.options[i]}${celebrateNow && i === question.correct ? celebration(ANSWER_COINS) : ""}</button>`).join("")}</div>`}
+      <div class="question-card"><p class="question-prompt">${question.cue ? `<span class="question-cue">${question.cue}</span>` : "Choose the best answer"}${question.term && isModern(activeCourse) && !question.hear && /^[\u0591-\u05ea ]+$/.test(plainText(question.term)) ? ` ${sayButton(plainText(question.term))}` : ""}</p>${question.term ? `<div class="question-term" lang="he" dir="rtl">${question.term}</div>` : ""}
+        ${question.kind ? gameBoard(question) : `<div class="answer-list ${question.letters ? "letter-answers" : ""} ${question.small ? "small-answers" : ""}">${optionOrder.map((i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${question.options[i]}${celebrateNow && i === question.correct ? celebration(ANSWER_COINS) : ""}</button>`).join("")}</div>`}
         ${answered ? `<div class="feedback ${selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? "Correct! " : "Not quite. "}${question.note}</div>` : ""}
-        <div class="check-row">${lessonXp || coinChange < 0 ? coinStack(lessonXp, coinChange > 0 ? 1 : 0, celebrateNow ? 2.4 : .1, coinChange < 0) : ""}<button class="check-button" data-action="${answered ? "next" : "check"}" ${!answered && selectedAnswer === null ? "disabled" : ""}>${answered ? (queue.length === 1 && selectedAnswer === question.correct ? "Finish lesson" : "Continue") : "Check answer"}</button></div>
+        <div class="check-row">${lessonXp || coinChange < 0 ? coinStack(lessonXp, coinChange > 0 ? 1 : 0, celebrateNow ? 2.4 : .1, coinChange < 0) : ""}<button class="check-button" data-action="${answered ? "next" : "check"}" ${!answered && selectedAnswer === null ? "disabled" : ""}>${answered ? (queue.length === 1 && selectedAnswer === question.correct ? "Finish lesson" : "Continue") : question.passive ? (question.kind === "say" ? "I said it all" : "Got it") : "Check answer"}</button></div>
       </div>
-      ${markRow()}
+      ${question.passive ? "" : markRow()}
       <div class="lesson-age">${ageChip()}</div>
     </section>`;
 }
@@ -500,10 +502,10 @@ function renderWords() {
 function renderProgress() {
   document.getElementById("app-view").className = "view-wrap";
   return `<div class="welcome-row"><div><p class="eyebrow">EVERY WORD ADDS UP</p><h1>Your progress</h1><p class="welcome-subtitle">Keep showing up, and the page gets clearer.</p></div></div>
-    <div class="progress-tiles"><div class="progress-tile"><strong>${state.xp}</strong><span>Total XP earned</span></div><div class="progress-tile"><strong>${state.streak} 🔥</strong><span>Day streak</span></div><div class="progress-tile"><strong>${courses.filter((course) => state.completed.includes(course.id)).length} / ${courses.length}</strong><span>Lessons complete</span></div></div>
-    <div class="simple-card"><h2 style="margin:0 0 16px;font-size:16px">Learning path</h2><div class="path-list">${courses.map((course, index) => {
+    <div class="progress-tiles"><div class="progress-tile"><strong>${state.xp}</strong><span>Total XP earned</span></div><div class="progress-tile"><strong>${state.streak} 🔥</strong><span>Day streak</span></div><div class="progress-tile"><strong>${(isModernSide() ? modernCourses : courses).filter((course) => state.completed.includes(course.id)).length} / ${(isModernSide() ? modernCourses : courses).length}</strong><span>Lessons complete</span></div></div>
+    <div class="simple-card"><h2 style="margin:0 0 16px;font-size:16px">Learning path</h2><div class="path-list">${(isModernSide() ? modernCourses : courses).map((course, index) => {
       const done = state.completed.includes(course.id);
-      const unlocked = unitOpen(index);
+      const unlocked = isModern(course) ? modernOpen(index) : unitOpen(index);
       return `<article class="path-card ${unlocked ? "" : "locked"}" ${unlocked ? `data-start="${course.id}" role="button" tabindex="0"` : ""}><div class="path-icon tone-${course.tone}">${course.icon}</div><div class="path-info"><h3>${course.title}</h3><p>${done ? "Lesson complete" : unlocked ? course.subtitle : "Complete the previous step to unlock"}</p></div><span class="path-arrow">${done ? "✓" : unlocked ? "›" : "🔒"}</span></article>`;
     }).join("")}</div></div>`;
 }
@@ -518,7 +520,7 @@ function renderProfile() {
 }
 function renderSettings() {
   document.getElementById("app-view").className = "view-wrap";
-  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div>${teacherCard()}${logCard()}<div class="simple-card settings-card"><div><strong>Type of Hebrew</strong><span>Every lesson is in lashon hakodesh, the Hebrew of the Torah. Modern Hebrew lessons are not ready yet.</span></div><div class="language-switch" role="group" aria-label="Type of Hebrew"><button class="language-option" disabled>Modern</button><button class="language-option selected" aria-pressed="true">Lashon</button></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Coin sound</strong><span>Plays when a coin lands on your stack, with a jingle for the first right answer of a lesson.</span></div><div class="sound-buttons">${state.sound ? `<button class="sound-test" data-action="test-sound">▶ Test</button>` : ""}<button class="sound-switch" data-action="toggle-sound" role="switch" aria-checked="${state.sound}" aria-label="Coin sound">${state.sound ? "ON" : "OFF"}</button></div></div><div class="simple-card settings-card"><div><strong>Button sound</strong><span>Plays when you press a button on the trail.</span></div><button class="sound-switch" data-action="toggle-button-sound" role="switch" aria-checked="${state.buttonSound}" aria-label="Button sound">${state.buttonSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Ayil’s laugh</strong><span>Plays when you point at Ayil or tap him.</span></div><button class="sound-switch" data-action="toggle-laugh-sound" role="switch" aria-checked="${state.laughSound}" aria-label="Ayil’s laugh">${state.laughSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div><div class="simple-card settings-card testing-card"><div><strong>Unlock everything <em>Temporary</em></strong><span>For testing: opens every unit and level. Turn it off to see the normal locks again.</span></div><button class="sound-switch" data-action="toggle-unlock" role="switch" aria-checked="${state.unlockAll}" aria-label="Unlock everything">${state.unlockAll ? "ON" : "OFF"}</button></div><p class="app-version">Leshoni version <b>${APP_VERSION}</b> · ${APP_UPDATED}</p>`;
+  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div>${teacherCard()}${logCard()}<div class="simple-card settings-card"><div><strong>Type of Hebrew</strong><span>Lashon is the Hebrew of the Torah. Modern is everyday Hebrew, for talking, from kindergarten to grade 12. Each one is its own program with its own progress.</span></div><div class="language-switch" role="group" aria-label="Type of Hebrew">${[["modern", "Modern"], ["lashon", "Lashon"]].map(([id, label]) => `<button class="language-option ${state.side === id ? "selected" : ""}" data-side="${id}" aria-pressed="${state.side === id}">${label}</button>`).join("")}</div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Coin sound</strong><span>Plays when a coin lands on your stack, with a jingle for the first right answer of a lesson.</span></div><div class="sound-buttons">${state.sound ? `<button class="sound-test" data-action="test-sound">▶ Test</button>` : ""}<button class="sound-switch" data-action="toggle-sound" role="switch" aria-checked="${state.sound}" aria-label="Coin sound">${state.sound ? "ON" : "OFF"}</button></div></div><div class="simple-card settings-card"><div><strong>Button sound</strong><span>Plays when you press a button on the trail.</span></div><button class="sound-switch" data-action="toggle-button-sound" role="switch" aria-checked="${state.buttonSound}" aria-label="Button sound">${state.buttonSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Ayil’s laugh</strong><span>Plays when you point at Ayil or tap him.</span></div><button class="sound-switch" data-action="toggle-laugh-sound" role="switch" aria-checked="${state.laughSound}" aria-label="Ayil’s laugh">${state.laughSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div><div class="simple-card settings-card testing-card"><div><strong>Unlock everything <em>Temporary</em></strong><span>For testing: opens every unit and level. Turn it off to see the normal locks again.</span></div><button class="sound-switch" data-action="toggle-unlock" role="switch" aria-checked="${state.unlockAll}" aria-label="Unlock everything">${state.unlockAll ? "ON" : "OFF"}</button></div><p class="app-version">Leshoni version <b>${APP_VERSION}</b> · ${APP_UPDATED}</p>`;
 }
 function renderAge() {
   document.getElementById("app-view").className = "view-wrap";
@@ -547,7 +549,7 @@ function renderComplete() {
   document.getElementById("app-view").className = "view-wrap";
   const count = lesson.length;
   const firstTry = count - missed.length;
-  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : activeCourse.pick ? `: ${lessonName()}` : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="xp-math"><span>Right answers <b>+${lessonXp - BONUS_COINS + lostCoins}</b></span>${lostCoins ? `<span class="lost">${lostCoins === 1 ? "Mistake" : "Mistakes"} <b>−${lostCoins}</b></span>` : ""}<span>Finishing bonus <b>+${BONUS_COINS}</b></span></div><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><p class="total-line">${lostTotal ? `<b>−${lostTotal} XP</b> taken from your total for mistakes. ` : ""}Your total is now <strong>${state.xp} XP</strong>.</p>${activeCourse.pick ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel}">Play again</button> <button class="check-button quiet" data-start="${activeCourse.id}">Pick another</button>` : activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : isHistory(activeCourse) ? `<button class="check-button" data-view="history">Back to the map</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
+  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : activeCourse.pick ? `: ${lessonName()}` : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="xp-math"><span>Right answers <b>+${lessonXp - BONUS_COINS + lostCoins}</b></span>${lostCoins ? `<span class="lost">${lostCoins === 1 ? "Mistake" : "Mistakes"} <b>−${lostCoins}</b></span>` : ""}<span>Finishing bonus <b>+${BONUS_COINS}</b></span></div><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><p class="total-line">${lostTotal ? `<b>−${lostTotal} XP</b> taken from your total for mistakes. ` : ""}Your total is now <strong>${state.xp} XP</strong>.</p>${isModern(activeCourse) ? `${activeLevel < CHECK_LEVEL ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next lesson</button> ` : activeLevel === CHECK_LEVEL && modernCourses[activeCourse.gradeIndex + 1] ? `<button class="check-button" data-modern-grade="${activeCourse.gradeIndex + 1}">On to ${gradeTitle(activeCourse.gradeIndex + 1)}</button> ` : `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel}">More</button> `}<button class="check-button quiet" data-modern-grade="${activeCourse.gradeIndex}">Back to ${activeCourse.title}</button>` : activeCourse.pick ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel}">Play again</button> <button class="check-button quiet" data-start="${activeCourse.id}">Pick another</button>` : activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : isHistory(activeCourse) ? `<button class="check-button" data-view="history">Back to the map</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
 }
 function render() {
   refreshDay();
@@ -566,6 +568,10 @@ function render() {
   else if (activeView === "progress") root.innerHTML = renderProgress();
   else if (activeView === "leagues") root.innerHTML = renderLeagues();
   else if (activeView === "profile") root.innerHTML = renderProfile();
+  else if (activeView === "modern-grade") root.innerHTML = renderModernGrade();
+  else if (activeView === "plans") root.innerHTML = renderPlans();
+  else if (activeView === "dictionary") root.innerHTML = renderDictionary();
+  else if (activeView === "typing") root.innerHTML = renderTyping();
   else if (activeView === "log") root.innerHTML = renderLog();
   else if (activeView === "settings") root.innerHTML = renderSettings();
   else root.innerHTML = renderHome();
@@ -576,11 +582,11 @@ function render() {
   startPoses();
 }
 function startLesson(id, level = null) {
-  const course = [...courses, ...historyUnits].find((item) => item.id === id);
+  const course = [...courses, ...historyUnits, ...modernCourses].find((item) => item.id === id);
   if (!course) return;
   document.getElementById("history-dialog").close();
   const index = courses.indexOf(course);
-  if (isHistory(course) ? !historyOpen(historyUnits.indexOf(course)) : !unitOpen(index)) {
+  if (isModern(course) ? !modernOpen(course.gradeIndex) : isHistory(course) ? !historyOpen(historyUnits.indexOf(course)) : !unitOpen(index)) {
     showToast("Finish the previous lesson to unlock this one.");
     return;
   }
@@ -593,6 +599,8 @@ function startLesson(id, level = null) {
     window.scrollTo(0, 0);
     return;
   }
+  if (isModern(course) && !dictionary) { loadDictionary(() => startLesson(id, level)); return; }
+  if (isModern(course) && (level === null || !levelOpen(course, level))) { modernGrade = course.gradeIndex; setActiveView("modern-grade"); return; }
   if (course.levels && (level === null || !levelOpen(course, level))) {
     if (course.pick) { course.pick(); window.scrollTo(0, 0); return; }
     openUnit = course;
@@ -604,14 +612,15 @@ function startLesson(id, level = null) {
   }
   if (id === "keriah") { openKeriahLevel(level); return; }
   if (id === "dikduk" && !dikdukReady) { openDikduk(level); return; }
-  activeView = isHistory(course) ? "history" : course.pick ? "tanach" : course.levels ? "levels" : "home";
+  if (isModern(course)) modernGrade = course.gradeIndex;
+  activeView = isModern(course) ? "modern-grade" : isHistory(course) ? "history" : course.pick ? "tanach" : course.levels ? "levels" : "home";
   openUnit = course;
   activeCourse = course;
   activeLevel = level;
   lesson = course.makeLesson ? course.makeLesson(level) : course.lesson;
   queue = lesson.map((_, i) => i);
   // The first time through follows the teaching order; after that the order is mixed up.
-  if (state.completed.includes(course.id)) queue = shuffled(queue);
+  if (state.completed.includes(course.id) && !isModern(course)) queue = shuffled(queue);
   missed = [];
   questionIndex = queue[0];
   selectedAnswer = null;
@@ -635,6 +644,7 @@ function answerQuestion(answerIndex) {
 }
 function checkAnswer() {
   if (selectedAnswer === null || answered) return;
+  if (lesson[questionIndex].passive) { answered = true; correctCount += 1; nextQuestion(); window.scrollTo(0, 0); return; } // Something to read or say, not a question.
   answered = true;
   if (selectedAnswer === lesson[questionIndex].correct) {
     correctCount += 1;
@@ -679,7 +689,7 @@ function nextQuestion() {
         if (isHistory(activeCourse)) justCompleted = activeCourse.id;
       }
       // A unit opened early with "Unlock everything" does not open the ones before the next one.
-      if (courses.indexOf(activeCourse) <= state.unlockedThrough) state.unlockedThrough = Math.max(state.unlockedThrough, courses.indexOf(activeCourse) + 1);
+      if (courses.includes(activeCourse) && courses.indexOf(activeCourse) <= state.unlockedThrough) state.unlockedThrough = Math.max(state.unlockedThrough, courses.indexOf(activeCourse) + 1);
     }
     earnXp(BONUS_COINS);
     recordLessonDay();
@@ -721,7 +731,7 @@ function pressRound(button) {
   setTimeout(() => { if (button.isConnected) handleClick(button); }, PRESS_ROUND_MS);
 }
 function handleClick(target) {
-  if (handleTeacherClick(target) || handleLogClick(target)) return;
+  if (handleTeacherClick(target) || handleLogClick(target) || handleModernClick(target) || handleTypingClick(target)) return;
   if (target.dataset.age) { saveAge(target.dataset.age); return; }
   if (target.dataset.action === "toggle-button-sound") {
     state.buttonSound = !state.buttonSound;
@@ -784,6 +794,7 @@ document.addEventListener("keydown", (event) => {
 });
 document.getElementById("sidebar-version").textContent = `Version ${APP_VERSION}`;
 ["ayil-heads.webp", "ayil-laugh30.webp"].forEach((src) => { new Image().src = src; });
+applySide();
 render();
 
 function currentGuideTip() {

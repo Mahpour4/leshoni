@@ -1,0 +1,160 @@
+/* The Modern Hebrew program: map, grade pages, lesson boards, plans, dictionary and typing. */
+.modern-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; max-width: 760px; margin-bottom: 18px; }
+.modern-head h1 { margin: 2px 0 6px; }
+.modern-head p:last-child { margin: 0; color: #4f6168; font-size: 16px; line-height: 1.45; }
+.land-map { position: relative; max-width: 620px; aspect-ratio: 600 / 1500; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 26px rgba(30,60,80,.18); }
+.land-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.city { position: absolute; display: flex; align-items: center; gap: 10px; translate: -34px -50%; }
+.city.left { flex-direction: row-reverse; translate: calc(-100% + 34px) -50%; }
+.city-node { flex: none; width: 68px; height: 68px; border: 4px solid #fff; border-radius: 50%; background: #1f6fb0; box-shadow: 0 6px 0 #124a78, 0 10px 14px rgba(20,40,60,.3); font-size: 28px; line-height: 1; cursor: pointer; transition: translate .12s ease-out, box-shadow .12s ease-out; }
+.city.done .city-node { background: #1f883d; box-shadow: 0 6px 0 #0f5422, 0 10px 14px rgba(20,40,60,.3); }
+.city.locked .city-node { background: #ece4cf; box-shadow: 0 5px 0 #cdbf99; font-size: 22px; }
+.city-node:active { translate: 0 5px; box-shadow: 0 1px 0 #124a78; }
+.city-label { display: grid; padding: 6px 12px 7px; border-radius: 12px; background: rgba(255,255,255,.94); box-shadow: 0 2px 6px rgba(30,40,50,.18); line-height: 1.25; }
+.city.left .city-label { justify-items: end; text-align: right; }
+.city-label strong { color: #154f70; font-size: 15px; }
+.city-label span { color: #1c2f3a; font-size: 17px; font-weight: 700; }
+.city-label small { color: #5f6e74; font-size: 12px; }
+.city.now .city-node { outline: 4px solid #ffc93d; outline-offset: 2px; }
+.city-ayil { position: absolute; top: -46px; left: 6px; width: 56px; height: 48px; pointer-events: none; }
+.city.left .city-ayil { left: auto; right: 6px; }
+.city-ayil .ayil-head { width: 56px; height: 48px; margin: 0; background-size: auto 100%; }
+.unit-card { max-width: 760px; box-sizing: border-box; margin-top: 14px; padding: 18px 20px; }
+.unit-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.unit-top span { color: #a08a5a; font-size: 12px; font-weight: 800; letter-spacing: .05em; }
+.unit-top h3 { margin: 2px 0 4px; color: #154f70; font-size: 20px; }
+.unit-top h3 b { margin-inline-start: 6px; color: #1c2f3a; font-weight: 700; }
+.unit-top p { margin: 0; color: #4f6168; font-size: 15px; line-height: 1.4; }
+.unit-top .teacher-button { flex: none; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.step { display: grid; justify-items: center; gap: 2px; padding: 12px 6px 10px; border: 2px solid #cfe0ea; border-radius: 16px; background: #fff; box-shadow: 0 4px 0 #cfe0ea; color: #1c2f3a; cursor: pointer; transition: translate .12s ease-out, box-shadow .12s ease-out; }
+.step:active:not(:disabled) { translate: 0 4px; box-shadow: 0 0 0 #cfe0ea; }
+.step span { font-size: 24px; line-height: 1.2; }
+.step b { font-size: 14px; overflow-wrap: anywhere; }
+.step small { color: #5f6e74; font-size: 12px; }
+.step.done { border-color: #7dbd8c; background: #effaf1; box-shadow: 0 4px 0 #7dbd8c; }
+.step.now { border-color: #1f6fb0; box-shadow: 0 4px 0 #1f6fb0; }
+.step.now small { color: #155a80; font-weight: 800; }
+.step.locked { background: #f7f3e8; border-color: #e6dcc2; box-shadow: 0 4px 0 #e6dcc2; cursor: not-allowed; }
+.say-button { display: inline-grid; place-items: center; flex: none; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: #e2f0f9; color: #155a80; font-size: 17px; cursor: pointer; }
+.say-button::before { content: "🔊"; }
+.say-button.big { width: 92px; height: 92px; font-size: 40px; background: #1f6fb0; box-shadow: 0 5px 0 #124a78; }
+.meet { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.meet li { display: grid; justify-items: center; gap: 2px; padding: 12px 8px; border: 2px solid #dbe7ee; border-radius: 14px; background: #f8fcfe; text-align: center; }
+.meet-picture { font-size: 34px; line-height: 1.2; }
+.meet b { color: #154f70; font-size: 28px; line-height: 1.4; }
+.meet i { color: #6b7a80; font-size: 14px; font-style: normal; }
+.meet span:not(.meet-picture) { font-size: 16px; }
+.learn-text { margin: 0 0 14px; font-size: 18px; line-height: 1.6; }
+.learn-lines { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.learn-lines li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 14px; border-radius: 12px; background: #eef6fb; }
+.learn-lines b { grid-column: 1; font-size: 22px; line-height: 1.5; text-align: left; }
+.learn-lines span { grid-column: 1; color: #4f6168; font-size: 15px; }
+.learn-lines .say-button { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+.talk { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.talk li { position: relative; justify-self: start; display: grid; gap: 1px; max-width: 88%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #eef3f5; }
+.talk li.mine { justify-self: end; border-radius: 16px 16px 4px 16px; background: #dff0fb; }
+.talk small { color: #6b7a80; font-size: 12px; font-weight: 700; }
+.talk b { font-size: 21px; line-height: 1.5; }
+.talk span { color: #4f6168; font-size: 15px; }
+.talk .say-button { justify-self: start; margin-top: 4px; }
+.talk-cover { display: grid; gap: 3px; padding: 6px 2px; border: 0; background: none; color: #154f70; font-size: 17px; font-weight: 700; text-align: left; cursor: pointer; }
+.talk-cover em { color: #6b7a80; font-size: 13px; font-style: normal; font-weight: 500; }
+.lesson-view .letter-answers.small-answers .answer-option { font-size: 22px; line-height: 1.5; }
+.phrase-term small, .lesson-content h1 small { display: block; margin-top: 4px; color: #5f6e74; font-size: 17px; font-weight: 500; }
+.game-build.wide-tiles .game-tile, .game-build.wide-tiles .game-slot { width: auto; min-width: 62px; height: 52px; }
+.game-build.wide-tiles .game-tile { padding: 0 14px; font-size: 22px; }
+.tense-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 14px; }
+.tense-tables table { border-collapse: collapse; width: 100%; align-self: start; }
+.tense-tables caption { padding: 6px 10px; border-radius: 10px 10px 0 0; background: #155a80; color: #fff; font-size: 14px; font-weight: 800; text-align: left; }
+.tense-tables td { padding: 6px 10px; border-bottom: 1px solid #e3ebef; font-size: 14px; color: #4f6168; }
+.tense-tables td + td { color: #1c2f3a; font-size: 19px; text-align: right; }
+.tense-tables td span { color: #7a8a91; font-size: 15px; }
+.plan-grades { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0; }
+.plan-grades .teacher-button { min-width: 44px; }
+.plan-title { font-size: 22px; }
+.plan { max-width: 760px; box-sizing: border-box; margin-bottom: 16px; font-size: 16px; line-height: 1.55; }
+.plan h3 { margin: 0 0 8px; color: #154f70; font-size: 21px; }
+.plan h4, .entry-more h4 { margin: 18px 0 4px; font-size: 16px; }
+.plan p { margin: 0 0 8px; }
+.plan-words { border-collapse: collapse; width: 100%; }
+.plan-words td { padding: 5px 8px; border-bottom: 1px solid #e8eef0; font-size: 15px; }
+.plan-words td:first-child { font-size: 20px; font-weight: 700; }
+.plan ul, .plan ol { margin: 0; padding-inline-start: 20px; }
+.plan li { margin-bottom: 5px; }
+.plan li b { font-size: 19px; }
+.plan-talk small { color: #6b7a80; font-weight: 700; }
+.plan-talk span { display: block; color: #4f6168; }
+.dictionary-search { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; max-width: 760px; margin: 18px 0 12px; }
+.dictionary-search :is(input, select), .rule-words { min-width: 0; padding: 12px 14px; border: 2px solid #cfdde3; border-radius: 12px; background: #fff; color: #1c2f3a; font: inherit; font-size: 16px; }
+.dictionary-search :is(input, select):focus-visible, .rule-words:focus-visible { outline: 3px solid #f0a92b; outline-offset: 1px; }
+.entry-count { margin: 0 0 8px; color: #5f6e74; font-size: 14px; }
+.entries { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.entry { max-width: 760px; box-sizing: border-box; padding: 0; }
+.entry-top { display: grid; grid-template-columns: minmax(100px, 30%) 1fr; align-items: center; gap: 14px; width: 100%; padding: 12px 18px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.entry-top > b { color: #154f70; font-size: 24px; line-height: 1.4; text-align: right; overflow-wrap: anywhere; }
+.entry-top span { display: grid; gap: 2px; }
+.entry-top strong { font-size: 16px; }
+.entry-top small { color: #5f6e74; font-size: 13px; }
+.entry-more { padding: 0 18px 16px; font-size: 15px; }
+.entry-more p { margin: 6px 0; }
+.entry-more p b { font-size: 19px; }
+.typing-summary, .typing-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0; color: #4f6168; font-size: 15px; }
+.typing-summary b, .typing-stats b { color: #154f70; font-size: 22px; }
+.typing-stage { margin: 26px 0 10px; font-size: 19px; }
+.typing-levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; max-width: 900px; }
+.typing-level { display: grid; gap: 3px; justify-items: start; padding: 12px 14px; border: 2px solid #dbe4e6; border-radius: 14px; background: #fff; color: #2b3c44; text-align: left; cursor: pointer; }
+.typing-level small { color: #7a8a91; font-size: 12px; }
+.typing-level strong { font-size: 15px; line-height: 1.3; }
+.typing-level.done { border-color: #7dbd8c; background: #f3fbf4; }
+.typing-level.now { border-color: #1f6fb0; box-shadow: 0 0 0 3px #cfe5f4; }
+.typing-level:disabled { opacity: .6; cursor: not-allowed; }
+.stars { color: #d99208; font-size: 16px; letter-spacing: 1px; }
+.stars i { color: #d9dee0; font-style: normal; }
+.typing-title { margin: 0; font-size: 19px; }
+#typing-body { container-type: inline-size; max-width: 860px; }
+.typing-text { min-height: 132px; padding: 16px 20px; border: 2px solid #dbe4e6; border-radius: 16px; background: #fff; font-family: var(--hebrew-font, system-ui), system-ui, sans-serif; font-size: 30px; line-height: 1.55; }
+.typed-word { display: inline-block; white-space: nowrap; }
+.typed-word span { display: inline-block; min-width: 11px; border-radius: 5px; color: #5f6e74; text-align: center; }
+.typed-word .past { color: #1b8a3c; }
+.typed-word .here { background: #1f6fb0; color: #fff; }
+.typed-word .here.slip { background: #c0442c; }
+.typing-hint { margin: 12px 0; font-size: 17px; text-align: center; }
+.typing-hint b[lang] { font-size: 24px; }
+.keyboard { display: grid; gap: 7px; justify-content: center; padding: 14px; border-radius: 18px; background: #e8eef1; }
+.key-row { display: flex; gap: 6px; justify-content: center; }
+.key-row.r1 { padding-left: 24px; } .key-row.r2 { padding-left: 16px; }
+.key { position: relative; width: min(52px, calc((100cqw - 122px) / 11)); height: 52px; padding: 0; border: 0; border-bottom: 4px solid rgba(0,0,0,.16); border-radius: 10px; background: var(--key, #fff); color: #1c2f3a; cursor: pointer; touch-action: manipulation; }
+.key b { font-size: 22px; }
+.key small { position: absolute; top: 3px; left: 6px; color: #50606a; font-size: 10px; }
+.key.bump::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 14px; height: 3px; margin-left: -7px; border-radius: 2px; background: #40535d; }
+.key.later { opacity: .42; }
+.key.next { opacity: 1; background: #1f6fb0; color: #fff; box-shadow: 0 0 0 3px #ffc93d; }
+.key.next small { color: #dcecf7; }
+.key.wrong { opacity: 1; background: #c0442c; color: #fff; }
+.key.space { width: 300px; height: 44px; font-size: 14px; font-weight: 700; }
+.f0, .f7 { --key: #f8d3cf; } .f1, .f6 { --key: #fde3b5; } .f2, .f5 { --key: #cfebc9; } .f3 { --key: #c9e2f6; } .f4 { --key: #ddd3f3; } .f8 { --key: #fff; }
+.hands { display: block; width: min(300px, 80%); margin: 14px auto 0; }
+.hands .palm { fill: #e6d5c0; } .hands .finger { fill: #efe1cf; stroke: #cbb698; stroke-width: 1.5; }
+.hands .finger.on { fill: #1f6fb0; stroke: #124a78; }
+.typing-done { display: grid; justify-items: center; gap: 8px; max-width: 560px; box-sizing: border-box; margin: 0 auto; text-align: center; }
+.typing-done h1 { margin: 0; } .typing-done .stars { font-size: 34px; } .typing-done p { margin: 4px 0; font-size: 16px; }
+.hard-key { display: inline-block; min-width: 30px; padding: 3px 8px; border-radius: 8px; background: #fdeee3; color: #8c3c10; font-size: 20px; }
+.typing-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+.rule-words { width: 100%; box-sizing: border-box; margin-top: 10px; }
+.teacher-card label.rule { display: block; margin-top: 12px; color: #40585f; font-size: 14px; }
+:is(.city-node, .step, .say-button, .talk-cover, .entry-top, .typing-level, .key):focus-visible { outline: 3px solid #f0a92b; outline-offset: 2px; }
+@media (max-width: 640px) {
+  .city-node { width: 54px; height: 54px; font-size: 22px; } .city { gap: 6px; translate: -27px -50%; } .city.left { translate: calc(-100% + 27px) -50%; }
+  .city-label { padding: 4px 9px 5px; } .city-label strong { font-size: 13px; } .city-label span { font-size: 14px; } .city-label small { font-size: 11px; }
+  .city-ayil { top: -40px; left: 1px; } .city.left .city-ayil { right: 1px; }
+  .land-map { aspect-ratio: 600 / 1900; }
+  .unit-card { padding: 16px 14px; } .unit-top { flex-direction: column; gap: 8px; }
+  .dictionary-search { grid-template-columns: 1fr 1fr; } .dictionary-search input { grid-column: 1 / -1; }
+  .entry-top { grid-template-columns: 1fr; gap: 2px; } .entry-top > b { text-align: left; }
+  .keyboard { gap: 6px; padding: 8px 4px; } .key-row { gap: 3px; } .key-row.r1, .key-row.r2 { padding-left: 0; }
+  .key { width: min(44px, calc((100cqw - 40px) / 11)); height: 50px; border-radius: 7px; } .key b { font-size: 19px; } .key small { display: none; } .key.space { width: 60vw; max-width: none; }
+  .typing-text { padding: 12px 14px; font-size: 26px; } .hands { width: 210px; }
+}
+@media print { .sidebar, .mobile-nav, .topbar, .plan-grades, .plans-view .check-button, .plans-view .teacher-button { display: none !important; } .plan { break-inside: avoid-page; border: 0; box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .city-node, .step { transition: none; } }

@@ -36,6 +36,7 @@ function plainText(html) {
   return page.content.textContent.replace(/\s+/g, " ").trim();
 }
 function rightAnswer(question) {
+  if (question.answerText) return question.answerText;
   if (question.kind === "sort") return question.items.map((item) => `${plainText(item.word)} = ${plainText(question.groups[item.group])}`).join("; ");
   if (question.kind === "match" || question.kind === "swap") return question.items.map((item) => `${plainText(item.word)} = ${plainText(item.answer)}`).join("; ");
   if (question.kind === "build") return question.answer;
@@ -46,7 +47,7 @@ function givenAnswer(question) {
   if (question.kind === "sort") return question.items.map((item, i) => `${plainText(item.word)} = ${plainText(question.groups[game.sorted[i]])}`).join("; ");
   if (question.kind === "match") return question.items.map((item, i) => `${plainText(item.word)} = ${plainText(question.items[game.pairs[i]].answer)}`).join("; ");
   if (question.kind === "swap") return question.items.map((item, i) => `${plainText(item.word)} = ${plainText(question.items[game.order[i]].answer)}`).join("; ");
-  if (question.kind === "build") return game.built.map((i) => question.tiles[i]).join("");
+  if (question.kind === "build") return game.built.map((i) => question.tiles[i]).join(question.wide ? " " : "");
   if (question.kind === "type") return game.typed.trim();
   return plainText(question.options[selectedAnswer]);
 }

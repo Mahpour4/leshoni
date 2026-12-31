@@ -9,6 +9,10 @@ const POSE_LISTS = {
   explore: { frames: 6, length: 12, steps: [[0, 3], [4.1, 2], [7.2, 4], [9.8, 3]] },
   walk: { frames: 6, length: 2, steps: [[0, 1], [.25, 0], [.5, 1], [.75, 0], [1, 1], [1.25, 0], [1.5, 1], [1.75, 0]], melt: 90 },
   party: { frames: 6, length: 2.4, steps: [[0, 5], [1.8, 0]] },
+  juggle: { frames: 30, length: 1.8, steps: [[0, 12], [.45, 11], [.9, 12], [1.35, 4]], melt: 110 },
+  giggle: { frames: 30, length: 3.2, steps: [[0, 13], [.18, 5], [1, 14], [1.2, 6], [2.05, 15], [2.25, 4], [3.05, 13]], melt: 90 },
+  ride: { frames: 6, length: 6, steps: [[0, 5], [2.4, 3], [4.2, 4]] },
+  dance: { frames: 6, length: 2.4, steps: [[0, 1], [.6, 0], [1.2, 1], [1.8, 5]], melt: 110 },
   search: { frames: 6, length: 6, steps: [[0, 4], [3, 2]] }
 };
 function calmMotion() { return matchMedia("(prefers-reduced-motion: reduce)").matches; }
@@ -46,6 +50,7 @@ function playPoses(ayil, names, repeat, finished) {
 function startPoses() {
   if (calmMotion()) return;
   document.querySelectorAll(".ayil-path-buddy .ayil-figure").forEach((ayil) => playPoses(ayil, ["rest"], true));
+  document.querySelectorAll(".silly [data-poses]").forEach((ayil) => playPoses(ayil, [ayil.dataset.poses], true));
   document.querySelectorAll(".ayil-head.cheering").forEach((ayil) => playPoses(ayil, ["cheer", "grin"], true));
   document.querySelectorAll(".ayil-tip .ayil-head:not(.cheering, .worried)").forEach((ayil) => playPoses(ayil, ["wait"], true));
   document.querySelectorAll("#app-view .explorer").forEach((ayil) => playPoses(ayil, ayil.matches(".walk") ? ["walk", "explore"] : ayil.matches(".party") ? ["party"] : ayil.matches(".searching") ? ["search"] : ["explore"], true));
@@ -57,6 +62,7 @@ function laugh(ayil) {
   playLaugh();
   playPoses(ayil, ["laugh"], false, () => {
     ayil.classList.remove("laughing");
-    if (ayil.closest(".ayil-path-buddy")) playPoses(ayil, ["rest"], true);
+    if (ayil.dataset.poses) playPoses(ayil, [ayil.dataset.poses], true);
+    else if (ayil.closest(".ayil-path-buddy")) playPoses(ayil, ["rest"], true);
   });
 }

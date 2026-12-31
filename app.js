@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.3";
+const APP_VERSION = "1.4";
 const APP_UPDATED = "December 30, 2026";
 const courseText = [
   {
@@ -248,8 +248,10 @@ function ayilFigure() { return `<div class="ayil-figure"></div>`; }
 // Ayil's head: calm by default, "cheering" laughs and winks, "worried" for a missed answer (frames in ayil-heads.webp).
 function ayilHead(mood) { return `<div class="ayil-head ${mood}"></div>`; }
 document.addEventListener("pointerover", (event) => {
-  const area = event.target.closest(".ayil-path-buddy, .ayil-figure");
-  if (area && !area.contains(event.relatedTarget)) laugh(area.querySelector(".ayil-figure") || area);
+  const area = event.target.closest(".ayil-path-buddy, .silly, .ayil-figure");
+  if (!area || area.contains(event.relatedTarget)) return;
+  const ayil = area.matches(".ayil-figure") ? area : area.querySelector(".ayil-figure");
+  if (ayil) laugh(ayil);
 });
 function renderHome() {
   const completedLessons = courses.filter((course) => state.completed.includes(course.id)).length;
@@ -273,8 +275,9 @@ function renderHome() {
             const isCurrent = currentCourse.id === course.id;
             const label = done ? "Complete" : isCurrent ? (course.levels ? `Level ${nextLevel(course) + 1} of ${course.levels.length}` : "Ready to learn") : unlocked ? course.subtitle : "Complete the lesson before this one to unlock";
             return `<div class="path-stop ${unlocked ? "unlocked" : "locked"} ${done ? "done" : ""} ${isCurrent ? "current" : ""}">
-              <button class="path-node" ${unlocked ? `data-start="${course.id}"` : "disabled"} aria-label="${unlocked ? `Start ${course.title}` : `${course.title} locked`}">${done ? "✓" : unlocked ? (isCurrent ? "Go" : "→") : "🔒"}</button>
+              <button class="path-node" ${unlocked ? `data-start="${course.id}"` : "disabled"} aria-label="${unlocked ? `Start ${course.title}` : `${course.title} locked`}">${done ? "✓" : unlocked ? (isCurrent ? "Go" : "→") : "<span>Almost<br />there</span>"}</button>
               <div class="path-stop-label"><span>UNIT ${index + 1}</span><strong>${course.title}</strong><small>${label}</small></div>
+              ${sillyAt(index, courses.length)}
             </div>`;
           }).join("")}
           <div class="ayil-path-buddy">${ayilFigure()}<span>I'm with you!<br /><strong>— Ayil</strong></span></div>
@@ -537,6 +540,7 @@ function renderLevels() {
     return `<div class="path-stop ${open ? "unlocked" : "locked"} ${done ? "done" : ""} ${current ? "current" : ""}">
       <button class="path-node" ${open ? `data-start="${openUnit.id}" data-level="${i}"` : "disabled"} aria-label="${open ? `Start level ${i + 1}, ${level.title}` : `Level ${i + 1}, ${level.title}, locked`}">${done ? "✓" : !open ? "🔒" : current ? "Go" : i + 1}</button>
       <div class="path-stop-label"><span>LEVEL ${i + 1}</span><strong>${level.title}</strong><small lang="he" dir="rtl">${level.letters.map((letter) => letter.ch).join(" ")}</small></div>
+      ${sillyAt(i, openUnit.levels.length)}
     </div>`;
   });
   if (openUnit.id === "aleph-beis") stops.push(gridMiniLevel());

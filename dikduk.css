@@ -28,3 +28,6 @@
 .trop-key { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 .trop-key > span { padding: 2px 12px; border-radius: 10px; background: #eef6fa; white-space: nowrap; }
 .trop-key .dikduk-he { font-size: 1.6em; }
+/* The letter a question asks about. */
+.asked { padding-bottom: .06em; border-bottom: .09em solid #e07b12; text-decoration: none; }
+body[data-wording="ashkenaz"] .asked { padding-bottom: .16em; }

@@ -1,7 +1,34 @@
 // The Gemara unit: ten levels of 200 words each from gemara-bank.js, the most common words first.
-// Every lesson has ten questions, one of each type below, and deals words that have not come up yet.
+// Every lesson has ten questions, one of each type below (or of the types that are on), and deals words that have not come up yet.
 // Types with options use the usual lesson page. The others (match, swap, build, type) are drawn here, and tell the lesson
 // whether they are right by setting selectedAnswer to 0 (right) or 1 (wrong).
+// The Dikduk unit uses the same types where they fit (see dikdukTypes in dikduk.js). The teacher can turn each one off in Settings.
+const questionTypes = [
+  { id: "choice", label: "Multiple choice", where: "Dikduk and Gemara" },
+  { id: "truth", label: "True or false", where: "Dikduk and Gemara" },
+  { id: "find", label: "Find the word", where: "Dikduk and Gemara" },
+  { id: "fill", label: "Fill in the letters", where: "Dikduk and Gemara" },
+  { id: "phrase", label: "Fill in the word", where: "Gemara" },
+  { id: "match", label: "Matching", where: "Dikduk and Gemara" },
+  { id: "swap", label: "Swap", where: "Dikduk and Gemara" },
+  { id: "sort", label: "Sorting", where: "Dikduk" },
+  { id: "build", label: "Build the word", where: "Dikduk and Gemara" },
+  { id: "odd", label: "Odd one out", where: "Dikduk and Gemara" },
+  { id: "type", label: "Type the answer", where: "Gemara" }
+];
+function typeOn(id) { return !state.typesOff.includes(id); }
+// The types of a lesson's questions, in order: every type that is on comes up before any repeats, and an easy one opens the lesson.
+// When none of the types that fit are on, it is all multiple choice.
+function planTypes(fit, count) {
+  const on = fit.filter(typeOn);
+  const types = on.length ? on : ["choice"];
+  const plan = [];
+  while (plan.length < count) plan.push(...shuffled(types));
+  plan.length = count;
+  const easy = plan.findIndex((type) => type === "choice" || type === "truth");
+  if (easy > 0) plan.unshift(...plan.splice(easy, 1));
+  return plan;
+}
 const GEMARA_LEVEL = 200;
 const gemaraLevels = Array.from({ length: Math.ceil(gemaraBank.length / GEMARA_LEVEL) }, (_, i) => ({
   title: `Words ${i * GEMARA_LEVEL + 1} to ${Math.min(gemaraBank.length, (i + 1) * GEMARA_LEVEL)}`,
@@ -75,8 +102,10 @@ function dealGemara(level) {
   let seen = state.gemaraSeen[level] || [];
   let fresh = shuffled(Array.from({ length: size }, (_, i) => i).filter((i) => !seen.includes(i)));
   const dealt = [];
+  const phrases = shuffled(gemaraPhrases);
   // Takes `count` words that fit this type of question and whose meanings are far enough apart.
   return {
+    phrases,
     take(count, test = () => true) {
       const words = [];
       for (let pass = 0; words.length < count && pass < 2; pass += 1) {
@@ -99,6 +128,7 @@ function dealGemara(level) {
     save() { state.gemaraSeen = { ...state.gemaraSeen, [level]: [...new Set([...seen, ...dealt])] }; }
   };
 }
+const gameItems = (words) => words.map((word) => ({ word: word[0], answer: meaningOf(word) }));
 const gemaraTypes = {
   choice(deal) {
     const [word] = deal.take(1);
@@ -110,7 +140,7 @@ const gemaraTypes = {
     const shown = right ? word : gemaraOthers([word], 1)[0];
     return { cue: "True or false", prompt: `True or false: this word means “${meaningOf(shown)}.”`, term: word[0], options: right ? ["True", "False"] : ["False", "True"], fixed: true, note: pairNote([word]) };
   },
-  reverse(deal) {
+  find(deal) {
     const [word] = deal.take(1);
     return { cue: "Find the word", prompt: "Which word means this?", term: english(meaningOf(word)), options: [word, ...gemaraOthers([word], 3)].map((item) => item[0]), letters: true, note: pairNote([word]) };
   },
@@ -120,10 +150,10 @@ const gemaraTypes = {
     const spot = shuffled(fillSpots(word[0]))[0];
     const letter = parts[spot][0];
     const wrong = shuffled([..."בגדזחטלמנסעפצקרשתכ"].filter((item) => item !== letter && !finals.includes(item))).slice(0, 3);
-    return { cue: "Fill in the letter", prompt: `Which letter is missing? The word means “${meaningOf(word)}.”`, term: parts.map((part, i) => (i === spot ? `<span class="game-blank" aria-label="missing letter"></span>` : part)).join(""), options: [letter, ...wrong], letters: true, note: pairNote([word]) };
+    return { cue: "Fill in the letters", prompt: `Which letter is missing? The word means “${meaningOf(word)}.”`, term: parts.map((part, i) => (i === spot ? `<span class="game-blank" aria-label="missing letter"></span>` : part)).join(""), options: [letter, ...wrong], letters: true, note: pairNote([word]) };
   },
-  phrase() {
-    const [phrase, blank, meaning] = shuffled(gemaraPhrases)[0];
+  phrase(deal) {
+    const [phrase, blank, meaning] = deal.phrases.pop();
     const words = phrase.split(" ");
     const others = [...new Set(gemaraPhrases.filter(([other]) => other !== phrase).map(([other, i]) => other.split(" ")[i]))].filter((word) => !words.includes(word));
     return { cue: "Fill in the word", prompt: `Finish the phrase that means “${styleMeaning(meaning)}.”`, term: words.map((word, i) => (i === blank ? `<span class="game-blank wide" aria-label="missing word"></span>` : word)).join(" "), options: [words[blank], ...shuffled(others).slice(0, 3)], letters: true, note: `${hebrewKey(phrase)} ${styleMeaning(meaning)}` };
@@ -137,14 +167,14 @@ const gemaraTypes = {
   },
   match(deal) {
     const words = deal.take(5);
-    return { kind: "match", cue: "Matching", prompt: "Match each word to its meaning.", term: "", options: [], words, left: shuffled(words.map((_, i) => i)), right: shuffled(words.map((_, i) => i)), note: pairNote(words) };
+    return { kind: "match", cue: "Matching", prompt: "Match each word to its meaning.", term: "", options: [], items: gameItems(words), left: shuffled(words.map((_, i) => i)), right: shuffled(words.map((_, i) => i)), note: pairNote(words) };
   },
   swap(deal) {
     const words = deal.take(4);
     const order = [0, 1, 2, 3];
     const [a, b] = shuffled(order);
     [order[a], order[b]] = [order[b], order[a]];
-    return { kind: "swap", cue: "Swap", prompt: "Two meanings switched places. Tap them both to swap them back.", term: "", options: [], words, order, note: pairNote(words) };
+    return { kind: "swap", cue: "Swap", prompt: "Two meanings switched places. Tap them both to swap them back.", term: "", options: [], items: gameItems(words), order, note: pairNote(words) };
   },
   build(deal) {
     const [word] = deal.take(1, canBuild);
@@ -161,18 +191,20 @@ const gemaraTypes = {
 function makeGemaraQuestions(level) {
   const deal = dealGemara(level);
   // The words are dealt to the longest questions first, while there is the most to choose from, and then the types are mixed up.
-  const made = Object.fromEntries(["match", "swap", "type", "fill", "build", "choice", "truth", "reverse", "phrase", "odd"].map((type) => [type, { correct: 0, ...gemaraTypes[type](deal) }]));
+  const plan = planTypes(Object.keys(gemaraTypes), 10);
+  const made = [];
+  ["match", "swap", "type", "fill", "build", "choice", "truth", "find", "phrase", "odd"].forEach((type) => plan.forEach((planned, i) => {
+    if (planned === type) made[i] = { correct: 0, ...gemaraTypes[type](deal) };
+  }));
   deal.save();
-  // A lesson opens with an easier type.
-  const first = shuffled(["choice", "truth"])[0];
-  return [first, ...shuffled(Object.keys(made).filter((type) => type !== first))].map((type) => made[type]);
+  return made;
 }
 
 /* ---------- The types that are drawn here ---------- */
 let game = {}; // what the learner has done on this question
 function startGame() {
   const question = lesson[questionIndex];
-  game = { pairs: {}, held: null, order: question.order?.slice(), built: [], typed: "" };
+  game = { pairs: {}, held: null, order: question.order?.slice(), built: [], sorted: {}, typed: "" };
 }
 const tidy = (text) => tokens(text).filter((word) => !["a", "an", "the"].includes(word)).join(" ");
 // True when one letter is wrong, missing or extra.
@@ -189,9 +221,10 @@ function typedRight(question) {
 }
 // 0 when the answer is right, 1 when it is wrong, null when it is not finished.
 function gameAnswer(question) {
-  if (question.kind === "match") return Object.keys(game.pairs).length < question.words.length ? null : question.words.every((_, i) => game.pairs[i] === i) ? 0 : 1;
+  if (question.kind === "match") return Object.keys(game.pairs).length < question.items.length ? null : question.items.every((_, i) => game.pairs[i] === i) ? 0 : 1;
   if (question.kind === "swap") return game.order.every((item, i) => item === question.order[i]) ? null : game.order.every((item, i) => item === i) ? 0 : 1;
   if (question.kind === "build") return game.built.length < question.tiles.length ? null : game.built.map((i) => question.tiles[i]).join("") === question.answer ? 0 : 1;
+  if (question.kind === "sort") return Object.keys(game.sorted).length < question.items.length ? null : question.items.every((item, i) => game.sorted[i] === item.group) ? 0 : 1;
   return tidy(game.typed) ? (typedRight(question) ? 0 : 1) : null;
 }
 function gameBoard(question) {
@@ -202,10 +235,12 @@ function gameBoard(question) {
     const pairNumber = (i) => Object.keys(game.pairs).indexOf(String(i)) + 1;
     const badge = (n) => (n ? `<i class="game-badge n${n}">${n}</i>` : "");
     const ownerOf = (i) => Object.keys(game.pairs).find((key) => game.pairs[key] === i);
-    board = `<div class="game-match"><div>${question.right.map((i) => { const owner = ownerOf(i); return `<button class="answer-option ${game.held === `e${i}` ? "selected" : ""} ${mark(Number(owner) === i)}" data-game="e${i}" ${off}>${badge(owner === undefined ? 0 : pairNumber(owner))}<span>${meaningOf(question.words[i])}</span></button>`; }).join("")}</div>
-      <div>${question.left.map((i) => `<button class="answer-option game-hebrew ${game.held === `h${i}` ? "selected" : ""} ${mark(game.pairs[i] === i)}" data-game="h${i}" ${off}>${badge(i in game.pairs ? pairNumber(i) : 0)}<span lang="he" dir="rtl">${question.words[i][0]}</span></button>`).join("")}</div></div>`;
+    board = `<div class="game-match"><div>${question.right.map((i) => { const owner = ownerOf(i); return `<button class="answer-option ${game.held === `e${i}` ? "selected" : ""} ${mark(Number(owner) === i)}" data-game="e${i}" ${off}>${badge(owner === undefined ? 0 : pairNumber(owner))}<span>${question.items[i].answer}</span></button>`; }).join("")}</div>
+      <div>${question.left.map((i) => `<button class="answer-option game-hebrew ${game.held === `h${i}` ? "selected" : ""} ${mark(game.pairs[i] === i)}" data-game="h${i}" ${off}>${badge(i in game.pairs ? pairNumber(i) : 0)}<span lang="he" dir="rtl">${question.items[i].word}</span></button>`).join("")}</div></div>`;
   } else if (question.kind === "swap") {
-    board = `<div class="game-swap">${game.order.map((item, i) => `<div><button class="answer-option ${game.held === `s${i}` ? "selected" : ""} ${mark(item === i)}" data-game="s${i}" aria-pressed="${game.held === `s${i}`}" ${off}>${meaningOf(question.words[item])}</button><b lang="he" dir="rtl">${question.words[i][0]}</b></div>`).join("")}</div>`;
+    board = `<div class="game-swap">${game.order.map((item, i) => `<div><button class="answer-option ${game.held === `s${i}` ? "selected" : ""} ${mark(item === i)}" data-game="s${i}" aria-pressed="${game.held === `s${i}`}" ${off}>${question.items[item].answer}</button><b lang="he" dir="rtl">${question.items[i].word}</b></div>`).join("")}</div>`;
+  } else if (question.kind === "sort") {
+    board = `<div class="game-sort">${question.items.map((item, i) => `<div><b lang="he" dir="rtl">${item.word}</b><div role="group" aria-label="Group">${question.groups.map((group, n) => `<button class="answer-option ${game.sorted[i] === n ? "selected" : ""} ${answered && (n === item.group || game.sorted[i] === n) ? mark(n === item.group) : ""}" data-game="g${i * 10 + n}" aria-pressed="${game.sorted[i] === n}" ${off}>${group}</button>`).join("")}</div></div>`).join("")}</div>`;
   } else if (question.kind === "build") {
     const tile = (i, name) => `<button class="game-tile ${name === "u" ? mark(selectedAnswer === 0) : ""}" data-game="${name}${i}" lang="he" ${off}>${question.tiles[i]}</button>`;
     board = `<div class="game-build" dir="rtl"><div class="game-slots" aria-label="Your word">${question.tiles.map((_, place) => (place < game.built.length ? tile(game.built[place], "u") : `<span class="game-slot"></span>`)).join("")}</div>
@@ -237,7 +272,8 @@ function handleGameClick(target) {
       [game.order[held], game.order[i]] = [game.order[i], game.order[held]];
       game.held = null;
     }
-  } else if (move[0] === "t") game.built.push(i);
+  } else if (question.kind === "sort") game.sorted[Math.floor(i / 10)] = i % 10;
+  else if (move[0] === "t") game.built.push(i);
   else game.built = game.built.filter((item) => item !== i);
   selectedAnswer = gameAnswer(question);
   render();

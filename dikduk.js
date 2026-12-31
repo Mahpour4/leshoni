@@ -1,5 +1,5 @@
 // The Dikduk unit: 15 concepts, one on each level. A level opens on a page that teaches the rule, then asks questions made from
-// its 50 words in dikduk-words.js. The questions go through all 50 before any word comes back.
+// its 50 words in dikduk-words.js. The questions go through all 50 before any word is asked about again.
 // {a|b|c|d} gives the Standard, Ashkenaz, Sephardi and Teimani wording, as in the rest of the lessons.
 const DIKDUK_ROUND = 10;
 const dikdukSefer = ["{Bereishit|Bereishis||Bereshith}", "{Shemot|Shemos||Shemoth}", "Vayikra", "Bamidbar", "Devarim"];
@@ -113,7 +113,7 @@ const dikdukConcepts = [
     rule: "Hebrew often joins small words to the front of the next word as <b>one letter</b>. Read that letter first, then the word.",
     points: ["הַ = the", "וְ = and", "בְּ = in, with", "לְ = to, for", "מִ = from", "כְּ = like, as", "הֲ = a question. The hei that asks has a chataf patach, while the hei that means “the” has a patach and a dot after it."],
     examples: [["הַבַּיִת", "the house"], ["מִבַּיִת", "from a house"], ["הֲשֹׁמֵר", "am … the guard? (Kayin’s question)"]],
-    ask: ([, , , key]) => ({ prompt: "What does the letter added in front do?", options: choose(prefixes, key, (id) => prefixes[id][0]), note: prefixes[key][1] }),
+    ask: ([, , , key]) => ({ prompt: "What does the underlined letter do?", options: choose(prefixes, key, (id) => prefixes[id][0]), note: prefixes[key][1] }),
     tag: ([, , , key]) => prefixes[key][0]
   },
   {
@@ -247,31 +247,193 @@ function dikdukRef(ref) {
   const [sefer, perek, pasuk] = ref.split(".");
   return `${(communityStyle().id === "conservative" ? dikdukBooks : dikdukSefer)[sefer]} ${perek}:${pasuk}`;
 }
-// Ten words that have not come up yet, spread over the different answers. When all 50 have been used, they start again.
-function dealDikduk(level) {
-  const { id } = dikdukConcepts[level];
-  const words = dikdukWords[id];
-  let seen = state.dikdukSeen[id] || [];
-  if (seen.length >= words.length) seen = [];
-  const groups = {};
-  shuffled(words.map((_, i) => i).filter((i) => !seen.includes(i))).forEach((i) => { (groups[id === "root" ? "all" : words[i][3]] ||= []).push(i); });
-  const size = new Map(Object.values(groups).map((group) => [group, group.length]));
-  const dealt = [];
-  while (dealt.length < DIKDUK_ROUND && Object.values(groups).some((group) => group.length)) {
-    // Each answer is used up at about the same speed, so every round is a mix.
-    const next = Object.values(groups).filter((group) => group.length).sort((a, b) => b.length / size.get(b) - a.length / size.get(a))[0];
-    dealt.push(next.pop());
-  }
-  state.dikdukSeen = { ...state.dikdukSeen, [id]: [...seen, ...dealt] };
-  return shuffled(dealt).map((i) => words[i]);
+/* ---------- The letter a question is about ---------- */
+// It is underlined in the word. Concepts that ask about the whole word have nothing underlined.
+function markedSpot(word, id) {
+  const parts = clusters(word[0]);
+  if (["prefix", "vav", "vowel"].includes(id)) return 0;
+  if (id === "hei") return parts.length - 1;
+  const dot = { shva: "\u05b0", debate: "\u05b0", dagesh: "\u05bc" }[id];
+  return dot ? parts.findIndex((part) => part[0] === word[4][0] && part.includes(dot)) : -1;
 }
+function showWord(word, concept) {
+  const spot = markedSpot(word, concept.id);
+  const text = spot < 0 ? word[0] : clusters(word[0]).map((part, i) => (i === spot ? `<u class="asked">${part}</u>` : part)).join("");
+  return concept.trop ? `<span class="trop-word">${text}</span>` : text;
+}
+
+/* ---------- Question types ---------- */
+// How each concept is worded in the question types. name: an answer in words. claim: for true or false. find: for finding the word.
+// same: what three words share in “odd one out.” match: what matching pairs up.
+const quoted = (text) => `“${text}”`;
+const dikdukWording = {
+  root: { name: (key) => he(rootText(key)), claim: (n) => `the shoresh of this word is ${n}`, find: (n) => `Which word comes from the shoresh ${n}?`, match: "its shoresh" },
+  prefix: { name: (key) => prefixes[key][0], claim: (n) => (n === prefixes.ask[0] ? "the underlined letter asks a question" : `the underlined letter means ${quoted(n)}`), find: (n) => (n === prefixes.ask[0] ? "In which word does the underlined letter ask a question?" : `In which word does the underlined letter mean ${quoted(n)}?`), same: "have the same kind of letter in front", match: "what its underlined letter does" },
+  gender: { claim: (n) => `this noun is ${quoted(n.toLowerCase())}`, find: (n) => `Which noun is ${quoted(n.toLowerCase())}?`, same: "are the same kind of noun", match: "its kind" },
+  suffix: { name: (key) => owners[key], claim: (n) => `the ending of this word means ${quoted(n)}`, find: (n) => `Which word has the ending for ${quoted(n)}?`, same: "belong to the same owner", match: "the owner in its ending" },
+  past: { name: (key) => who[key], claim: (n) => `this word goes with ${quoted(n)}`, find: (n) => `Who did it? Find the word that goes with ${quoted(n)}.`, same: "go with the same person", match: "who did it" },
+  future: { name: (key) => futureWho[key], claim: (n) => `this word goes with ${quoted(n)}`, find: (n) => `Who will do it? Find the word that goes with ${quoted(n)}.`, same: "go with the same person", match: "who will do it" },
+  vav: { claim: (n) => `the underlined vav ${n[0].toLowerCase()}${n.slice(1)}`, find: (n) => `Which underlined vav ${n[0].toLowerCase()}${n.slice(1)}?`, same: "have a vav that does the same thing" },
+  binyan: { name: (key) => binyanim[key][0], claim: (n) => `this word is in ${n}`, find: (n) => `Which word is in ${n}?`, same: "are in the same binyan", match: "its binyan" },
+  vowel: { name: (key) => vowels[key].join(" · "), claim: (n) => `the vowel of the underlined letter is ${quoted(n)}`, find: (n) => `Which underlined letter has this vowel: ${quoted(n)}?`, same: "have the same vowel in the underlined letter", match: "the vowel of its underlined letter" },
+  dagesh: { name: (key) => `Dagesh ${key}`, claim: (n) => `the underlined letter has a ${n.toLowerCase()}`, find: (n) => `Which underlined letter has a ${n.toLowerCase()}?`, same: "have the same kind of dagesh" },
+  shva: { name: (key) => `Shva ${key}`, claim: (n) => `the underlined letter has a ${n.toLowerCase()}`, find: (n) => `Which underlined letter has a ${n.toLowerCase()}?`, same: "have the same kind of shva under the underlined letter" },
+  debate: { name: (key) => shvaDebates[key][0], claim: (n) => `this is why the underlined shva is debated: ${quoted(n)}`, find: (n) => `Which underlined shva is debated for this reason: ${quoted(n)}?`, same: "have a shva that is debated for the same reason", match: "the reason its shva is debated" },
+  hei: { name: (key) => ({ genuva: "Patach {genuvah|genuvoh||genuvoh}", mapik: "Mapik hei", silent: "Silent hei" })[key], claim: (n) => `this word ends with a ${n.toLowerCase()}`, find: (n) => `Which word ends with a ${n.toLowerCase()}?`, same: "end the same way" },
+  stress: { name: (key) => (key === "milel" ? "Mil’el" : "Milra"), claim: (n) => `by its trop, this word is ${n.toLowerCase()}`, find: (n) => `Look at the trop. Which word is ${n.toLowerCase()}?`, same: "are stressed on the same syllable" },
+  trop: { name: (key) => (key === "stop" ? "Pause" : "Join"), claim: (n) => `this trop tells you to ${n.toLowerCase()}`, find: (n) => `Which trop tells you to ${n.toLowerCase()}?`, same: "have a trop that tells you to do the same thing" }
+};
+const wordingOf = (concept) => dikdukWording[concept.id];
+const nameOf = (concept, key) => (wordingOf(concept).name || ((id) => concept.kinds[id]))(key);
+// A letter with no dagesh often follows the other debated shvas too, so that reason is only asked about in multiple choice.
+const clearKey = (concept, key) => !(concept.id === "debate" && key === "soft");
+const keysOf = (concept) => [...new Set(dikdukWords[concept.id].map((word) => word[3]))].filter((key) => clearKey(concept, key));
+// “Fill in the letters”: the letters that show who, whose or what kind, which are left out, and the ones offered beside them.
+function missingLetters(word, id) {
+  const parts = clusters(word[0]);
+  const bare = parts.map((part) => part[0]).join("");
+  if (id === "prefix") return { from: 0, count: 1, others: [..."הובלמכ"] };
+  if (id === "future") return { from: 0, count: 1, others: [..."איתנ"] };
+  if (id === "past") {
+    if (word[3] === "3ms") return null; // “He” has no ending.
+    const count = { "1cs": 2, "2ms": bare.endsWith("תה") ? 2 : 1, "3fs": 1, "1cp": 2, "2mp": 2, "3cp": 1 }[word[3]];
+    return { from: parts.length - count, count, others: ["תי", "ת", "ה", "נו", "תם", "ו"], alike: word[3] === "2ms" ? ["ת", "תה"] : [] };
+  }
+  if (id === "suffix") {
+    const count = { "1cp": 2, "2mp": 2, "3mp": bare.endsWith("הם") ? 2 : 1 }[word[3]] || 1;
+    return { from: parts.length - count, count, others: ["י", "ך", "ו", "ה", "נו", "כם", "ם"], alike: word[3] === "3mp" ? ["ם", "הם"] : [] };
+  }
+  return null;
+}
+// Which types fit a concept.
+function dikdukTypesFor(concept) {
+  const keys = keysOf(concept);
+  const root = concept.id === "root";
+  return ["choice", "truth", "find",
+    ...(root || ["prefix", "future", "past", "suffix"].includes(concept.id) ? ["fill"] : []),
+    ...(root || keys.length >= 4 ? ["match", "swap"] : []),
+    ...(root ? [] : ["sort", "odd"]),
+    ...(concept.trop ? [] : ["build"])];
+}
+// Deals the words of a level so that all 50 come up before any is asked about again, with the answers mixed.
+function dealDikduk(concept) {
+  const words = dikdukWords[concept.id];
+  const all = words.map((_, i) => i);
+  const kind = (i) => (concept.id === "root" ? "all" : words[i][3]);
+  let seen = new Set(state.dikdukSeen[concept.id] || []);
+  const used = new Set();
+  function open(test) {
+    if (all.every((i) => seen.has(i) || used.has(i))) seen = new Set();
+    const fits = all.filter((i) => test(words[i]));
+    const fresh = fits.filter((i) => !used.has(i) && !seen.has(i));
+    if (fresh.length) return shuffled(fresh);
+    const unused = fits.filter((i) => !used.has(i));
+    return shuffled(unused.length ? unused : fits);
+  }
+  // How much of an answer's words are left. The answer with the most left goes first, so that every lesson is a mix.
+  const left = (key) => all.filter((i) => kind(i) === key && !seen.has(i) && !used.has(i)).length / all.filter((i) => kind(i) === key).length;
+  function one(test = () => true) {
+    const ready = open(test);
+    const best = Math.max(...ready.map((i) => left(kind(i))));
+    const i = ready.find((item) => left(kind(item)) === best);
+    used.add(i);
+    return words[i];
+  }
+  return {
+    one,
+    // Words that all have different answers.
+    different(count) {
+      const picked = [];
+      while (picked.length < count) picked.push(one((word) => clearKey(concept, word[3]) && !picked.some((other) => other[3] === word[3])));
+      return picked;
+    },
+    save() { state.dikdukSeen = { ...state.dikdukSeen, [concept.id]: [...new Set([...seen, ...used])] }; }
+  };
+}
+// Other words of the bank, for wrong options. They do not count as asked.
+const bankWords = (concept, count, test) => shuffled(dikdukWords[concept.id].filter(test)).slice(0, count);
+const answerList = (concept, words) => words.map((word) => `${(concept.trop ? tropHe : he)(showWord(word, concept))} ${nameOf(concept, word[3])}`).join(" · ");
+const dikdukTypes = {
+  choice(deal, concept) {
+    const word = deal.one();
+    return { word, ...concept.ask(word, concept) };
+  },
+  truth(deal, concept) {
+    const word = deal.one((item) => clearKey(concept, item[3]));
+    const wrong = concept.id === "root" ? word[4].split(" ") : concept.id === "vowel" ? vowelMixups[word[3]] : keysOf(concept).filter((key) => nameOf(concept, key) !== nameOf(concept, word[3]));
+    const right = Math.random() < .5;
+    const name = nameOf(concept, right ? word[3] : shuffled(wrong)[0]);
+    return { word, cue: "True or false", prompt: `True or false: ${wordingOf(concept).claim(name)}.`, options: right ? ["True", "False"] : ["False", "True"], fixed: true, note: concept.ask(word, concept).note };
+  },
+  find(deal, concept) {
+    const word = deal.one((item) => clearKey(concept, item[3]));
+    const others = bankWords(concept, 3, (item) => item[3] !== word[3] && clearKey(concept, item[3]));
+    return { word, cue: "Find the word", prompt: wordingOf(concept).find(nameOf(concept, word[3])), term: "", options: [word, ...others].map((item) => showWord(item, concept)), letters: true, note: concept.ask(word, concept).note };
+  },
+  fill(deal, concept) {
+    if (concept.id === "root") {
+      const word = deal.one();
+      const root = [...word[3]];
+      const spot = Math.floor(Math.random() * 3);
+      const wrong = shuffled([..."אבגדהוזחטיכלמנסעפצקרשת"].filter((letter) => !root.includes(letter) && !bareLetters(word[0]).includes(letter))).slice(0, 3);
+      const shape = (letter) => (spot === 2 ? finalForm[letter] || letter : letter);
+      const shown = [...rootText(word[3]).split("־")].map((letter, i) => (i === spot ? `<span class="game-blank" aria-label="missing letter"></span>` : letter)).join("־");
+      return { word, cue: "Fill in the letters", prompt: `Which letter is missing from the shoresh? ${he(shown)}`, options: [root[spot], ...wrong].map(shape), letters: true, note: concept.ask(word, concept).note };
+    }
+    const word = deal.one((item) => missingLetters(item, concept.id));
+    const { from, count, others, alike = [] } = missingLetters(word, concept.id);
+    const parts = clusters(word[0]);
+    const right = parts.slice(from, from + count).map((part) => part[0]).join("");
+    const blank = `<span class="game-blank ${count > 1 ? "wide" : ""}" aria-label="missing letters"></span>`;
+    const wrong = shuffled(others.filter((letters) => letters !== right && !alike.includes(letters))).slice(0, 3);
+    return { word, cue: "Fill in the letters", prompt: `What is missing? The word means “${styleMeaning(word[1])}.”`, term: [...parts.slice(0, from), blank, ...parts.slice(from + count)].join(""), options: [right, ...wrong], letters: true, note: concept.ask(word, concept).note };
+  },
+  match(deal, concept) {
+    const words = deal.different(concept.id === "root" ? 5 : Math.min(5, keysOf(concept).length));
+    const places = words.map((_, i) => i);
+    return { kind: "match", cue: "Matching", prompt: `Match each word to ${wordingOf(concept).match}.`, term: "", options: [], items: answerItems(concept, words), left: shuffled(places), right: shuffled(places), note: answerList(concept, words) };
+  },
+  swap(deal, concept) {
+    const words = deal.different(4);
+    const order = [0, 1, 2, 3];
+    const [a, b] = shuffled(order);
+    [order[a], order[b]] = [order[b], order[a]];
+    return { kind: "swap", cue: "Swap", prompt: `Each word is next to ${wordingOf(concept).match}, but two of them switched places. Tap them both to swap them back.`, term: "", options: [], items: answerItems(concept, words), order, note: answerList(concept, words) };
+  },
+  sort(deal, concept) {
+    const keys = keysOf(concept);
+    const groups = keys.length <= 3 ? keys : shuffled(keys).slice(0, 2);
+    // One word for each group first, and then any of them, up to four.
+    const words = groups.map((key) => deal.one((word) => word[3] === key));
+    while (words.length < 4) words.push(deal.one((word) => groups.includes(word[3]) && !words.includes(word)));
+    return { kind: "sort", cue: "Sorting", prompt: "Put each word in the right group.", term: "", options: [], groups: groups.map((key) => nameOf(concept, key)), items: shuffled(words).map((word) => ({ word: showWord(word, concept), group: groups.indexOf(word[3]) })), note: answerList(concept, words) };
+  },
+  build(deal, concept) {
+    const word = deal.one(canBuild);
+    const parts = clusters(word[0]);
+    let tiles = shuffled(parts);
+    while (tiles.join("") === parts.join("") && new Set(parts).size > 1) tiles = shuffled(parts);
+    return { word, kind: "build", cue: "Build the word", prompt: "Put the letters in order to make the word that means this.", term: english(styleMeaning(word[1])), options: [], answer: parts.join(""), tiles, note: concept.ask(word, concept).note };
+  },
+  odd(deal, concept) {
+    const word = deal.one((item) => clearKey(concept, item[3]));
+    const many = keysOf(concept).filter((key) => key !== word[3] && dikdukWords[concept.id].filter((item) => item[3] === key).length >= 3);
+    const same = bankWords(concept, 3, ((key) => (item) => item[3] === key)(shuffled(many)[0]));
+    return { cue: "Odd one out", prompt: `Three of these ${wordingOf(concept).same}. Which one is different?`, term: "", options: [word, ...same].map((item) => showWord(item, concept)), letters: true, note: answerList(concept, [word, ...same]) };
+  }
+};
+const answerItems = (concept, words) => words.map((word) => ({ word: showWord(word, concept), answer: nameOf(concept, word[3]) }));
 function makeDikdukQuestions(level) {
   const concept = dikdukConcepts[level];
-  return inWording(dealDikduk(level).map((word) => {
-    const question = concept.ask(word, concept);
-    const term = concept.trop ? `<span class="trop-word">${word[0]}</span>` : word[0];
-    return { ...question, term, correct: 0, note: `${question.note} <span class="dikduk-source">${concept.trop ? tropHe(word[0]) : he(word[0])} “${styleMeaning(word[1])}” · ${dikdukRef(word[2])}</span>` };
-  }));
+  const deal = dealDikduk(concept);
+  const made = planTypes(dikdukTypesFor(concept), DIKDUK_ROUND).map((type) => {
+    const { word, ...question } = dikdukTypes[type](deal, concept);
+    if (!word) return { correct: 0, ...question };
+    const source = `<span class="dikduk-source">${(concept.trop ? tropHe : he)(showWord(word, concept))} “${styleMeaning(word[1])}” · ${dikdukRef(word[2])}</span>`;
+    return { correct: 0, term: showWord(word, concept), ...question, note: `${question.note} ${source}` };
+  });
+  deal.save();
+  return inWording(made);
 }
 let dikdukLevel = 0;
 let dikdukFrom = "levels"; // the page that Back returns to
@@ -298,9 +460,9 @@ function renderDikduk() {
       <p class="dikduk-rule">${concept.rule}</p>
       <div class="dikduk-examples">${concept.examples.map(([word, about]) => `<div>${show(word)}<span>${about}</span></div>`).join("")}</div>
       <ul>${concept.points.map((point) => `<li>${point}</li>`).join("")}</ul>
-      ${open ? `<button class="check-button" data-action="dikduk-practice">Practice ${DIKDUK_ROUND} words</button>` : `<p class="dikduk-locked">Finish the lessons before this one to practice it.</p>`}
+      ${open ? `<button class="check-button" data-action="dikduk-practice">Practice</button>` : `<p class="dikduk-locked">Finish the lessons before this one to practice it.</p>`}
     </div>
-    <details class="dikduk-bank"><summary>See all ${words.length} words</summary><div>${words.map((word) => `<div class="dikduk-row">${show(word[0])}<div><strong>${styleMeaning(word[1])}</strong><span>${inWording(concept.tag(word, concept))}</span><small>${inWording(dikdukRef(word[2]))}</small></div></div>`).join("")}</div></details>
+    <details class="dikduk-bank"><summary>See all ${words.length} words</summary><div>${words.map((word) => `<div class="dikduk-row">${show(showWord(word, concept))}<div><strong>${styleMeaning(word[1])}</strong><span>${inWording(concept.tag(word, concept))}</span><small>${inWording(dikdukRef(word[2]))}</small></div></div>`).join("")}</div></details>
     <p class="word-credit">Words and grammar from the Open Scriptures Hebrew Bible, CC BY 4.0</p>
   </section>`;
 }

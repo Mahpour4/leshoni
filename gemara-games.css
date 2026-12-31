@@ -30,3 +30,10 @@
 .feedback b[lang="he"] { font-size: 1.25em; }
 .question-cue { color: #155a80; font-weight: 800; }
 @media (max-width: 380px) { .game-tile, .game-slot { width: 44px; height: 58px; } .game-tile { font-size: 27px; } }
+.game-sort { display: grid; gap: 12px; }
+.game-sort > div { display: grid; grid-template-columns: minmax(90px, 1fr) 2.4fr; direction: rtl; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #e8eeee; }
+.game-sort > div:last-child { padding-bottom: 0; border: 0; }
+.game-sort > div > div { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 7px; direction: ltr; }
+.game-sort b { text-align: center; font-family: var(--hebrew-font, system-ui), system-ui, sans-serif; font-size: 28px; line-height: 1.5; }
+.lesson-view .game-sort .answer-option { padding: 8px 6px; border-width: 2px; text-align: center; font-size: 14px; line-height: 1.25; }
+@media (max-width: 600px) { .game-sort > div > div { grid-auto-flow: row; } }

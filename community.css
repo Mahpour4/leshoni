@@ -13,3 +13,13 @@
 .style-option:focus-visible, #teacher-code:focus-visible { outline: 3px solid #f0a92b; outline-offset: 2px; }
 .teacher-lock { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; color: #40585f; font-size: 14px; }
 #teacher-code { width: 110px; padding: 9px 12px; border: 1px solid #c9d5d8; border-radius: 10px; font-size: 16px; }
+.teacher-card h3 { margin: 22px 0 5px; font-size: 16px; }
+.type-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 9px; }
+.type-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border: 1px solid #dbe4e6; border-radius: 14px; background: #fff; color: #2b3c44; text-align: left; cursor: pointer; }
+.type-option span { display: grid; gap: 1px; }
+.type-option strong { font-size: 15px; }
+.type-option small { color: #5f6e74; font-size: 12px; }
+.type-option b { min-width: 48px; padding: 6px 0; border-radius: 14px; background: #eceff0; color: #5f6e74; font-size: 12px; text-align: center; }
+.type-option[aria-checked="true"] b { background: #20843e; color: #fff; }
+.type-option:disabled { opacity: .6; cursor: not-allowed; }
+.type-option:focus-visible { outline: 3px solid #f0a92b; outline-offset: 2px; }

@@ -150,7 +150,7 @@ function styleParasha(name) {
 function parashaTitle(name) { return `${{ ashkenaz: "Parshas", teimani: "Parashath" }[communityStyle().base] || "Parashat"} ${styleParasha(name)}`; }
 
 /* ---------- Teacher settings ---------- */
-// The code only keeps students from changing the style by accident. It is saved on this device and is not a real password.
+// The code only keeps students from changing these settings by accident. It is saved on this device and is not a real password.
 // If it is forgotten, open the app with #reset-teacher-code at the end of the address.
 let teacherOpen = false;
 if (location.hash === "#reset-teacher-code") {
@@ -173,14 +173,26 @@ function teacherCard() {
   return `<div class="simple-card teacher-card"><h2>Teacher settings</h2>
     <p>Choose your group’s style. It sets the pronunciation, names and translations in every lesson on this device.</p>
     <div class="style-options" role="group" aria-label="Community style">${communityStyles.map((style) => `<button class="style-option" data-wording="${style.id}" aria-pressed="${state.wording === style.id}" ${locked ? "disabled" : ""}><strong>${style.label}</strong><span>${style.about}</span><em>${styleSample(style.id)}</em></button>`).join("")}</div>
+    <h3>Question types</h3>
+    <p>Turn a type off to leave it out of the lessons. Aleph-beis, nikud and the short lessons are always multiple choice.</p>
+    <div class="type-options">${questionTypes.map(({ id, label, where }) => `<button class="type-option" data-type="${id}" role="switch" aria-checked="${typeOn(id)}" ${locked ? "disabled" : ""}><span><strong>${label}</strong><small>${where}</small></span><b>${typeOn(id) ? "ON" : "OFF"}</b></button>`).join("")}</div>
     <div class="teacher-lock">${locked
       ? `<span>Locked by the teacher.</span>${code}<button class="teacher-button" data-action="teacher-unlock">Unlock</button>`
       : state.teacherCode
         ? `<span>Unlocked for now.</span><button class="teacher-button" data-action="teacher-relock">Lock again</button><button class="teacher-button" data-action="teacher-remove">Remove the code</button>`
-        : `<span>Keep students from changing this:</span>${code}<button class="teacher-button" data-action="teacher-lock">Lock with a code</button>`}</div></div>`;
+        : `<span>Keep students from changing these:</span>${code}<button class="teacher-button" data-action="teacher-lock">Lock with a code</button>`}</div></div>`;
 }
 function handleTeacherClick(target) {
-  const { action, wording } = target.dataset;
+  const { action, wording, type } = target.dataset;
+  if (type) {
+    if (teacherLocked()) return true;
+    if (typeOn(type) && questionTypes.filter(({ id }) => typeOn(id)).length === 1) { showToast("Keep at least one type on."); return true; }
+    state.typesOff = typeOn(type) ? [...state.typesOff, type] : state.typesOff.filter((id) => id !== type);
+    saveState();
+    render();
+    document.querySelector(`[data-type="${type}"]`).focus({ preventScroll: true });
+    return true;
+  }
   if (wording) {
     if (teacherLocked()) return true;
     state.wording = wording;

@@ -10,6 +10,9 @@
 .vowel-chip span { font-size: 12px; font-weight: 700; }
 .vowel-chip em { position: absolute; top: 2px; right: 7px; color: #d99208; font-size: 15px; font-style: normal; }
 .vowel-chip[aria-pressed="true"] { border-color: #155a80; background: #e6f2f9; box-shadow: 0 3px 0 #155a80; }
+.two-parts { align-self: center; margin-left: 4px; }
+.two-parts::before { content: "+"; display: inline-block; width: 18px; margin-right: 7px; border-radius: 50%; background: #dbe8ee; line-height: 18px; text-align: center; }
+.two-parts[aria-pressed="true"]::before { content: "✓"; background: #155a80; color: #fff; }
 .vowel-now { margin: 0 0 8px; color: #4f6168; font-size: 15px; }
 .vowel-now b { color: #174d6c; }
 
@@ -86,6 +89,7 @@
   .vowels-grid .grid-boxes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px; }
   .vowels-grid .vowel-row { grid-template-columns: repeat(5, 1fr); }
   .vowel-chip .mouth { width: 44px; }
+  .two-parts { grid-column: 1 / -1; justify-self: start; margin-left: 0; }
   .grid-tools .vowel-now { flex-basis: 100%; }
   .mixed-grid { grid-template-columns: repeat(5, 1fr); gap: 8px 6px; padding: 10px; }
   .grid-box { min-height: 62px; border-radius: 12px; font-size: 32px; }

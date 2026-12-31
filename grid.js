@@ -21,6 +21,8 @@ const gridVowelText = [
 ];
 let gridKind = "letters";
 let gridChoice = 0; // which vowel (Reading grid) or which part of the mouth (Nikud grid)
+let gridTwo = false; // the Nikud grid can mix the letters of two parts of the mouth
+let gridSecond = null; // the second part, when two are picked
 let gridOrder = []; // the boxes in shuffled order, or empty when they are in rows
 let gridRead = new Set();
 
@@ -40,11 +42,14 @@ const gridKinds = {
   vowels: {
     title: () => inWording("{Nikud|Nekudos} grid"), saved: "nikudPassed", icon: "בֶ", about: "Same letter, different vowels",
     choices: () => mouthPlaces.map((place) => ({ id: place.id, name: place.id === "palate" ? "Roof" : place.name, passed: `${place.name} letters passed!`, face: mouthPicture(place.id) })),
-    now: () => gridOrder.length ? "<b>Watch the vowels!</b> They are all mixed up" : "Same letter in each row, <b>different vowels</b>",
+    two: true,
+    now: () => gridTwo && gridSecond === null ? "<b>Pick one more</b> part of the mouth" : gridOrder.length ? "<b>Watch the vowels!</b> They are all mixed up" : "Same letter in each row, <b>different vowels</b>",
     head: () => inWording(gridVowelText).map((vowel) => `<span>${vowel.name}<b>${vowel.sound}</b></span>`).join(""),
-    rows: (choice) => lettersFrom(mouthPlaces[choice]).map((letter) => ({ label: letter.name, side: `<b class="row-letter" lang="he">${letter.ch}</b><div><strong>${letter.name}</strong></div>`, boxes: gridVowelText.map((vowel) => boxText(letter, vowel)) }))
+    rows: () => gridPicked().flatMap((choice) => lettersFrom(mouthPlaces[choice])).map((letter) => ({ label: letter.name, side: `<b class="row-letter" lang="he">${letter.ch}</b><div><strong>${letter.name}</strong></div>`, boxes: gridVowelText.map((vowel) => boxText(letter, vowel)) }))
   }
 };
+// The parts picked now, in the order they are shown.
+function gridPicked() { return gridSecond === null ? [gridChoice] : [gridChoice, gridSecond].sort((a, b) => a - b); }
 function gridBoxes() { return gridKinds[gridKind].rows(gridChoice).flatMap((row) => row.boxes).filter(Boolean); }
 function clearGrid() { gridRead = new Set(); }
 // A new order every time: no box stays where it was.
@@ -86,7 +91,7 @@ function renderGrid() {
     ? `<div class="mixed-grid" lang="he" dir="rtl">${gridOrder.map(box).join("")}</div>`
     : `<div class="reading-grid">${grid.head ? `<div class="grid-head" aria-hidden="true"><i></i><div dir="rtl">${grid.head()}</div></div>` : ""}${grid.rows(gridChoice).map((row) => `<section class="grid-row" aria-label="${row.label}"><div class="grid-place">${row.side}</div><div class="grid-boxes" lang="he" dir="rtl">${row.boxes.map(box).join("")}</div></section>`).join("")}</div>`;
   return `<div class="grid-top"><div><p class="eyebrow">WITH YOUR TEACHER</p><h1>${grid.title()}</h1><p>Read each box out loud to your teacher, then tap it. It turns blue.</p></div><button class="check-button quiet" data-action="close-grid">Back to learning</button></div>
-    <div class="vowel-row" role="group" aria-label="Choose a grid">${grid.choices().map((item, i) => `<button class="vowel-chip" data-choice="${i}" aria-pressed="${i === gridChoice}">${item.face}<span>${item.name}</span>${state[grid.saved].includes(item.id) ? `<em aria-label="passed">★</em>` : ""}</button>`).join("")}</div>
+    <div class="vowel-row" role="group" aria-label="Choose a grid">${grid.choices().map((item, i) => `<button class="vowel-chip" data-choice="${i}" aria-pressed="${gridPicked().includes(i)}">${item.face}<span>${item.name}</span>${state[grid.saved].includes(item.id) ? `<em aria-label="passed">★</em>` : ""}</button>`).join("")}${grid.two ? `<button class="teacher-button two-parts" data-action="grid-two" aria-pressed="${gridTwo}">Two parts at once</button>` : ""}</div>
     <div class="grid-tools"><p class="vowel-now">${grid.now(gridChoice)}</p>${gridOrder.length ? `<button class="teacher-button" data-action="grid-sort">Back to rows</button>` : ""}<button class="check-button shuffle-button" data-action="grid-mix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.500c5 0 6 10 11 10H21M3 17h3.500c1.700 0 2.900-1.200 3.900-2.800M13.500 9.700C14.500 8.200 15.700 7 17.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Shuffle</button></div>
     ${body}
     <div class="teacher-bar"><div class="teacher-count"><span id="grid-count" aria-live="polite"></span><div class="grid-progress"><i id="grid-progress"></i></div></div>
@@ -100,10 +105,19 @@ function countGrid() {
   pass.disabled = gridRead.size < total;
 }
 // A shuffled grid stays shuffled when the vowel or the letters change.
-function chooseGrid(choice) {
+function chooseGrid(choice, second = null) {
   gridChoice = choice;
+  gridSecond = second;
   clearGrid();
   if (gridOrder.length) gridOrder = shuffled(gridBoxes());
+}
+// With "Two parts at once" on, a tap adds a part or takes it away. A third part takes the place of the one picked first.
+function pickPart(choice) {
+  if (!gridTwo) chooseGrid(choice);
+  else if (gridSecond === null) { if (choice !== gridChoice) chooseGrid(gridChoice, choice); }
+  else if (choice === gridChoice) chooseGrid(gridSecond);
+  else if (choice === gridSecond) chooseGrid(gridChoice);
+  else chooseGrid(gridSecond, choice);
 }
 function handleGridClick(target) {
   const { action } = target.dataset;
@@ -116,12 +130,13 @@ function handleGridClick(target) {
     return true;
   }
   const redraw = (focus) => { render(); document.querySelector(focus)?.focus({ preventScroll: true }); };
-  if (target.dataset.choice) { chooseGrid(Number(target.dataset.choice)); redraw(`[data-choice="${gridChoice}"]`); return true; }
+  if (target.dataset.choice) { pickPart(Number(target.dataset.choice)); redraw(`[data-choice="${target.dataset.choice}"]`); return true; }
   if (action === "open-grid") {
     gridKind = target.dataset.grid;
     // Opens at the first part that is not passed yet.
     const next = gridKinds[gridKind].choices().findIndex((item) => !state[gridKinds[gridKind].saved].includes(item.id));
     gridOrder = [];
+    gridTwo = false;
     chooseGrid(Math.max(0, next));
     activeView = "grid";
     render();
@@ -129,19 +144,26 @@ function handleGridClick(target) {
     return true;
   }
   if (action === "close-grid") { setActiveView("home"); window.scrollTo(0, 0); return true; }
+  if (action === "grid-two") {
+    gridTwo = !gridTwo;
+    if (gridSecond !== null) chooseGrid(gridChoice);
+    redraw("[data-action=grid-two]");
+    return true;
+  }
   if (action === "grid-clear") { clearGrid(); redraw("[data-action=grid-clear]"); return true; }
   if (action === "grid-mix") { shuffleGrid(); clearGrid(); redraw("[data-action=grid-mix]"); return true; }
   if (action === "grid-sort") { gridOrder = []; clearGrid(); redraw("[data-action=grid-mix]"); return true; }
   if (action === "grid-pass") {
     const grid = gridKinds[gridKind];
     const choices = grid.choices();
-    const now = choices[gridChoice];
-    if (!state[grid.saved].includes(now.id)) state[grid.saved] = [...state[grid.saved], now.id];
+    const now = gridPicked().map((i) => choices[i]);
+    state[grid.saved] = [...new Set([...state[grid.saved], ...now.map((item) => item.id)])];
     saveState();
-    chooseGrid(Math.min(gridChoice + 1, choices.length - 1));
+    // After two parts, the same two stay picked, ready for another round or a new pair.
+    if (now.length === 2) chooseGrid(gridChoice, gridSecond); else chooseGrid(Math.min(gridChoice + 1, choices.length - 1));
     render();
     window.scrollTo(0, 0);
-    showToast(state[grid.saved].length === choices.length ? `Wonderful! You finished the whole ${grid.title()}!` : `${now.passed} Beautiful reading.`);
+    showToast(state[grid.saved].length === choices.length ? `Wonderful! You finished the whole ${grid.title()}!` : `${now.length === 2 ? `${now[0].name} and ${now[1].name} letters passed!` : now[0].passed} Beautiful reading.`);
     return true;
   }
   return false;

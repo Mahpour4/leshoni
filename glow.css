@@ -1,0 +1,50 @@
+/* The gold glow of a button that is pointed at or pressed.
+   Round buttons on the trail and the history map get the whole burst behind them: ::before is the light and its turning rays,
+   ::after is the rings, swirls and sparkles, a little wider. --glow is how wide the burst is. Wide buttons get a gold glow around their edge. */
+.path-stop { --glow: 190px; --glow-x: calc(50% + var(--swing)); --glow-y: calc(50% + 2px); }
+.path-stop:nth-child(even) { --glow-x: calc(50% - var(--swing)); }
+.map-stop { --glow: 20cqw; --glow-x: 50%; --glow-y: 3.6cqw; }
+:is(.path-stop, .map-stop)::before, :is(.path-stop, .map-stop)::after {
+  content: ""; position: absolute; z-index: -2; left: var(--glow-x); top: var(--glow-y); width: var(--glow); height: var(--glow);
+  margin: calc(var(--glow) / -2) 0 0 calc(var(--glow) / -2); border-radius: 50%; pointer-events: none;
+  opacity: 0; scale: .55; transition: opacity .22s ease-out, scale .3s cubic-bezier(.2,.9,.3,1.3);
+}
+:is(.path-stop, .map-stop)::before {
+  background:
+    radial-gradient(circle, #fff3b0 24%, rgba(255,214,84,.9) 33%, rgba(255,205,70,.42) 46%, rgba(255,205,70,0) 62%),
+    repeating-conic-gradient(rgba(255,196,40,0) 0 6deg, rgba(255,196,40,.85) 10deg 11deg, rgba(255,196,40,0) 15deg 22.5deg),
+    radial-gradient(circle, rgba(64,140,96,.5) 40%, rgba(64,140,96,0) 70%);
+  -webkit-mask: radial-gradient(circle, #000 42%, transparent 70%); mask: radial-gradient(circle, #000 42%, transparent 70%);
+}
+:is(.path-stop, .map-stop)::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23f3bd3c'%3E%3Ccircle cx='150' cy='150' r='76' stroke-width='2' opacity='.75'/%3E%3Ccircle cx='150' cy='150' r='106' stroke-width='2.5' opacity='.55'/%3E%3Cg stroke-width='2' stroke-linecap='round' opacity='.9'%3E%3Cpath transform='translate(84 124) scale(1 1)' d='M0 0c2-3 6 0 4 4s-9 3-9-3 7-10 13-5'/%3E%3Cpath transform='translate(222 106) scale(-1 1)' d='M0 0c2-3 6 0 4 4s-9 3-9-3 7-10 13-5'/%3E%3Cpath transform='translate(100 206) scale(1 1)' d='M0 0c2-3 6 0 4 4s-9 3-9-3 7-10 13-5'/%3E%3Cpath transform='translate(212 196) scale(-1 1)' d='M0 0c2-3 6 0 4 4s-9 3-9-3 7-10 13-5'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23fffbe0' stroke='%23eda91f' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M214 39L216.1 49.9L227 52L216.1 54.1L214 65L211.9 54.1L201 52L211.9 49.9ZM74 80L75.3 86.7L82 88L75.3 89.3L74 96L72.7 89.3L66 88L72.7 86.7ZM252 119L253.4 126.6L261 128L253.4 129.4L252 137L250.6 129.4L243 128L250.6 126.6ZM58 176L59.6 184.4L68 186L59.6 187.6L58 196L56.4 187.6L48 186L56.4 184.4ZM92 231L93.1 236.9L99 238L93.1 239.1L92 245L90.9 239.1L85 238L90.9 236.9ZM226 213L227.4 220.6L235 222L227.4 223.4L226 231L224.6 223.4L217 222L224.6 220.6ZM150 28L151.0 33.0L156 34L151.0 35.0L150 40L149.0 35.0L144 34L149.0 33.0ZM182 256L183.0 261.0L188 262L183.0 263.0L182 268L181.0 263.0L176 262L181.0 261.0Z'/%3E%3C/g%3E%3Cg fill='%23f5b92e'%3E%3Ccircle cx='100' cy='56' r='2.5'/%3E%3Ccircle cx='244' cy='86' r='2.5'/%3E%3Ccircle cx='44' cy='136' r='2'/%3E%3Ccircle cx='246' cy='180' r='2.5'/%3E%3Ccircle cx='128' cy='264' r='2'/%3E%3Ccircle cx='72' cy='214' r='2'/%3E%3Ccircle cx='190' cy='40' r='2'/%3E%3Ccircle cx='206' cy='248' r='2'/%3E%3C/g%3E%3C/svg%3E") center / 100% no-repeat; }
+/* The button and the lesson name stay in front of the light. */
+.map-node, .map-label, .path-stop-label { position: relative; z-index: 1; }
+.path-stop .path-node { z-index: 2; }
+.path-stop-label { pointer-events: none; }
+/* Only the button glows: its light stays behind the rocks of the trail and the names beside it. */
+.path-map { isolation: isolate; }
+.path-map > .path-stop { z-index: auto; }
+
+@media (hover: hover) {
+  :is(.path-stop:has(.path-node:enabled:hover), .map-stop:has(.map-node:enabled:hover))::before { opacity: .85; scale: 1; animation: glow-turn 24s linear infinite; }
+  :is(.path-stop:has(.path-node:enabled:hover), .map-stop:has(.map-node:enabled:hover))::after { opacity: 1; scale: 1; animation: glow-twinkle 1.6s ease-in-out infinite; }
+  .home-view :is(.review-banner, .skip-banner, .guide-button):hover:not(:disabled), .guide-button:hover, .primary-button:hover, .check-button:hover:not(:disabled), .answer-option:hover:not(:disabled) {
+    filter: brightness(1.03) drop-shadow(0 0 3px rgba(255,190,40,.95)) drop-shadow(0 0 10px rgba(255,196,50,.75));
+  }
+}
+:is(.path-stop:has(.path-node:enabled:focus-visible), .map-stop:has(.map-node:enabled:focus-visible))::before { opacity: .85; scale: 1; }
+/* Pressed: the light flares up. */
+:is(.path-stop:has(.path-node:enabled:is(:active, .pressed)), .map-stop:has(.map-node:enabled:is(:active, .pressed))):is(.path-stop, .map-stop)::before { opacity: 1; scale: 1.18; transition-duration: .08s, .16s; }
+:is(.path-stop:has(.path-node:enabled:is(:active, .pressed)), .map-stop:has(.map-node:enabled:is(:active, .pressed))):is(.path-stop, .map-stop)::after { opacity: 1; scale: 1.18; transition-duration: .08s, .16s; }
+.home-view .path-stop .path-node:is(:active, .pressed):not(:disabled), .map-node:is(:active, .pressed):not(:disabled) { filter: brightness(1.12) drop-shadow(0 0 6px #ffe27a); }
+.home-view :is(.review-banner, .skip-banner, .guide-button):is(:active, .pressed):not(:disabled), .guide-button:active, .primary-button:active, .check-button:active:not(:disabled), .answer-option:active:not(:disabled) {
+  filter: brightness(1.06) drop-shadow(0 0 5px #ffb81f) drop-shadow(0 0 16px rgba(255,190,40,.95));
+}
+:is(.guide-button, .primary-button, .check-button, .answer-option) { transition: translate .12s ease-out, box-shadow .12s ease-out, filter .16s ease-out; }
+@keyframes glow-turn { to { rotate: 360deg; } }
+@keyframes glow-twinkle { 50% { filter: brightness(1.12) drop-shadow(0 0 4px #ffd34d); opacity: .75; } }
+/* With animations turned off the glow is still there, but it holds still. */
+@media (prefers-reduced-motion: reduce) {
+  :is(.path-stop, .map-stop)::before, :is(.path-stop, .map-stop)::after { transition: none !important; animation: none !important; }
+  :is(.guide-button, .primary-button, .check-button, .answer-option) { transition: none; }
+}

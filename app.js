@@ -691,12 +691,12 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
 }
 // Home page buttons finish their press animation before the page changes.
-const PRESS_MS = 130;
+const PRESS_MS = 240; // Long enough to see the glow flare up.
 document.addEventListener("click", (event) => {
   const target = event.target.closest("button, a[data-view], [data-start], .path-card");
   if (!target) return;
   if (target.matches(".path-node")) playButton(); // Only the buttons on the trail make a sound.
-  const animated = target.matches(".path-node, .review-banner, .skip-banner, .guide-button");
+  const animated = target.matches(".path-node, .map-node, .review-banner, .skip-banner, .guide-button");
   if (!animated || matchMedia("(prefers-reduced-motion: reduce)").matches) { handleClick(target); return; }
   if (target.classList.contains("pressed")) return;
   target.classList.remove("released");

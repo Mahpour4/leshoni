@@ -4,17 +4,17 @@
 // whether they are right by setting selectedAnswer to 0 (right) or 1 (wrong).
 // The Dikduk unit uses the same types where they fit (see dikdukTypes in dikduk.js). The teacher can turn each one off in Settings.
 const questionTypes = [
-  { id: "choice", label: "Multiple choice", where: "Dikduk and Gemara" },
-  { id: "truth", label: "True or false", where: "Dikduk and Gemara" },
-  { id: "find", label: "Find the word", where: "Dikduk and Gemara" },
-  { id: "fill", label: "Fill in the letters", where: "Dikduk and Gemara" },
-  { id: "phrase", label: "Fill in the word", where: "Gemara" },
-  { id: "match", label: "Matching", where: "Dikduk and Gemara" },
-  { id: "swap", label: "Swap", where: "Dikduk and Gemara" },
-  { id: "sort", label: "Sorting", where: "Dikduk" },
-  { id: "build", label: "Build the word", where: "Dikduk and Gemara" },
-  { id: "odd", label: "Odd one out", where: "Dikduk and Gemara" },
-  { id: "type", label: "Type the answer", where: "Gemara" }
+  { id: "choice", label: "Multiple choice", where: "Dikduk, Tanach, Rashi and Gemara" },
+  { id: "truth", label: "True or false", where: "Dikduk, Tanach, Rashi and Gemara" },
+  { id: "find", label: "Find the word", where: "Dikduk, Tanach, Rashi and Gemara" },
+  { id: "fill", label: "Fill in the letters", where: "Dikduk, Tanach, Rashi and Gemara" },
+  { id: "phrase", label: "Fill in the word", where: "Tanach and Gemara" },
+  { id: "match", label: "Matching", where: "Dikduk, Tanach, Rashi and Gemara" },
+  { id: "swap", label: "Swap", where: "Dikduk, Tanach, Rashi and Gemara" },
+  { id: "sort", label: "Sorting", where: "Dikduk and Tanach" },
+  { id: "build", label: "Build the word", where: "Dikduk, Tanach, Rashi and Gemara" },
+  { id: "odd", label: "Odd one out", where: "Dikduk, Tanach and Gemara" },
+  { id: "type", label: "Type the answer", where: "Tanach, Rashi and Gemara" }
 ];
 function typeOn(id) { return !state.typesOff.includes(id); }
 // The types of a lesson's questions, in order: every type that is on comes up before any repeats, and an easy one opens the lesson.
@@ -82,67 +82,75 @@ const english = (text) => `<span class="game-english" lang="en" dir="ltr">${text
 const finals = "ךםןףץ";
 const hebrewKey = (text) => `<b lang="he" dir="rtl">${text}</b>`;
 const pairNote = (words) => words.map((word) => `${hebrewKey(word[0])} ${meaningOf(word)}`).join(" · ");
-// Words from the whole bank that cannot be mixed up with the ones in `near`, or with each other.
-function gemaraOthers(near, count, test = () => true) {
-  const picked = [];
-  while (picked.length < count) {
-    const word = gemaraBank[Math.floor(Math.random() * gemaraBank.length)];
-    if (test(word) && [...near, ...picked].every((other) => other[0] !== word[0] && !tooClose(meaningOf(other), meaningOf(word)))) picked.push(word);
-  }
-  return picked;
-}
 const canBuild = ([word]) => !/[ ׳״]/.test(word) && clusters(word).length >= 3 && clusters(word).length <= 6;
 const canFill = (word) => canBuild(word) && fillSpots(word[0]).length > 0;
 // A missing א, ה, ו or י could be a matter of spelling, and the last letter can change its shape, so those are never left out.
 function fillSpots(word) { return clusters(word).map((part, i, all) => (i < all.length - 1 && !"אהוי".includes(part[0]) ? i : -1)).filter((i) => i >= 0); }
 const canType = ([, meaning]) => meaning.split(",").some((part) => tokens(part).filter((word) => !["a", "an", "the"].includes(word)).length <= 2) && !/[()]/.test(meaning);
-function dealGemara(level) {
-  const start = level * GEMARA_LEVEL;
-  const size = Math.min(GEMARA_LEVEL, gemaraBank.length - start);
-  let seen = state.gemaraSeen[level] || [];
-  let fresh = shuffled(Array.from({ length: size }, (_, i) => i).filter((i) => !seen.includes(i)));
+// Deals words so that all of them come up before any repeats. words: the words to learn. seen: the places of the ones that have come up.
+// pool: where the wrong options come from. phrases: for “fill in the word.”
+function dealWords(words, seen, pool, phrases) {
+  let fresh = shuffled(words.map((_, i) => i).filter((i) => !seen.includes(i)));
   const dealt = [];
-  const phrases = shuffled(gemaraPhrases);
-  // Takes `count` words that fit this type of question and whose meanings are far enough apart.
   return {
-    phrases,
+    phrases: shuffled(phrases),
+    // Takes `count` words that fit this type of question and whose meanings are far enough apart.
     take(count, test = () => true) {
-      const words = [];
-      for (let pass = 0; words.length < count && pass < 2; pass += 1) {
-        for (const i of [...fresh]) {
-          if (words.length === count) break;
-          const word = gemaraBank[start + i];
-          if (!test(word) || words.some((other) => tooClose(meaningOf(other), meaningOf(word)))) continue;
-          words.push(word);
-          dealt.push(i);
+      const taken = [];
+      // New words first. When none of them fit, words that have come up before, and only then the ones of this lesson.
+      const again = () => shuffled(words.map((_, i) => i).filter((i) => !dealt.includes(i)));
+      for (const list of [() => fresh, again, () => shuffled(dealt)]) {
+        for (const i of [...list()]) {
+          if (taken.length === count) return taken;
+          const word = words[i];
+          if (!test(word) || taken.some((other) => other[0] === word[0] || tooClose(meaningOf(other), meaningOf(word)))) continue;
+          taken.push(word);
+          if (!dealt.includes(i)) dealt.push(i);
           fresh = fresh.filter((item) => item !== i);
         }
-        if (words.length < count && pass === 0) {
-          // This level is used up: start it again, without the words of this lesson.
-          seen = [];
-          fresh = shuffled(Array.from({ length: size }, (_, i) => i).filter((i) => !dealt.includes(i)));
-        }
+        if (!fresh.length) { seen = []; fresh = again(); } // All of them have come up: start again.
       }
-      return words;
+      return taken;
     },
-    save() { state.gemaraSeen = { ...state.gemaraSeen, [level]: [...new Set([...seen, ...dealt])] }; }
+    // Words that cannot be mixed up with the ones in `near`, or with each other. The same kind of word when there is one.
+    others(near, count, test = () => true) {
+      const picked = [];
+      for (let tries = 0; picked.length < count && tries < 4000; tries += 1) {
+        const word = pool[Math.floor(Math.random() * pool.length)];
+        if (tries < 400 && word[3] !== near[0][3]) continue;
+        if (test(word) && [...near, ...picked].every((other) => other[0] !== word[0] && !tooClose(meaningOf(other), meaningOf(word)))) picked.push(word);
+      }
+      return picked;
+    },
+    seen() { return [...new Set([...seen, ...dealt])]; }
   };
 }
+// The questions of a lesson. Words are dealt to the longest questions first, while there is the most to choose from.
+function makeWordQuestions(types, deal, count = 10) {
+  const plan = planTypes(Object.keys(types), count);
+  const made = [];
+  ["match", "swap", "sort", "type", "fill", "build", "choice", "truth", "find", "phrase", "odd"].forEach((type) => plan.forEach((planned, i) => {
+    if (planned === type) made[i] = { correct: 0, ...types[type](deal) };
+  }));
+  return made;
+}
+// A word, its meaning and, for words of Tanach, where it is.
+const wordNote = (word) => `${pairNote([word])}${word[2] ? ` <span class="dikduk-source">${tanachRef(word[2])}</span>` : ""}`;
 const gameItems = (words) => words.map((word) => ({ word: word[0], answer: meaningOf(word) }));
-const gemaraTypes = {
+const wordTypes = {
   choice(deal) {
     const [word] = deal.take(1);
-    return { cue: "Multiple choice", prompt: "What does this word mean?", term: word[0], options: [word, ...gemaraOthers([word], 3)].map(meaningOf), note: pairNote([word]) };
+    return { cue: "Multiple choice", prompt: "What does this word mean?", term: word[0], options: [word, ...deal.others([word], 3)].map(meaningOf), note: wordNote(word) };
   },
   truth(deal) {
     const [word] = deal.take(1);
     const right = Math.random() < .5;
-    const shown = right ? word : gemaraOthers([word], 1)[0];
-    return { cue: "True or false", prompt: `True or false: this word means “${meaningOf(shown)}.”`, term: word[0], options: right ? ["True", "False"] : ["False", "True"], fixed: true, note: pairNote([word]) };
+    const shown = right ? word : deal.others([word], 1)[0];
+    return { cue: "True or false", prompt: `True or false: this word means “${meaningOf(shown)}.”`, term: word[0], options: right ? ["True", "False"] : ["False", "True"], fixed: true, note: wordNote(word) };
   },
   find(deal) {
     const [word] = deal.take(1);
-    return { cue: "Find the word", prompt: "Which word means this?", term: english(meaningOf(word)), options: [word, ...gemaraOthers([word], 3)].map((item) => item[0]), letters: true, note: pairNote([word]) };
+    return { cue: "Find the word", prompt: "Which word means this?", term: english(meaningOf(word)), options: [word, ...deal.others([word], 3)].map((item) => item[0]), letters: true, note: wordNote(word) };
   },
   fill(deal) {
     const [word] = deal.take(1, canFill);
@@ -150,20 +158,7 @@ const gemaraTypes = {
     const spot = shuffled(fillSpots(word[0]))[0];
     const letter = parts[spot][0];
     const wrong = shuffled([..."בגדזחטלמנסעפצקרשתכ"].filter((item) => item !== letter && !finals.includes(item))).slice(0, 3);
-    return { cue: "Fill in the letters", prompt: `Which letter is missing? The word means “${meaningOf(word)}.”`, term: parts.map((part, i) => (i === spot ? `<span class="game-blank" aria-label="missing letter"></span>` : part)).join(""), options: [letter, ...wrong], letters: true, note: pairNote([word]) };
-  },
-  phrase(deal) {
-    const [phrase, blank, meaning] = deal.phrases.pop();
-    const words = phrase.split(" ");
-    const others = [...new Set(gemaraPhrases.filter(([other]) => other !== phrase).map(([other, i]) => other.split(" ")[i]))].filter((word) => !words.includes(word));
-    return { cue: "Fill in the word", prompt: `Finish the phrase that means “${styleMeaning(meaning)}.”`, term: words.map((word, i) => (i === blank ? `<span class="game-blank wide" aria-label="missing word"></span>` : word)).join(" "), options: [words[blank], ...shuffled(others).slice(0, 3)], letters: true, note: `${hebrewKey(phrase)} ${styleMeaning(meaning)}` };
-  },
-  odd() {
-    const [kind, other] = shuffled(Object.keys(gemaraKinds));
-    const find = (word) => [word, gemaraMeaning.get(word)];
-    const same = shuffled(gemaraKinds[kind].split(" ")).slice(0, 3).map(find);
-    const odd = find(shuffled(gemaraKinds[other].split(" "))[0]);
-    return { cue: "Odd one out", prompt: "Three of these belong together. Which one does not?", term: "", options: [odd, ...same].map((word) => word[0]), letters: true, note: `The other three are ${kind}. ${pairNote([odd, ...same])}` };
+    return { cue: "Fill in the letters", prompt: `Which letter is missing? The word means “${meaningOf(word)}.”`, term: parts.map((part, i) => (i === spot ? `<span class="game-blank" aria-label="missing letter"></span>` : part)).join(""), options: [letter, ...wrong], letters: true, note: wordNote(word) };
   },
   match(deal) {
     const words = deal.take(5);
@@ -181,22 +176,34 @@ const gemaraTypes = {
     const parts = clusters(word[0]);
     let tiles = shuffled(parts);
     while (tiles.join("") === parts.join("") && new Set(parts).size > 1) tiles = shuffled(parts);
-    return { kind: "build", cue: "Build the word", prompt: "Put the letters in order to make the word that means this.", term: english(meaningOf(word)), options: [], answer: parts.join(""), tiles, note: pairNote([word]) };
+    return { kind: "build", cue: "Build the word", prompt: "Put the letters in order to make the word that means this.", term: english(meaningOf(word)), options: [], answer: parts.join(""), tiles, note: wordNote(word) };
   },
   type(deal) {
     const [word] = deal.take(1, canType);
-    return { kind: "type", cue: "Type the answer", prompt: "What does this word mean? Type it in English.", term: word[0], options: [], accept: [word[1], meaningOf(word)], note: pairNote([word]) };
+    return { kind: "type", cue: "Type the answer", prompt: "What does this word mean? Type it in English.", term: word[0], options: [], accept: [word[1], meaningOf(word)], note: wordNote(word) };
+  }
+};
+const gemaraTypes = {
+  ...wordTypes,
+  phrase(deal) {
+    const [phrase, blank, meaning] = deal.phrases.pop();
+    const words = phrase.split(" ");
+    const others = [...new Set(gemaraPhrases.filter(([other]) => other !== phrase).map(([other, i]) => other.split(" ")[i]))].filter((word) => !words.includes(word));
+    return { cue: "Fill in the word", prompt: `Finish the phrase that means “${styleMeaning(meaning)}.”`, term: words.map((word, i) => (i === blank ? `<span class="game-blank wide" aria-label="missing word"></span>` : word)).join(" "), options: [words[blank], ...shuffled(others).slice(0, 3)], letters: true, note: `${hebrewKey(phrase)} ${styleMeaning(meaning)}` };
+  },
+  odd() {
+    const [kind, other] = shuffled(Object.keys(gemaraKinds));
+    const find = (word) => [word, gemaraMeaning.get(word)];
+    const same = shuffled(gemaraKinds[kind].split(" ")).slice(0, 3).map(find);
+    const odd = find(shuffled(gemaraKinds[other].split(" "))[0]);
+    return { cue: "Odd one out", prompt: "Three of these belong together. Which one does not?", term: "", options: [odd, ...same].map((word) => word[0]), letters: true, note: `The other three are ${kind}. ${pairNote([odd, ...same])}` };
   }
 };
 function makeGemaraQuestions(level) {
-  const deal = dealGemara(level);
-  // The words are dealt to the longest questions first, while there is the most to choose from, and then the types are mixed up.
-  const plan = planTypes(Object.keys(gemaraTypes), 10);
-  const made = [];
-  ["match", "swap", "type", "fill", "build", "choice", "truth", "find", "phrase", "odd"].forEach((type) => plan.forEach((planned, i) => {
-    if (planned === type) made[i] = { correct: 0, ...gemaraTypes[type](deal) };
-  }));
-  deal.save();
+  const words = gemaraBank.slice(level * GEMARA_LEVEL, (level + 1) * GEMARA_LEVEL);
+  const deal = dealWords(words, state.gemaraSeen[level] || [], gemaraBank, gemaraPhrases);
+  const made = makeWordQuestions(gemaraTypes, deal);
+  state.gemaraSeen = { ...state.gemaraSeen, [level]: deal.seen() };
   return made;
 }
 

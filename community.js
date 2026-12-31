@@ -59,7 +59,86 @@ Gilad|Gilad|Gilod|Gilod||Gilead||
 Kenaan|Kenaan||||Canaan||
 Pharaoh|Pharaoh|Paroh|||||
 Yisro|Yitro|Yisro|Yisro||Jethro||Yithro
-Bavel|Bavel||||Babylonia||
+Bavel|Bavel||||Babylon||
+Yisrael|Yisrael||||Israel||
+Yerushalayim|Yerushalayim||||Jerusalem||
+David|David|Dovid|Dovid||||Dawid
+Shaul|Shaul||||Saul||
+Shlomo|Shlomo||||Solomon||
+Shmuel|Shmuel||||Samuel||
+Yarden|Yarden||||Jordan||
+Yirmiyahu|Yirmiyahu||||Jeremiah||
+Yeshayahu|Yeshayahu||||Isaiah||
+Yechezkel|Yechezkel||||Ezekiel||Yehezqel
+Ashur|Ashur||||Assyria||
+Yoav|Yoav||||Joab||
+Yonatan|Yonatan|Yonasan|Yonasan||Jonathan||Yonathan
+Avshalom|Avshalom|Avsholom|Avsholom||Absalom||Avsholom
+Shomron|Shomron||||Samaria||
+Tziyon|Tziyon||||Zion||Siyon
+Yeravam|Yeravam|Yerovom|Yerovom||Jeroboam||Yerov’om
+Rechavam|Rechavam|Rechovom|Rechovom||Rehoboam||
+Chizkiyahu|Chizkiyahu||||Hezekiah||Hizqiyohu
+Achav|Achav||||Ahab||
+Eliyahu|Eliyahu||||Elijah||
+Avner|Avner||||Abner||
+Lavan|Lavan|Lovon|Lovon||Laban||Lovon
+Midyan|Midyan|Midyon|Midyon||Midian||
+Tzidkiyahu|Tzidkiyahu||||Zedekiah||Sidqiyohu
+Chevron|Chevron||||Hebron||Hevron
+Levanon|Levanon|Levonon|Levonon||Lebanon||Levonon
+Nevuchadnetzar|Nevuchadnetzar||||Nebuchadnezzar||
+Yehu|Yehu||||Jehu||
+Yehoshafat|Yehoshafat||||Jehoshaphat||
+Yishmael|Yishmael||||Ishmael||
+Yericho|Yericho||||Jericho||
+Gidon|Gidon||||Gideon||
+Damesek|Damesek||||Damascus||
+Shimon|Shimon||||Simeon||
+Sichon|Sichon||||Sihon||Sihon
+Yoshiyahu|Yoshiyahu||||Josiah||
+Shimshon|Shimshon||||Samson||
+Yissachar|Yissachar||||Issachar||
+Cheshbon|Cheshbon||||Heshbon||Heshbon
+Yizre’el|Yizre’el||||Jezreel||
+Tzor|Tzor||||Tyre||Sor
+Yishai|Yishai||||Jesse||
+Yehoyakim|Yehoyakim||||Jehoiakim||
+Tzadok|Tzadok|Tzodok|Tzodok||Zadok||Sodoq
+Yoash|Yoash||||Joash||
+Gedalyahu|Gedalyahu||||Gedaliah||
+Yiftach|Yiftach||||Jephthah||Yiftah
+Achaz|Achaz||||Ahaz||
+Natan|Natan|Noson|Noson||Nathan||Nothon
+Givon|Givon||||Gibeon||
+Evyatar|Evyatar|Evyasar|Evyasar||Abiathar||Evyathor
+Izevel|Izevel||||Jezebel||
+Michah|Michah||||Micah||
+Azzah|Azzah||||Gaza||
+Tzidon|Tzidon||||Sidon||Sidon
+Amorah|Amorah||||Gomorrah||
+Yonah|Yonah||||Jonah||
+Manoach|Manoach||||Manoah||Manoah
+Pinchas|Pinchas||||Phinehas||
+Chorev|Chorev||||Horeb||Horev
+Avigayil|Avigayil||||Abigail||
+Nadav|Nadav|Nodov|Nodov||Nadab||Nodov
+Charan|Charan||||Haran||Horon
+Devorah|Devorah||||Deborah||
+Channah|Channah||||Hannah||Hannoh
+Golyat|Golyat|Golyas|Golyas||Goliath||Golyath
+Yoel|Yoel||||Joel||
+Hoshea|Hoshea||||Hosea||
+Chaggai|Chaggai||||Haggai||Haggai
+Zecharyah|Zecharyah||||Zechariah||
+Avishai|Avishai||||Abishai||
+Yehoyada|Yehoyada||||Jehoiada||
+Chiram|Chiram||||Hiram||Hirom
+Betzalel|Betzalel||||Bezalel||Besalel
+Mishkan|Mishkan||||Tabernacle||
+Shabbatot|Shabbatot|Shabbosos|Shabbosos||Sabbaths||Shabbothoth
+Holy Temple|Holy Temple|Beis Hamikdash||Beit Hamikdash|||
+the Holy One, blessed is He|the Holy One, blessed is He|Hakadosh Baruch Hu|||||
 Shabbat/Shabbos|Shabbat|Shabbos|Shabbos||||Shabboth
 Pesach|Pesach||||Passover||
 Hashem|Hashem||||God||
@@ -101,6 +180,7 @@ offerings|offerings|korbanos (offerings)||korbanot (offerings)|||
 altar|altar|mizbei’ach (altar)|||||
 altars|altars|mizbechos (altars)|||||
 ark|ark|teivah (ark)|||||
+holy ark|holy ark|aron (holy ark)||aron (holy ark)||aron (holy ark)|oron (holy ark)
 statute|statute|chok (statute)|||||
 statutes|statutes|chukim (statutes)|||||
 tribe|tribe|shevet (tribe)|||||

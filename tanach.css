@@ -1,0 +1,22 @@
+.tanach { width: min(1000px, 100%); margin: 0 auto; }
+.tanach-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 16px 0 12px; }
+.tanach-tab { display: grid; gap: 2px; padding: 12px 8px; border: 2px solid #d3dfe4; border-radius: 14px; background: #fff; color: #174d6c; text-align: center; cursor: pointer; }
+.tanach-tab strong { font-size: 18px; }
+.tanach-tab span { color: #5f6e74; font-size: 13px; }
+.tanach-tab[aria-pressed="true"] { border-color: #155a80; background: #155a80; color: #fff; }
+.tanach-tab[aria-pressed="true"] span { color: #dcebf4; }
+.tanach-sefers { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tanach-sefer { padding: 9px 15px; border: 1px solid #cfdde3; border-radius: 20px; background: #fff; color: #174d6c; font-size: 15px; font-weight: 700; cursor: pointer; }
+.tanach-sefer[aria-pressed="true"] { border-color: #155a80; background: #d7f0f3; }
+.tanach-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+.tanach-card { display: grid; gap: 3px; align-content: start; min-width: 0; padding: 13px 14px; border: 1px solid #dbe4e6; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 #dfe7e8; color: #1c2f3a; text-align: left; cursor: pointer; }
+.tanach-card strong { font-size: 16px; line-height: 1.25; }
+.tanach-card span { color: #5f6e74; font-size: 13px; }
+.tanach-card em { overflow: hidden; color: #40585f; font: normal 16px/1.6 var(--hebrew-font, system-ui), system-ui, sans-serif; white-space: nowrap; text-overflow: ellipsis; text-align: right; }
+.tanach-card.mix { grid-column: 1 / -1; background: #fff7e2; border-color: #ecd9a6; box-shadow: 0 3px 0 #ecdcb2; }
+.tanach-card.done { border-color: #65a772; }
+.tanach-card.done span { color: #2b6a3f; font-weight: 700; }
+.tanach-card:active { translate: 0 3px; box-shadow: none; }
+.tanach button:focus-visible { outline: 3px solid #f0a92b; outline-offset: 2px; }
+.lesson-view .phrase-term { font-size: .78em; }
+.word-credit a { color: inherit; }

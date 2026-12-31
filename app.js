@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.16";
+const APP_VERSION = "1.17";
 const APP_UPDATED = "December 31, 2026";
 const courseText = [
   {
@@ -23,12 +23,8 @@ const courseText = [
     levels: dikdukLevels, makeLesson: makeDikdukQuestions
   },
   {
-    id: "chumash", title: "{Chumash||Humash|Humash} & Rashi", subtitle: "Open up the words on the page", icon: "📜", tone: "blue",
-    lesson: [
-      { prompt: "What does וַיֹּאמֶר mean?", term: "וַיֹּאמֶר", options: ["And he said", "And he went", "And he saw"], correct: 0, note: "וַיֹּאמֶר ({vayomer|||wayyomar}) means “and he said.” The וַי־ opening often tells a story in sequence." },
-      { prompt: "What does the phrase דִּבּוּר הַמַּתְחִיל refer to?", term: "דִּבּוּר הַמַּתְחִיל", options: ["The opening words of a Rashi", "A verse number", "A name for a root"], correct: 0, note: "Rashi quotes the words he is explaining; those quoted opening words are called the dibbur {hamatchil|hamaschil|hamathil|hamathhil}." },
-      { prompt: "What does בְּרֵאשִׁית בָּרָא begin to tell us?", term: "בְּרֵאשִׁית בָּרָא", options: ["In the beginning, [God] created", "And he said to him", "The people went out"], correct: 0, note: "These are the opening words of {Bereishit|Bereishis||Bereshith}: “In the beginning [God] created…”" }
-    ]
+    id: "chumash", title: "{Chumash||Humash|Humash}, Navi & Rashi", subtitle: "Pick a parasha, a sefer of Navi, or Rashi", icon: "📜", tone: "blue",
+    levels: tanachLevels.map(() => ({})), makeLesson: makeTanachQuestions, pick: openTanach, passAt: 3
   },
   {
     id: "gemara", title: "Gemara Aramaic", subtitle: "Learn the words of the sugya", icon: "📖", tone: "purple",
@@ -63,7 +59,7 @@ const wordText = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema {minah|minoh||minnoh}", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, gemaraSeen: {}, typesOff: [], teacherCode: "" };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, gemaraSeen: {}, tanachSeen: {}, tanachPick: {}, typesOff: [], teacherCode: "" };
 let state = loadState();
 // The order here is the order of the choices inside {a|b|c|d}.
 const pronunciations = ["standard", "ashkenaz", "sephardi", "teimani"];
@@ -221,7 +217,9 @@ function progressKey(course) { return course.id === "keriah" ? `keriah-${keriahS
 function levelsDone(course) { return state.levelsDone[progressKey(course)] || []; }
 // TEMPORARY, for testing: "Unlock everything" in Settings opens every unit and level without changing saved progress.
 function unitOpen(index) { return state.unlockAll || index <= state.unlockedThrough || state.completed.includes(courses[index].id); }
-function levelOpen(course, level) { return state.unlockAll || level === 0 || state.completed.includes(course.id) || levelsDone(course).includes(level - 1); }
+function levelOpen(course, level) { return state.unlockAll || Boolean(course.pick) || level === 0 || state.completed.includes(course.id) || levelsDone(course).includes(level - 1); }
+// A unit to pick from (course.pick) counts as finished after course.passAt lessons, in any order.
+function unitPassed(course) { return course.passAt ? levelsDone(course).length >= course.passAt : nextLevel(course) === -1; }
 function nextLevel(course) { return course.levels.findIndex((_, i) => !levelsDone(course).includes(i)); }
 function completedCount(id) { return state.completed.includes(id) ? 1 : 0; }
 function setActiveView(view) {
@@ -271,7 +269,7 @@ function renderHome() {
             const done = state.completed.includes(course.id);
             const unlocked = unitOpen(index);
             const isCurrent = currentCourse.id === course.id;
-            const label = done ? "Complete" : isCurrent ? (course.levels ? `Level ${nextLevel(course) + 1} of ${course.levels.length}` : "Ready to learn") : unlocked ? course.subtitle : "Complete the lesson before this one to unlock";
+            const label = done ? "Complete" : isCurrent ? (course.pick ? "Pick what to learn" : course.levels ? `Level ${nextLevel(course) + 1} of ${course.levels.length}` : "Ready to learn") : unlocked ? course.subtitle : "Complete the lesson before this one to unlock";
             return `<div class="path-stop ${unlocked ? "unlocked" : "locked"} ${done ? "done" : ""} ${isCurrent ? "current" : ""}">
               <button class="path-node" ${unlocked ? `data-start="${course.id}"` : "disabled"} aria-label="${unlocked ? `Start ${course.title}` : `${course.title} locked`}">${done ? "✓" : unlocked ? (isCurrent ? "Go" : "→") : "<span>Almost<br />there</span>"}</button>
               <div class="path-stop-label"><span>UNIT ${index + 1}</span><strong>${course.title}</strong><small>${label}</small></div>
@@ -475,12 +473,13 @@ document.addEventListener("animationstart", (event) => { if (event.animationName
 // With animations turned off the coin just appears, so the clink plays straight away.
 function playStillCoin(name) { if (matchMedia("(prefers-reduced-motion: reduce)").matches) playCoin(0, name); }
 function showXp() { document.getElementById("xp-count").textContent = state.xp - pendingCoins; }
+function lessonName() { return activeCourse.pick ? tanachTitle(tanachLevels[activeLevel]) : `Level ${activeLevel + 1}`; }
 function renderLesson() {
   document.getElementById("app-view").className = "view-wrap lesson-view";
   const question = lesson[questionIndex];
   const count = lesson.length;
   return `<div class="lesson-top"><button class="close-lesson" data-action="exit" aria-label="Exit lesson">×</button><div class="lesson-progress"><span style="width:${Math.round((correctCount / count) * 100)}%"></span></div><span class="lesson-counter">${count - queue.length + 1}/${count}</span></div>
-    <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}${activeLevel === null ? "" : ` · Level ${activeLevel + 1}`}${missed.includes(questionIndex) && !(answered && selectedAnswer !== question.correct) ? ' <span class="retry-tag">Second look</span>' : ""}</p><div class="ayil-tip">${ayilHead(!answered ? "" : selectedAnswer === question.correct ? "cheering" : "worried")}<div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. We’ll come back to this one." + costNote()) : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
+    <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}${activeLevel === null ? "" : ` · ${lessonName()}`}${missed.includes(questionIndex) && !(answered && selectedAnswer !== question.correct) ? ' <span class="retry-tag">Second look</span>' : ""}</p><div class="ayil-tip">${ayilHead(!answered ? "" : selectedAnswer === question.correct ? "cheering" : "worried")}<div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. We’ll come back to this one." + costNote()) : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
       <div class="question-card"><p class="question-prompt">${question.cue ? `<span class="question-cue">${question.cue}</span>` : "Choose the best answer"}</p>${question.term ? `<div class="question-term" lang="he" dir="rtl">${question.term}</div>` : ""}
         ${question.kind ? gameBoard(question) : `<div class="answer-list ${question.letters ? "letter-answers" : ""}">${optionOrder.map((i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${question.options[i]}${celebrateNow && i === question.correct ? celebration(ANSWER_COINS) : ""}</button>`).join("")}</div>`}
         ${answered ? `<div class="feedback ${selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? "Correct! " : "Not quite. "}${question.note}</div>` : ""}
@@ -546,7 +545,7 @@ function renderComplete() {
   document.getElementById("app-view").className = "view-wrap";
   const count = lesson.length;
   const firstTry = count - missed.length;
-  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="xp-math"><span>Right answers <b>+${lessonXp - BONUS_COINS + lostCoins}</b></span>${lostCoins ? `<span class="lost">${lostCoins === 1 ? "Mistake" : "Mistakes"} <b>−${lostCoins}</b></span>` : ""}<span>Finishing bonus <b>+${BONUS_COINS}</b></span></div><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><p class="total-line">${lostTotal ? `<b>−${lostTotal} XP</b> taken from your total for mistakes. ` : ""}Your total is now <strong>${state.xp} XP</strong>.</p>${activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : isHistory(activeCourse) ? `<button class="check-button" data-view="history">Back to the map</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
+  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : activeCourse.pick ? `: ${lessonName()}` : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="xp-math"><span>Right answers <b>+${lessonXp - BONUS_COINS + lostCoins}</b></span>${lostCoins ? `<span class="lost">${lostCoins === 1 ? "Mistake" : "Mistakes"} <b>−${lostCoins}</b></span>` : ""}<span>Finishing bonus <b>+${BONUS_COINS}</b></span></div><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><p class="total-line">${lostTotal ? `<b>−${lostTotal} XP</b> taken from your total for mistakes. ` : ""}Your total is now <strong>${state.xp} XP</strong>.</p>${activeCourse.pick ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel}">Play again</button> <button class="check-button quiet" data-start="${activeCourse.id}">Pick another</button>` : activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : isHistory(activeCourse) ? `<button class="check-button" data-view="history">Back to the map</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
 }
 function render() {
   refreshDay();
@@ -556,6 +555,7 @@ function render() {
   else if (activeView === "age") root.innerHTML = renderAge();
   else if (activeView === "levels") root.innerHTML = renderLevels();
   else if (activeView === "dikduk") root.innerHTML = renderDikduk();
+  else if (activeView === "tanach") root.innerHTML = renderTanach();
   else if (activeView === "grade") root.innerHTML = renderGrade();
   else if (activeView === "reading") root.innerHTML = renderReading();
   else if (activeView === "grid") { root.innerHTML = renderGrid(); countGrid(); }
@@ -591,6 +591,7 @@ function startLesson(id, level = null) {
     return;
   }
   if (course.levels && (level === null || !levelOpen(course, level))) {
+    if (course.pick) { course.pick(); window.scrollTo(0, 0); return; }
     openUnit = course;
     activeCourse = null;
     activeView = "levels";
@@ -600,7 +601,7 @@ function startLesson(id, level = null) {
   }
   if (id === "keriah") { openKeriahLevel(level); return; }
   if (id === "dikduk" && !dikdukReady) { openDikduk(level); return; }
-  activeView = isHistory(course) ? "history" : course.levels ? "levels" : "home";
+  activeView = isHistory(course) ? "history" : course.pick ? "tanach" : course.levels ? "levels" : "home";
   openUnit = course;
   activeCourse = course;
   activeLevel = level;
@@ -667,7 +668,7 @@ function nextQuestion() {
   celebrateNow = false;
   if (questionIndex >= lesson.length) {
     if (activeLevel !== null) state.levelsDone[activeCourse.id] = [...new Set([...levelsDone(activeCourse), activeLevel])];
-    if (activeLevel === null || nextLevel(activeCourse) === -1) {
+    if (activeLevel === null || unitPassed(activeCourse)) {
       if (!state.completed.includes(activeCourse.id)) {
         state.completed.push(activeCourse.id);
         if (isHistory(activeCourse)) justCompleted = activeCourse.id;
@@ -741,7 +742,7 @@ function handleClick(target) {
   }
   if (target.dataset.action === "change-age") { openAgeDialog(); return; }
   if (target.dataset.action === "close-age") { document.getElementById("age-dialog").close(); return; }
-  if (handleHistoryClick(target) || handleGridClick(target) || handleKeriahClick(target) || handleDikdukClick(target) || handleGameClick(target)) return;
+  if (handleHistoryClick(target) || handleGridClick(target) || handleKeriahClick(target) || handleDikdukClick(target) || handleGameClick(target) || handleTanachClick(target)) return;
   if (target.dataset.view) { setActiveView(target.dataset.view); return; }
   if (target.dataset.start) { startLesson(target.dataset.start, target.dataset.level === undefined ? null : Number(target.dataset.level)); return; }
   if (target.dataset.answer !== undefined) { answerQuestion(Number(target.dataset.answer)); return; }

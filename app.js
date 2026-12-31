@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update and add a row to VERSIONS.md, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.22";
+const APP_VERSION = "1.23";
 const APP_UPDATED = "December 31, 2026";
 const courseText = [
   {
@@ -697,7 +697,7 @@ function showToast(message) {
 }
 // Home page buttons finish their press animation before the page changes.
 const PRESS_MS = 240; // Long enough to see the glow flare up.
-const PRESS_ROUND_MS = 667; // The 40 frames of a round button, 60 a second; the same as --press in glow.css.
+const PRESS_ROUND_MS = 260; // Half going down, half coming up.
 document.addEventListener("click", (event) => {
   const target = event.target.closest("button, a[data-view], [data-start], .path-card");
   if (!target) return;
@@ -714,48 +714,11 @@ document.addEventListener("click", (event) => {
     if (target.isConnected) handleClick(target);
   }, PRESS_MS);
 });
-// The pictures of the press, loaded at the start so that the first press is on time.
-let pressReady = false;
-const pressArt = ["press-green.webp", "press-white.webp", "press-blue.webp", "press-glow.webp"].map((src) => Object.assign(new Image(), { src }));
-Promise.all(pressArt.map((picture) => picture.decode())).then(() => { pressReady = true; }).catch(() => {});
-// Plays the 40 frames over the button, in its own colour and with its own word on it, and then opens the lesson. See glow.css.
+// A round button goes down, comes up again, and then opens the lesson.
 function pressRound(button) {
-  if (!pressReady) { handleClick(button); return; }
-  const stop = button.parentElement, box = button.getBoundingClientRect(), from = stop.getBoundingClientRect();
-  // A frame is 156 by 200, and the button in it is 98 wide with its middle at 78, 100.
-  const size = box.width * 1.06 / 98;
-  const color = stop.matches(".path-stop.mini") ? "blue" : stop.matches(".path-stop:not(.done)") ? "white" : "green";
-  const pieces = [];
-  ["light", `button ${color}`].forEach((name) => {
-    const film = document.createElement("i");
-    film.className = `press-film ${name}`;
-    film.setAttribute("aria-hidden", "true");
-    film.style.cssText = `width:${156 * size}px;height:${200 * size}px;left:${box.left + box.width / 2 - from.left - 78 * size}px;top:${box.top + box.height / 2 + 2 - from.top - 100 * size}px`;
-    if (name !== "light") {
-      const word = document.createElement("span"), look = getComputedStyle(button);
-      word.className = "press-word";
-      word.setAttribute("aria-hidden", "true");
-      word.innerHTML = button.innerHTML;
-      Object.assign(word.style, { color: look.color, fontFamily: look.fontFamily, fontSize: look.fontSize, fontWeight: look.fontWeight, textShadow: look.textShadow });
-      // The word starts where it is on the button.
-      const inside = document.createRange();
-      inside.selectNodeContents(button);
-      const at = inside.getBoundingClientRect();
-      Object.assign(word.style, { width: film.style.width, height: film.style.height, left: film.style.left, top: `${at.top + at.height / 2 - from.top - 100 * size}px` });
-      stop.append(film, word);
-      pieces.push(film, word);
-      return;
-    }
-    stop.append(film);
-    pieces.push(film);
-  });
-  button.classList.remove("released");
   button.classList.add("pressed");
-  setTimeout(() => {
-    button.classList.remove("pressed");
-    pieces.forEach((piece) => piece.remove());
-    if (button.isConnected) handleClick(button);
-  }, PRESS_ROUND_MS);
+  setTimeout(() => button.classList.remove("pressed"), PRESS_ROUND_MS / 2);
+  setTimeout(() => { if (button.isConnected) handleClick(button); }, PRESS_ROUND_MS);
 }
 function handleClick(target) {
   if (handleTeacherClick(target) || handleLogClick(target)) return;

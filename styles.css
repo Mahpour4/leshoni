@@ -400,7 +400,6 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
   transition: translate .16s ease-out, box-shadow .16s ease-out, filter .16s ease-out;
 }
 .home-view .path-node { --edge: #0f5422; --depth: 7px; background-image: radial-gradient(circle at 35% 25%, rgba(255,255,255,.32), transparent 60%); }
-.home-view .path-stop.locked .path-node { --edge: #d9c69e; --depth: 5px; }
 .home-view .review-banner { --edge: #cfe0e2; margin-bottom: 15px; }
 .home-view .skip-banner { --edge: #f0dfb8; margin-bottom: 23px; }
 .home-view .guide-button { --edge: #0a3450; --depth: 4px; }
@@ -415,25 +414,14 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
   translate: 0 var(--depth); filter: brightness(.97); transition-duration: .06s;
   box-shadow: inset 0 2px 4px rgba(0,0,0,.16), 0 0 0 var(--edge), 0 1px 2px var(--shade);
 }
-/* Open lessons: a glossy dome (::before) sitting in a raised ring (the button itself). */
-.home-view .path-stop.unlocked .path-node {
-  --rise: 4px; isolation: isolate; font-size: 20px; padding: 0 0 4px;
-  background: linear-gradient(160deg, #45ac62, #258940 45%, #1c7c36);
-  text-shadow: 0 1px 0 #cce9d4, 0 2px 3px rgba(4,49,17,.55);
+/* The round buttons of the trail: one flat circle on a thick edge. Pressing pushes it down onto the edge and lets it up again.
+   White is open, green is finished, blue is a sub-level, cream is locked. */
+.home-view .path-stop .path-node {
+  --edge: #16712f; --depth: 6px; padding: 0; color: #16712f; background: linear-gradient(180deg, #fff, #edf4f0); font-size: 20px; text-shadow: none;
 }
-.home-view .path-stop.unlocked .path-node::before {
-  content: ""; position: absolute; z-index: -1; inset: 5px 6px 9px; border-radius: 50%;
-  background:
-    radial-gradient(ellipse 13% 8% at 27% 15%, rgba(255,255,255,.95), rgba(255,255,255,0)),
-    radial-gradient(circle at 15% 28%, rgba(255,255,255,.7), rgba(255,255,255,0) 5%),
-    radial-gradient(ellipse 14% 8% at 76% 85%, rgba(255,255,255,.4), rgba(255,255,255,0)),
-    radial-gradient(circle at 46% 26%, rgba(255,255,255,.1), rgba(255,255,255,.26) 39%, rgba(255,255,255,0) 41%),
-    linear-gradient(165deg, #419e5b, #238d40 55%, #289446);
-  box-shadow: inset 0 0 0 1px rgba(141,221,163,.5), 0 var(--rise) 0 #136c2c, 0 calc(var(--rise) + 1px) 0 1px #0e5c24;
-  transition: translate .16s ease-out, box-shadow .16s ease-out;
-}
-.home-view .path-stop.unlocked .path-node:is(:active, .pressed) { --rise: 1px; padding-top: 2px; }
-.home-view .path-stop.unlocked .path-node:is(:active, .pressed)::before { translate: 0 3px; transition-duration: .06s; }
+.home-view .path-stop.done .path-node { --edge: #0f5422; color: #fff; background: linear-gradient(180deg, #37a857, #1f883d); }
+.home-view .path-stop.mini .path-node { --edge: #124a78; width: 60px; height: 60px; color: #fff; background: linear-gradient(180deg, #4a9ad0, #1f6fb0); font-size: 24px; }
+.home-view .path-stop.locked .path-node { --edge: #d9c69e; --depth: 5px; color: #9a6c0c; background: #fbf3e0; }
 .levels-view .path-stop.done .path-node { font-size: 26px; }
 .home-view:not(.levels-view) .path-stop.done .path-node { font-size: 20px; }
 /* Right-answer celebration (see celebration() in app.js). --d is when each piece starts, --s its size. */
@@ -613,8 +601,6 @@ body:not([data-wording="standard"]) .lesson-view .question-term { font-size: 58p
 /* The levels of a unit, on the same winding path. */
 .levels-heading { margin-bottom: 14px; }
 .levels-view .path-stop-label [lang="he"] { color: #40585f; font-size: 17px; line-height: 1.4; }
-.home-view .path-stop.mini.unlocked .path-node { --edge: #124a78; width: 60px; height: 60px; padding-bottom: 6px; background: linear-gradient(160deg, #6fb4e0, #2f7fb8 45%, #1f6fb0); font-size: 24px; text-shadow: 0 2px 3px rgba(0,30,60,.5); }
-.home-view .path-stop.mini.unlocked .path-node::before { background: radial-gradient(ellipse 13% 8% at 27% 15%, rgba(255,255,255,.95), rgba(255,255,255,0)), radial-gradient(circle at 46% 26%, rgba(255,255,255,.1), rgba(255,255,255,.22) 39%, rgba(255,255,255,0) 41%), linear-gradient(165deg, #4a9ad0, #1f6fb0 60%, #2a7cbd); box-shadow: inset 0 0 0 1px rgba(170,215,245,.5), 0 var(--rise) 0 #185a90, 0 calc(var(--rise) + 1px) 0 1px #124a78; }
 .home-view .path-stop.mini .path-stop-label em { justify-self: start; padding: 2px 8px; border-radius: 99px; background: #cfe5f4; color: #124d72; font-size: 10px; font-style: normal; font-weight: 800; }
 .home-view .path-stop.mini:nth-child(even) .path-stop-label em { justify-self: end; }
 /* Narrow columns, on phones and beside the side panel: gentler bends, and the smaller drawing of the path. */
@@ -634,9 +620,6 @@ body:not([data-wording="standard"]) .lesson-view .question-term { font-size: 58p
 }
 
 /* A unit or level stays white until it is finished, then turns green. The blue sub-level keeps its own colour. */
-.home-view .path-stop:not(.done, .mini) .path-node { --edge: #cbd5d3; background: linear-gradient(180deg, #fff, #f3f6f5); color: #16712f; text-shadow: none; }
-.home-view .path-stop.unlocked:not(.done, .mini) .path-node { --edge: #16712f; background: linear-gradient(160deg, #fff, #e3efed); }
-.home-view .path-stop.unlocked:not(.done, .mini) .path-node::before { background: linear-gradient(165deg, #fff, #f7fbfa); box-shadow: inset 0 0 0 1.5px #a0cead, 0 var(--rise) 0 #bdd1c3, 0 calc(var(--rise) + 1px) 0 1px #a4bfac; }
 .home-view .path-stop.locked .path-node { font-size: 12px; line-height: 1.2; text-align: center; }
 @media (max-width: 470px) { .home-view .path-stop.locked .path-node { font-size: 11px; } }
 .top-stats { margin-left: auto; }

@@ -29,7 +29,7 @@
 
 .map-stop { position: absolute; left: var(--x); top: 67%; display: grid; justify-items: center; width: 20cqw; translate: -50% 0; }
 .map-node { display: grid; place-items: center; width: 7.6cqw; height: 6.7cqw; border: 0; border-radius: 50%; color: #fff; background: radial-gradient(ellipse at 38% 18%, rgba(255,255,255,.75), transparent 34%), linear-gradient(180deg, #43be65, #1f883d 50%, #16712f); box-shadow: 0 .65cqw 0 #0f5422, 0 .9cqw 0 .25cqw #e0a83a, 0 1.5cqw 1.3cqw rgba(60,40,10,.35); font-size: 2.3cqw; font-weight: 900; text-shadow: 0 2px 3px rgba(4,49,17,.55); cursor: pointer; transition: translate .12s, box-shadow .12s; }
-.map-node:active:not(:disabled) { translate: 0 .5cqw; box-shadow: 0 .15cqw 0 #0f5422, 0 .4cqw 0 .25cqw #e0a83a; }
+.map-node:is(:active, .pressed):not(:disabled) { translate: 0 .5cqw; box-shadow: 0 .15cqw 0 #0f5422, 0 .4cqw 0 .25cqw #e0a83a; }
 .map-stop.open .map-node { animation: go-glow 1.9s ease-in-out infinite; }
 .map-stop.locked .map-node { color: #7d6538; background: linear-gradient(180deg, #f8ebcd, #e8d3a2); box-shadow: 0 .5cqw 0 #c9b07c; cursor: not-allowed; }
 @keyframes go-glow { 50% { filter: drop-shadow(0 0 1.1cqw rgba(53,205,95,.95)); } }

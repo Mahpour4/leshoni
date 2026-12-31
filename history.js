@@ -42,7 +42,7 @@ let activeEra = 0;
 let justCompleted = "";
 
 function isHistory(course) { return historyUnits.includes(course); }
-function historyOpen(index) { return index === 0 || state.completed.includes(historyUnits[index - 1].id); }
+function historyOpen(index) { return state.unlockAll || index === 0 || state.completed.includes(historyUnits[index - 1].id); }
 function historyCurrent() {
   const index = historyUnits.findIndex((unit) => !state.completed.includes(unit.id));
   return index === -1 ? historyUnits.length - 1 : index;

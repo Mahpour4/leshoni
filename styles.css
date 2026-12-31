@@ -607,3 +607,5 @@ body:not([data-wording="standard"]) .lesson-view .question-term { font-size: 58p
 .sound-test { padding: 8px 13px; border: 1px solid #dfe8de; border-radius: 99px; background: #fff; color: #137a70; font-size: 12px; font-weight: 800; cursor: pointer; }
 .app-version { margin: 14px 4px 0; color: #7d7360; font-size: 12px; }
 .sidebar-bottom .app-version { margin: 8px 8px 0; font-size: 11px; }
+.testing-card { border-style: dashed; border-color: #d9b56a; background: #fffaf0; }
+.testing-card em { margin-left: 6px; padding: 2px 8px; border-radius: 99px; background: #ffe69d; color: #7a5510; font-size: 10px; font-style: normal; }

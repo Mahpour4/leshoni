@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.1";
+const APP_VERSION = "1.2";
 const APP_UPDATED = "December 30, 2026";
 const courseText = [
   {
@@ -76,7 +76,7 @@ const wordText = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema {minah|minoh||minnoh}", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", wording: "standard", sound: true, historyPrompt: -1 };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", wording: "standard", sound: true, buttonSound: true, historyPrompt: -1, unlockAll: false };
 let state = loadState();
 // The order here is the order of the choices inside {a|b|c|d}.
 const wordings = [{ id: "standard", label: "Standard" }, { id: "ashkenaz", label: "Ashkenaz" }, { id: "sephardi", label: "Sephardi" }, { id: "teimani", label: "Teimani" }];
@@ -223,7 +223,9 @@ function recordLessonDay() {
 }
 function shuffleOptions() { optionOrder = shuffled(lesson[questionIndex].options.map((_, i) => i)); }
 function levelsDone(course) { return state.levelsDone[course.id] || []; }
-function levelOpen(course, level) { return level === 0 || state.completed.includes(course.id) || levelsDone(course).includes(level - 1); }
+// TEMPORARY, for testing: "Unlock everything" in Settings opens every unit and level without changing saved progress.
+function unitOpen(index) { return state.unlockAll || index <= state.unlockedThrough || state.completed.includes(courses[index].id); }
+function levelOpen(course, level) { return state.unlockAll || level === 0 || state.completed.includes(course.id) || levelsDone(course).includes(level - 1); }
 function nextLevel(course) { return course.levels.findIndex((_, i) => !levelsDone(course).includes(i)); }
 function completedCount(id) { return state.completed.includes(id) ? 1 : 0; }
 function setActiveView(view) {
@@ -267,7 +269,7 @@ function renderHome() {
         <div class="path-map" aria-label="Course learning path">
           ${courses.map((course, index) => {
             const done = state.completed.includes(course.id);
-            const unlocked = index <= state.unlockedThrough || done;
+            const unlocked = unitOpen(index);
             const isCurrent = currentCourse.id === course.id;
             const label = done ? "Complete" : isCurrent ? (course.levels ? `Level ${nextLevel(course) + 1} of ${course.levels.length}` : "Ready to learn") : unlocked ? course.subtitle : "Complete the lesson before this one to unlock";
             return `<div class="path-stop ${unlocked ? "unlocked" : "locked"} ${done ? "done" : ""} ${isCurrent ? "current" : ""}">
@@ -386,10 +388,10 @@ let audio = null;
 // Browsers allow sound only after a click or key press, so this runs on every one until it is ready.
 function wakeAudio() {
   const Audio = window.AudioContext || window.webkitAudioContext;
-  if (!state.sound || !Audio) return;
+  if (!(state.sound || state.buttonSound) || !Audio) return;
   if (!audio) {
     audio = new Audio();
-    ["drop", "payout"].forEach((name) => prepareCoin(audio, name)); // Ready before the first coin lands.
+    ["button", "drop", "payout"].forEach((name) => prepareCoin(audio, name)); // Ready before the first coin lands.
   }
   if (audio.state !== "running") audio.resume().catch(() => {});
 }
@@ -438,6 +440,26 @@ function playCoin(landsIn, name, length) {
     if (late < landsIn + .5) coinSound(audio, Math.max(0, landsIn - late), name, length);
   }).catch(() => {});
 }
+// The two-note ding of a button. A new one cuts the last one short, so quick tapping does not pile up.
+let lastButton = null;
+function playButton() {
+  if (!state.buttonSound) return;
+  wakeAudio();
+  if (!audio) return;
+  const asked = performance.now();
+  Promise.all([prepareCoin(audio, "button"), audio.resume()]).then(([{ buffer, start }]) => {
+    if (performance.now() - asked > 500) return;
+    if (lastButton) lastButton.gain.setTargetAtTime(0, audio.currentTime, .015);
+    const ding = audio.createBufferSource();
+    const volume = audio.createGain();
+    ding.buffer = buffer;
+    volume.gain.value = BUTTON_VOLUME;
+    ding.connect(volume).connect(audio.destination);
+    ding.start(0, start);
+    lastButton = volume;
+  }).catch(() => {});
+}
+const BUTTON_VOLUME = .35;
 document.addEventListener("pointerup", wakeAudio);
 document.addEventListener("keydown", wakeAudio);
 document.addEventListener("animationstart", (event) => { if (event.animationName === "coin-drop") playCoin(.465); });
@@ -470,7 +492,7 @@ function renderProgress() {
     <div class="progress-tiles"><div class="progress-tile"><strong>${state.xp}</strong><span>Total XP earned</span></div><div class="progress-tile"><strong>${state.streak} 🔥</strong><span>Day streak</span></div><div class="progress-tile"><strong>${courses.filter((course) => state.completed.includes(course.id)).length} / ${courses.length}</strong><span>Lessons complete</span></div></div>
     <div class="simple-card"><h2 style="margin:0 0 16px;font-size:16px">Learning path</h2><div class="path-list">${courses.map((course, index) => {
       const done = state.completed.includes(course.id);
-      const unlocked = index <= state.unlockedThrough || done;
+      const unlocked = unitOpen(index);
       return `<article class="path-card ${unlocked ? "" : "locked"}" ${unlocked ? `data-start="${course.id}" role="button" tabindex="0"` : ""}><div class="path-icon tone-${course.tone}">${course.icon}</div><div class="path-info"><h3>${course.title}</h3><p>${done ? "Lesson complete" : unlocked ? course.subtitle : "Complete the previous step to unlock"}</p></div><span class="path-arrow">${done ? "✓" : unlocked ? "›" : "🔒"}</span></article>`;
     }).join("")}</div></div>`;
 }
@@ -485,7 +507,7 @@ function renderProfile() {
 }
 function renderSettings() {
   document.getElementById("app-view").className = "view-wrap";
-  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Coin sound</strong><span>Plays a clink when a coin lands on your stack.</span></div><div class="sound-buttons">${state.sound ? `<button class="sound-test" data-action="test-sound">▶ Test</button>` : ""}<button class="sound-switch" data-action="toggle-sound" role="switch" aria-checked="${state.sound}" aria-label="Coin sound">${state.sound ? "ON" : "OFF"}</button></div></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div><p class="app-version">Leshoni version <b>${APP_VERSION}</b> · ${APP_UPDATED}</p>`;
+  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Coin sound</strong><span>Plays a clink when a coin lands on your stack.</span></div><div class="sound-buttons">${state.sound ? `<button class="sound-test" data-action="test-sound">▶ Test</button>` : ""}<button class="sound-switch" data-action="toggle-sound" role="switch" aria-checked="${state.sound}" aria-label="Coin sound">${state.sound ? "ON" : "OFF"}</button></div></div><div class="simple-card settings-card"><div><strong>Button sound</strong><span>Plays a ding when you press a button.</span></div><button class="sound-switch" data-action="toggle-button-sound" role="switch" aria-checked="${state.buttonSound}" aria-label="Button sound">${state.buttonSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div><div class="simple-card settings-card testing-card"><div><strong>Unlock everything <em>Temporary</em></strong><span>For testing: opens every unit and level. Turn it off to see the normal locks again.</span></div><button class="sound-switch" data-action="toggle-unlock" role="switch" aria-checked="${state.unlockAll}" aria-label="Unlock everything">${state.unlockAll ? "ON" : "OFF"}</button></div><p class="app-version">Leshoni version <b>${APP_VERSION}</b> · ${APP_UPDATED}</p>`;
 }
 function renderAge() {
   document.getElementById("app-view").className = "view-wrap";
@@ -531,7 +553,7 @@ function startLesson(id, level = null) {
   if (!course) return;
   document.getElementById("history-dialog").close();
   const index = courses.indexOf(course);
-  if (isHistory(course) ? !historyOpen(historyUnits.indexOf(course)) : index > state.unlockedThrough && !state.completed.includes(course.id)) {
+  if (isHistory(course) ? !historyOpen(historyUnits.indexOf(course)) : !unitOpen(index)) {
     showToast("Finish the previous lesson to unlock this one.");
     return;
   }
@@ -621,7 +643,8 @@ function nextQuestion() {
         state.completed.push(activeCourse.id);
         if (isHistory(activeCourse)) justCompleted = activeCourse.id;
       }
-      state.unlockedThrough = Math.max(state.unlockedThrough, courses.indexOf(activeCourse) + 1);
+      // A unit opened early with "Unlock everything" does not open the ones before the next one.
+      if (courses.indexOf(activeCourse) <= state.unlockedThrough) state.unlockedThrough = Math.max(state.unlockedThrough, courses.indexOf(activeCourse) + 1);
     }
     earnXp(BONUS_COINS);
     recordLessonDay();
@@ -642,6 +665,7 @@ const PRESS_MS = 130;
 document.addEventListener("click", (event) => {
   const target = event.target.closest("button, a[data-view], [data-start], .path-card");
   if (!target) return;
+  playButton();
   const animated = target.matches(".path-node, .review-banner, .skip-banner, .guide-button");
   if (!animated || matchMedia("(prefers-reduced-motion: reduce)").matches) { handleClick(target); return; }
   if (target.classList.contains("pressed")) return;
@@ -663,12 +687,27 @@ function handleClick(target) {
     return;
   }
   if (target.dataset.age) { saveAge(target.dataset.age); return; }
+  if (target.dataset.action === "toggle-button-sound") {
+    state.buttonSound = !state.buttonSound;
+    saveState();
+    render();
+    document.querySelector("[data-action=toggle-button-sound]").focus({ preventScroll: true });
+    playButton();
+    return;
+  }
+  if (target.dataset.action === "toggle-unlock") {
+    state.unlockAll = !state.unlockAll;
+    saveState();
+    render();
+    document.querySelector("[data-action=toggle-unlock]").focus({ preventScroll: true });
+    return;
+  }
   if (target.dataset.action === "test-sound") { playCoin(0); return; }
   if (target.dataset.action === "toggle-sound") {
     state.sound = !state.sound;
     saveState();
     render();
-    document.querySelector(".sound-switch").focus({ preventScroll: true });
+    document.querySelector("[data-action=toggle-sound]").focus({ preventScroll: true });
     playCoin(0);
     return;
   }

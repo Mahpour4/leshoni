@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.14";
+const APP_VERSION = "1.15";
 const APP_UPDATED = "December 31, 2026";
 const courseText = [
   {
@@ -392,11 +392,11 @@ function wakeAudio() {
   if (!(state.sound || state.buttonSound || state.laughSound) || !Audio) return;
   if (!audio) {
     audio = new Audio();
-    ["button", "laugh", "drop", "tick", "hit"].forEach((name) => prepareCoin(audio, name)); // Ready before the first coin lands.
+    ["button", "laugh", "win", "drop", "tick", "hit"].forEach((name) => prepareCoin(audio, name)); // Ready before the first coin lands.
   }
   if (audio.state !== "running") audio.resume().catch(() => {});
 }
-// The recordings are in coin-sounds.js: "drop" is a coin landing, "tick" is a coin being counted at the end of a lesson,
+// The recordings are in coin-sounds.js: "drop" is the power-up of a coin landing, "tick" is a coin being counted at the end of a lesson,
 // and "hit" is the big metallic hit when the last one is counted. rate raises the pitch; level is the loudness.
 const COIN_VOLUME = .8;
 const coinBuffers = {};
@@ -435,7 +435,7 @@ function playCoin(landsIn, name, rate, level) {
     if (late < landsIn + .5) coinSound(audio, Math.max(0, landsIn - late), name, rate, level);
   }).catch(() => {});
 }
-// The two-note ding of a button. A new one cuts the last one short, so quick tapping does not pile up.
+// The click of a button. A new one cuts the last one short, so quick tapping does not pile up.
 let lastButton = null;
 function playButton() {
   if (!state.buttonSound) return;
@@ -454,7 +454,7 @@ function playButton() {
     lastButton = volume;
   }).catch(() => {});
 }
-const BUTTON_VOLUME = .35;
+const BUTTON_VOLUME = .8; // The click is very short, so it needs more volume than a longer sound.
 // Ayil's laugh, started by laugh() in poses.js. Browsers stay silent until the first click on the page.
 function playLaugh() {
   if (!state.laughSound || !audio) return;
@@ -517,7 +517,7 @@ function renderProfile() {
 }
 function renderSettings() {
   document.getElementById("app-view").className = "view-wrap";
-  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div>${teacherCard()}<div class="simple-card settings-card"><div><strong>Type of Hebrew</strong><span>Every lesson is in lashon hakodesh, the Hebrew of the Torah. Modern Hebrew lessons are not ready yet.</span></div><div class="language-switch" role="group" aria-label="Type of Hebrew"><button class="language-option" disabled>Modern</button><button class="language-option selected" aria-pressed="true">Lashon</button></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Coin sound</strong><span>Plays a clink when a coin lands on your stack.</span></div><div class="sound-buttons">${state.sound ? `<button class="sound-test" data-action="test-sound">▶ Test</button>` : ""}<button class="sound-switch" data-action="toggle-sound" role="switch" aria-checked="${state.sound}" aria-label="Coin sound">${state.sound ? "ON" : "OFF"}</button></div></div><div class="simple-card settings-card"><div><strong>Button sound</strong><span>Plays when you press a button on the trail.</span></div><button class="sound-switch" data-action="toggle-button-sound" role="switch" aria-checked="${state.buttonSound}" aria-label="Button sound">${state.buttonSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Ayil’s laugh</strong><span>Plays when you point at Ayil or tap him.</span></div><button class="sound-switch" data-action="toggle-laugh-sound" role="switch" aria-checked="${state.laughSound}" aria-label="Ayil’s laugh">${state.laughSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div><div class="simple-card settings-card testing-card"><div><strong>Unlock everything <em>Temporary</em></strong><span>For testing: opens every unit and level. Turn it off to see the normal locks again.</span></div><button class="sound-switch" data-action="toggle-unlock" role="switch" aria-checked="${state.unlockAll}" aria-label="Unlock everything">${state.unlockAll ? "ON" : "OFF"}</button></div><p class="app-version">Leshoni version <b>${APP_VERSION}</b> · ${APP_UPDATED}</p>`;
+  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div>${teacherCard()}<div class="simple-card settings-card"><div><strong>Type of Hebrew</strong><span>Every lesson is in lashon hakodesh, the Hebrew of the Torah. Modern Hebrew lessons are not ready yet.</span></div><div class="language-switch" role="group" aria-label="Type of Hebrew"><button class="language-option" disabled>Modern</button><button class="language-option selected" aria-pressed="true">Lashon</button></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Coin sound</strong><span>Plays when a coin lands on your stack, with a jingle for the first right answer of a lesson.</span></div><div class="sound-buttons">${state.sound ? `<button class="sound-test" data-action="test-sound">▶ Test</button>` : ""}<button class="sound-switch" data-action="toggle-sound" role="switch" aria-checked="${state.sound}" aria-label="Coin sound">${state.sound ? "ON" : "OFF"}</button></div></div><div class="simple-card settings-card"><div><strong>Button sound</strong><span>Plays when you press a button on the trail.</span></div><button class="sound-switch" data-action="toggle-button-sound" role="switch" aria-checked="${state.buttonSound}" aria-label="Button sound">${state.buttonSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Ayil’s laugh</strong><span>Plays when you point at Ayil or tap him.</span></div><button class="sound-switch" data-action="toggle-laugh-sound" role="switch" aria-checked="${state.laughSound}" aria-label="Ayil’s laugh">${state.laughSound ? "ON" : "OFF"}</button></div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div><div class="simple-card settings-card testing-card"><div><strong>Unlock everything <em>Temporary</em></strong><span>For testing: opens every unit and level. Turn it off to see the normal locks again.</span></div><button class="sound-switch" data-action="toggle-unlock" role="switch" aria-checked="${state.unlockAll}" aria-label="Unlock everything">${state.unlockAll ? "ON" : "OFF"}</button></div><p class="app-version">Leshoni version <b>${APP_VERSION}</b> · ${APP_UPDATED}</p>`;
 }
 function renderAge() {
   document.getElementById("app-view").className = "view-wrap";
@@ -649,7 +649,9 @@ function checkAnswer() {
   }
   saveState();
   render();
-  if (coinChange > 0) playStillCoin();
+  // The first right answer of a lesson gets a jingle along with its celebration. The coin lands as it ends.
+  if (celebrateNow) playCoin(0, "win", 1);
+  else if (coinChange > 0) playStillCoin();
   flashXpLoss();
 }
 function nextQuestion() {

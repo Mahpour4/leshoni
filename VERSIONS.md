@@ -29,7 +29,8 @@ Times are New York time.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
-| **1.24** | Dec 31, 2026, 12:23 | this commit | Modern Hebrew: a second program, switched on in Settings (Type of Hebrew). Lessons 1 to 13 (written for kindergarten to grade 12; students only see the lesson number), 65 lesson plans, a map of 13 cities, words / sentences / talk steps, a final check, verbs in past, present and future, reading without nekudos (from Lesson 4), a dictionary of 10,195 words that the lessons rotate through, and a typing course of 62 levels. Tznius rules in the teacher settings, for both programs. Ayil’s head is the owner’s GIFs (`ayil-head.gif`, and `ayil-excited.gif` for right answers), used as they are; do not redraw them. |
+| **1.25** | Dec 31, 2026 | this commit | Typing course: 350 levels instead of 62, in stages from the first keys to college words, with 45 stories, the English under the words, a test to skip the keys, and goals that rise. |
+| 1.24 | Dec 31, 2026, 12:23 | `67c7af5` | Modern Hebrew: a second program, switched on in Settings (Type of Hebrew). Lessons 1 to 13 (written for kindergarten to grade 12; students only see the lesson number), 65 lesson plans, a map of 13 cities, words / sentences / talk steps, a final check, verbs in past, present and future, reading without nekudos (from Lesson 4), a dictionary of 10,195 words that the lessons rotate through, and a typing course of 62 levels. Tznius rules in the teacher settings, for both programs. Ayil’s head is the owner’s GIFs (`ayil-head.gif`, and `ayil-excited.gif` for right answers), used as they are; do not redraw them. |
 | 1.23 | Dec 31, 2026, 11:40 | `da6fc7e` | Round buttons are plain CSS now: a flat circle that goes down and comes up in a quarter of a second. The owner asked for this in place of the 40 pictures, the rays and the sparkles, which are gone. |
 | 1.22 | Dec 31, 2026, 11:33 | `8cb8c6e` | Button press: still the owner’s 40 pictures, with the painted “GO!” taken out, so each button keeps its own word, number or letter and its own colour (`press-green.webp`, `press-white.webp`, `press-blue.webp`). Report box: a Submit button that closes it, and room for 3,000 letters instead of 500. |
 | 1.21 | Dec 31, 2026, 11:00 | `9636674` | Round buttons: the press now plays the 40 pictures of the owner’s sheet itself (`press-button.webp`, `press-glow.webp`), in 0.67 seconds. Do not redraw them in code. |
@@ -71,7 +72,7 @@ The app's question log (Settings, Question log) gives a list of questions with "
 | Modern Hebrew dictionary and verb forms | `dictionary.js` |
 | Modern Hebrew questions, map and pages | `modern.js` |
 | Reading without nekudos | `modern-reading.js` |
-| Typing course | `typing.js` |
+| Typing course | `typing.js` (levels), `typing-stories.js` (stories and college words) |
 | Tznius rules | `community.js` |
 | Other short lessons | `app.js` |
 | Names and terms by community | `community.js` |

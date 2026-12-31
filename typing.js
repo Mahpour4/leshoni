@@ -1,5 +1,5 @@
 /* ---------- Typing: a course of its own on the Modern side ---------- */
-// It teaches the Hebrew keyboard a few keys at a time: home row, top row, bottom row, then words and sentences by grade, and speed tests.
+// It teaches the Hebrew keyboard a few keys at a time, then words, sentences, stories (typing-stories.js) and speed tests that get harder, up to college words.
 // Keys are read by their place on the keyboard, so it works even when the computer is set to English. On a phone the keys on the screen can be tapped.
 const keyRows = [
   [["KeyQ", "/"], ["KeyW", "'"], ["KeyE", "ק"], ["KeyR", "ר"], ["KeyT", "א"], ["KeyY", "ט"], ["KeyU", "ו"], ["KeyI", "ן"], ["KeyO", "ם"], ["KeyP", "פ"]],
@@ -17,52 +17,114 @@ const NEW_KEYS = [
   ["Top row", "רו"], ["Top row", "קן"], ["Top row", "אט"], ["Top row", "םפ"],
   ["Bottom row", "הצ"], ["Bottom row", "נמ"], ["Bottom row", "בת"], ["Bottom row", "סץ"], ["Bottom row", "ז"], ["Marks", ".,"]
 ];
+// 350 levels: 66 on the keys, ten stages of 28 that go from first words to college words, and four at the end.
+// The letters of a stage: W words, S sentences, T a story, R review, V speed test. Each level has an id of its own, so progress stays when levels are added.
+const KEY_LEVELS = 66;
+const stageNames = ["First words", "Easy words", "Everyday words", "Growing words", "Strong words", "Longer words", "Harder words", "Advanced words", "Expert words", "College words"];
+const stageOrder = "WWWSWTWWSWWTRWSVWWTSWRWWSTVR";
+const collegeOrder = "WWTWSTWTWVTWRWSWTWTWRWTWSVTR";
 const typingLevels = [];
 {
   let known = "";
   NEW_KEYS.forEach(([stage, keys], i) => {
     known += keys;
-    const names = [...keys].join(" ");
-    typingLevels.push({ stage, title: `New keys: ${names}`, kind: "keys", keys, known }, { stage, title: `Practice: ${names}`, kind: "words", keys, known });
-    if (NEW_KEYS[i + 1]?.[0] !== stage && stage !== "Marks") typingLevels.push({ stage, title: `${stage} review`, kind: "words", keys: "", known, long: true });
+    const names = [...keys].join(" "), last = i === NEW_KEYS.length - 1;
+    const add = (id, title, more) => typingLevels.push({ id, part: stage, title, keys, known, goal: 80, stage: -1, ...more });
+    add(`k${i}a`, `New keys: ${names}`, { kind: "keys" });
+    add(`k${i}b`, `Practice: ${names}`, { kind: "letters", count: 14 });
+    add(`k${i}c`, `Words: ${names}`, { kind: "letters", count: 20 });
+    add(`k${i}d`, last ? "Keyboard check" : `Faster: ${names}`, { kind: "letters", count: last ? 34 : 26, keys: last ? ".," : "" });
+    if (NEW_KEYS[i + 1]?.[0] !== stage && !last) [1, 2].forEach((n) => add(`r${i}${n}`, `${stage} review ${n}`, { kind: "letters", count: 26, keys: "" }));
   });
   const all = known;
-  modernGradeIds.forEach((_, i) => typingLevels.push({ stage: "Words by lesson", title: gradeTitle(i), kind: "grade", grade: i, known: all }));
-  modernGradeIds.forEach((_, i) => typingLevels.push({ stage: "Sentences by lesson", title: gradeTitle(i), kind: "sentences", grade: i, known: all }));
-  [["One minute", 60], ["Two minutes", 120], ["Three minutes", 180]].forEach(([title, seconds]) => typingLevels.push({ stage: "Speed tests", title, kind: "test", seconds, known: all }));
+  let story = 0, wordSet = 0, line = 0;
+  stageNames.forEach((part, stage) => {
+    const college = stage === 9, counts = {};
+    [...(college ? collegeOrder : stageOrder)].forEach((letter) => {
+      const n = (counts[letter] = (counts[letter] || 0) + 1);
+      const level = { id: `s${stage}${letter}${n}`, part, stage, known: all, goal: 81 + stage };
+      if (letter === "W") Object.assign(level, { kind: "words", set: college ? n - 1 : wordSet++, title: `Words ${n}` });
+      else if (letter === "S") Object.assign(level, { kind: "sentences", set: line++, title: `Sentences ${n}` });
+      else if (letter === "T") Object.assign(level, { kind: "story", story, title: typingStories[story++].title });
+      else if (letter === "R") Object.assign(level, { kind: "review", title: `Review ${n}` });
+      else Object.assign(level, { kind: "test", seconds: n === 1 ? 60 : 120, title: n === 1 ? "One-minute test" : "Two-minute test" });
+      typingLevels.push(level);
+    });
+  });
+  const end = { part: "The finish line", stage: 9, known: all, goal: 92 };
+  typingLevels.push({ ...end, id: "e1", kind: "review", title: "Everything mixed" }, { ...end, id: "e2", kind: "test", seconds: 180, title: "Three-minute test" }, { ...end, id: "e3", kind: "test", seconds: 300, title: "Five-minute marathon" }, { ...end, id: "e4", kind: "story", story, title: typingStories[story].title });
 }
-const typingDone = (i) => state.typing[i]?.stars || 0;
-const typingOpen = (i) => state.unlockAll || i === 0 || typingDone(i - 1) >= 2;
+const typingDone = (i) => state.typing[typingLevels[i]?.id]?.stars || 0;
+const typingOpen = (i) => state.unlockAll || i <= (state.typingFrom || 0) || typingDone(i - 1) >= 2 || typingDone(i) > 0;
 let typing = null; // the lesson being typed
+// Version 1.24 had 62 levels, saved by their number. The levels on the keys keep their stars.
+function moveOldTyping() {
+  if (!Object.keys(state.typing).some((key) => /^\d+$/.test(key))) return;
+  const old = [];
+  NEW_KEYS.forEach(([stage], i) => { old.push(`k${i}a`, `k${i}b`); if (NEW_KEYS[i + 1]?.[0] !== stage && stage !== "Marks") old.push(`r${i}1`); });
+  state.typing = Object.fromEntries(Object.entries(state.typing).map(([key, saved]) => [/^\d+$/.test(key) ? old[key] : key, saved]).filter(([key]) => key));
+  saveState();
+}
 
-/* What to type */
+/* What to type. Every text is a list of words: { he, en } for a word with its meaning, and end: the English of the sentence that ends there. */
 const finalsLast = (letters) => [...letters.filter((letter) => !finals.includes(letter)), ...letters.filter((letter) => finals.includes(letter))].join("");
-function typeableWords(known, needs, count) {
-  const fits = (word) => word.length >= 2 && word.length <= 7 && [...word].every((letter) => known.includes(letter)) && (!needs || [...needs].some((key) => word.includes(key)));
-  const list = [...new Set(dictionary.filter((entry) => entry.g < 9 && !harsh.test(entry.m) && fits(entry.p) && allowedMeaning(entry.m)).map((entry) => entry.p))];
-  return shuffled(list).slice(0, count);
+const wordHint = (entry) => shortMeaning(entry).split(",")[0];
+let wordLadder = null;
+// The words of the first nine stages, from short and common to long and rare.
+function typingWords() {
+  if (!wordLadder) {
+    const once = new Map();
+    dictionary.forEach((entry) => { if (entry.g < 9 && /^[א-ת]{2,10}$/.test(entry.p) && !harsh.test(entry.m) && wordHint(entry).length <= 20 && !once.has(entry.p)) once.set(entry.p, entry); });
+    const list = [...once.values()];
+    wordLadder = list.map((entry, i) => [i / list.length + (entry.p.length - 4) * .07, entry]).sort((a, b) => a[0] - b[0]).map(([, entry]) => entry);
+  }
+  return wordLadder;
+}
+const WORD_SETS = 9 * 14;
+const setOfWords = (set) => { const all = typingWords(), size = all.length / WORD_SETS; return all.slice(Math.floor(set * size), Math.floor((set + 1) * size)); };
+const asTyped = (entry) => ({ he: entry.p, en: wordHint(entry) });
+const allowedTyped = ({ he, en }) => allowedMeaning(en, he);
+function stageWords(stage) {
+  if (stage === 9) return collegeWords.map(([he, en]) => ({ he, en }));
+  return Array.from({ length: 14 }, (_, n) => setOfWords(stage * 14 + n)).flat().filter((entry) => allowedMeaning(entry.m)).map(asTyped);
 }
 function typingText(level) {
+  const plain = (words) => words.map((he) => ({ he }));
   if (level.kind === "keys") {
     const [a, b = a] = [...level.keys], old = [...level.known].filter((key) => !level.keys.includes(key) && !".,".includes(key));
     const groups = [a + a + a, b + b + b, a + b + a, b + a + b, a + a + b, b + b + a, a + b + b, b + a + a];
     const mixed = old.length ? Array.from({ length: 8 }, () => finalsLast(shuffled([a, b, ...shuffled(old).slice(0, 2)]).slice(0, 3))) : shuffled(groups);
-    return [...groups, ...mixed].join(" ");
+    return plain([...groups, ...mixed]);
+  }
+  if (level.kind === "letters") {
+    const marks = level.keys === ".,", needs = marks ? "" : level.keys, letters = [...level.known].filter((key) => !".,".includes(key));
+    const fits = ({ p }) => p.length <= 6 && [...p].every((letter) => letters.includes(letter)) && (!needs || [...needs].some((key) => p.includes(key)));
+    const words = shuffled(typingWords().filter((entry) => fits(entry) && allowedMeaning(entry.m))).slice(0, level.count).map(asTyped);
+    while (words.length < level.count) words.push({ he: finalsLast(shuffled([...letters, ...needs, ...needs]).slice(0, 3)) }); // Early on there are not enough real words.
+    return words.map((word, i) => ({ ...word, he: word.he + (marks && i % 3 === 2 ? (i % 2 ? "." : ",") : "") }));
   }
   if (level.kind === "words") {
-    const marks = level.keys === ".,";
-    const words = typeableWords(level.known, marks ? "" : level.keys, level.long ? 24 : 18);
-    const letters = [...level.known].filter((key) => !".,".includes(key));
-    while (words.length < 14) words.push(finalsLast(shuffled([...letters, ...level.keys, ...level.keys]).slice(0, 3))); // Early on there are not enough real words.
-    return words.map((word, i) => word + (marks && i % 3 === 2 ? (i % 2 ? "." : ",") : "")).join(" ");
+    const words = level.stage === 9 ? collegeWords.slice(level.set * 17, level.set * 17 + 17).map(([he, en]) => ({ he, en })) : setOfWords(level.set).filter((entry) => allowedMeaning(entry.m)).map(asTyped);
+    const allowed = shuffled(words.filter(allowedTyped));
+    return allowed.length > 7 ? allowed.slice(0, 16 + level.stage) : shuffled(stageWords(level.stage).filter(allowedTyped)).slice(0, 16);
   }
-  if (level.kind === "grade") return shuffled([...new Set([...modernCourses[level.grade].units.flatMap((unit) => unit.words.map(([word]) => everyday(word))), ...shuffled(dictionaryShare(level.grade)).slice(0, 10).filter((entry) => allowedMeaning(entry.m)).map((entry) => entry.p)])].filter((word) => /^[א-ת ]+$/.test(word))).slice(0, 22).join(" ");
-  if (level.kind === "sentences") return shuffled(linesOf(modernCourses[level.grade].units).map(([he]) => everyday(he).replace(/[^א-ת ,.]/g, "").trim())).filter((line) => line.length > 6).slice(0, 6).map((line) => (/[.]$/.test(line) ? line : `${line}.`)).join(" ");
-  return typeableWords(level.known, "", 160).join(" ");
+  if (level.kind === "story") return typingStories[level.story].words.map(([he, en]) => ({ he, en }));
+  if (level.kind === "sentences") {
+    // The sentences of the Modern lessons, in order, shared out over the 48 sentence levels.
+    const lines = linesOf(modernCourses.flatMap((course) => course.units)).map(([he, en]) => [everyday(he).replace(/[^א-ת ,.]/g, "").replace(/ +/g, " ").trim(), en]).filter(([he]) => he.split(" ").length >= 3);
+    const size = lines.length / 48, mine = lines.slice(Math.floor(level.set * size), Math.floor((level.set + 1) * size)).filter(([, en]) => allowedMeaning(en));
+    return shuffled(mine).slice(0, 6).flatMap(([he, en]) => { const words = (/[.]$/.test(he) ? he : `${he}.`).split(" "); return words.map((word, i) => (i < words.length - 1 ? { he: word } : { he: word, end: en })); });
+  }
+  const words = shuffled(stageWords(level.stage).filter(allowedTyped));
+  if (level.kind === "review") return (level.id === "e1" ? shuffled([2, 4, 6, 8, 9].flatMap((stage) => shuffled(stageWords(stage).filter(allowedTyped)).slice(0, 8))) : words).slice(0, 40);
+  const text = []; // a test: more words than anybody can type in the time
+  while (text.length < level.seconds * 2) text.push(...shuffled(words).map(({ he }) => ({ he })));
+  return text;
 }
-function startTyping(i) {
-  if (!dictionary) { loadDictionary(() => startTyping(i)); return; }
-  typing = { i, level: typingLevels[i], text: typingText(typingLevels[i]), at: 0, slips: {}, slipped: false, wrong: "", started: 0, ended: 0, right: 0 };
+function startTyping(i, placement = false) {
+  if (!dictionary) { loadDictionary(() => startTyping(i, placement)); return; }
+  const words = typingText(typingLevels[i]);
+  typing = { i, placement, level: typingLevels[i], words, text: words.map(({ he }) => he).join(" "), at: 0, slips: {}, slipped: false, wrong: "", started: 0, ended: 0, right: 0 };
   setActiveView("typing");
   window.scrollTo(0, 0);
 }
@@ -94,14 +156,22 @@ function typingClock() {
   const line = document.getElementById("typing-stats");
   if (line) line.innerHTML = statsLine();
 }
-function starsFor({ wpm, accuracy }) { return accuracy < 80 ? 1 : accuracy < 90 ? 2 : accuracy < 95 || wpm < 8 ? 3 : wpm < 15 ? 4 : 5; }
+// The higher the stage, the more has to be right to pass, and the faster it has to be for four and five stars.
+const speedGoal = (level) => ({ four: level.stage < 0 ? 8 : 10 + 2 * level.stage, five: level.stage < 0 ? 12 : 14 + 3 * level.stage });
+function starsFor({ wpm, accuracy }, level) {
+  const { four, five } = speedGoal(level);
+  if (accuracy < level.goal) return 1;
+  if (accuracy < Math.min(96, level.goal + 6)) return 2;
+  return accuracy >= 95 && wpm >= five ? 5 : wpm >= four ? 4 : 3;
+}
 function finishTyping() {
   clearInterval(typing.clock);
   typing.ended = Date.now();
-  const stats = typingStats(), stars = starsFor(stats), before = state.typing[typing.i];
+  const stats = typingStats(), stars = starsFor(stats, typing.level), before = state.typing[typing.level.id];
   typing.stars = stars;
   if (stars >= 2 && !(before?.stars >= 2)) earnXp(BONUS_COINS);
-  state.typing = { ...state.typing, [typing.i]: { stars: Math.max(stars, before?.stars || 0), wpm: Math.max(stats.wpm, before?.wpm || 0), accuracy: Math.max(stats.accuracy, before?.accuracy || 0) } };
+  if (typing.placement && stars >= 2) state.typingFrom = KEY_LEVELS; // They know the keys: start with words.
+  state.typing = { ...state.typing, [typing.level.id]: { stars: Math.max(stars, before?.stars || 0), wpm: Math.max(stats.wpm, before?.wpm || 0), accuracy: Math.max(stats.accuracy, before?.accuracy || 0) } };
   recordLessonDay();
   saveState();
 }
@@ -122,52 +192,77 @@ function keyboardPicture(next) {
   const learned = typing.level.known;
   return `<div class="keyboard" dir="ltr">${keyRows.map((row, r) => `<div class="key-row r${r}">${row.map(([code, key]) => `<button class="key f${fingerOf[key]} ${key === next ? "next" : ""} ${key === typing.wrong ? "wrong" : ""} ${learned.includes(key) ? "" : "later"} ${code === "KeyF" || code === "KeyJ" ? "bump" : ""}" data-key="${escapeText(key)}" tabindex="-1" aria-label="${escapeText(key)}"><b>${escapeText(key)}</b><small>${latinOf[key]}</small></button>`).join("")}</div>`).join("")}<div class="key-row"><button class="key space f8 ${next === " " ? "next" : ""} ${typing.wrong === " " ? "wrong" : ""}" data-key=" " tabindex="-1" aria-label="space">space</button></div></div>`;
 }
+// The words around the one being typed, so that long texts stay in view. Each word has its meaning under it, and a sentence has its English under the line.
 function typingLines() {
-  // The words around the one being typed, so that long texts stay in view.
-  const words = typing.text.split(" ");
   let place = 0;
-  const marked = words.map((word, w) => {
+  const hints = state.typingHints !== false, spaceful = typing.words.length;
+  const marked = typing.words.map(({ he, en, end }, w) => {
     const from = place;
-    place += word.length + 1;
+    place += he.length + 1;
     const letter = (char, at) => `<span class="${at < typing.at ? "past" : at === typing.at ? `here ${typing.slipped ? "slip" : ""}` : ""}">${char === " " ? "&nbsp;" : escapeText(char)}</span>`;
-    return { from, to: place, html: `<span class="typed-word">${[...word].map((char, i) => letter(char, from + i)).join("")}${w < words.length - 1 ? letter(" ", from + word.length) : ""}</span>` };
+    return { to: place, end, html: `<span class="typed-word"><span class="letters">${[...he].map((char, i) => letter(char, from + i)).join("")}${w < spaceful - 1 ? letter(" ", from + he.length) : ""}</span>${en && hints ? `<em lang="en" dir="ltr">${escapeText(en)}</em>` : ""}</span>` };
   });
-  const now = marked.findIndex(({ to }) => typing.at < to), start = Math.max(0, Math.floor(now / 5) * 5 - 5);
-  return marked.slice(start, start + 20).map(({ html }) => html).join("");
-}
-function typingBody() {
-  if (typing.ended) {
-    const { wpm, accuracy } = typingStats(), hard = Object.entries(typing.slips).sort((a, b) => b[1] - a[1]).slice(0, 4), passed = typing.stars >= 2, next = typing.i + 1 < typingLevels.length;
-    return `<div class="simple-card typing-done">${ayilHead(passed ? "cheering complete-ayil" : "")}<h1>${passed ? "Well typed!" : "Keep at it!"}</h1>${starRow(typing.stars)}<div class="typing-stats"><span><b>${wpm}</b> words a minute</span><span><b>${accuracy}%</b> right</span></div>${hard.length ? `<p>Practice these: ${hard.map(([key]) => `<b class="hard-key" lang="he">${key === " " ? "space" : escapeText(key)}</b>`).join(" ")}</p>` : "<p>Not one slip!</p>"}${passed ? "" : "<p>Get 80% right to open the next level. Slow and correct comes first.</p>"}
-      <div class="typing-buttons">${passed && next ? `<button class="check-button" data-typing="${typing.i + 1}">Next level</button>` : ""}<button class="check-button ${passed ? "quiet" : ""}" data-typing="${typing.i}">Try again</button><button class="check-button quiet" data-typing="list">All levels</button></div></div>`;
+  const now = Math.max(0, marked.findIndex(({ to }) => typing.at < to));
+  if (typing.level.kind === "sentences") {
+    const lines = [[]];
+    marked.forEach((word) => { lines[lines.length - 1].push(word); if (word.end) lines.push([]); });
+    const at = lines.findIndex((line) => line.includes(marked[now]));
+    return lines.slice(at, at + 3).filter((line) => line.length).map((line) => `<div class="typed-line">${line.map(({ html }) => html).join("")}${hints ? `<em lang="en" dir="ltr">${escapeText(line[line.length - 1].end)}</em>` : ""}</div>`).join("");
   }
-  const next = typing.text[typing.at], finger = fingerOf[next];
-  return `<div id="typing-stats" class="typing-stats">${statsLine()}</div><div class="typing-text" lang="he" dir="rtl" aria-label="Type this">${typingLines()}</div>
+  const small = window.innerWidth < 640, step = small ? 5 : 8, start = Math.max(0, Math.floor(now / step) * step - (small ? 0 : step));
+  return marked.slice(start, start + (small ? 10 : 24)).map(({ html }) => html).join("");
+}
+const levelMark = { keys: "⌨️", letters: "✋", words: "🔤", sentences: "💬", story: "📖", review: "🔁", test: "⏱️" };
+function goalLine(level) { return `Pass: ${level.goal}% right. Five stars: 95% at ${speedGoal(level).five} words a minute.`; }
+function typingBody() {
+  const { level } = typing;
+  if (typing.ended) {
+    const { wpm, accuracy } = typingStats(), hard = Object.entries(typing.slips).sort((a, b) => b[1] - a[1]).slice(0, 4), passed = typing.stars >= 2;
+    const next = typing.placement && passed ? KEY_LEVELS : typing.i + 1;
+    return `<div class="simple-card typing-done">${ayilHead(passed ? "cheering complete-ayil" : "")}<h1>${passed ? (typing.i === typingLevels.length - 1 ? "You finished all 350!" : "Well typed!") : "Keep at it!"}</h1>${starRow(typing.stars)}<div class="typing-stats"><span><b>${wpm}</b> words a minute</span><span><b>${accuracy}%</b> right</span></div>${typing.placement && passed ? "<p>You know the keyboard. The word levels are open.</p>" : ""}${hard.length ? `<p>Practice these: ${hard.map(([key]) => `<b class="hard-key" lang="he">${key === " " ? "space" : escapeText(key)}</b>`).join(" ")}</p>` : "<p>Not one slip!</p>"}${passed ? "" : `<p>Get ${level.goal}% right to pass. Slow and correct comes first.</p>`}
+      ${level.kind === "story" ? `<div class="story-english"><strong>The story in English</strong><p>${typingStories[level.story].english}</p></div>` : ""}
+      <div class="typing-buttons">${passed && next < typingLevels.length ? `<button class="check-button" data-typing="${next}">Next level</button>` : ""}<button class="check-button ${passed ? "quiet" : ""}" data-typing="${typing.placement ? "test" : typing.i}">Try again</button><button class="check-button quiet" data-typing="list">All levels</button></div></div>`;
+  }
+  const next = typing.text[typing.at], finger = fingerOf[next], hinted = typing.words.some(({ en, end }) => en || end);
+  return `<div class="typing-top"><div id="typing-stats" class="typing-stats">${statsLine()}</div>${hinted ? `<button class="teacher-button" data-typing="hints" aria-pressed="${state.typingHints !== false}">English ${state.typingHints !== false ? "on" : "off"}</button>` : ""}</div><div class="typing-text ${hinted && state.typingHints !== false ? "hinted" : ""}" lang="he" dir="rtl" aria-label="Type this">${typingLines()}</div>
     <p class="typing-hint" aria-live="off">${next === " " ? "Press the <b>space bar</b> with your thumb" : `<b lang="he">${escapeText(next)}</b> with your <b>${fingerNames[finger]}</b>`}</p>${keyboardPicture(next)}${handsPicture(finger)}`;
 }
 function drawTyping() { const body = document.getElementById("typing-body"); if (body) body.innerHTML = typingBody(); showXp(); }
 function renderTyping() {
   document.getElementById("app-view").className = "view-wrap typing-view";
   if (!dictionary) { loadDictionary(render); return `<div class="simple-card"><p>Opening the typing course…</p></div>`; }
-  if (typing) return `<div class="lesson-top"><button class="close-lesson" data-typing="list" aria-label="Back to all levels">×</button><h1 class="typing-title">${typing.level.stage}: ${typing.level.title}</h1></div><div id="typing-body">${typingBody()}</div>`;
-  const best = Math.max(0, ...Object.values(state.typing).map((item) => item.wpm)), stars = Object.values(state.typing).reduce((sum, item) => sum + item.stars, 0), now = typingLevels.findIndex((_, i) => typingDone(i) < 2);
-  const stages = [...new Set(typingLevels.map((level) => level.stage))];
-  return `<div class="grid-top"><div><p class="eyebrow">TYPING</p><h1>Type in Hebrew</h1><p>Learn where every letter is, a few keys at a time. Rest your pointer fingers on <b lang="he">כ</b> and <b lang="he">ח</b>, the keys with the little bumps (F and J), and try not to look down.</p></div></div>
+  if (typing) return `<div class="lesson-top"><button class="close-lesson" data-typing="list" aria-label="Back to all levels">×</button><div><h1 class="typing-title">${typing.placement ? "Keyboard check" : `Level ${typing.i + 1}: ${typing.level.title}`}</h1><p class="typing-goal">${goalLine(typing.level)}</p></div></div><div id="typing-body">${typingBody()}</div>`;
+  const saved = Object.values(state.typing), best = Math.max(0, ...saved.map((item) => item.wpm)), stars = saved.reduce((sum, item) => sum + item.stars, 0);
+  const now = typingLevels.findIndex((_, i) => i >= (state.typingFrom || 0) && typingDone(i) < 2);
+  const parts = [...new Set(typingLevels.map((level) => level.part))];
+  return `<div class="grid-top"><div><p class="eyebrow">TYPING · ${typingLevels.length} LEVELS</p><h1>Type in Hebrew</h1><p>From your first two keys to college words and stories. Rest your pointer fingers on <b lang="he">כ</b> and <b lang="he">ח</b>, the keys with the little bumps (F and J), and try not to look down.</p></div></div>
     <div class="typing-summary"><span><b>${stars}</b> stars</span><span><b>${best}</b> best words a minute</span><span><b>${typingLevels.filter((_, i) => typingDone(i) >= 2).length}</b> of ${typingLevels.length} levels</span></div>
-    ${now >= 0 ? `<button class="check-button" data-typing="${now}">${now ? "Keep going" : "Start"}: ${typingLevels[now].title}</button>` : ""}
-    ${stages.map((stage) => `<h2 class="typing-stage">${stage}</h2><div class="typing-levels">${typingLevels.map((level, i) => [level, i]).filter(([level]) => level.stage === stage).map(([level, i]) => `<button class="typing-level ${typingDone(i) >= 2 ? "done" : ""} ${i === now ? "now" : ""}" ${typingOpen(i) ? `data-typing="${i}"` : "disabled"}><small>${i + 1}</small><strong>${level.title}</strong>${typingOpen(i) ? starRow(typingDone(i)) : `<span aria-label="locked">🔒</span>`}</button>`).join("")}</div>`).join("")}`;
+    <div class="typing-buttons start">${now >= 0 ? `<button class="check-button" data-typing="${now}">${now || stars ? "Keep going" : "Start"}: level ${now + 1}</button>` : ""}${now >= 0 && now < KEY_LEVELS ? `<button class="check-button quiet" data-typing="test">I already type in Hebrew: test me</button>` : ""}</div>
+    ${parts.map((part) => {
+      const levels = typingLevels.map((level, i) => [level, i]).filter(([level]) => level.part === part), done = levels.filter(([, i]) => typingDone(i) >= 2).length;
+      return `<details class="typing-part" ${levels.some(([, i]) => i === now) ? "open" : ""}><summary><strong>${part}</strong><span>Levels ${levels[0][1] + 1} to ${levels[levels.length - 1][1] + 1}</span><b>${done === levels.length ? "★ Done" : `${done} of ${levels.length}`}</b></summary><div class="typing-levels">${levels.map(([level, i]) => `<button class="typing-level ${level.kind} ${typingDone(i) >= 2 ? "done" : ""} ${i === now ? "now" : ""}" ${typingOpen(i) ? `data-typing="${i}"` : "disabled"}><small>${levelMark[level.kind]} ${i + 1}</small><strong>${level.title}</strong>${typingOpen(i) ? starRow(typingDone(i)) : `<span aria-label="locked">🔒</span>`}</button>`).join("")}</div></details>`;
+    }).join("")}`;
 }
 function handleTypingClick(target) {
   if (target.dataset.key !== undefined) { pressKey(target.dataset.key); return true; }
   const go = target.dataset.typing;
   if (go === undefined) return false;
   clearInterval(typing?.clock);
-  if (go === "list") { typing = null; render(); window.scrollTo(0, 0); } else startTyping(Number(go));
+  if (go === "hints") {
+    state.typingHints = state.typingHints === false;
+    saveState();
+    typing.clock = typing.started && !typing.ended ? setInterval(typingClock, 500) : 0;
+    drawTyping();
+    return true;
+  }
+  if (go === "list") { typing = null; render(); window.scrollTo(0, 0); }
+  else if (go === "test") startTyping(KEY_LEVELS - 1, true);
+  else startTyping(Number(go));
   return true;
 }
 document.addEventListener("keydown", (event) => {
   if (activeView !== "typing" || activeCourse || !typing || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
-  if (typing.ended) { if (event.key === "Enter" && !event.target.closest("button")) { event.preventDefault(); startTyping(typing.stars >= 2 && typing.i + 1 < typingLevels.length ? typing.i + 1 : typing.i); } return; }
+  if (typing.ended) { if (event.key === "Enter" && !event.target.closest("button")) { event.preventDefault(); if (typing.placement) startTyping(typing.stars >= 2 ? KEY_LEVELS : KEY_LEVELS - 1, typing.stars < 2); else startTyping(typing.stars >= 2 && typing.i + 1 < typingLevels.length ? typing.i + 1 : typing.i); } return; }
   const key = codeToKey[event.code] ?? (/^[א-ת.,/ ']$/.test(event.key) ? event.key : undefined);
   if (key === undefined) return;
   event.preventDefault();

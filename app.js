@@ -1,22 +1,22 @@
-const courses = [
+const courseText = [
   {
-    id: "aleph-beis", title: "Aleph-Beis", subtitle: "Meet your first Hebrew letters", icon: "א", tone: "yellow",
-    levels: letterLevels, makeLesson: makeLetterQuestions
+    id: "aleph-beis", title: "Aleph-{Beis||Bet|Beth}", subtitle: "Meet your first Hebrew letters", icon: "א", tone: "yellow",
+    levels: letterText, makeLesson: makeLetterQuestions
   },
   {
-    id: "nikud", title: "Nikud", subtitle: "Hear the vowel sounds", icon: "◌", tone: "blue",
+    id: "nikud", title: "{Nikud|Nekudos}", subtitle: "Hear the vowel sounds", icon: "◌", tone: "blue",
     lesson: [
-      { prompt: "Which vowel sign gives אָ its “ah” sound?", term: "אָ", options: ["Kamatz", "Segol", "Chirik"], correct: 0, note: "The kamatz under א gives the “ah” sound in this word." },
-      { prompt: "Which vowel sign is under the מ in מֶלֶךְ?", term: "מֶ", options: ["Segol", "Kamatz", "Shuruk"], correct: 0, note: "The three-dot vowel is segol; here it sounds like “eh.”" },
+      { prompt: "Which vowel sign gives אָ its “{ah|aw||aw}” sound?", term: "אָ", options: ["{Kamatz|Komatz}", "Segol", "Chirik"], correct: 0, note: "The {kamatz|komatz} under א gives the “{ah|aw||aw}” sound in this word." },
+      { prompt: "Which vowel sign is under the מ in מֶלֶךְ?", term: "מֶ", options: ["Segol", "{Kamatz|Komatz}", "Shuruk"], correct: 0, note: "The three-dot vowel is segol; here it sounds like {“eh.”|||a short “a,” the same as patach.}" },
       { prompt: "What sound does the chirik usually make?", term: "חִירִיק", options: ["“ee”", "“ah”", "“oh”"], correct: 0, note: "Chirik is the small dot under a letter and usually makes an “ee” sound." }
     ]
   },
   {
     id: "keriah", title: "Keriah", subtitle: "Read Hebrew with confidence", icon: "א", tone: "green",
     lesson: [
-      { prompt: "What does this word mean?", term: "מֶלֶךְ", options: ["A king", "A book", "A house"], correct: 0, note: "מֶלֶךְ (melekh) means “king.” Notice the segol vowel under the מ." },
-      { prompt: "Choose the Hebrew word for “father.”", term: "Father", options: ["בַּיִת", "אָב", "מֶלֶךְ"], correct: 1, note: "אָב (av) means “father.” The kamatz gives the אָ its “ah” sound." },
-      { prompt: "What does בַּיִת mean?", term: "בַּיִת", options: ["House", "Father", "King"], correct: 0, note: "בַּיִת (bayit) means “house.” You’ll meet this word often in Torah." }
+      { prompt: "What does this word mean?", term: "מֶלֶךְ", options: ["A king", "A book", "A house"], correct: 0, note: "מֶלֶךְ ({melekh|melech||malakh}) means “king.” Notice the segol vowel under the מ." },
+      { prompt: "Choose the Hebrew word for “father.”", term: "Father", options: ["בַּיִת", "אָב", "מֶלֶךְ"], correct: 1, note: "אָב ({av|ov||ov}) means “father.” The {kamatz|komatz} gives the אָ its “{ah|aw||aw}” sound." },
+      { prompt: "What does בַּיִת mean?", term: "בַּיִת", options: ["House", "Father", "King"], correct: 0, note: "בַּיִת ({bayit|bayis||bayith}) means “house.” You’ll meet this word often in Torah." }
     ]
   },
   {
@@ -28,52 +28,76 @@ const courses = [
     ]
   },
   {
-    id: "chumash", title: "Chumash & Rashi", subtitle: "Open up the words on the page", icon: "📜", tone: "blue",
+    id: "chumash", title: "{Chumash||Humash|Humash} & Rashi", subtitle: "Open up the words on the page", icon: "📜", tone: "blue",
     lesson: [
-      { prompt: "What does וַיֹּאמֶר mean?", term: "וַיֹּאמֶר", options: ["And he said", "And he went", "And he saw"], correct: 0, note: "וַיֹּאמֶר (vayomer) means “and he said.” The וַי־ opening often tells a story in sequence." },
-      { prompt: "What does the phrase דִּבּוּר הַמַּתְחִיל refer to?", term: "דִּבּוּר הַמַּתְחִיל", options: ["The opening words of a Rashi", "A verse number", "A name for a root"], correct: 0, note: "Rashi quotes the words he is explaining; those quoted opening words are called the dibbur hamatchil." },
-      { prompt: "What does בְּרֵאשִׁית בָּרָא begin to tell us?", term: "בְּרֵאשִׁית בָּרָא", options: ["In the beginning, [God] created", "And he said to him", "The people went out"], correct: 0, note: "These are the opening words of Bereishit: “In the beginning [God] created…”" }
+      { prompt: "What does וַיֹּאמֶר mean?", term: "וַיֹּאמֶר", options: ["And he said", "And he went", "And he saw"], correct: 0, note: "וַיֹּאמֶר ({vayomer|||wayyomar}) means “and he said.” The וַי־ opening often tells a story in sequence." },
+      { prompt: "What does the phrase דִּבּוּר הַמַּתְחִיל refer to?", term: "דִּבּוּר הַמַּתְחִיל", options: ["The opening words of a Rashi", "A verse number", "A name for a root"], correct: 0, note: "Rashi quotes the words he is explaining; those quoted opening words are called the dibbur {hamatchil|hamaschil|hamathil|hamathhil}." },
+      { prompt: "What does בְּרֵאשִׁית בָּרָא begin to tell us?", term: "בְּרֵאשִׁית בָּרָא", options: ["In the beginning, [God] created", "And he said to him", "The people went out"], correct: 0, note: "These are the opening words of {Bereishit|Bereishis||Bereshith}: “In the beginning [God] created…”" }
     ]
   },
   {
     id: "gemara", title: "Gemara Aramaic", subtitle: "Your first words of the sugya", icon: "📖", tone: "purple",
     lesson: [
-      { prompt: "What does תָּנוּ רַבָּנַן mean?", term: "תָּנוּ רַבָּנַן", options: ["The Rabbis taught", "Come and see", "It is written"], correct: 0, note: "תָּנוּ רַבָּנַן (tanu rabbanan) introduces a teaching of the Sages: “The Rabbis taught.”" },
+      { prompt: "What does תָּנוּ רַבָּנַן mean?", term: "תָּנוּ רַבָּנַן", options: ["The Rabbis taught", "Come and see", "It is written"], correct: 0, note: "תָּנוּ רַבָּנַן ({tanu rabbanan|tonu rabbonan||tonu rabbonan}) introduces a teaching of the Sages: “The Rabbis taught.”" },
       { prompt: "What does מַתְנִי׳ refer to on a Gemara page?", term: "מַתְנִי׳", options: ["The Mishnah", "A question", "A verse"], correct: 0, note: "מַתְנִי׳ is a common abbreviation for מַתְנִיתִין, “our Mishnah.”" },
-      { prompt: "Choose the meaning of הָכִי.", term: "הָכִי", options: ["Thus / so", "Where?", "A teacher"], correct: 0, note: "הָכִי (hakhi) means “thus” or “so” in the flow of a discussion." }
+      { prompt: "Choose the meaning of הָכִי.", term: "הָכִי", options: ["Thus / so", "Where?", "A teacher"], correct: 0, note: "הָכִי ({hakhi|hochi||hokhi}) means “thus” or “so” in the flow of a discussion." }
     ]
   },
   {
     id: "phrases", title: "Rashi & Gemara phrases", subtitle: "Make sense of the flow of a sugya", icon: "💬", tone: "rose",
     lesson: [
-      { prompt: "What does מַאי טַעְמָא mean?", term: "מַאי טַעְמָא", options: ["What is the reason?", "From where?", "It is taught"], correct: 0, note: "מַאי טַעְמָא (mai ta’ama) asks: “What is the reason?”" },
-      { prompt: "What does שְׁמַע מִינָּה mean?", term: "שְׁמַע מִינָּה", options: ["Infer from this", "What did he say?", "Come and learn"], correct: 0, note: "שְׁמַע מִינָּה (shema minah) means “infer from this” or “learn from it.”" },
+      { prompt: "What does מַאי טַעְמָא mean?", term: "מַאי טַעְמָא", options: ["What is the reason?", "From where?", "It is taught"], correct: 0, note: "מַאי טַעְמָא (mai {ta’ama|ta’amo||ta’mo}) asks: “What is the reason?”" },
+      { prompt: "What does שְׁמַע מִינָּה mean?", term: "שְׁמַע מִינָּה", options: ["Infer from this", "What did he say?", "Come and learn"], correct: 0, note: "שְׁמַע מִינָּה (shema {minah|minoh||minnoh}) means “infer from this” or “learn from it.”" },
       { prompt: "What does מְנָא הָנֵי מִילֵּי ask?", term: "מְנָא הָנֵי מִילֵּי", options: ["From where are these words [derived]?", "Who taught the Mishnah?", "What is the reason?"], correct: 0, note: "מְנָא הָנֵי מִילֵּי asks “From where are these words [derived]?”" }
     ]
   },
   {
     id: "onkelos", title: "Onkelos", subtitle: "Follow the Torah in its Aramaic translation", icon: "✡", tone: "teal",
     lesson: [
-      { prompt: "In Onkelos, וַאֲמַר means…", term: "וַאֲמַר", options: ["And [he] said", "And [he] went", "And [he] saw"], correct: 0, note: "וַאֲמַר (va’amar) means “and [he] said”—a familiar Aramaic form." },
-      { prompt: "What does בְּרֵאשִׁית mean in the Torah text?", term: "בְּרֵאשִׁית", options: ["In the beginning", "The heavens", "The earth"], correct: 0, note: "בְּרֵאשִׁית (bereishit) means “in the beginning.” Onkelos often keeps familiar words alongside Aramaic." },
+      { prompt: "In Onkelos, וַאֲמַר means…", term: "וַאֲמַר", options: ["And [he] said", "And [he] went", "And [he] saw"], correct: 0, note: "וַאֲמַר ({va’amar|||wa’amar}) means “and [he] said”—a familiar Aramaic form." },
+      { prompt: "What does בְּרֵאשִׁית mean in the Torah text?", term: "בְּרֵאשִׁית", options: ["In the beginning", "The heavens", "The earth"], correct: 0, note: "בְּרֵאשִׁית ({bereishit|bereishis||bereshith}) means “in the beginning.” Onkelos often keeps familiar words alongside Aramaic." },
       { prompt: "Which language is Onkelos written in?", term: "אוּנְקְלוֹס", options: ["Aramaic", "Greek", "Modern Hebrew"], correct: 0, note: "Targum Onkelos is the classic Aramaic translation of the Torah." }
     ]
   }
 ];
 
-const wordBank = [
-  { hebrew: "מֶלֶךְ", transliteration: "melekh", meaning: "king · Keriah" },
-  { hebrew: "אָב", transliteration: "av", meaning: "father · Keriah" },
-  { hebrew: "בַּיִת", transliteration: "bayit", meaning: "house · Keriah" },
-  { hebrew: "שָׁמַרְתִּי", transliteration: "shamarti", meaning: "I guarded · Dikduk" },
-  { hebrew: "וַיֹּאמֶר", transliteration: "vayomer", meaning: "and he said · Chumash" },
-  { hebrew: "תָּנוּ רַבָּנַן", transliteration: "tanu rabbanan", meaning: "the Rabbis taught · Gemara" },
-  { hebrew: "מַאי טַעְמָא", transliteration: "mai ta’ama", meaning: "what is the reason? · Gemara" },
-  { hebrew: "שְׁמַע מִינָּה", transliteration: "shema minah", meaning: "infer from this · Gemara" }
+const wordText = [
+  { hebrew: "מֶלֶךְ", transliteration: "{melekh|melech||malakh}", meaning: "king · Keriah" },
+  { hebrew: "אָב", transliteration: "{av|ov||ov}", meaning: "father · Keriah" },
+  { hebrew: "בַּיִת", transliteration: "{bayit|bayis||bayith}", meaning: "house · Keriah" },
+  { hebrew: "שָׁמַרְתִּי", transliteration: "{shamarti|shomarti||shomarti}", meaning: "I guarded · Dikduk" },
+  { hebrew: "וַיֹּאמֶר", transliteration: "{vayomer|||wayyomar}", meaning: "and he said · {Chumash||Humash|Humash}" },
+  { hebrew: "תָּנוּ רַבָּנַן", transliteration: "{tanu rabbanan|tonu rabbonan||tonu rabbonan}", meaning: "the Rabbis taught · Gemara" },
+  { hebrew: "מַאי טַעְמָא", transliteration: "mai {ta’ama|ta’amo||ta’mo}", meaning: "what is the reason? · Gemara" },
+  { hebrew: "שְׁמַע מִינָּה", transliteration: "shema {minah|minoh||minnoh}", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "" };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", wording: "standard" };
 let state = loadState();
+// The order here is the order of the choices inside {a|b|c|d}.
+const wordings = [{ id: "standard", label: "Standard" }, { id: "ashkenaz", label: "Ashkenaz" }, { id: "sephardi", label: "Sephardi" }, { id: "teimani", label: "Teimani" }];
+// All lesson content in the wording the learner chose. Refilled whenever the choice changes.
+let letterLevels, courses, wordBank;
+applyWording();
+function inWording(value) {
+  if (typeof value === "string") return value.replace(/\{([^{}]*\|[^{}]*)\}/g, (_, all) => {
+    const choices = all.split("|");
+    return choices[wordings.findIndex((wording) => wording.id === state.wording)] || choices[0];
+  });
+  if (Array.isArray(value)) return value.filter((item) => !item.only || item.only.includes(state.wording)).map(inWording);
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, inWording(item)]));
+  return value;
+}
+function applyWording() {
+  letterLevels = inWording(letterText);
+  courses = inWording(courseText);
+  wordBank = inWording(wordText);
+  document.body.dataset.wording = state.wording;
+}
+function wordingToggle() {
+  const choices = wordings.map(({ id, label }) => `<button class="wording-option" data-wording="${id}" aria-pressed="${state.wording === id}">${label}</button>`).join("");
+  return `<div class="wording-row"><span id="wording-label">Hebrew wording</span><div class="wording-switch" role="group" aria-labelledby="wording-label">${choices}</div></div>`;
+}
 let activeView = "home";
 let activeCourse = null;
 // The questions being played, and which level they belong to (only units split into levels have one).
@@ -236,7 +260,8 @@ function renderHome() {
       <section class="landing-main">
         <div class="opening-banner">Double limud <span>·</span> Opening week</div>
         <button class="review-banner" data-view="words"><strong>${reviewCount} words ready for chazara</strong><span>Review words →</span></button>
-        <button class="skip-banner" data-action="skip-basics">I already read Hebrew — skip aleph-beis and nikud</button>
+        <button class="skip-banner" data-action="skip-basics">I already read Hebrew — skip ${inWording("aleph-{beis||bet|beth} and {nikud|nekudos}")}</button>
+        ${wordingToggle()}
         <div class="unit-heading"><div><span class="unit-kicker">UNIT ${courses.indexOf(currentCourse) + 1}</span><h2>${currentCourse.title}</h2><p>${currentCourse.subtitle}</p></div><button class="guide-button" data-action="guide">Guide</button></div>
         <div class="path-map" aria-label="Course learning path">
           ${courses.map((course, index) => {
@@ -392,7 +417,7 @@ function renderProfile() {
 }
 function renderSettings() {
   document.getElementById("app-view").className = "view-wrap";
-  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (nikud) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div>`;
+  return `<div class="welcome-row"><div><p class="eyebrow">MAKE LESHONI YOURS</p><h1>Settings</h1><p class="welcome-subtitle">Your learning preferences on this device.</p></div></div><div class="simple-card settings-card"><div><strong>Save my progress</strong><span>Lessons, XP, and streak are saved on this device.</span></div><span class="settings-on">ON</span></div><div class="simple-card settings-card age-setting"><div><strong>Age</strong><span>${state.ageGroup ? ageRule().rule : "Choose an age to set how coins work."}</span></div>${ageButtons()}</div><div class="simple-card settings-card"><div><strong>Hebrew display</strong><span>Hebrew words include vowel marks (${inWording("{nikud|nekudos}")}) while you learn.</span></div><span lang="he" dir="rtl">אָב</span></div>`;
 }
 function renderAge() {
   document.getElementById("app-view").className = "view-wrap";
@@ -553,6 +578,14 @@ document.addEventListener("click", (event) => {
   }, PRESS_MS);
 });
 function handleClick(target) {
+  if (target.dataset.wording) {
+    state.wording = target.dataset.wording;
+    saveState();
+    applyWording();
+    render();
+    document.querySelector(`.wording-option[data-wording="${state.wording}"]`)?.focus({ preventScroll: true });
+    return;
+  }
   if (target.dataset.age) { saveAge(target.dataset.age); return; }
   if (target.dataset.action === "change-age") { openAgeDialog(); return; }
   if (target.dataset.action === "close-age") { document.getElementById("age-dialog").close(); return; }

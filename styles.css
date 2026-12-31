@@ -130,10 +130,11 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
 .lesson-progress span { display: block; width: 0; height: 100%; background: #78ae7c; border-radius: inherit; transition: width .25s ease; }
 .lesson-counter { min-width: 38px; color: #85928a; font-size: 11px; font-weight: 700; text-align: right; }
 .lesson-content { max-width: 650px; margin: 0 auto; }
-.ayil-tip { display: flex; align-items: center; gap: 10px; margin: 18px 0 19px; padding: 10px 13px; border: 1px solid #e8eee4; border-radius: 12px; background: #f1f6ed; }
-.ayil-tip .ayil-head { width: 66px; }
-.ayil-tip strong { display: block; margin-bottom: 3px; color: #427350; font-size: 11px; }
-.ayil-tip p { margin: 0; color: #718078; font-size: 11px; line-height: 1.4; }
+.ayil-tip { display: flex; align-items: center; gap: 16px; margin: 12px 0 16px; padding: 8px 18px 0 14px; border: 1px solid #e8eee4; border-radius: 12px; background: #f1f6ed; }
+.ayil-tip .ayil-head { width: clamp(96px, 17vh, 160px); }
+.ayil-tip > div:last-child { padding-bottom: 8px; }
+.ayil-tip strong { display: block; margin-bottom: 3px; color: #427350; font-size: 14px; }
+.ayil-tip p { margin: 0; color: #5f6f66; font-size: 13px; line-height: 1.4; }
 .lesson-label { margin: 0 0 8px; color: #718179; font-size: 11px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; }
 .lesson-content h1 { font-size: 25px; }
 .question-card { margin-top: 25px; padding: 23px; border: 1px solid var(--line); border-radius: 15px; background: #fff; box-shadow: 0 5px 15px rgba(28,57,43,.035); }
@@ -523,6 +524,15 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
 }
 @keyframes ayil-bob { 0%, 14%, 33%, 53%, 74%, 100% { transform: none; } 7% { transform: translateY(-4%) scale(.98, 1.03); } 19%, 39% { transform: translateY(-3%) rotate(-3deg); } 28%, 47% { transform: scale(1.03, .97) rotate(1deg); } 64% { transform: rotate(3deg) scale(1.04); } }
 @keyframes ayil-droop { 0% { transform: translateY(-6%); } 60% { transform: scale(1.03, .96); } 100% { transform: none; } }
+/* On question pages Ayil keeps moving: he looks around and winks while waiting, keeps grinning after a right answer, and sways sadly after a miss. */
+.ayil-tip .ayil-head { animation: ayil-wait-face 7s step-end infinite, ayil-wait 7s ease-in-out infinite; }
+.ayil-tip .ayil-head.cheering { animation: ayil-cheer 2.4s step-end, ayil-bob 2.4s ease-in-out, ayil-grin 3.6s 2.4s step-end infinite, ayil-grin-bob 3.6s 2.4s ease-in-out infinite; }
+.ayil-tip .ayil-head.worried { animation: ayil-droop .5s ease-out, ayil-sad 4s .5s ease-in-out infinite; }
+@keyframes ayil-wait-face { 0%, 86%, 100% { background-position-x: 0%; } 68% { background-position-x: 16.667%; } 74% { background-position-x: 83.333%; } 80% { background-position-x: 16.667%; } }
+@keyframes ayil-wait { 0%, 32%, 64%, 90%, 100% { transform: none; } 8%, 40% { transform: scale(1.015, .98); } 16% { transform: rotate(-4deg); } 24% { transform: rotate(-4deg) scale(.99, 1.02); } 48%, 56% { transform: rotate(4deg); } 70% { transform: translateY(-4%) scale(.98, 1.03); } 77% { transform: rotate(-3deg); } }
+@keyframes ayil-grin { 0% { background-position-x: 83.333%; } 25% { background-position-x: 16.667%; } 45% { background-position-x: 33.333%; } 60% { background-position-x: 16.667%; } 75%, 100% { background-position-x: 83.333%; } }
+@keyframes ayil-grin-bob { 0%, 25%, 60%, 100% { transform: none; } 12% { transform: rotate(3deg); } 38% { transform: translateY(-3%) scale(.98, 1.03); } 50% { transform: scale(1.03, .97); } 80% { transform: rotate(-3deg); } }
+@keyframes ayil-sad { 0%, 100% { transform: none; } 25% { transform: rotate(-4deg) scale(1.01, .98); } 50% { transform: scale(1.02, .96); } 75% { transform: rotate(4deg) scale(1.01, .98); } }
 /* Ayil's laugh: six drawings side by side in one image, shown one at a time. */
 .ayil-figure { flex: none; aspect-ratio: 240 / 350; background: url("ayil-laugh.webp") 0 0 / 600% 100% no-repeat; cursor: pointer; transform-origin: 50% 100%; }
 .ayil-figure.laughing { animation: ayil-frames 2.5s step-end, ayil-shake 2.5s ease-in-out; }

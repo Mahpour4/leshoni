@@ -142,12 +142,28 @@ function nextDictionaryWords(grade, count) {
 /* ---------- Hearing the words ---------- */
 // The device's own Hebrew voice reads the words. Devices without one do not show the sound buttons.
 let hebrewVoice = null;
-function findVoice() { hebrewVoice = window.speechSynthesis?.getVoices().find((voice) => /^(he|iw)\b/i.test(voice.lang)) || null; }
+// A computer can have more than one Hebrew voice. The ones that sound like a person come first.
+const voiceRank = (voice) => (/natural|online|neural|premium|enhanced/i.test(voice.name) ? 0 : /google|siri|carmit/i.test(voice.name) ? 1 : 2);
+function findVoice() { hebrewVoice = (window.speechSynthesis?.getVoices() || []).filter((voice) => /^(he|iw)\b/i.test(voice.lang)).sort((a, b) => voiceRank(a) - voiceRank(b))[0] || null; }
 if (window.speechSynthesis) { findVoice(); speechSynthesis.addEventListener?.("voiceschanged", findVoice); }
+// What the voice is given to read. Some voices stop at the dot inside a letter and say דָּנִי as “de-ani,” so they get the everyday
+// spelling, without nekudos. Only a word that can be read in two ways (שֶׁלְּךָ and שֶׁלָּךְ) keeps them, without those dots.
+let twoReadings = null;
+const noDots = (word) => word.replace(/([גדזטילמנסצקרשת][\u05b0-\u05bb\u05c1\u05c2]*)\u05bc/g, "$1");
+function findTwoReadings() {
+  const forms = new Map();
+  const add = (word) => { const key = everyday(word); forms.set(key, (forms.get(key) || new Set()).add(word.replace(/\u05bc/g, ""))); };
+  modernCourses.flatMap((course) => course.units).forEach((unit) => [...unit.words.map((word) => word[0]), ...linesOf([unit]).map(([he]) => he)].forEach((text) => (text.match(/[\u05d0-\u05ea][\u0591-\u05c7\u05d0-\u05ea]*/g) || []).forEach(add)));
+  return new Set([...forms].filter(([, all]) => all.size > 1).map(([key]) => key));
+}
+function spoken(text) {
+  twoReadings ||= findTwoReadings();
+  return text.normalize("NFC").replace(/[\u05d0-\u05ea][\u0591-\u05c7\u05d0-\u05ea]*/g, (word) => (twoReadings.has(everyday(word)) && !/[בכפ][\u05b0-\u05bb]*\u05bc/.test(word) ? noDots(word) : everyday(word)));
+}
 function say(text) {
   if (!hebrewVoice) return;
   speechSynthesis.cancel();
-  const speech = new SpeechSynthesisUtterance(text);
+  const speech = new SpeechSynthesisUtterance(spoken(text));
   speech.voice = hebrewVoice;
   speech.lang = hebrewVoice.lang;
   speech.rate = activeCourse?.gradeIndex < 6 ? .75 : .9;

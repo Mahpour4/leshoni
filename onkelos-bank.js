@@ -6210,7 +6210,7 @@ const onkelosBank = [
 קִנְאָתִי|my zeal|Num.25.11|n|קִנְאָתִי
 בְּקִנְאָתִי|in my zeal|Num.25.11|n|בְּקִנְאָתִי
 לִשְׁמָהָן|to the names of|Num.26.55|n|לִשְׁמוֹת
-נוֹעָה|Noach|Num.27.1|p|נֹעָה
+נוֹעָה|Noa|Num.27.1|p|נֹעָה
 וְרַבְעוּת|and fourth of|Num.28.14|o|וּרְבִיעִת
 לַאֲחֵי|to the brothers of|Num.27.10|n|לַאֲחֵי
 חֵימְתִי|my rage|Num.25.11|n|חֲמָתִי

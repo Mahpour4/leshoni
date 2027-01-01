@@ -231,25 +231,43 @@ function anyAnswer([them, you], said) {
   ];
   return shuffled(said.he.includes("?") ? toQuestion : toOther)[0];
 }
-// What people say to an answer that seems to be about something else. Maybe it is a hint.
+// What people say to an answer that seems to be about something else. They go along with what was said, as people do: to “maybe another day,”
+// that another day is fine, and to “my stomach hurts,” feel better. When nothing fits, maybe it is a hint. Then they come back to the matter.
 function toSurprise([them, you], grade, said) {
-  const she = isWoman(you), other = isWoman(them);
-  const fine = ["לֹא, אֲנִי בְּסֵדֶר, הַכֹּל טוֹב! וּמָה בֶּאֱמֶת?", "No, I’m fine, I’m doing OK! And what is it really?"];
-  if (/danger|careful|not allowed|forbidden|hurt|sick|cold|afraid|scar|worr|lost|tired|sad|angry|hard/i.test(said)) return fine;
-  if (said.includes("?")) return [`${other ? "אֲנִי לֹא יוֹדַעַת" : "אֲנִי לֹא יוֹדֵעַ"}. ${she ? "וּמָה הַתְּשׁוּבָה שֶׁלָּךְ?" : "וּמָה הַתְּשׁוּבָה שֶׁלְּךָ?"}`, "I don’t know. And what is your answer?"];
+  const she = isWoman(you), other = isWoman(them), about = (words) => new RegExp(`\\b(${words})`, "i").test(said);
+  const you_ = (her, him) => (she ? her : him), I = (her, him) => (other ? her : him);
+  const answers = [
+    [/\?$/.test(said), `${I("אֲנִי לֹא יוֹדַעַת", "אֲנִי לֹא יוֹדֵעַ")}. ${you_("וּמָה הַתְּשׁוּבָה שֶׁלָּךְ?", "וּמָה הַתְּשׁוּבָה שֶׁלְּךָ?")}`, "I don’t know. And what is your answer?"],
+    [about("another day|other day|tomorrow|next (week|time|shabb?at|year)|later|meet|vacation|sunday|monday|tuesday|wednesday|thursday"), "אֵין בְּעָיָה, גַּם מָחָר טוֹב! אֲבָל בֵּינְתַיִם?", "No problem, tomorrow is good too! But meanwhile?"],
+    [about("sick|hurts?|fever|cough|medicine|doctor|throat|headache|cold\\b.*nose"), you_("אוֹי, תַּרְגִּישִׁי טוֹב! אַתְּ יְכוֹלָה לְדַבֵּר?", "אוֹי, תַּרְגִּישׁ טוֹב! אַתָּה יָכוֹל לְדַבֵּר?"), "Oh, feel better! Can you talk?"],
+    [about("danger|careful|not allowed|forbidden|afraid|scar|worr|lost|sad|angry|cry"), "לֹא, אֲנִי בְּסֵדֶר, הַכֹּל טוֹב! וּמָה בֶּאֱמֶת?", "No, I’m fine, I’m doing OK! And what is it really?"],
+    [about("thank"), "בְּבַקָּשָׁה! אֲבָל עַל מָה?", "You’re welcome! But for what?"],
+    [about("good (morning|evening|night)|hello|goodbye|shalom"), you_("שָׁלוֹם גַּם לָךְ! נוּ, מָה אַתְּ אוֹמֶרֶת?", "שָׁלוֹם גַּם לְךָ! נוּ, מָה אַתָּה אוֹמֵר?"), "Hello to you too! Well, what do you say?"],
+    [about("shekel|money|price|cost|expensive|cheap|sale|ticket|buy|bought"), I("אֲנִי לֹא מוֹכֶרֶת כְּלוּם! נַחְזֹר לָעִנְיָן?", "אֲנִי לֹא מוֹכֵר כְּלוּם! נַחְזֹר לָעִנְיָן?"), "I’m not selling anything! Shall we get back to the matter?"],
+    [about("eat|ate|bread|cake|soup|salad|apple|challah|tasty|hungry|cheese|eggs?|chicken|pizza|cook|bak(e|ing)|drink|lemon|coffee|tea\\b"), I("עַכְשָׁו אֲנִי רְעֵבָה! אֲבָל קֹדֶם תַּעֲנֶה לִי", "עַכְשָׁו אֲנִי רָעֵב! אֲבָל קֹדֶם תַּעֲנֶה לִי").replace("תַּעֲנֶה", you_("תַּעֲנִי", "תַּעֲנֶה")), "Now I’m hungry! But first answer me"],
+    [about("rain|snow|sun\\b|wind|hot\\b|weather|cloud|umbrella|coat"), "נָכוֹן, אֵיזֶה מֶזֶג אֲוִיר! וּמָה עִם הַשְּׁאֵלָה?", "True, what weather! And what about the question?"],
+    [about("dog|cat|bird|fish|horse|animal|rabbit|turtle"), I("אֲנִי אוֹהֶבֶת חַיּוֹת! אֲבָל דִּבַּרְנוּ עַל מַשֶּׁהוּ אַחֵר", "אֲנִי אוֹהֵב חַיּוֹת! אֲבָל דִּבַּרְנוּ עַל מַשֶּׁהוּ אַחֵר"), "I love animals! But we were talking about something else"],
+    [about("grandfather|grandmother|mother|father|brother|sister|uncle|neighbor"), you_("דְּרִישַׁת שָׁלוֹם לַמִּשְׁפָּחָה! וּמָה אִתָּךְ?", "דְּרִישַׁת שָׁלוֹם לַמִּשְׁפָּחָה! וּמָה אִתְּךָ?"), "Regards to the family! And what about you?"],
+    [about("book|read|lesson|test|homework|class|school|teacher|study|learn"), you_("אַתְּ חוֹשֶׁבֶת עַל הַלִּמּוּדִים! בּוֹאִי נַחְזֹר לָעִנְיָן", "אַתָּה חוֹשֵׁב עַל הַלִּמּוּדִים! בּוֹא נַחְזֹר לָעִנְיָן"), "You’re thinking about school! Let’s get back to the matter"],
+    [about("yes|sure|of course|gladly|right\\b|excellent"), you_("אֲנִי שְׂמֵחָה! אֲבָל כֵּן מָה?", "אֲנִי שָׂמֵחַ! אֲבָל כֵּן מָה?").replace(/אֲנִי שְׂמֵחָה|אֲנִי שָׂמֵחַ/, I("אֲנִי שְׂמֵחָה", "אֲנִי שָׂמֵחַ")), "I’m glad! But yes to what?"],
+    [about("no,|not |never"), "לֹא? וְלָמָּה לֹא?", "No? And why not?"]
+  ];
+  const fits = answers.find(([test]) => test);
+  if (fits) return fits.slice(1);
   return shuffled(grade < 3 ? [
-    [other ? "מָה? אֲנִי לֹא מְבִינָה" : "מָה? אֲנִי לֹא מֵבִין", "What? I don’t understand"],
+    [I("מָה? אֲנִי לֹא מְבִינָה", "מָה? אֲנִי לֹא מֵבִין"), "What? I don’t understand"],
     ["זֶה מַצְחִיק! וּבֶאֱמֶת?", "That’s funny! And really?"]
   ] : [
-    [she ? "זֶה מָשָׁל? לְמָה אַתְּ מִתְכַּוֶּנֶת?" : "זֶה מָשָׁל? לְמָה אַתָּה מִתְכַּוֵּן?", "Is that a mashal (a parable)? What do you mean?"],
-    [she ? "אַתְּ רוֹמֶזֶת לִי מַשֶּׁהוּ?" : "אַתָּה רוֹמֵז לִי מַשֶּׁהוּ?", "Are you hinting something to me?"],
-    [she ? "תְּשׁוּבָה מְעַנְיֶנֶת! תַּסְבִּירִי לִי" : "תְּשׁוּבָה מְעַנְיֶנֶת! תַּסְבִּיר לִי", "An interesting answer! Explain it to me"],
-    [she ? "הִפְתַּעַתְּ אוֹתִי! מָה זֶה אוֹמֵר?" : "הִפְתַּעְתָּ אוֹתִי! מָה זֶה אוֹמֵר?", "You surprised me! What does that mean?"]
+    [you_("זֶה מָשָׁל? לְמָה אַתְּ מִתְכַּוֶּנֶת?", "זֶה מָשָׁל? לְמָה אַתָּה מִתְכַּוֵּן?"), "Is that a mashal (a parable)? What do you mean?"],
+    [you_("אַתְּ רוֹמֶזֶת לִי מַשֶּׁהוּ?", "אַתָּה רוֹמֵז לִי מַשֶּׁהוּ?"), "Are you hinting something to me?"],
+    [you_("תְּשׁוּבָה מְעַנְיֶנֶת! תַּסְבִּירִי לִי", "תְּשׁוּבָה מְעַנְיֶנֶת! תַּסְבִּיר לִי"), "An interesting answer! Explain it to me"],
+    [you_("הִפְתַּעַתְּ אוֹתִי! מָה זֶה אוֹמֵר?", "הִפְתַּעְתָּ אוֹתִי! מָה זֶה אוֹמֵר?"), "You surprised me! What does that mean?"]
   ])[0];
 }
 
 /* Questions */
-// Every reply of a conversation, in order. The first one and the last one are free, and the one between is put in order or chosen.
+// Every reply of a conversation, in order. Free answers and replies to put in order take turns. A reply that is too short or too long to put in
+// order is a free one too, so choosing an answer is never wrong.
 function talkQuestions(people, talk, id, grade, pool) {
   const log = []; // what was really said, which all the questions of this conversation share
   let lead = [], turn = 0;
@@ -259,15 +277,17 @@ function talkQuestions(people, talk, id, grade, pool) {
     const said = lead[lead.length - 1];
     lead = [];
     turn += 1;
-    if (turn === 2 || !said || !typeOn("reply")) return [replyQuestion(chat, pool)];
+    const sorts = inOrder(line) && typeOn("order");
+    if (!said || (sorts && (turn % 2 === 0 || !typeOn("reply")))) return [replyQuestion(chat, pool)];
     const main = [line.he, line.en], [he, en, ...back] = (turn === 1 && otherAnswers.get(id)) || anyAnswer(people, said);
     const odd = unlike(pool, main, 6).filter((item) => item[0] !== he && !talk.some((other) => other.he === item[0])).slice(0, 2);
     const picks = [{ said: main }, { said: [he, en], back }, ...odd.map((item) => ({ said: item, back: toSurprise(people, grade, item[1]), odd: true }))];
-    return [{ correct: 0, free: true, cue: "Your choice. There is no wrong answer.", prompt: `What do you answer ${people[0]}?`, term: "", options: picks.map((pick) => pick.said[0]), letters: true, small: true, picks, chat, follow: replyQuestion({ people, log, lead: [], line }, pool), note: "" }];
+    return [{ correct: 0, free: true, cue: "Your choice. There is no wrong answer.", prompt: `What do you answer ${people[0]}?`, term: "", options: picks.map((pick) => pick.said[0]), letters: true, small: true, picks, chat, follow: inOrder(line) ? replyQuestion({ people, log, lead: [], line }, pool) : null, note: "" }];
   });
 }
+const inOrder = (line) => { const words = tokensOf(line.he).length; return words >= 2 && words <= 9; };
 function replyQuestion(chat, pool) {
-  const line = [chat.line.he, chat.line.en], long = tokensOf(line[0]).length, order = long >= 3 && long <= 8 && typeOn("order");
+  const line = [chat.line.he, chat.line.en], order = inOrder(chat.line);
   const made = order ? sentenceTypes.order(line, pool) : { options: [line, ...unlike(pool, line, 3)].map((item) => item[0]), letters: true, small: true };
   return { correct: 0, ...made, cue: order ? "Put your answer in order" : "Choose your answer", prompt: `Tell ${chat.people[0]}: “${line[1]}”`, term: "", chat, note: `${sentenceNote(line)}<br>Now say it out loud!` };
 }
@@ -277,7 +297,8 @@ function sayInTalk(question) {
   chat.before ||= [...chat.log, ...chat.lead];
   const pick = question.free ? question.picks[selectedAnswer] : { said: [freeOrder(question) ? game.built.map((i) => question.tiles[i]).join(" ") : chat.line.he, chat.line.en] };
   const spoken = (who, [he, en]) => ({ who, he, en });
-  chat.said = [spoken("B", pick.said), ...(pick.back ? [spoken("A", pick.back)] : [])];
+  // A reply of one word has nothing to put in order. The learner’s person says it, and the conversation goes on.
+  chat.said = [spoken("B", pick.said), ...(pick.back ? [spoken("A", pick.back)] : []), ...(pick.back && !question.follow ? [spoken("B", [chat.line.he, chat.line.en])] : [])];
   if (question.free) {
     question.correct = selectedAnswer;
     question.praise = pick.odd ? "What a surprising answer! " : pick.back ? "That works too! " : "Good answer! ";
@@ -286,7 +307,7 @@ function sayInTalk(question) {
   if (chat.done) return;
   chat.done = true;
   chat.log.push(...chat.lead, ...chat.said);
-  if (pick.back) { lesson.push(question.follow); queue.splice(1, 0, lesson.length - 1); }
+  if (pick.back && question.follow) { lesson.push(question.follow); queue.splice(1, 0, lesson.length - 1); }
 }
 
 /* Drawing */

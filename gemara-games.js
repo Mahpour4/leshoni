@@ -129,6 +129,8 @@ function dealWords(words, seen, pool, phrases) {
       }
       return picked;
     },
+    // Whether there are enough words of a kind to choose from.
+    plenty(kind) { return pool.filter((word) => word[3] === kind && allowedWord(word)).length >= 8; },
     seen() { return [...new Set([...seen, ...dealt])]; }
   };
 }

@@ -1,5 +1,6 @@
 .tanach { width: min(1000px, 100%); margin: 0 auto; }
-.tanach-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 16px 0 12px; }
+.tanach-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin: 16px 0 12px; }
+@media (max-width: 560px) { .tanach-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .tanach-tab { display: grid; gap: 2px; padding: 12px 8px; border: 2px solid #d3dfe4; border-radius: 14px; background: #fff; color: #174d6c; text-align: center; cursor: pointer; }
 .tanach-tab strong { font-size: 18px; }
 .tanach-tab span { color: #5f6e74; font-size: 13px; }

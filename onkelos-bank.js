@@ -325,7 +325,7 @@ const onkelosBank = [
 מֵקִים|about to establish|Gen.9.9|o|מֵקִים
 וְחוֹמָא|and heat|Gen.8.22|n|וָחֹם
 קַלִּיאוּ|they were abated|Gen.8.11|a|קַלּוּ
-וְהָרָן|and Charan|Gen.11.27|p|וְהָרָן
+וְהָרָן|and Haran|Gen.11.27|p|וְהָרָן
 אֲתוּרָאָה|Ashur|Gen.10.11|p|אַשּׁוּר
 וְקוֹרָא|and cold|Gen.8.22|n|וְקֹר
 וְטוֹפָנָא|and the flood|Gen.7.6|n|וְהַמַּבּוּל
@@ -6181,7 +6181,7 @@ const onkelosBank = [
 וּבְרֵישֵׁי|and at the beginnings of|Num.28.11|n|וּבְרָאשֵׁי
 כְּמִנְחַת|like the flour offering of|Num.28.8|n|כְּמִנְחַת
 לְקַדָּשׁוּתִי|to treat as holy me|Num.27.14|o|לְהַקְדִּישֵׁנִי
-וְנוֹעָה|and Noach|Num.26.33|p|וְנֹעָה
+וְנוֹעָה|and Noa|Num.26.33|p|וְנֹעָה
 סָרִיבְתּוּן|you rebelled against|Num.27.14|a|מְרִיתֶם
 אֲחוּדַת|the possession of|Num.27.7|n|אֲחֻזַּת
 לְלֵוִי|to Levi|Num.26.59|p|לְלֵוִי
@@ -6268,7 +6268,7 @@ const onkelosBank = [
 נִדְרָהָא|her vows|Num.30.5|n|נְדָרֶיהָ
 אַלְפָא|one thousand|Num.31.4|o|אֶלֶף
 מָאֲוָתָא|the hundreds|Num.31.14|o|הַמֵּאוֹת
-הָרָן|Charan|Num.32.36|p|הָרָן
+הָרָן|Haran|Num.32.36|p|הָרָן
 אַעְדִּי|remove|Num.30.6|a|הֵנִיא
 לִקְרָבָא|to war|Num.31.21|n|לַמִּלְחָמָה
 לְאֶלְעָזָר|to Elazar|Num.31.29|p|לְאֶלְעָזָר
@@ -8844,7 +8844,7 @@ const onkelosPhrases = [
 וַהֲוַת פַּלְגּוּת כְּנִשְׁתָּא|2|and she was/half of/the congregation|Num.31.43
 בְּרַם יָת דַּהֲבָא|2|but, only/·/gold|Num.31.22
 כְּכָל דְּיִפּוֹק מִפּוּמֵיהּ|0|according to all/which comes out/from his mouth|Num.30.3
-וְיָת בֵּית הָרָן|1|and/the house of/Charan|Num.32.36
+וְיָת בֵּית הָרָן|1|and/the house of/Haran|Num.32.36
 אֲרֵי תְּתוּבוּן מִבָּתַר|1|because, that/you will return/from after|Num.32.15
 לְכַפָּרָא עַל נַפְשָׁתָנָא|2|to make atonement/on/our selves|Num.31.50
 מִן אֱנָשָׁא וּמִן תּוֹרֵי|1|from/the person, people/and from/oxen|Num.31.28

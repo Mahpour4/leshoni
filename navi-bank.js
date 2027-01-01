@@ -4,9188 +4,9189 @@
 // Each phrase is the words|which one is left out|the meaning of each word|sefer.perek.pasuk.
 // Text, grammar and word meanings: Translators Amalgamated Hebrew OT, STEPBible.org, based on work at Tyndale House, Cambridge
 // (https://STEPBible.github.io/STEPBible-Data), CC BY 4.0. Changes: the word meanings were joined into natural English, names were put
-// into Hebrew, and words were chosen for students. The meanings are short study glosses and should be checked by a teacher.
+// into Hebrew, and words were chosen for students. Common words are left out: words that come up 60 times or more in Tanach,
+// names that come up 25 times or more, and everyday words such as numbers. The meanings are short study glosses and should be checked by a teacher.
 const naviBank = [
-`כֵּן|so|Jos.1.17|o
-הַדָּבָר|the word|Jos.1.13|n
-מֹשֶׁה|Moshe|Jos.1.1|p
-אַמָּה|cubit|Jos.3.4|n
-אָבִי|my father|Jos.2.12|n
-שֵׁם|the name of|Jos.5.9|n
-וַיַּחֲנוּ|and they encamped|Jos.4.19|a
-בְּעֵבֶר|on the other side of|Jos.1.14|n
-וַיַּעֲשׂוּ|and they did|Jos.4.8|a
-אֵלַיִךְ|to you|Jos.2.3|o
-שְׁתֵּים|two|Jos.4.3|o
-עִמָּכֶם|with you|Jos.2.12|o
-בְּנֵיכֶם|your children|Jos.4.6|n
-הָרִאשׁוֹן|first|Jos.4.19|o
-דַּעַת|to know|Jos.4.24|o
-עִבְרוּ|pass over|Jos.4.5|a
-גִּבּוֹרֵי|the mighty of|Jos.1.14|n
-בַּמַּחֲנֶה|in the camp|Jos.5.8|n
-אָנָה|where?|Jos.2.5|o
-מִמָּחֳרָת|from next day|Jos.5.12|n
-בְּקִרְבְּכֶם|in your midst|Jos.3.5|n
-מֵתוּ|they had died|Jos.5.4|a
-נְתַתִּיו|I have given it|Jos.1.3|a
-בְּעוֹד|in yet|Jos.1.11|o
-מִזְרַח|the rising of|Jos.1.15|n
-וַעֲשִׂיתֶם|and you will do|Jos.2.12|a
-לַעֲבֹר|to pass over|Jos.3.14|o
-דָּמוֹ|his blood|Jos.2.19|n
-הַשָּׁמֶשׁ|the sun|Jos.1.4|n
+`קָצִיר|harvest|Jos.3.15|n
 הוֹבִישׁ|he dried up|Jos.2.10|a
-מֵעֲלֵיכֶם|from on you|Jos.5.9|o
-הָעֵץ|the tree|Jos.2.6|n
-עַמֵּי|the peoples of|Jos.4.24|n
-שִׁלְשׁוֹם|three days ago|Jos.4.18|n
-הָרֹדְפִים|the pursuers|Jos.2.7|o
-תַּמּוּ|they had finished|Jos.3.17|a
-טֶרֶם|not yet|Jos.2.8|o
-וְשִׁמְעוּ|and hear|Jos.3.9|a
-נֹשְׂאִים|carrying|Jos.3.3|o
-יוּמָת|he will be put to death|Jos.1.18|a
 זָבַת|flowing of|Jos.5.6|o
+מַצּוֹת|unleavened bread|Jos.5.11|n
 נְקִיִּם|free|Jos.2.17|o
-בְּצֵאתָם|when they went out|Jos.5.4|o
-בִּירִיחוֹ|at Yericho|Jos.5.13|p
-מַהֵר|quickly|Jos.2.5|o
-וּנְתַתֶּם|and you will give|Jos.2.12|a
-וַיִּסְעוּ|and they set out|Jos.3.1|a
-לְבֵיתֵךְ|to your house|Jos.2.3|n
-וְשַׁבְתֶּם|and you will return|Jos.1.15|a
-וּשְׁמָהּ|and her name|Jos.2.1|n
-לַעֲבוֹר|to pass over|Jos.4.1|o
-נִכְרְתוּ|they were cut off|Jos.4.7|a
-צֻרִים|flint|Jos.5.2|n
+וּדְבָשׁ|and honey|Jos.5.6|n
 נָמֹגוּ|they have melted away|Jos.2.9|a
-יֵדְעוּן|they will know|Jos.3.7|a
-אָבִיךְ|your father|Jos.2.18|n
-כָּכֶם|like you|Jos.1.15|o
-רַגְלֶךָ|your foot|Jos.5.15|n
-חָסֶד|loyalty|Jos.2.12|n
-לְמִסְפַּר|to the number of|Jos.4.5|n
 בַּחַלּוֹן|in the window|Jos.2.18|n
 וַיִּמַּס|and it melted|Jos.2.11|a
-בֶּחָרָבָה|on the dry ground|Jos.3.17|n
-גְּדוֹתָיו|its banks|Jos.3.15|n
 נֵד|a heap|Jos.3.13|n
-וְהַשַּׁעַר|and the gate|Jos.2.7|n
-בֵּינֵיכֶם|between you|Jos.3.4|o
-לְבָבָם|their heart|Jos.5.1|n
-רִדְפוּ|pursue|Jos.2.5|a
-בְּעֶצֶם|on the substance of|Jos.5.11|n
+גְּדוֹתָיו|its banks|Jos.3.15|n
 תֵּחָת|you be dismayed|Jos.1.9|a
-מְרַגְּלִים|spies|Jos.2.1|o
-כִּתְמוֹל|as yesterday|Jos.4.18|n
-וּכְבוֹא|and just as came|Jos.3.15|o
-דְּבָרֵנוּ|our business|Jos.2.14|n
-הַיֹּצְאִים|which came out|Jos.5.5|o
-בְּעָבְרוֹ|when it passed on|Jos.4.7|o
-חַרְבוֹת|the knives of|Jos.5.2|n
-וְצַוּוּ|and command|Jos.1.11|a
-לַאֲחֵיכֶם|to your brothers|Jos.1.15|n
-מִשָּׁבֶט|from a tribe|Jos.4.2|n
-יִשְׁאָלוּן|they will ask|Jos.4.6|a
-הִשְׁבַּעְתָּנוּ|you made swear us|Jos.2.17|a
+הַשָּׁנִי|the scarlet|Jos.2.18|n
 וֶאֱמָץ|and be bold|Jos.1.6|a
+תִּקְוַת|the cord of|Jos.2.18|n
 מִשְּׁבֻעָתֵךְ|from your oath|Jos.2.17|n
+לַחְפֹּר|to spy out|Jos.2.2|o
 הַמַּעְבְּרוֹת|the fords|Jos.2.7|n
-כְּדִבְרֵיכֶם|according to your words|Jos.2.21|n
-בְּצֵאתְכֶם|when you came out|Jos.2.10|o
-נְשֵׁיכֶם|your wives|Jos.1.14|n
-כְּאַלְפַּיִם|about two thousand|Jos.3.4|o
-צַוֵּה|command|Jos.4.16|a
-וְהַיַּרְדֵּן|and the Yarden|Jos.3.15|p
-לַשָּׁבֶט|to the tribe|Jos.3.12|n
-לְבָבֵנוּ|our heart|Jos.2.11|n
-הִשָּׁבְעוּ|swear|Jos.2.12|a
-וְאָז|and then|Jos.1.8|o
-מִמָּוֶת|from death|Jos.2.13|n
+צֵידָה|food|Jos.1.11|n
+הַיִּלֹּדִים|born|Jos.5.5|o
+חֲמֻשִׁים|arrayed for battle|Jos.1.14|o
+מֵעֲבוּר|some of the produce of|Jos.5.11|n
+מִמָּחֳרַת|from the next day of|Jos.5.11|n
 הַגָּגָה|to the roof|Jos.2.6|n
-נִפְלָאוֹת|wonders|Jos.3.5|o
-וּמִקְנֵיכֶם|and your livestock|Jos.1.14|n`,
-`וְאֶת|and|Jos.6.2|o
-הָעִיר|the city|Jos.6.3|n
-בְּתוֹךְ|in among|Jos.8.9|n
-עַם|the people of|Jos.8.1|n
-לַעֲשׂוֹת|to do|Jos.9.25|o
-בָּאֵשׁ|with fire|Jos.6.24|n
-וַיִּתֵּן|and he gave|Jos.10.30|a
-וַיָּשָׁב|and he returned|Jos.10.15|a
-לָבוֹא|to go|Jos.10.13|o
-עָשָׂר|ten|Jos.8.25|o
-הָעֵצִים|the trees|Jos.10.26|n
-צִוִּיתִי|I commanded|Jos.7.11|a
-אֶחָת|one|Jos.6.3|o
-חֶבְרוֹן|Chevron|Jos.10.3|p
-וַיָּנֻסוּ|and they fled|Jos.7.4|a
-בְּיָדֶךָ|in your hand|Jos.9.25|n
-נֹשְׂאֵי|bearers of|Jos.8.33|o
-קְחוּ|take|Jos.9.11|a
-עֹמְדִים|standing|Jos.8.33|o
-שָׁמַעְנוּ|we have heard|Jos.9.9|a
-וְאַחֲרָיו|and after it|Jos.10.14|o
-הַתּוֹרָה|the law|Jos.8.34|n
-בַּלַּיְלָה|in the night|Jos.8.9|n
-בָּרִאשֹׁנָה|at the first|Jos.8.5|o
-נִלְחָם|fighting|Jos.10.14|a
-חֶשְׁבּוֹן|Cheshbon|Jos.9.10|p
-לַעֲלוֹת|to go up|Jos.8.3|o
-שְׁקָלִים|shekels|Jos.7.21|n
-וַיַּעֲנוּ|and they answered|Jos.9.24|a
-וּבְכֹל|and in all|Jos.9.1|n
-וַיִּקְרַע|and he tore|Jos.7.6|a
-נֹפֵל|falling|Jos.7.10|o
-וָאֵרֶא|and I saw|Jos.7.21|a
-קְהַל|the assembly of|Jos.8.35|n
-וַיַּכּוּם|and they struck them down|Jos.7.5|a
+וּלְעוֹג|and to Og|Jos.2.10|p
+הֶחָרָבָה|the dry ground|Jos.4.18|n
+תַּנְחִיל|you will cause to inherit|Jos.1.6|a
+בַּמִּדָּה|by measurement|Jos.3.4|n
+הֶחֱרַמְתֶּם|you totally destroyed|Jos.2.10|a
+תַּשִּׂיגוּם|you will overtake them|Jos.2.5|a
+יִתְיַצֵּב|he will stand|Jos.1.5|a
+אַרְפְּךָ|I will abandon you|Jos.1.5|a
+יַמְרֶה|he will rebel toward|Jos.1.18|a
+תִּקְשְׁרִי|you will bind|Jos.2.18|a
+וַתִּקְשֹׁר|and she bound|Jos.2.21|a
+חֲלוּצֵי|armed of|Jos.4.13|o
+טַפְּכֶם|your little one|Jos.1.14|n
+מִתְּבוּאַת|some of the produce of|Jos.5.12|n
+וֶאֱמַץ|and be bold|Jos.1.7|a
+וַתִּצְפְּנוֹ|and she hid him|Jos.2.4|a
+וַתִּטְמְנֵם|and she had hidden them|Jos.2.6|a
+וְהָגִיתָ|and you will meditate|Jos.1.8|a
+שֹׁטְרֵי|officers of|Jos.1.10|o
+הַשֹּׁטְרִים|the officers|Jos.3.2|o
+שְׁלוּפָה|drawn|Jos.5.13|o
+נַעַלְךָ|your sandal|Jos.5.15|n
+גַּלּוֹתִי|I have rolled away|Jos.5.9|a
+אֵימַתְכֶם|your dread|Jos.2.9|n
+בְּפִשְׁתֵּי|among the flax of|Jos.2.6|n
+נִטְבְּלוּ|they were dipped|Jos.3.15|a
+תַּעֲרֹץ|you be terrified|Jos.1.9|a
+יְרֻשַּׁתְכֶם|your possession|Jos.1.15|n
+בַּיַּבָּשָׁה|on the dry ground|Jos.4.22|n
+הַמָּן|the mon|Jos.5.12|n
+מָן|mon|Jos.5.12|n
+מִמַּצַּב|from the standing-place of|Jos.4.3|n
+בַּמָּלוֹן|at the lodging place|Jos.4.3|n
+הַמָּלוֹן|the lodging place|Jos.4.8|n
+חוּט|the thread of|Jos.2.18|n
+שַׁל|take off|Jos.5.15|a`,
+`מְהֵרָה|quickly|Jos.8.19|o
+מַכָּה|a defeat|Jos.10.10|n
 הַחֵרֶם|the devoted thing|Jos.6.18|n
-וּמִזֶּה|and from this|Jos.8.33|o
-וְכָזֹאת|and like this|Jos.7.20|o
-וַיִּירְאוּ|and they were afraid|Jos.10.2|a
-רְחוֹקָה|distant|Jos.9.6|o
-מַלְכֵיהֶם|their kings|Jos.10.40|n
-וְהִנָּם|and they there|Jos.7.21|o
-וּלְמַלְכָּהּ|and to its king|Jos.8.2|n
-מֵאֲשֶׁר|more than whom|Jos.10.11|o
-וְעָלוּ|and they will go up|Jos.6.5|a
-חָי|alive|Jos.8.23|o
-בְּסֵפֶר|in the book of|Jos.8.31|n
+הָרִיעוּ|shout|Jos.6.10|a
 עֹרֶף|a neck|Jos.7.8|n
-וְכַאֲשֶׁר|and just as|Jos.10.39|o
-הַכָּתוּב|written|Jos.8.34|o
-הָעִירָה|to the city|Jos.6.20|n
-לָקוּם|to stand|Jos.7.12|o
-הַשּׁוֹפָר|the trumpet|Jos.6.5|n
-הַנְּשִׂיאִים|the leaders|Jos.9.18|n
-חֵרֶם|devoted thing|Jos.7.13|n
-מִמְּקוֹמוֹ|from its place|Jos.8.19|n
-וּמָאתַיִם|and two hundred|Jos.7.21|o
-שִׁמְרוּ|keep|Jos.6.18|a
-נִקְבְּצוּ|they have gathered together|Jos.10.6|a
-עֶצֶם|the substance of|Jos.10.27|n
-תְּכַחֵד|you hide|Jos.7.19|a
-וְהַנָּשִׁים|and the women|Jos.8.35|n
-וַיָּשִׂמוּ|and they put|Jos.10.27|a
-בָּאֲבָנִים|with stones|Jos.7.25|n
-כְּתוּבָה|written|Jos.10.13|o
-מַעֲלֵה|the ascent of|Jos.10.10|n
 מֵחֲרוֹן|from the burning of|Jos.7.26|n
-וַיִּשְׁלָחֵם|and he sent them out|Jos.8.3|a
-כִּרְתוּ|make|Jos.9.6|a
-שׁוֹפְרוֹת|the trumpets of|Jos.6.4|n
-חֶצְיוֹ|half of it|Jos.8.33|n
+קֶצֶף|wrath|Jos.9.20|n
 נְבָלָה|disgraceful folly|Jos.7.15|n
-לְפָנֵינוּ|before us|Jos.8.6|n
-אִתָּהּ|with her|Jos.6.17|o
-וַיַּכּוּהָ|and they struck it|Jos.10.35|a
-שָׂרְפוּ|they burned|Jos.6.24|a
-וּבַרְזֶל|and iron|Jos.6.19|n
-כֻּלְּכֶם|all of you|Jos.8.4|n
-הַשְּׁבִיעִית|seventh|Jos.6.16|o
-וַיַּכֶּהָ|and he struck it|Jos.10.28|a
-וַיִּלְכְּדוּהָ|and they captured it|Jos.8.19|a
-לִירִיחוֹ|to Yericho|Jos.8.2|p
-תֻּמָּם|they were finished|Jos.8.24|o
-לַגְּבָרִים|to the men|Jos.7.14|n
+וּמֵאַיִן|and from where|Jos.9.8|o
 וְהֶחָלוּץ|and the armed|Jos.6.7|o
 וְשֹׁאֲבֵי|and drawers of|Jos.9.21|o
 בַּכִּידוֹן|with the javelin|Jos.8.18|n
 שָׁמְעוֹ|report of him|Jos.6.27|n
-וַיָּקִימוּ|and they set up|Jos.7.26|a
-כִּשְׁלֹשֶׁת|about three|Jos.7.3|o
-כָּתַב|he had written|Jos.8.32|a
-וְזִקְנֵי|and elders of|Jos.7.6|o
-הִשְׁלִיךְ|he threw|Jos.10.11|a
-אוֹצַר|the treasury of|Jos.6.19|n
-בַּחֵרֶם|in the devoted thing|Jos.7.1|n
-עֲלֵיהֶן|on them|Jos.8.31|o
-וּבַיּוֹם|and on the day|Jos.6.4|n
-לַעֲבָדֶיךָ|to your servants|Jos.9.24|n
-וְקוּם|and arise|Jos.8.1|a
-בַּתָּוֶךְ|in the middle|Jos.8.22|n
-לִיהוֹשֻׁעַ|to Yehoshua|Jos.10.17|p
-בְּקִרְבְּךָ|in your midst|Jos.7.13|n
-קִרְבוּ|draw near|Jos.10.24|a
-פִּתְחוּ|open|Jos.10.22|a
-תֵּחָתּוּ|you be dismayed|Jos.10.25|a
-הַמִּבְצָר|fortification|Jos.10.20|n
-הַשַּׁחַר|the dawn|Jos.6.15|n
 חוֹף|the coast of|Jos.9.1|n
-בָּאנוּ|we have come|Jos.9.6|a
-אֶתְּנֶנָּה|I will give it|Jos.8.18|a
-כְּשָׁמְעֲכֶם|just as hear you|Jos.6.5|o
-וְהוֹצִיאוּ|and bring out|Jos.6.22|a
-וַיֹּצִיאוּ|and they brought out|Jos.6.23|a
-הוֹצִיאוּ|they brought out|Jos.6.23|a
-קֻם|stand up|Jos.7.10|a
-הִכּוּם|they attacked them|Jos.9.18|a
-וְשַׂמְתֶּם|and you will make|Jos.6.18|a
-בְּרַגְלֵיהֶם|on their feet|Jos.9.5|n
-לָאָרוֹן|of the holy ark|Jos.8.33|n
-וְנַסְנוּ|and we will flee|Jos.8.5|a
-מִקִּרְבְּכֶם|from your midst|Jos.7.12|n
-וַיַּשְׁבַּע|and he administered an oath|Jos.6.26|a
-יִלְכְּדֶנּוּ|he will take it|Jos.7.14|a
-נוּכַל|we are able|Jos.9.19|a
-וַיִּרְדְּפֵם|and he pursued them|Jos.10.10|a
-יִקְרַב|it will draw near|Jos.7.14|a
-וְתָקְעוּ|and they gave a blast|Jos.6.8|a
-וּשְׁלַל|and the booty of|Jos.8.27|n
-הִשְׁלִימָה|it has made peace|Jos.10.4|a
-וַיָּלִינוּ|and they stayed|Jos.6.11|a
-וַיָּלֶן|and he stayed|Jos.8.9|a
-לְחֵרֶם|into a devoted thing|Jos.6.18|n
-וַיָּרַע|and it shouted|Jos.6.20|a
 וַיָּרִיעוּ|and they shouted|Jos.6.20|a
-עֲשַׁן|the smoke of|Jos.8.20|n
-הַמְרַגְּלִים|who had spied out|Jos.6.22|o
 גָּנְבוּ|they have stolen|Jos.7.11|a
-אַרְצֵנוּ|our land|Jos.9.11|n
-וְעָרֵיהֶם|and their cities|Jos.9.17|n
-וְיִשְׁמְעוּ|and they may hear|Jos.7.9|o
-אַחֲרֵינוּ|after us|Jos.8.6|o
-לְשִׁמְךָ|for your name|Jos.7.9|n
-קוֹלְכֶם|your voice|Jos.6.10|n
-כַּטּוֹב|according to the good|Jos.9.25|o
-הַשָּׁמַיְמָה|to the heavens|Jos.8.20|n
-חִזְקוּ|be strong|Jos.10.25|a
-הַשֵּׁבֶט|the tribe|Jos.7.14|n
-נָסִים|fleeing|Jos.8.6|o
-בְּאָהֳלוֹ|in his tent|Jos.7.22|n
-תִּקְרַב|it will draw near|Jos.7.14|a
-דְּלָתֶיהָ|its gates|Jos.6.26|n
-חֲמֹרוֹ|his donkey|Jos.7.24|n
-מִירִיחוֹ|from Yericho|Jos.7.2|p
-וְכַיָּשָׁר|and according to the right|Jos.9.25|o
-קְרֹבִים|near|Jos.9.16|o
+לְחֵרֶם|into a devoted thing|Jos.6.18|n
+שִׂמְלֹתָיו|his clothes|Jos.7.6|n
+הַיּוֹבְלִים|rams’ horns|Jos.6.4|n
+הַמְרַגְּלִים|who had spied out|Jos.6.22|o
+עֲשַׁן|the smoke of|Jos.8.20|n
+אָץ|it hastened|Jos.10.13|a
+חֹטְבֵי|cutters of|Jos.9.21|o
+בָּלִים|worn out|Jos.9.4|o
+בָּלוֹת|worn out|Jos.9.5|o
+נִקֻּדִים|crumbs|Jos.9.5|n
 צַוְּארֵי|the necks of|Jos.10.24|n
-אֲרוּרִים|cursed|Jos.9.23|o
-הַשְּׁבוּעָה|the oath|Jos.9.20|n`,
-`בְּנֵי|the people of|Jos.11.14|n
-וַיִּשְׁלַח|and he sent|Jos.11.1|a
-וַתֹּאמֶר|and she said|Jos.15.19|a
-גְּבוּל|the border of|Jos.12.2|n
-וּבְנֵי|and the people of|Jos.12.6|n
-וְכֹל|and all|Jos.11.14|n
-עֶשֶׂר|ten|Jos.15.57|n
-וְיָצָא|and it goes out|Jos.15.3|a
-לְפִי|to the mouth of|Jos.11.11|n
-עַבְדּוֹ|his servant|Jos.11.15|n
-בְּתוֹכָם|in midst of them|Jos.14.3|n
-יְרִיחוֹ|Yericho|Jos.12.9|p
-וְעָלָה|and it goes up|Jos.15.3|a
-וְעָבַר|and it passes on|Jos.15.3|a
-לְאִשָּׁה|to a wife|Jos.15.16|n
-חֲלָלִים|slain|Jos.11.6|o
-גִּבְעוֹן|Givon|Jos.11.19|p
-בֶּחָרֶב|with the sword|Jos.11.10|n
-חֲמֵשֶׁת|five|Jos.13.3|o
-הַנֶּפֶשׁ|person|Jos.11.11|n
-סִיחוֹן|Sichon|Jos.12.2|p
-מִיָּם|from west|Jos.11.2|n
-וְלִבְנֵי|and to the descendants of|Jos.17.2|n
-נַחֲלָתָם|their inheritance|Jos.13.8|n
+וּשְׂלָמוֹת|and garments|Jos.9.5|n
+תַּרְחִיקוּ|you go far away|Jos.8.4|a
+וּמְצֹרָרִים|and tied up|Jos.9.4|o
+תַּחֲרִימוּ|you should totally destroy|Jos.6.18|a
+הֶחֱרִם|he totally destroyed|Jos.10.28|a
+וַיַּחֲרֵם|and he totally destroyed|Jos.10.37|a
+הִתְבַּקָּעוּ|they have split|Jos.9.13|a
+וַיַּצִּקֻם|and they poured them out|Jos.7.23|a
+מִשְׁקָלוֹ|its weight|Jos.7.21|n
+תֶּרֶף|you let drop|Jos.10.6|a
+תָּרִיעוּ|you must shout|Jos.6.10|a
+וַהֲרִיעֹתֶם|and you will shout|Jos.6.10|a
+יְיַסְּדֶנָּה|he will found it|Jos.6.26|a
+תָּבֹזּוּ|you will plunder|Jos.8.2|a
+וְהַטַּף|and the little one|Jos.8.35|n
+צַוְּארֵיהֶם|their necks|Jos.10.24|n
+אֹרְבִים|lying in wait|Jos.8.4|o
+וְאִמְצוּ|and be bold|Jos.10.25|a
+הֵנִיף|anyone has wielded|Jos.8.31|a
+וַיִּמְעֲלוּ|and they acted unfaithfully|Jos.7.1|a
+יִקֹּם|it avenged itself on|Jos.10.13|a
+הֶחְבְּאַתָה|she hid|Jos.6.17|a
+הֶחְבִּיאָה|she hid|Jos.6.25|a
+וְהַקְּלָלָה|and the curse|Jos.8.34|n
+וַיֵּחָבְאוּ|and they hid themselves|Jos.10.16|a
+נֶחְבְּאִים|hidden|Jos.10.17|o
+נֶחְבְּאוּ|they had hidden themselves|Jos.10.27|a
+טְמוּנִים|hidden|Jos.7.21|o
+טְמוּנָה|hidden|Jos.7.22|o
+דּוֹם|be still|Jos.10.12|a
+וַיִּדֹּם|and it was still|Jos.10.13|a
+תַּצִּיתוּ|you will set on fire|Jos.8.8|a
+הַבָּרָד|the hail|Jos.10.11|n
+שְׁלֵמוֹת|complete|Jos.8.31|o
+וְהַשְּׂרִידִים|and the survivors|Jos.10.20|n
+הַיּוֹבֵל|ram’s horn|Jos.6.5|n
+יוֹבְלִים|rams’ horns|Jos.6.6|n
+הַיֹּבְלִים|rams’ horns|Jos.6.13|n
+הַתִּיקֵנוּ|we have drawn out|Jos.8.6|o
+וַיִּנָּתְקוּ|and they were drawn out|Jos.8.16|a
+תָּלָה|he hanged|Jos.8.29|a
+וַיִּתְלֵם|and he hanged them|Jos.10.26|a
+תְּלוּיִם|hanged|Jos.10.26|o
+תְּיַגַּע|you make go wearily|Jos.7.3|a
+וְרַגְּלוּ|and spy out|Jos.7.2|a
+וַיְרַגְּלוּ|and they spied out|Jos.7.2|a
+וָאֶחְמְדֵם|and I desired them|Jos.7.21|a
+הַנְּשָׁמָה|breathing thing|Jos.10.40|n
+וּבִצְעִירוֹ|and with his young|Jos.6.26|o
+וְלוּ|and if|Jos.7.7|o
+וַיִּסְקְלוּ|and they stoned|Jos.7.25|a
+וּנְעָלוֹת|and sandals|Jos.9.5|n
+וּנְעָלֵינוּ|and our sandals|Jos.9.13|n
+הוֹאַלְנוּ|we had been willing|Jos.7.7|a
+צֵידָם|their provision|Jos.9.5|n
+מִצֵּידָם|some of their provision|Jos.9.14|n
+הִצְטַיַּדְנוּ|we took as our provisions|Jos.9.12|a
+כָּאֶזְרָח|as the native|Jos.8.33|n
+שַׂלְמוֹתֵינוּ|our garments|Jos.9.13|n
+בָּלוּ|they have worn out|Jos.9.13|a
+גֹּשֶׁן|Goshen|Jos.10.41|p
+וַעֲכַרְתֶּם|and you will trouble|Jos.6.18|a
+עֲכַרְתָּנוּ|you have brought trouble to us|Jos.7.25|a
+יַעְכֳּרְךָ|he will bring trouble to you|Jos.7.25|a
+עֲקֵבוֹ|its rearguard|Jos.8.13|n
+הָאַדֶּרֶת|the cloak|Jos.7.24|n
+רִמִּיתֶם|you did deceive|Jos.9.22|a
+קְצִינֵי|the commanders of|Jos.10.24|n
+חָרַץ|he sharpened|Jos.10.21|a
+וְחֹטְבֵי|and cutters of|Jos.9.23|o
+וּמְטֻלָּאוֹת|and patched|Jos.9.5|o
+בַּמּוֹרָד|at the descent|Jos.7.5|n
+וְנֹאדוֹת|and the skin-bottles of|Jos.9.4|n
+נֹאדוֹת|the skin-bottles of|Jos.9.13|n`,
+`שָׂרִיד|a survivor|Jos.11.8|n
+סַרְנֵי|the rulers of|Jos.13.3|n
+צִידוֹן|Tzidon|Jos.11.8|p
+עַזָּה|Azzah|Jos.15.47|p
 תֹּצְאֹתָיו|its extremities|Jos.15.7|n
-אֲבִי|the father of|Jos.15.13|n
-יָכְלוּ|they were able|Jos.15.63|a
-הַיָּמָּה|to the sea|Jos.15.12|n
+פִּתְאֹם|suddenly|Jos.11.7|o
 חָזָק|strong|Jos.14.11|o
-עֹלֶה|going up|Jos.16.1|o
-גּוֹרָל|a lot|Jos.17.14|n
-וּבְנוֹתֶיהָ|and its daughters|Jos.17.11|n
-לָכַד|he captured|Jos.11.12|a
-עֵבֶר|the other side of|Jos.13.27|n
-שִׁלֹה|Shiloh|Jos.16.6|p
-הָרְגוּ|they killed|Jos.13.22|a
-יִמָּצֵא|it will be found|Jos.17.16|a
-וַיִּתְּנָהּ|and he gave it|Jos.11.23|a
-וַיִּגְּשׁוּ|and they approached|Jos.14.6|a
-וְנָסַב|and it turns|Jos.15.3|a
-יַכֶּה|he will strike|Jos.15.16|a
+גֻּלֹּת|springs|Jos.15.19|n
+מַמְלְכוּת|the kingdom of|Jos.13.12|n
+כַּחוֹל|like the sand|Jos.11.4|n
+וּפָגַע|and it touches|Jos.16.7|a
 הַמִּישֹׁר|the plain|Jos.13.9|n
-הַשְּׁבָטִים|the tribes|Jos.13.7|n
-וְסוּס|and horse|Jos.11.4|n
-הַמַּטֶּה|the tribe|Jos.14.2|n
-נוֹתַר|it was left|Jos.11.11|a
-לְאֶפְרַיִם|to Efrayim|Jos.17.9|p
-מִמִּזְרָח|from east|Jos.11.3|n
 וְתָאַר|and it turns|Jos.15.9|a
-וּמִכֹּל|and from all|Jos.11.21|n
-וְאֶרֶץ|and the land of|Jos.17.6|n
-אֲחֵי|the brothers of|Jos.17.4|n
-הַמַּטּוֹת|the tribes|Jos.14.1|n
-עֵמֶק|the valley of|Jos.15.8|n
+הֶחֱרִים|he totally destroyed|Jos.11.12|a
+לְרַגֵּל|to spy out|Jos.14.7|o
+מִצַּד|from the side of|Jos.12.9|n
+בְּצֻרוֹת|fortified|Jos.14.12|o
 עוֹג|Og|Jos.12.4|p
-וּבְנֹתֶיהָ|and its daughters|Jos.15.45|n
-הַפֹּנֶה|which faces|Jos.15.2|o
 תֹּצְאוֹת|the extremities of|Jos.15.4|n
-לַיַּרְדֵּן|of the Yarden|Jos.14.3|p
-לְכָלֵב|to Kalev|Jos.14.13|p
-עָתָּה|now|Jos.14.11|o
-בְּנֹתָיו|his daughters|Jos.17.3|n
-שְׁלוֹשָׁה|three|Jos.15.14|o
-וַחֲצֵרֶיהָ|and its villages|Jos.15.45|n
-מִיֶּתֶר|one of the remnant of|Jos.12.4|n
-לִמְנַשֶּׁה|to Menashe|Jos.17.8|p
-לַחֲצִי|to half of|Jos.13.29|n
-שָׁקְטָה|it was at peace|Jos.11.23|a
+לָמַס|forced labor|Jos.17.13|n
 נָחֲלוּ|they inherited|Jos.14.1|a
+שָׁקְטָה|it was at peace|Jos.11.23|a
 בְּבִקְעַת|in the valley of|Jos.11.17|n
-אֲבוֹת|the fathers of|Jos.14.1|n
-וַיְמִיתֵם|and he killed them|Jos.11.17|a
-וְרָאשֵׁי|and the leaders of|Jos.14.1|n
-לְשִׁבְטֵי|to the tribes of|Jos.12.7|n
-וָרֶכֶב|and chariot|Jos.11.4|n
 בָּזְזוּ|they plundered|Jos.11.14|a
-וְעָרִים|and cities|Jos.14.12|n
-בִּתִּי|my daughter|Jos.15.16|n
-וְלַחֲצִי|and to half of|Jos.12.6|n
-וְכֹחַ|and strength|Jos.17.17|n
+וַתִּצְנַח|and she went down|Jos.15.18|a
+מַעְיַן|the spring of|Jos.15.9|n
 נְסִיכֵי|the princes of|Jos.13.21|n
-וְלָבוֹא|and to come|Jos.14.11|o
-הָעֹלֶה|which goes up|Jos.12.7|o
-וְאֶפְרָיִם|and Efrayim|Jos.14.4|p
-מִלֵּאתָ|you filled|Jos.14.9|a
-וְצָפוֹנָה|and north -ward|Jos.15.7|n
-לַנַּחַל|to the wadi|Jos.17.9|n
 מַרְכְּבֹתֵיהֶם|their chariots|Jos.11.6|n
-לְתִשְׁעַת|to nine|Jos.13.7|o
+כְּמַחְלְקֹתָם|according to their divisions|Jos.11.23|n
 תְּחִנָּה|favor|Jos.11.20|n
 לְמַס|a slave gang of|Jos.16.10|n
-בְּכוֹר|the firstborn of|Jos.17.1|n
-וּמִיָּם|and from west|Jos.11.3|n
-וָיָמָּה|and west -ward|Jos.15.46|n
-וַיַּכְרֵת|and he cut off|Jos.11.21|a
-לְיַרְדֵּן|of Yarden|Jos.13.32|p
-וַיִּרְדְּפוּם|and they pursued them|Jos.11.8|a
-חַלְלֵיהֶם|their slain|Jos.13.22|o
-תֵּחָשֵׁב|it is reckoned|Jos.13.3|a
-הַחֲרִימָם|to totally destroy them|Jos.11.20|o
+יְרֻשָּׁה|a possession|Jos.12.6|n
 נִחֲלוּ|they gave as a possession|Jos.14.1|a
+הַחֲרִימָם|to totally destroy them|Jos.11.20|o
+תֵּימָן|south|Jos.15.1|n
 בַּמִּישֹׁר|in the plain|Jos.13.17|n
-בְּיִשָּׂשכָר|in Yissachar|Jos.17.11|p
-הַזְּכָרִים|the males|Jos.17.2|o
-תֵּימָן|south|Jos.15.1|n`,
-`הַזֶּה|this|Jos.22.3|o
-מֵעַל|from on|Jos.23.13|o
-וַיָּבֹאוּ|and they came|Jos.18.9|a
-גּוֹיִם|nations|Jos.23.9|n
-צִוָּה|he had commanded|Jos.21.8|a
-מִגְרָשֶׁהָ|its pasture lands|Jos.21.11|n
-אוֹתָהּ|it|Jos.18.4|o
-אֲחֵרִים|other|Jos.23.16|o
-יָמָּה|west -ward|Jos.18.12|n
-הַמַּחֲנֶה|the camp|Jos.18.9|n
-אֲנַחְנוּ|we|Jos.24.18|o
-מַטֵּה|the tribe of|Jos.18.11|n
-פְּאַת|the side of|Jos.18.14|n
-לְמִשְׁפְּחֹתָם|to their clans|Jos.18.11|n
-וַיֵּשְׁבוּ|and they dwelt|Jos.19.47|a
-אֹיְבֵיהֶם|their enemies|Jos.21.44|o
-אֹתָהּ|it|Jos.18.5|o
-נַפְתָּלִי|Naftali|Jos.19.32|p
-וְחַצְרֵיהֶן|and their villages|Jos.18.24|n
-וּמִמַּטֵּה|and from the tribe of|Jos.21.4|n
-בָּהָר|in the hill country|Jos.18.12|n
-מִזְרָחָה|east -ward|Jos.18.7|n
-תּוֹרַת|the law of|Jos.23.6|n
-נֶגֶב|south|Jos.18.19|n
-נֶגְבָּה|to south|Jos.18.14|n
-וְיָרַד|and it goes down|Jos.18.13|a
-הַגּוֹרָל|the lot|Jos.19.1|n
-חֵלֶק|a portion|Jos.18.7|n
-בִּן|son of|Jos.19.49|n
-הַשְּׁלִישִׁי|third|Jos.19.10|o
-אֹהֶל|the tent of|Jos.18.1|n
-כְּנַעַן|Kenaan|Jos.21.2|p
-מִיָּדוֹ|from his hand|Jos.24.10|n
-שִׁמְעוֹן|Shimon|Jos.19.1|p
-עוֹלָה|a burnt offering|Jos.22.23|n
+וַתְּסִיתֵהוּ|and she incited him|Jos.15.18|a
+גְּלִילוֹת|the territories of|Jos.13.2|n
+חַוֹּת|the villages of|Jos.13.30|n
+נִחַל|he gave as a possession|Jos.13.32|a
+הַיַּעְרָה|to the forest|Jos.17.15|n
+וּבֵרֵאתָ|and you will cut down|Jos.17.15|a
+וּבֵרֵאתוֹ|and you will cut it down|Jos.17.18|a
+יִפְגְּעוּן|they touch|Jos.17.10|a
+וַיִּוָּעֲדוּ|and they gathered|Jos.11.5|a
+זָקַנְתָּה|you are old|Jos.13.1|a
+וּמִתֵּימָן|and from south|Jos.12.3|n
+בְּעַזָּה|in Azzah|Jos.11.22|p
+בִּקְעַת|the valley of|Jos.11.8|n
+הַקּוֹסֵם|the diviner|Jos.13.22|o
+לְמַעֲלֵה|to the ascent of|Jos.15.7|n
+הַגֹּשֶׁן|Goshen|Jos.11.16|p
+וְגֹשֶׁן|and Goshen|Jos.15.51|p
+יְלִידֵי|the those born of|Jos.15.14|n
+אֹדוֹתַי|my causes|Jos.14.6|n
+אֹדוֹתֶיךָ|your causes|Jos.14.6|n
+וּלְקִנְיָנָם|and for their possession|Jos.14.4|n
+תְּעַקֵּר|you will hamstring|Jos.11.6|a
+עִקֵּר|he hamstrung|Jos.11.9|a`,
+`נֵכָר|foreignness|Jos.24.20|n
 מִבְצָר|fortification|Jos.19.35|n
-לִפְנֵיכֶם|before you|Jos.24.12|n
-וַיַּשְׁלֵךְ|and he threw|Jos.18.10|a
-מִמַּטֵּה|from the tribe of|Jos.20.8|n
-תֵּדְעוּ|you will know|Jos.23.13|a
-זְבוּלֻן|Zevulun|Jos.19.10|p
-וָאֶתֵּן|and I gave|Jos.24.4|a
-הָעֵדָה|the congregation|Jos.20.6|n
-לַאֲבוֹתָם|to their ancestors|Jos.21.43|n
-מִצְּפוֹן|from north|Jos.19.14|n
-מִצְוַת|the commandment of|Jos.22.3|n
-מִיָּמִים|from days|Jos.23.1|n
-אָב|a father|Jos.22.14|n
-וַעֲבַדְתֶּם|and you will serve|Jos.23.16|a
-וַיִּבְנוּ|and they built|Jos.22.10|a
-נַפְשְׁכֶם|your being|Jos.22.5|n
-וּפְאַת|and the side of|Jos.18.15|n
-וּפָגַע|and it touches|Jos.19.11|a
-עֲדַת|the congregation of|Jos.18.1|n
-סְבִיבוֹת|around|Jos.19.8|n
-לַעֲבֹד|to serve|Jos.22.27|o
-וּלְכוּ|and go|Jos.22.4|a
-בְּקוֹלִי|to my voice|Jos.22.2|n
-וָאֶשְׁלַח|and I sent|Jos.24.5|a
+מוּל|opposite to|Jos.18.18|n
+סוּף|reed|Jos.24.6|o
 הָרֹצֵחַ|the killer|Jos.20.5|o
-לְמִשְׁפְּחוֹתָם|to their clans|Jos.19.1|n
-וַהֲבֵאתֶם|and you will bring|Jos.18.6|a
-עֵדִים|witnesses|Jos.24.22|n
-הוֹצֵאתִי|I brought out|Jos.24.5|a
-וַיְבָרֶךְ|and he blessed|Jos.24.10|a
 מִקְלַט|the refuge of|Jos.21.13|n
-לִפְאַת|to the side of|Jos.18.14|n
-וּבָאתֶם|and you will go|Jos.23.12|a
-וְדִבֶּר|and he will speak|Jos.20.4|a
-בַּגִּלְעָד|in Gilad|Jos.20.8|p
-תֵּשַׁע|nine|Jos.21.16|o
-וְעִבְדוּ|and serve|Jos.24.14|a
-זַרְעוֹ|his offspring|Jos.24.3|n
-הָרְבִיעִי|fourth|Jos.19.17|o
-הַחֲמִישִׁי|fifth|Jos.19.24|o
-אַלְפֵי|the families of|Jos.22.21|n
-עָבְדוּ|they served|Jos.24.14|a
-נַעֲבֹד|we will serve|Jos.24.15|a
-מַכֵּה|strikes down|Jos.20.3|o
-וּבֵינֵיכֶם|and between you|Jos.22.25|o
-סוּר|to turn aside|Jos.23.6|o
-הֵנִיחַ|he has given rest|Jos.22.4|a
-חֲלָקִים|portions|Jos.18.5|n
-אֲחֻזַּת|the possession of|Jos.21.41|n
-וְעָרֵי|and the cities of|Jos.19.35|n
-לְהַר|of the mountain of|Jos.24.30|n
-וְלִשְׁמֹר|and to keep|Jos.22.5|o
+הַנֵּכָר|foreignness|Jos.24.23|n
+וַיִּקָּהֲלוּ|and they assembled|Jos.18.1|a
 מַעַל|unfaithfulness|Jos.22.20|n
-וְשׁוּבוּ|and return|Jos.18.8|a
-וּמִגְרְשֵׁיהֶן|and their pasture lands|Jos.21.2|n
-גּוֹרָלָם|their lot|Jos.18.11|n
-בַּגּוֹרָל|by the lot|Jos.21.4|n
-וַנֹּאמֶר|and we said|Jos.22.26|a
-יָבִיא|he will bring|Jos.23.15|a
-לְשִׁבְעָה|into seven|Jos.18.9|o
-אֲחֻזָּתָם|their possession|Jos.22.9|n
-לָשָׁבֶת|to dwell in|Jos.21.2|o
-שְׁתָּיִם|two|Jos.21.25|o
-וְהַיָּם|and the sea|Jos.23.4|n
-הִכְרַתִּי|I have cut off|Jos.23.4|a
-וְיַעֲקֹב|and Yaakov|Jos.24.4|p
-יִצְחָק|Yitzchak|Jos.24.3|p
-לְבָנֵינוּ|to our descendants|Jos.22.24|n
-וַתָּבֹאוּ|and you came|Jos.24.6|a
-כְּשֵׁם|according to the name of|Jos.19.47|n
-הַגְּדֹלוֹת|great|Jos.24.17|o
-עָמְדוֹ|he stands|Jos.20.6|o
-בֵּינֵינוּ|between us|Jos.22.27|o
-וּשְׁמַרְתֶּם|and you have kept|Jos.22.3|a
-שְׁבָטִים|tribes|Jos.18.2|n
-הִצַּלְתֶּם|you have delivered|Jos.22.31|a
-וַיּוֹרֶשׁ|and he has dispossessed|Jos.23.9|a
-מִמִּשְׁפְּחֹת|from the clans of|Jos.21.5|n
-וּלְמִשְׁפְּחוֹת|and to the clans of|Jos.21.20|n
-וַיְכַלּוּ|and they finished|Jos.19.49|a
-לְעוֹלָה|for burnt offering|Jos.22.26|n
-יִרְדֹּף|he will pursue|Jos.20.5|a
-מִגְרְשֵׁיהֶן|their pasture lands|Jos.21.3|n
-וּמֵחֲצִי|and from half of|Jos.21.5|n
-מֵחֶבֶל|from the portion of|Jos.19.9|n
+בַּחֵרֶם|in the devoted thing|Jos.22.20|n
+בְּחֶלְקַת|in the portion of|Jos.24.32|n
+מִבַּלְעֲדֵי|except|Jos.22.19|o
 פָּגַע|it touches|Jos.19.34|a
 מִבְצַר|the fortification of|Jos.19.29|n
-בִּבְלִי|with not|Jos.20.3|n
-אֲחֻזַּתְכֶם|your possession|Jos.22.4|n
-תִּמְרֹדוּ|you rebel|Jos.22.19|a
-לְשִׁמְעוֹן|for Shimon|Jos.19.1|p
-הַמַּעַל|the unfaithfulness|Jos.22.16|n
 מְעַלְתֶּם|you have acted unfaithfully|Jos.22.16|a
-וָאוֹלֵךְ|and I led|Jos.24.3|a
-יָדַעְנוּ|we know|Jos.22.31|a
-הָאָבוֹת|the fathers|Jos.19.51|n
-הִפַּלְתִּי|I have made fall|Jos.23.4|a
-תַּעַבְדוּם|you must serve them|Jos.23.7|a
-מִדְבַּרָה|to the wilderness of|Jos.18.12|n
-וּבְזָהָב|and with gold|Jos.22.8|n
-פְּנוּ|turn|Jos.22.4|a
-וַיְבָרֲכוּ|and they blessed|Jos.22.33|a
-קְדֹשִׁים|holy|Jos.24.19|o
-בְּגוֹרָל|by lot|Jos.19.51|n
-וָאַשְׁמִידֵם|and I destroyed them|Jos.24.8|a
+הַמַּעַל|the unfaithfulness|Jos.22.16|n
+לְעֵדָה|a witness|Jos.24.27|n
+בִּשְׁגָגָה|by inadvertence|Jos.20.3|n
+לִגְבוּלֹתֶיהָ|to its borders|Jos.18.20|n
 וּבְפָרָשִׁים|and with horsemen|Jos.24.6|n
-שֹׂנֵא|hating|Jos.20.5|o
-אָבִיתִי|I was willing|Jos.24.10|a
-דָּעַת|knowledge|Jos.20.3|n
+וַיִּצְעֲקוּ|and they cried out|Jos.24.7|a
 וְזֵיתִים|and olive trees|Jos.24.13|n
-טְמֵאָה|impure|Jos.22.19|o
+הֶאֱרִיכוּ|they made long|Jos.24.31|a
 קָצֶף|anger|Jos.22.20|n
-לְפַח|a trap|Jos.23.13|n`,
-`וְהִנֵּה|and there|Jdg.3.24|o
-מִצְרַיִם|Egypt|Jdg.2.12|p
-אֲרָם|Aram|Jdg.3.10|p
-הַר|the mountain of|Jdg.4.12|n
-אֵלֶיהָ|to her|Jdg.4.5|o
-לִקְרַאת|to meet|Jdg.4.18|o
-וַיַּעֲלוּ|and they went up|Jdg.1.22|a
-עֶבֶד|the servant of|Jdg.2.8|n
-נַחַל|the wadi of|Jdg.4.7|n
-יוֹסֵף|Yosef|Jdg.1.22|p
-לְהִלָּחֵם|to fight|Jdg.1.9|o
-וַיִּחַר|and it burned|Jdg.2.14|a
-סִיסְרָא|Sisera|Jdg.4.2|p
-וַיַּעַבְדוּ|and they served|Jdg.2.7|a
-בָּרָק|Barak|Jdg.4.8|p
-בְּיֶדְכֶם|in your hand|Jdg.3.28|n
-נִשְׁבַּע|he had sworn|Jdg.2.15|a
-וַיְשַׁלַּח|and he sent away|Jdg.2.6|a
-וַיִּתֶּן|and he gave|Jdg.1.13|a
-וַיָּקֶם|and he raised up|Jdg.2.16|a
-מִפְּנֵיהֶם|from before them|Jdg.2.21|n
-יָרְדוּ|they went down|Jdg.1.9|a
-לְפָנִים|before|Jdg.1.10|n
-בְּקִרְבּוֹ|in its midst|Jdg.1.29|n
-אָבִיהָ|her father|Jdg.1.14|n
-וַיִּלְכְּדָהּ|and he captured it|Jdg.1.13|a
-גֻּלֹּת|springs|Jdg.1.15|n
-הַיּוֹשֵׁב|who dwelt|Jdg.1.10|o
-וַיַּעַזְבוּ|and they forsook|Jdg.2.12|a
+לְפַח|a trap|Jos.23.13|n
+וּלְמוֹקֵשׁ|and a snare|Jos.23.13|n
+מִתְּמוֹל|from yesterday|Jos.20.5|n
+קַנּוֹא|jealous|Jos.24.19|o
+לִנְחֹל|to divide for possession|Jos.19.49|o
+וּלְדָבְקָה|and to cleave|Jos.22.5|o
+תִּדְבָּקוּ|you will cling|Jos.23.8|a
+וּדְבַקְתֶּם|and you will cling|Jos.23.12|a
+וָאֶגֹּף|and I struck|Jos.24.5|a
+אִמְרֵי|the words of|Jos.24.27|n
+וַיִּתְיַצְּבוּ|and they presented themselves|Jos.24.1|a
+רוֹצֵחַ|a killer|Jos.20.3|o
+הָרוֹצֵחַ|the killer|Jos.20.6|o
+וַתְּגָרֶשׁ|and it drove out|Jos.24.12|a
+מִתְרַפִּים|showing yourself slack|Jos.18.3|o
+יִקְצֹף|he will be angry|Jos.22.18|a
+וְהִתְחַתַּנְתֶּם|and you will intermarry|Jos.23.12|a
+בְּצִדֵּיכֶם|in your sides|Jos.23.13|n
+וַעֲצוּמִים|and mighty|Jos.23.9|o
+בְּמַעַל|in unfaithfulness|Jos.22.22|n
+לִמְרָדְכֶם|by your rebelling|Jos.22.16|o
+תִּמְרְדוּ|you are rebelling|Jos.22.18|a
+תִּמְרֹדוּ|you rebel|Jos.22.19|a
+לִמְרֹד|to rebel|Jos.22.29|o
+גָּוַע|he did die|Jos.22.20|a
+תְּכַחֲשׁוּן|you should deny|Jos.24.27|a
+הַמִּקְלָט|refuge|Jos.20.2|n
+לְמִקְלָט|a refuge|Jos.20.3|n
+וּמִמַּחֲצִית|and from half of|Jos.21.25|n
+וּבִשְׂלָמוֹת|and with garments|Jos.22.8|n
+נִכְבְּשָׁה|it was subdued|Jos.18.1|a
+כְּהֻנַּת|the priesthood of|Jos.18.7|n
+יֶהְדֳּפֵם|he will drive them out|Jos.23.5|a
+הַמְּתֹאָר|which is turned|Jos.19.13|o
+הַנֶּגֶף|the plague|Jos.22.17|n
+מִדְּאָגָה|from anxiety|Jos.22.24|n`,
+`בָּרָק|Barak|Jdg.4.8|p
 אֶפֶס|nevertheless|Jdg.4.9|n
-וַיִּזְעֲקוּ|and they cried out|Jdg.3.9|a
-דּוֹר|a generation|Jdg.2.10|n
-כְּנָעַן|Kenaan|Jdg.3.1|p
-אֵלֵךְ|I will go|Jdg.4.8|a
-בִּתּוֹ|his daughter|Jdg.1.13|n
-הָעֵמֶק|the valley|Jdg.1.19|n
-הַקָּטֹן|young|Jdg.1.13|o
-יָשְׁבוּ|they dwelt|Jdg.3.5|a
-יוֹצֵא|coming out|Jdg.1.24|o
-וַיִּבְכּוּ|and they wept|Jdg.2.4|a
-שֻׁלְחָנִי|my table|Jdg.1.7|n
-בְּנוֹתֶיהָ|its daughters|Jdg.1.27|n
-גְּבוּלָהּ|its territory|Jdg.1.18|n
+הַמֶּרְכָּבָה|the chariot|Jdg.4.15|n
 דְּבוֹרָה|Devorah|Jdg.4.5|p
-שָׁמְרוּ|they kept|Jdg.2.22|a
-מִצְוֹת|the commandments of|Jdg.2.17|n
-בִּגְבוּל|in the territory of|Jdg.2.9|n
-לְעָבְדָם|to serve them|Jdg.2.19|o
-וַיַּזְעֵק|and he summoned|Jdg.4.10|a
 וַיּוֹאֶל|and it was determined|Jdg.1.27|a
-יְדָעוּם|they had known them|Jdg.3.2|a
-אֲדֹנֵיהֶם|their master|Jdg.3.25|n
-וַיִּמְכְּרֵם|and he sold them|Jdg.2.14|a
 וַתִּשְׁקֹט|and it was at peace|Jdg.3.11|a
+אֵלוֹן|great tree|Jdg.4.11|n
 בְּחָזְקָה|with force|Jdg.4.3|n
-צְבָאוֹ|his army|Jdg.4.2|n
-בְּנוֹתֵיהֶם|their daughters|Jdg.3.6|n
-וְנִלָּחֲמָה|so let us fight|Jdg.1.3|o
-הֲמוֹנוֹ|his multitude|Jdg.4.7|n
-לָמַס|forced labor|Jdg.1.35|n
-וָאָבִיא|and I brought|Jdg.2.1|a
 בַּחֲדַר|in the chamber of|Jdg.3.24|n
 הַלַּהַב|the blade|Jdg.3.22|n
-הָהָרָה|to the hill country|Jdg.1.34|n
-וַיְחַזֵּק|and he strengthened|Jdg.3.12|a
-וַיֹּשַׁע|and he delivered|Jdg.3.31|a
-הוֹרִישׁוּ|they dispossessed|Jdg.1.21|a
-לְהוֹרִישׁ|to dispossess|Jdg.1.19|o
-בַּעֲדוֹ|behind him|Jdg.3.23|o
-אָרְכָּהּ|its length|Jdg.3.16|n
 וַיַּחֲרִימוּ|and they totally destroyed|Jdg.1.17|a
 וַיַּחְגֹּר|and he girded|Jdg.3.16|a
-הָבָה|give|Jdg.1.15|a
-וַתִּצְנַח|and she went down|Jdg.1.14|a
-וְעָשִׂינוּ|and we will do|Jdg.1.24|a
-וַיַּרְאֵם|and he showed them|Jdg.1.25|a
-לַאֲבֹתֵיכֶם|to your ancestors|Jdg.2.1|n
-וּלְהִשְׁתַּחֲוֹת|and to bow down|Jdg.2.19|o
-זְבֻלוּן|Zevulun|Jdg.4.6|p
-לְמוֹקֵשׁ|a snare|Jdg.2.3|n
-תֵּלְכִי|you will go|Jdg.4.8|a
-וְלָהּ|and to it|Jdg.3.16|o
-בְּנֹתֶיהָ|its daughters|Jdg.1.27|n
-סוּרָה|turn aside|Jdg.4.18|a
-חָזַק|it became strong|Jdg.1.28|a
-אוֹיְבֵיהֶם|their enemies|Jdg.2.14|o
-יִנָּחֵם|he had compassion|Jdg.2.18|a
-וַתְּכַסֵּהוּ|and she covered him|Jdg.4.18|a
-וַתִּתְקַע|and she drove|Jdg.4.21|a
-תְּשַׁע|nine|Jdg.4.3|n
-לְסִיסְרָא|to Sisera|Jdg.4.12|p
+מַעְבְּרוֹת|the fords of|Jdg.3.28|n
+לְנַסּוֹת|to put to test|Jdg.3.1|o
+וַתִּכָּנַע|and it was subdued|Jdg.3.30|a
+חֹתֵן|father-in-law of|Jdg.1.16|o
 שָׁלַף|he drew out|Jdg.3.22|a
 הַפְּסִילִים|the idols|Jdg.3.19|n
-חֹתֵן|father-in-law of|Jdg.1.16|o
-וַתִּכָּנַע|and it was subdued|Jdg.3.30|a
-בְּבוֹאָהּ|when she came|Jdg.1.14|o
-נְתַתָּנִי|you have given to me|Jdg.1.15|a
-מִזְבְּחוֹתֵיהֶם|their altars|Jdg.2.2|n
-וְרַגְלֵיהֶם|and their feet|Jdg.1.7|n
-וָעֶשֶׂר|and ten|Jdg.2.8|n
-כַּעֲשֶׂרֶת|about ten|Jdg.3.29|n
-הָאֹהֱלָה|to the tent|Jdg.4.18|n
-אָהֳלוֹ|his tent|Jdg.4.11|n
-לְהַקְרִיב|to bring near|Jdg.3.18|o
-וַיִּשְׁכְּחוּ|and they forgot|Jdg.3.7|a
-דֹּרוֹת|the generations of|Jdg.3.2|n
-וַיִּצְעֲקוּ|and they cried out|Jdg.4.3|a
-הֶחָלָב|milk|Jdg.4.19|n
-שְׁמוֹנִים|eighty|Jdg.3.30|n
-הֶאֱרִיכוּ|they made long|Jdg.2.7|a`,
-`וְעַל|and on|Jdg.6.37|o
-אֵלֶיךָ|to you|Jdg.6.18|o
-וַיַּעַשׂ|and he did|Jdg.6.20|a
-הַמִּזְבֵּחַ|the altar|Jdg.6.28|n
-בָּנִים|sons|Jdg.8.30|n
-וַיַּרְא|and he saw|Jdg.6.22|a
-לְפָנֶיךָ|before you|Jdg.6.18|n
-שָׁלַח|he sent|Jdg.6.35|a
-גִּדְעוֹן|Gidon|Jdg.6.13|p
-הָרִים|mountains|Jdg.5.5|n
-שְׁמַעְתֶּם|you have listened|Jdg.6.10|a
-מִכֶּם|from you|Jdg.8.24|o
-מֵהַר|from the mountain of|Jdg.7.3|n
-מֵעֵבֶר|from other side|Jdg.7.25|n
-מָגֵן|a shield|Jdg.5.8|n
-הַבֹּקֶר|the morning|Jdg.6.31|n
-וּשְׁנַיִם|and two|Jdg.7.3|n
-מִכַּף|from the hand of|Jdg.6.14|n
-מִפְּנֵיכֶם|from before you|Jdg.6.9|n
-עִמִּי|with me|Jdg.6.17|o
-מִקֶּדֶם|from east|Jdg.8.11|n
-בַּשּׁוֹפָרוֹת|on the trumpets|Jdg.7.18|n
-וְרֹאשׁ|and the head of|Jdg.7.25|n
-תִּרְאוּ|you will see|Jdg.7.17|a
-נַעֲרוֹ|his servant|Jdg.7.11|n
-לָמוּת|to die|Jdg.5.18|o
-אֹמַר|I will say|Jdg.7.4|a
-עָמְדוּ|they stood|Jdg.6.31|a
-הָלַכְתָּ|you went|Jdg.8.1|a
-וְשָׁמַעְתָּ|and you will hear|Jdg.7.11|a
-גֶּבֶר|a man|Jdg.5.30|n
-שְׁלַל|the plunder of|Jdg.5.30|n
-נֶאֶסְפוּ|they gathered|Jdg.6.33|a
-וַיִּלְכְּדוּ|and they captured|Jdg.7.24|a
-וַיִּתְקְעוּ|and they gave a blast|Jdg.7.19|a
-וּמַלְאַךְ|and the angel of|Jdg.6.21|n
-אִמִּי|my mother|Jdg.8.19|n
-וַיִּתְקַע|and he gave a blast|Jdg.6.34|a
+לְסִיסְרָא|to Sisera|Jdg.4.12|p
+בְּהֹנוֹת|the thumbs of|Jdg.1.6|n
+הַתְּמָרִים|the palm trees|Jdg.1.16|n
+בְּרַקָּתוֹ|in his temple|Jdg.4.21|n
+הַמְּקֵרָה|the coolness|Jdg.3.20|n
+בַּתְּחִלָּה|at the first|Jdg.1.1|n
+וּבָרָק|and Barak|Jdg.4.16|p
+דְּבֹרָה|Devorah|Jdg.4.14|p
+וַיָּחִילוּ|and they writhed|Jdg.3.25|a
+וַיַּכְעִסוּ|and they provoked to anger|Jdg.2.12|a
+תִּפְאַרְתְּךָ|your honor|Jdg.4.9|n
+אָפֵר|I will break|Jdg.2.1|a
+אֲגָרֵשׁ|I will drive out|Jdg.2.3|a
+תִּתֹּצוּן|you will pull down|Jdg.2.2|a
+מִמַּעַלְלֵיהֶם|any of their deeds|Jdg.2.19|n
+נַסּוֹת|to put to test|Jdg.2.22|o
+וּמָשַׁכְתָּ|and you will march|Jdg.4.6|a
+וּמָשַׁכְתִּי|and I will draw|Jdg.4.7|a
+וַיַּכְנַע|and he subdued|Jdg.4.23|a
+וְקָשָׁה|and hard|Jdg.4.24|o
+לְצִדִּים|sides|Jdg.2.3|n
+יְתַד|the peg of|Jdg.4.21|n
+וְהַיָּתֵד|and the peg|Jdg.4.22|n
+וַיָּתִירוּ|and they caused to spy out|Jdg.1.23|a
+מֵסִיךְ|covering|Jdg.3.24|o
+וְסִיסְרָא|and Sisera|Jdg.4.17|p
+בַּעֲלִיַּת|in the roof chamber of|Jdg.3.20|n
+הָעַלִיָּה|the roof chamber|Jdg.3.23|n
+וַיִּלְחֲצוּ|and they pressed|Jdg.1.34|a
+לֹחֲצֵיהֶם|oppressed them|Jdg.2.18|o
+מְקֻצָּצִים|cut off|Jdg.1.7|o
+וַיָּהָם|and he routed|Jdg.4.15|a
+בָּרִיא|fat|Jdg.3.17|o
+שֹׁסֵיהֶם|their plunderers|Jdg.2.16|o
+לְמַדָּיו|to his garments|Jdg.3.16|n
+וַיֵּצֶר|and it was distress|Jdg.2.15|a
+וּדְבוֹרָה|and Devorah|Jdg.4.4|p
+צָמֵאתִי|I am thirsty|Jdg.4.19|a
+הִתְמַהְמְהָם|they delayed|Jdg.3.26|o
+וְנָעָל|and he locked|Jdg.3.23|a
+נְעֻלוֹת|locked|Jdg.3.24|o
+נְבִיאָה|a prophetess|Jdg.4.4|n
+נֹאוד|the skin-bottle of|Jdg.4.19|n`,
+`הַלָּז|this|Jdg.6.20|o
 כָּרַע|he bowed down|Jdg.5.27|a
 הַגִּזָּה|the fleece|Jdg.6.37|n
-לְמַעְלָה|upwards|Jdg.7.13|o
-הֶעֱלֵיתִי|I brought up|Jdg.6.8|a
-רָאשִׁים|companies|Jdg.7.16|n
-בָּעֵמֶק|in the valley|Jdg.5.15|n
 הָאֵלָה|the oak|Jdg.6.11|n
-הַסֶּלַע|the rock|Jdg.6.20|n
-הַאֲזִינוּ|give ear|Jdg.5.3|a
+לוּ|if|Jdg.8.19|o
+אֵיפֹה|where|Jdg.8.18|o
 נָתַץ|he has torn down|Jdg.6.30|a
-לְבַדָּהּ|to alone it|Jdg.6.37|n
-הַפַּעַם|this time|Jdg.6.39|n
-מִגְדַּל|the tower of|Jdg.8.17|n
 גְּדִי|a kid of|Jdg.6.19|n
 חֶמְאָה|curd|Jdg.5.25|n
-תַּעֲשׂוּן|you will do|Jdg.7.17|a
-וַיּוֹצֵא|and he brought out|Jdg.6.19|a
-אַפְּךָ|your anger|Jdg.6.39|n
-בָּאֳהָלִים|in tents|Jdg.8.11|n
-וַיִּגַּע|and he touched|Jdg.6.21|a
-בְּאַרְצָם|in their land|Jdg.6.10|n
-שְׁעָרִים|gates|Jdg.5.8|n
-יָסְפוּ|they repeated|Jdg.8.28|a
-בִּנְיָמִין|Binyamin|Jdg.5.14|p
+מִשְׁקַל|the weight of|Jdg.8.26|n
+וְאַיֵּה|and where|Jdg.6.13|o
 בֶּטַח|security|Jdg.8.11|n
-מִנָּשִׁים|more than women|Jdg.5.24|n
-וּמַלְאָכִים|and messengers|Jdg.6.35|n
 חָדְלוּ|they ceased|Jdg.5.6|a
 הַכַּדִּים|the jars|Jdg.7.16|n
-הֶחָיִל|strength|Jdg.6.12|n
-נִלְחֲמוּ|they fought|Jdg.5.19|a
-הַשּׁוֹפָרוֹת|the trumpets|Jdg.7.20|n
-וַיִּצָּעֵק|and it was summoned|Jdg.7.23|a
-עֲדָרִים|flocks|Jdg.5.16|n
-הַשּׁוֹר|the ox|Jdg.6.25|n
-גְּמַלֵּיהֶם|their camels|Jdg.8.21|n
-אַבִּירָיו|his mighty|Jdg.5.22|o
-וְיָרַדְתָּ|and you will go down|Jdg.7.11|a
-פִּיהֶם|their mouth|Jdg.7.6|n
-וּשְׁלֹשׁ|and three|Jdg.8.4|n
-אַחַי|my brothers|Jdg.8.19|n
-צִדְקוֹת|the righteousness of|Jdg.5.11|n
-וְיֵשׁ|and there|Jdg.6.13|o
-וַיִּפְרְשׂוּ|and they spread out|Jdg.8.25|a
-הַצּוּר|the rock|Jdg.6.21|n
+עֲיֵפִים|exhausted|Jdg.8.4|o
 וְאֵיפַת|and an ephah of|Jdg.6.19|n
 שָׁרְשָׁם|their root|Jdg.5.14|n
-נְתִיבוֹת|paths|Jdg.5.6|n
-שֶׁעַל|that on|Jdg.7.12|o
-וּלְבֵיתוֹ|and for his household|Jdg.8.27|n
-לְאָבִיךָ|to your father|Jdg.6.25|n
-מֵאַנְשֵׁי|one of the men of|Jdg.8.14|n
-שַׁקַּמְתִּי|that I arose|Jdg.5.7|a
-יְרַד|he went down|Jdg.5.13|a
-תִּכְרֹת|you will cut down|Jdg.6.25|a
-נָעַר|a young man|Jdg.8.20|n
-נִלְחָמוּ|they fought|Jdg.5.19|a
-הוֹשִׁיעָה|it has delivered|Jdg.7.2|a
-וּמַחֲנֵה|and the camp of|Jdg.7.1|n
-לַמַּחֲנֶה|the camp|Jdg.7.21|n
-בָּרֲכוּ|bless|Jdg.5.2|a
-וַיִזָּעֵק|and it was called together|Jdg.6.34|a
-שְׁלָלוֹ|his plunder|Jdg.8.24|n
-וְגִדְעוֹן|and Gidon|Jdg.6.11|p
-וּלְגִדְעוֹן|and for Gidon|Jdg.7.20|p
-יָרֶב|let him conduct a case|Jdg.6.31|a
-יִמְשֹׁל|he will rule|Jdg.8.23|a
-חָדֵלּוּ|they ceased|Jdg.5.7|a
-בְּצַוְּארֵי|on the necks of|Jdg.8.21|n
-בַּעֲמָלֵק|in Amalek|Jdg.5.14|p
-אֹרוּ|curse|Jdg.5.23|a
-בַּמַּעֲרָכָה|in the row|Jdg.6.26|n
-וְלִגְמַלֵּיהֶם|and to their camels|Jdg.6.5|n
 אֳרָחוֹת|roads|Jdg.5.6|n
-וְהֹצֵאתִי|and I will bring out|Jdg.6.18|a
-גְּדוֹלִים|great|Jdg.5.16|o
-וּבָנִיתָ|and you will build|Jdg.6.26|a
-בְּרַגְלָי|at my feet|Jdg.8.5|n
-וָאַצִּל|and I delivered|Jdg.6.9|a
-שָׁאָל|he asked for|Jdg.8.26|a
-זָכְרוּ|they remembered|Jdg.8.34|a
-הָרַגְתִּי|I killed|Jdg.8.19|a
-בָּאֹהֶל|in the tent|Jdg.5.24|n
-שָׁדוּד|destroyed|Jdg.5.27|o
-מַרְכְּבוֹתָיו|his chariots|Jdg.5.28|n
-בְּצוּר|at the rock of|Jdg.7.25|n
-נָתָץ|he tore down|Jdg.8.17|a
-וְשֶׂה|and a sheep|Jdg.6.4|n
-נִפְלְאֹתָיו|his wonders|Jdg.6.13|o
-וּבָרָק|and Barak|Jdg.5.1|p
-עָבִים|clouds|Jdg.5.4|n
-אֲתֹנוֹת|female donkeys|Jdg.5.10|n`,
-`הָעָם|the people|Jdg.9.29|n
-לָכֶם|to you|Jdg.11.7|o
-הָאֲנָשִׁים|the men|Jdg.9.51|n
-וַיֵּלְכוּ|and they went|Jdg.9.4|a
-בָּאִים|coming|Jdg.9.31|o
-אֲבִימֶלֶךְ|Avimelech|Jdg.9.1|p
-אוֹתִי|me|Jdg.10.13|o
-שִׁבְעִים|seventy|Jdg.9.2|n
-אִתָּךְ|with you|Jdg.9.32|o
-עֲשִׂיתֶם|you have done|Jdg.9.16|a
-וַיַּגִּדוּ|and people told|Jdg.9.7|a
-וַיָּשִׂימוּ|and they put|Jdg.9.49|a
-הַלְּבָנוֹן|Levanon|Jdg.9.15|p
-בְּנוֹת|the daughters of|Jdg.11.40|n
-עֲשֵׂה|do|Jdg.10.15|a
-בֹּאוּ|come|Jdg.9.15|a
-וַיִּשְׁפֹּט|and he judged|Jdg.10.2|a
-אָבָה|he was willing|Jdg.11.17|a
-יֹצֵא|going out|Jdg.9.43|o
-וַיָּנָס|and he fled|Jdg.9.21|a
-הַמִּדְבָּר|the wilderness|Jdg.11.22|n
-שֶׁמֶשׁ|sun|Jdg.11.18|n
-כָּמוֹנִי|like me|Jdg.9.48|o
-וַיִּקְבֹּץ|and he gathered|Jdg.12.4|a
-וַיִּשָּׂא|and he lifted up|Jdg.9.7|a
-בִּבְנֵי|against the people of|Jdg.10.18|n
-לְרֹאשׁ|chief|Jdg.10.18|n
-רָעַת|the evil of|Jdg.9.56|n
-וּמַדּוּעַ|and why?|Jdg.9.28|o
-אָבִינוּ|our father|Jdg.11.2|n
-קָרָאתָ|you summoned|Jdg.12.1|a
-וַיֶּאֱסֹף|and he gathered|Jdg.11.20|a
-יִשָּׂשכָר|Yissachar|Jdg.10.1|p
-סוּף|reed|Jdg.11.16|o
-וְהָלַכְתִּי|and will I go|Jdg.9.9|a
-וַיֵּאָסְפוּ|and they gathered|Jdg.9.6|a
-בִּשְׁכֶם|at Shechem|Jdg.9.41|p
-הֵבִיא|he brought|Jdg.12.9|a
-תִּמְצָא|it will find|Jdg.9.33|a
-וְאֵלְכָה|so let me go|Jdg.11.37|o
-רְאִיתֶם|you have seen|Jdg.9.48|a
-וַאֲנָשִׁים|and men|Jdg.9.9|n
-לְבַת|for the daughter of|Jdg.11.40|n
-וַיַּצֵּל|and he delivered|Jdg.9.17|a
-מִמִּזְרַח|from the rising of|Jdg.11.18|n
-וַעֲמָלֵק|and Amalek|Jdg.10.12|p
-הַמִּגְדָּל|the tower|Jdg.9.51|n
-בְּחֶשְׁבּוֹן|in Cheshbon|Jdg.11.26|p
-מִדֶּרֶךְ|from the direction of|Jdg.9.37|n
-בָּנוֹת|daughters|Jdg.12.9|n
-לַהֲרֹג|to kill|Jdg.9.24|o
-הַנֵּכָר|foreignness|Jdg.10.16|n
-בּוֹאֲךָ|coming you|Jdg.11.33|o
-וְעַמִּי|and my people|Jdg.12.2|n
+חָדֵלּוּ|they ceased|Jdg.5.7|a
+וְלִגְמַלֵּיהֶם|and to their camels|Jdg.6.5|n
+הַמַּצּוֹת|the unleavened bread|Jdg.6.20|n
+אֲזַמֵּר|I will sing praises|Jdg.5.3|a
+בְּצַוְּארֵי|on the necks of|Jdg.8.21|n
+לְעֶזְרַת|to the help of|Jdg.5.23|n
+בַּמַּעֲרָכָה|in the row|Jdg.6.26|n
+נֶזֶם|the earring of|Jdg.8.24|n
+נִזְמֵי|the earrings of|Jdg.8.24|n
+קוֹצֵי|the thorns of|Jdg.8.7|n
+יָלֹק|he will lap up|Jdg.7.5|a
+הַמֲלַקְקִים|those lapped|Jdg.7.6|o
+צְבָעִים|colored cloth|Jdg.5.30|n
+הַשַּׂהֲרֹנִים|the ornaments|Jdg.8.21|n
+הַבַּרְקֳנִים|briers|Jdg.8.7|n
+אֲתֹנוֹת|female donkeys|Jdg.5.10|n
+הַמִּשְׁעֶנֶת|the staff|Jdg.6.21|n
+וַתָּעָז|and it prevailed|Jdg.6.2|a
+בַּפָּרוּר|in the pot|Jdg.6.19|n
+מְרוֹמֵי|the heights of|Jdg.5.18|n
+וּבַמַּצּוֹת|and the unleavened bread|Jdg.6.21|n
+שֶׁבְיְךָ|your captive|Jdg.5.12|n
+אֲמָרֶיהָ|her words|Jdg.5.29|n
+לְאֵפוֹד|into an ephod|Jdg.8.27|n
+וּשֲׁבֵה|and take captive|Jdg.5.12|a
+וָאֲגָרֵשׁ|and I drove out|Jdg.6.9|a
+הַדַּל|the weak|Jdg.6.15|o
+רַחֲמָתַיִם|two wombs|Jdg.5.30|n
+שִׁבְרוֹ|its interpretation|Jdg.7.15|n
+וְהָרַסְתָּ|and you will tear down|Jdg.6.25|a
+לְצַוְּארֵי|for the necks of|Jdg.5.30|n
+נֻתַּץ|it was torn down|Jdg.6.28|a
+אֶתֹּץ|I will tear down|Jdg.8.9|a
+חֵרַפְתֶּם|you taunted|Jdg.8.15|a
+נְטָשָׁנוּ|he has abandoned us|Jdg.6.13|a
+הַמְּעָרוֹת|the caves|Jdg.6.2|n
+הֶחֱרִיד|he routed|Jdg.8.12|a
+כְּדֵי|according to the abundance of|Jdg.6.5|n
+מְלוֹא|the fullness of|Jdg.6.38|n
+הָאַרְגָּמָן|purple|Jdg.8.26|n
+הַכּוֹכָבִים|the stars|Jdg.5.20|n
+הַמָּעוֹז|the place of refuge|Jdg.6.26|n
+בַּגֹּרֶן|on the threshing floor|Jdg.6.37|n
+יִכְרַע|he will bow down|Jdg.7.5|a
+וַיִּכָּנַע|and it was subdued|Jdg.8.28|a
+וְאֶצְרְפֶנּוּ|so I may test it|Jdg.7.4|o
+טָל|dew|Jdg.6.39|n
+רָעָשָׁה|it shook|Jdg.5.4|a
+הַשִּׂמְלָה|the garment|Jdg.8.25|n
+וְחָלְפָה|and she pierced|Jdg.5.26|a
+לְאַדִּירִים|of nobles|Jdg.5.13|o
+מִמְּסִלּוֹתָם|from their highways|Jdg.5.20|n
+אַדִּירִים|nobles|Jdg.5.25|o
+לַיָּתֵד|to the peg|Jdg.5.26|n
+בִּרְכֵיהֶם|their knees|Jdg.7.6|n
+כָּאַרְבֶּה|like locust|Jdg.7.12|n
+הַצָּעִיר|the insignificant|Jdg.6.15|o
+שִׂיחוּ|tell out|Jdg.5.10|a
+תָּמֻשׁ|you depart|Jdg.6.18|a
+לְחוֹקְקֵי|for commanders of|Jdg.5.9|o
+מְחֹקְקִים|commanders|Jdg.5.14|o
+לֹחֲצֵיכֶם|oppressed you|Jdg.6.9|o
+בְּשֵׂיבָה|in old age|Jdg.8.32|n
+נָטָפוּ|they dropped|Jdg.5.4|a
+נָטְפוּ|they dropped|Jdg.5.4|a
+וְכַדִּים|and jars|Jdg.7.16|n
+הַמִּתְנַדְּבִים|those volunteered|Jdg.5.9|o
+אֶחֱרוּ|they have delayed|Jdg.5.28|a
+בִּפְרֹעַ|when acted as leaders|Jdg.5.2|o
+נָזְלוּ|they flowed|Jdg.5.5|a
+מַצִּיג|placing|Jdg.6.37|o
+תַּצִּיג|you will set|Jdg.7.5|a
+בְּיֶקֶב|at the winepress of|Jdg.7.25|n
+וְדַשְׁתִּי|and I will thresh|Jdg.8.7|a
+וַיַּצֵּג|and he placed|Jdg.8.27|a
+וָרֹמַח|and a spear|Jdg.5.8|n
+בַּסַּל|in the basket|Jdg.6.19|n
+וַיַּחַץ|and he divided|Jdg.7.16|a
+כְּתֹאַר|like the appearance of|Jdg.8.18|n
+עִקְּבֵי|the heels of|Jdg.5.22|n
+וּמָחֲצָה|and she smashed|Jdg.5.26|a
+יִתְפָּאֵר|it should glorify itself|Jdg.7.2|a
+וְלַפִּדִים|and torches|Jdg.7.16|n
+בַּלַּפִּדִים|on the torches|Jdg.7.20|n
+חִקְרֵי|the searchings of|Jdg.5.16|n
+רִקְמָה|embroidered material|Jdg.5.30|n
+רִקְמָתַיִם|embroidered material|Jdg.5.30|n
+הַמְּצָדוֹת|the strongholds|Jdg.6.2|n
+אֹדוֹת|the causes of|Jdg.6.7|n
+הַתִּיכוֹנָה|middle|Jdg.7.19|o
+עֲמֵלִים|workmen|Jdg.5.26|o
+וַיִּדַּל|and it became low|Jdg.6.6|a
+צֵדָה|provision|Jdg.7.8|n
+וְהָלְמָה|and she struck|Jdg.5.26|a
+מִחְיָה|sustenance|Jdg.6.4|n
+מִבְצִיר|more than the grape harvest of|Jdg.8.2|n
+לְחוֹף|to the coast of|Jdg.5.17|n
+גִּזַּת|the fleece of|Jdg.6.37|n
+וַיִּמֶץ|and he drained|Jdg.6.38|a
+בַּגִּזָּה|by the fleece|Jdg.6.39|n
+הָאַשְׁמֹרֶת|the watch|Jdg.7.19|n
+עֹלְלוֹת|the gleanings of|Jdg.8.2|n`,
+`מִמָּחֳרָת|from next day|Jdg.9.42|n
+הַגֶּפֶן|the vine|Jdg.9.13|n
+שִׁכְמוֹ|his shoulder|Jdg.9.48|n
 פָּשְׁטוּ|they made a raid|Jdg.9.44|a
 לָנוּעַ|to sway|Jdg.9.9|o
-לְבָנָיו|for his sons|Jdg.12.9|n
-לְאָבִיו|to his father|Jdg.9.56|n
-עֲזַבְתֶּם|you have forsaken|Jdg.10.13|a
-וַתֵּבְךְּ|and she wept|Jdg.11.38|a
-צֵל|the shadow of|Jdg.9.36|n
-אֵלוֹן|great tree|Jdg.9.6|n
-יֹצְאִים|going out|Jdg.9.33|o
-אֶתְהֶן|them|Jdg.11.13|o
-מִפָּנֵינוּ|from before us|Jdg.11.24|n
-שִׁלַּח|he sent away|Jdg.12.9|a
-יַם|the sea of|Jdg.11.16|n
-וְאֶחָיו|and his brothers|Jdg.9.26|n
-נַעַבְדֶנּוּ|we will serve him|Jdg.9.28|a
-לַאֲבִימֶלֶךְ|to Avimelech|Jdg.9.42|p
+מִגְדַּל|the tower of|Jdg.9.46|n
 פְּלִיטֵי|the fugitives of|Jdg.12.4|n
 הָאָטָד|the thorn bush|Jdg.9.14|n
-יָמִימָה|to days|Jdg.11.40|n
-עֲלִיתֶם|have you come up|Jdg.12.3|a
-וַיָּמֻתוּ|and they died|Jdg.9.49|a
-וְאָסִירָה|and I will remove|Jdg.9.29|o
-שְׁכֶמָה|to Shechem|Jdg.9.1|p
-מַעְבְּרוֹת|the fords of|Jdg.12.5|n
-עֲיָרִים|donkeys|Jdg.10.4|n
-וְלָמָה|and why?|Jdg.12.3|o
-וָלָךְ|and to you|Jdg.11.12|o
-מִפִּיךָ|from your mouth|Jdg.11.36|n
-וַיָּסִירוּ|and they removed|Jdg.10.16|a
-וּזְכַרְתֶּם|and you will remember|Jdg.9.2|a
-וְזַעֲקוּ|and cry out|Jdg.10.14|a
-אַרְזֵי|the cedars of|Jdg.9.15|n
-וַיִּצָּעֲקוּ|and they were summoned|Jdg.10.17|a
+וַיִּצָּעֵק|and it was summoned|Jdg.12.1|a
 וַתִּקְצַר|and it was short|Jdg.10.16|a
-בְּתֻפִּים|with tambourines|Jdg.11.34|n
-וּבְבֵית|and against the house of|Jdg.10.9|n
-אֶעְבְּרָה|let me pass|Jdg.11.17|o
-עָבַרְתָּ|did you pass over|Jdg.12.1|a
-יוֹרְדִים|coming down|Jdg.9.37|o
-וּבִבְנוֹתֶיהָ|and in its daughters|Jdg.11.26|n
-מָלְכִי|reign|Jdg.9.10|a
-וַתַּמְלִיכוּ|and you have made king|Jdg.9.16|a
-וְלָנוּ|and us|Jdg.12.1|o
-וְנִלְחַמְתָּ|and you will fight|Jdg.11.8|a
-נִשְׂרֹף|we will burn|Jdg.12.1|a
-מָאַסְתָּה|you rejected|Jdg.9.38|a
-וַאֲבִימֶלֶךְ|and Avimelech|Jdg.9.44|p
-לְיִפְתָּח|to Yiftach|Jdg.11.6|p
 וַיִּתֹּץ|and he pulled down|Jdg.9.45|a
-וּבְתָמִים|and in integrity|Jdg.9.16|o
 שְׁלֹף|draw|Jdg.9.54|a
-בַּעֲלוֹתָם|when they came up|Jdg.11.16|o
-הָרָאשִׁים|the companies|Jdg.9.44|n
-עִבְדוּ|serve|Jdg.9.28|a
-לְאֶפְרָיִם|to Efrayim|Jdg.12.5|p
-הַצִּילֵנוּ|deliver us|Jdg.10.15|a
-יִשְׁפֹּט|may he judge|Jdg.11.27|a
-בְּכַפִּי|in my palm|Jdg.12.3|n
-יָחֵל|he will begin|Jdg.10.18|a
-וְרַק|and only|Jdg.11.34|o
-מִדַּלְתֵי|from the doors of|Jdg.11.31|n
-שִׂמְחוּ|rejoice|Jdg.9.19|a
-מַהֲרוּ|hurry|Jdg.9.48|a
-חֲמַס|the violence of|Jdg.9.24|n
-וַיַּצִּיתוּ|and they set on fire|Jdg.9.49|a
+רֵיקִים|unprincipled|Jdg.9.4|o
+פֶּלַח|a mill-stone of|Jdg.9.53|n
+הַצְּרִיחַ|the underground chamber|Jdg.9.49|n
 וַיֶּאֶרְבוּ|and they lay in wait|Jdg.9.34|a
-וַיֹּאחֲזוּ|and they seized|Jdg.12.6|a
+וַיִּכָּנְעוּ|and they were subdued|Jdg.11.33|a
 גַּג|the roof of|Jdg.9.51|n
-וַיִּכָּנְעוּ|and they were subdued|Jdg.11.33|a`,
-`יְהוּדָה|Yehudah|Jdg.15.10|p
-אֵין|there not|Jdg.14.6|n
-וְנָתַתִּי|and I will give|Jdg.14.12|a
-אַךְ|only|Jdg.16.28|o
-הַהִיא|that|Jdg.14.4|o
-פֶּתַח|the entrance of|Jdg.18.16|n
-נַפְשִׁי|my life|Jdg.16.30|n
-שִׁמְשׁוֹן|Shimshon|Jdg.13.24|p
-בְּקֶרֶב|in the midst of|Jdg.18.20|n
-חָרֶב|sword|Jdg.18.27|n
-וְהָאָרֶץ|and the land|Jdg.18.10|n
-מִיכָה|Michah|Jdg.17.5|p
-עֲשֶׂרֶת|ten|Jdg.17.10|n
-בְּטֶרֶם|before|Jdg.14.18|o
-שִׁבְעָה|seven|Jdg.16.8|n
-יָדַע|he knew|Jdg.13.16|a
-אִשְׁתּוֹ|his wife|Jdg.13.11|n
-טוֹבָה|good|Jdg.15.2|o
-מָנוֹחַ|Manoach|Jdg.13.2|p
-לָשֶׁבֶת|to dwell|Jdg.17.11|o
-וּמִנְחָה|and a flour offering|Jdg.13.23|n
-אוֹתָךְ|you|Jdg.13.15|o
-נַחֲלָה|an inheritance|Jdg.18.1|n
-אַחַד|one|Jdg.17.5|n
-הַשְּׁבִיעִי|seventh|Jdg.14.15|o
-וַיִּלְכֹּד|and he captured|Jdg.15.4|a
-לְהַגִּיד|to tell|Jdg.14.13|o
-נֹכַח|before|Jdg.18.6|o
-הוֹלֵךְ|going|Jdg.14.3|o
-וַתֵּלֶד|and she bore|Jdg.13.24|a
-אֲרָיוֹת|lions|Jdg.14.5|n
-וְהָאִישׁ|and the man|Jdg.17.5|n
-אֲבִיהֶם|their ancestor|Jdg.18.29|n
-לַמָּקוֹם|the place|Jdg.15.17|n
-אֲחֵיהֶם|their brothers|Jdg.18.8|n
-אִישָׁהּ|her husband|Jdg.13.9|n
-לְאָב|a father|Jdg.17.10|n
-רֹאשִׁי|my head|Jdg.16.13|n
-הִרְבָּה|he has multiplied|Jdg.16.24|a
-וְאִמּוֹ|and his mother|Jdg.14.3|n
-נִצָּב|standing|Jdg.18.17|o
-וַיֵּרָא|and he appeared|Jdg.13.3|a
-וַיֹּסִפוּ|and they repeated|Jdg.13.1|a
-חֲדָשִׁים|new|Jdg.15.13|o
-וַיִּיטַב|and it was good|Jdg.18.20|a
-לְכֹהֵן|a kohen|Jdg.17.5|n
+וַיַּצִּיתוּ|and they set on fire|Jdg.9.49|a
+הַמַּאְרָב|the ambush|Jdg.9.35|n
+טַבּוּר|the center of|Jdg.9.37|n
+תִּנְחַל|you will have an inheritance|Jdg.11.2|a
+וַיִּזְרָעֶהָ|and he sowed it|Jdg.9.45|a
+לַגָּפֶן|to the vine|Jdg.9.12|n
+וַתִּצְעֲקוּ|and you cried out|Jdg.10.12|a
+בַּעֲמַל|at the trouble of|Jdg.10.16|n
+בְּצִלִּי|in my shade|Jdg.9.15|n
+וַיִּבְגְּדוּ|and they dealt treacherously|Jdg.9.23|a
+וַיְגָרְשׁוּ|and they drove out|Jdg.11.2|a
+וַתְּגָרְשׁוּנִי|and you did drive me out|Jdg.11.7|a
+וּפָשַׁטְתָּ|and you will make a raid|Jdg.9.33|a
+מְאָרְבִים|ambushers|Jdg.9.25|o
+וֶאֱרֹב|and lie in wait|Jdg.9.32|a
+וַיֶּאֱרֹב|and he lay in wait|Jdg.9.43|a
+לַתְּאֵנָה|to the fig tree|Jdg.9.10|n
+הַתְּאֵנָה|the fig tree|Jdg.9.11|n
+לַזַּיִת|to the olive tree|Jdg.9.8|n
+תִּירוֹשִׁי|my new wine|Jdg.9.13|n
+חֲסוּ|take refuge|Jdg.9.15|a
+וַיִּבְצְרוּ|and they gathered grapes|Jdg.9.27|a
+וַיִּתְלַקְּטוּ|and they joined themselves|Jdg.11.3|a
+הִכְרַעְתִּנִי|you have brought low me|Jdg.11.35|a
+קִלֲלַת|the curse of|Jdg.9.57|n
+וַיִּדַּר|and he vowed|Jdg.11.30|a
+נָדָר|he had vowed|Jdg.11.39|a
+וַיִּגְזְלוּ|and they robbed|Jdg.9.25|a
+וַיִּשְׂכֹּר|and he hired|Jdg.9.4|a
+כִּגְמוּל|according to the dealing of|Jdg.9.16|n
+וַתָּרִץ|and it crushed|Jdg.9.53|a
+וַיְרֹצְצוּ|and they crushed|Jdg.10.8|a
+לָחֲצוּ|they oppressed|Jdg.10.12|a
+דִּשְׁנִי|my fatness|Jdg.9.9|n
+וַיֶּחֱצֵם|and he divided them|Jdg.9.43|a
+פָּצִיתִי|I have opened|Jdg.11.35|a
+פָּצִיתָה|you have opened|Jdg.11.36|a
+פְּקִידוֹ|his deputy|Jdg.9.28|n
+גֻּלְגָּלְתּוֹ|his skull|Jdg.9.53|n
+לְקָצִין|a commander|Jdg.11.6|n
+וּלְקָצִין|and into commander|Jdg.11.11|n
+יְחִידָה|an only|Jdg.11.34|o
+מְעוֹנְנִים|soothsayer|Jdg.9.37|o
+וַיִּדְקְרֵהוּ|and he pierced through him|Jdg.9.54|a
+וּבִמְחֹלוֹת|and with dancing|Jdg.11.34|n
+עֲיָרִם|donkeys|Jdg.12.14|n
+בְּתָרְמָה|in treachery|Jdg.9.31|n`,
+`מָנוֹחַ|Manoach|Jdg.13.2|p
+חִטִּים|wheat|Jdg.15.1|n
+קְצִיר|the harvest of|Jdg.15.1|n
 הַחִידָה|the riddle|Jdg.14.14|n
 בַּצָּמָא|with thirst|Jdg.15.18|n
-בַּעֲלוֹת|when went up|Jdg.13.20|o
-לְאִמּוֹ|to his mother|Jdg.17.2|n
-לְרַגֵּל|to spy out|Jdg.18.2|o
-שָׁלַחְתָּ|you sent|Jdg.13.8|a
-וְשָׁמָּה|and there|Jdg.16.27|o
-הֲלֹם|here|Jdg.18.3|o
-מִשְׁתֶּה|a feast|Jdg.14.10|n
-לוּ|if|Jdg.13.23|o
-תֹּאכְלִי|you eat|Jdg.13.4|a
-וְחָלִיתִי|and I will be weak|Jdg.16.7|a
 וּמַסֵּכָה|and a molten image|Jdg.17.3|n
-מִבָּנָיו|from his sons|Jdg.17.5|n
-הִגַּדְתִּי|I have told|Jdg.14.16|a
-בְּאָזְנַי|in my ears|Jdg.17.2|n
-בִּימִינוֹ|in his right|Jdg.16.29|n
-וְאָבִיו|and his father|Jdg.14.4|n
-אָבִיהוּ|his father|Jdg.14.10|n
-וְלָךְ|and to you|Jdg.14.16|o
-הָעַמֻּדִים|the pillars|Jdg.16.26|n
-וְסַרְנֵי|and the rulers of|Jdg.16.23|n
-וּרְאִי|and see|Jdg.16.5|a
-וַיֵּשְׁתְּ|and he drank|Jdg.15.19|a
-כְּכַלֹּתוֹ|when he finished|Jdg.15.17|o
-עַמּוּדֵי|the pillars of|Jdg.16.29|n
-וּדְבָשׁ|and honey|Jdg.14.8|n
-וְדָבָר|and anything|Jdg.18.7|n
-רָאִינוּ|we have seen|Jdg.13.22|a
-רֹאִים|looking|Jdg.13.19|o
-וְאִשְׁתּוֹ|and his wife|Jdg.13.2|n
-מִבְּנוֹת|one of the daughters of|Jdg.14.1|n
-תֵּאָסֵר|will you be bound|Jdg.16.6|a
 וּמָנוֹחַ|and Manoach|Jdg.13.9|p
-הֵתַלְתָּ|you have deceived|Jdg.16.10|a
 עֲקָרָה|barren|Jdg.13.2|o
+הֵתַלְתָּ|you have deceived|Jdg.16.10|a
 מַחְלְפוֹת|the plaits of|Jdg.16.13|n
-וָאֱהִי|and I have become|Jdg.18.4|a
-בַּבָּתִּים|in the houses|Jdg.18.14|n
-כְּזָבִים|lies|Jdg.16.10|n
-וַיַּעֲשֵׂהוּ|and he made it|Jdg.17.4|a
-מֵהָעִיר|from the city|Jdg.17.8|n
-קוּמָה|arise|Jdg.18.9|a
-וַיֶּחִי|and he lived|Jdg.15.19|a
-תּוּכְלוּ|you will be able|Jdg.14.13|a
-וַיִּפְנוּ|and they turned|Jdg.18.21|a
-וַיְבָרְכֵהוּ|and he blessed him|Jdg.13.24|a
-בַּחֲצִי|in the middle of|Jdg.16.3|n
-הַטַּף|the little one|Jdg.18.21|n
-וֶהְיֵה|and become|Jdg.17.10|a
-הֱיוֹתְךָ|being you|Jdg.18.19|o
-הֱבִיאֲךָ|did he bring you|Jdg.18.3|a
-וְנַעֲשֶׂה|so we may prepare|Jdg.13.15|o
-לְתִתְּךָ|to give you|Jdg.15.12|o
-נָתַתָּ|you have given|Jdg.15.18|a
-וַיַּעֲלֵם|and he carried them up|Jdg.16.3|a
-הִנָּךְ|here you|Jdg.13.5|o
-לָאִשָּׁה|to the woman|Jdg.14.7|n
-וּלְכֹהֵן|and a kohen|Jdg.17.10|n
-מְצָאתֶם|you found out|Jdg.14.18|a
-וַיָּסוּרוּ|and they turned aside|Jdg.18.3|a
-תִּשְׁתִּי|you drink|Jdg.13.4|a
-תֵּשְׁתְּ|she drink|Jdg.13.14|a
-וּלְאִמּוֹ|and to his mother|Jdg.14.2|n
-וַיַּסֵּבּוּ|and they turned round|Jdg.18.23|a
-וּמַעֲשֵׂהוּ|and his work|Jdg.13.12|n
-וַתָּחֶל|and it began|Jdg.13.25|a
-יְתָרִים|cords|Jdg.16.7|n
-כֹּחֲךָ|your strength|Jdg.16.6|n
-וַתַּאַסְרֵהוּ|and she bound him|Jdg.16.8|a
-הָאֲסוּרִים|those imprisoned|Jdg.16.21|o
-חֹרָבוּ|they have been dried|Jdg.16.7|a
-לְעַנּוֹתוֹ|to humble him|Jdg.16.19|o
+מִשְּׁנָתוֹ|from his sleep|Jdg.16.14|n
 אֶחְדָּל|I will cease|Jdg.15.7|a
-וְהָאֹרֵב|and the ambusher|Jdg.16.9|o
-וַיֶּאֱחֹז|and he took hold|Jdg.16.3|a
-הַפָּסֶל|the carved image|Jdg.18.20|n
-עַזָּתָה|to Azzah|Jdg.16.1|p
-הַמַּסֵּכָה|the molten image|Jdg.18.17|n
-פַּתִּי|entice|Jdg.14.15|a
-טֻמְאָה|uncleanness|Jdg.13.7|n
-הַמִּשְׁתֶּה|the feast|Jdg.14.12|n
-בִּלְחִי|with the jawbone of|Jdg.15.16|n
 הִכִּירוּ|they recognized|Jdg.18.3|a
+הַמִּשְׁתֶּה|the feast|Jdg.14.12|n
+וְהָאֹרֵב|and the ambusher|Jdg.16.9|o
+חֹרָבוּ|they have been dried|Jdg.16.7|a
+טֻמְאָה|uncleanness|Jdg.13.7|n
 מִקְצוֹתָם|from their ends|Jdg.18.2|n
-לֻקַּח|it was taken|Jdg.17.2|a
-הַתָּוֶךְ|the middle|Jdg.16.29|n
-וְלִבְּךָ|and your heart|Jdg.16.15|n
-מִלְחַמְתָּם|their war|Jdg.18.16|n
-זָכְרֵנִי|remember me|Jdg.16.28|a
-כַּרְמֵי|the vineyards of|Jdg.14.5|n
-זְרֹעֹתָיו|his arms|Jdg.16.12|n
-כֹּחִי|my strength|Jdg.16.17|n
-הַסָּלַע|the rock|Jdg.15.13|n
+הַפָּסֶל|the carved image|Jdg.18.20|n
+פַּתִּי|entice|Jdg.14.15|a
+הַמַּסֵּכָה|the molten image|Jdg.18.17|n
+בִּלְחִי|with the jawbone of|Jdg.15.16|n
+עַזָּתָה|to Azzah|Jdg.16.1|p
+וַתְּיַשְּׁנֵהוּ|and she made sleep him|Jdg.16.14|a
+מָתוֹק|a sweet|Jdg.14.14|o
+זָנָב|tail|Jdg.15.4|n
+לְמֵרֵעֵהוּ|to his companion|Jdg.14.20|n
+לַחִים|fresh|Jdg.16.7|o
+סְדִינִים|linen garments|Jdg.14.12|n
+הַמַּסָּכֶת|the web|Jdg.16.13|n
 וַיִּבְקַע|and he split open|Jdg.15.19|a
-וְיוֹרֵנוּ|so he may teach us|Jdg.13.8|o
-הַבַּחוּרִים|the young men|Jdg.14.10|n
-חִידָה|a riddle|Jdg.14.12|n
-עַז|strong|Jdg.14.18|o`,
-`עוֹד|again|1Sa.3.6|o
-מְאֹד|very|1Sa.2.17|o
-אֲרוֹן|the holy ark of|1Sa.3.3|n
-הַדְּבָרִים|the words|1Sa.3.18|n
-רַק|only|1Sa.1.13|o
-בַּשָּׂדֶה|in the field|1Sa.4.2|n
-בְּעֵינֶיךָ|in your view|1Sa.1.18|n
-עֵלִי|Eli|1Sa.1.3|p
-וַיִּפֹּל|and he fell|1Sa.4.10|a
-אַרְצָה|to ground|1Sa.5.3|n
-מָוֶת|death|1Sa.5.11|n
-יָבֹא|it will come|1Sa.2.34|a
-מִמְּךָ|from you|1Sa.2.15|o
-וְכֹה|and thus|1Sa.3.17|o
-חָלִילָה|far be it|1Sa.2.30|o
-בִּדְבַר|by the word of|1Sa.3.21|n
-וּשְׁמוּאֵל|and Shmuel|1Sa.2.18|p
-בָּעָם|among the people|1Sa.4.17|n
-הַנָּשִׁים|the women|1Sa.2.22|n
-לְכִי|go|1Sa.1.17|a
-וַתִּקְרָא|and she called|1Sa.1.20|a
-וַיָּרָץ|and he ran|1Sa.3.5|a
-בָּנֶיךָ|your sons|1Sa.2.29|n
-הַפָּר|the young bull|1Sa.1.25|n
-וִהְיִיתֶם|and you will become|1Sa.4.9|a
-חַנָּה|Channah|1Sa.1.2|p
-בְּשִׁלֹה|at Shiloh|1Sa.1.3|p
-תִּירְאִי|you be afraid|1Sa.4.20|a
-מוֹעֵד|meeting|1Sa.2.22|n
-מִדָּן|from Dan|1Sa.3.20|p
-גָּלָה|it has gone into exile|1Sa.4.21|a
-בְּבֵיתֶךָ|in your house|1Sa.2.31|n
-הִנֵּנִי|here I am|1Sa.3.4|o
-שֹׁכֵב|lying|1Sa.3.2|o
-חַיָּיו|his life|1Sa.1.11|n
-רָעִים|wicked|1Sa.2.23|o
-וְהַנַּעַר|and the lad|1Sa.1.24|n
+עַז|strong|Jdg.14.18|o
+רַחֲבַת|broad of|Jdg.18.10|o
+טְרִיָּה|fresh|Jdg.15.15|o
+הִרְחִיקוּ|they had gone far away|Jdg.18.22|a
+מִדְּבַשׁ|more than honey|Jdg.14.18|n
+וַיַּדְבִּיקוּ|and they overtook|Jdg.18.22|a
+וַיִּסָּמֵךְ|and he supported himself|Jdg.16.29|a
+נַעְצְרָה|let us detain|Jdg.13.15|o
+תַּעְצְרֵנִי|you will detain me|Jdg.13.16|a
+תִּפְגְּעוּן|you should fall|Jdg.15.12|a
+הֵרִיעוּ|they shouted|Jdg.15.14|a
+חֲגוּרִים|girded|Jdg.18.16|o
+הֶחָגוּר|girded|Jdg.18.17|o
+הַבְּרִיחַ|the bar|Jdg.16.3|n
+מַחֲרִיב|desolator of|Jdg.16.24|o
+הֶחָדְרָה|to the chamber|Jdg.15.1|n
+זָיִת|olive tree|Jdg.15.5|n
+בַּחֶדֶר|in the chamber|Jdg.16.9|n
+בֶּחָדֶר|in the chamber|Jdg.16.12|n
+מַכְלִים|putting to shame|Jdg.18.7|o
+מָרֵי|bitter of|Jdg.18.25|o
+וִישַׂחֶק|so he may make sport|Jdg.16.25|o
+נִקַּמְתִּי|I have avenged myself|Jdg.15.7|a
+הַתְּשׁוּעָה|the victory|Jdg.15.18|n
+לְצַמֵּחַ|to grow back|Jdg.16.22|o
+וְעֵרֶךְ|and an order of|Jdg.17.10|n
+וּמְאוּמָה|and anything|Jdg.14.6|n
+וַיְנַתֵּק|and he tore apart|Jdg.16.9|a
+יִנָּתֵק|it is torn apart|Jdg.16.9|a
+וַיְנַתְּקֵם|and he tore them apart|Jdg.16.12|a
+וּלְחָקְרָהּ|and to explore it|Jdg.18.2|o
+חִקְרוּ|explore|Jdg.18.2|a
+וַיִּרְדֵּהוּ|and he scraped it out|Jdg.14.9|a
+רָדָה|he had scraped out|Jdg.14.9|a
+וַתִּישַׁר|and she was pleasing|Jdg.14.7|a
+בְּיָתֵד|with a pin|Jdg.16.13|n
+בַּיָּתֵד|with the pin|Jdg.16.14|n
+וּמֵעַז|and from a strong|Jdg.14.14|o
+הָעֲבֹתִים|the ropes|Jdg.15.14|n
+בַּעֲבֹתִים|with ropes|Jdg.16.11|n
+גֻּלַּחְתִּי|I was shaved|Jdg.16.17|a
+וַתְּגַלַּח|and she shaved off|Jdg.16.19|a
+וְאֶשָּׁעֵן|so I may lean|Jdg.16.26|o
+מִצִּידוֹן|from Tzidon|Jdg.18.28|p
+וַיִּמַּסּוּ|and they dropped off|Jdg.15.14|a
+לְחִי|a jawbone of|Jdg.15.15|n
+וַיִּשְׂכְּרֵנִי|and he has hired me|Jdg.18.4|a
+וַיֶּעְתַּר|and he prayed|Jdg.13.8|a
+שֹׁאֵג|roaring|Jdg.14.5|o
+שׁוֹק|leg|Jdg.15.8|n
+הַמְּזוּזוֹת|the doorposts|Jdg.16.3|n
+חִידָתְךָ|your riddle|Jdg.14.13|n
+חִידָתִי|my riddle|Jdg.14.18|n
+נְקַם|the vengeance of|Jdg.16.28|n
+הַגְּדִי|kid|Jdg.14.6|n
+בִּגְדִי|with a kid of|Jdg.15.1|n
+כַּפִּשְׁתִּים|like flax|Jdg.15.14|n
+בְּעֶגְלָתִי|with my heifer|Jdg.14.18|n
+תַּאַרְגִי|you will weave|Jdg.16.13|a
+וַתַּאֲרִיג|and she wove|Jdg.16.14|a
+בִּגְוִיַּת|in the carcass of|Jdg.14.8|n
+מִגְּוִיַּת|from the carcass of|Jdg.14.9|n
+לַפִּדִים|torches|Jdg.15.4|n
+לַפִּיד|a torch|Jdg.15.4|n
+בַּלַּפִּידִים|on the torches|Jdg.15.5|n
+וַיְצַחֵק|and he made sport|Jdg.16.25|a
+מַחְסוֹר|the lack of|Jdg.18.10|n
+בְּלַהַב|in the flame of|Jdg.13.20|n
+חֲלִפֹת|the changes of|Jdg.14.12|n
+הַחֲלִיפוֹת|the changes|Jdg.14.19|n
+הֱצִיקַתְהוּ|she pressed him|Jdg.14.17|a
+הַזְּנָבוֹת|the tails|Jdg.15.4|n
+פְּתִיל|the thread of|Jdg.16.9|n
+בַּהֲרִיחוֹ|when it smells|Jdg.16.9|o
+וַיִּיקַץ|and he awoke|Jdg.16.14|a
+הֵצִיקָה|she pressed|Jdg.16.16|a
+וְאִנָּעֵר|so I may shake myself free|Jdg.16.20|o
+בְּקָמוֹת|among the standing grain of|Jdg.15.5|n
+וַיִּצְמָא|and he was thirsty|Jdg.15.18|a
+וַיְשַׁסְּעֵהוּ|and he tore it apart|Jdg.14.6|a
+כְּשַׁסַּע|as tears apart|Jdg.14.6|o
+מַפֶּלֶת|the carcass of|Jdg.14.8|n
+טוֹחֵן|grinding|Jdg.16.21|o
+וּמִחְיָתֶךָ|and your sustenance|Jdg.17.10|n
+מֵרֵעִים|companions|Jdg.14.11|n
+לְמֵרֵעֶךָ|to your companion|Jdg.15.2|n
+שׁוּעָלִים|foxes|Jdg.15.4|n
+כַּחוּט|like thread|Jdg.16.12|n
+אָלִית|you cursed|Jdg.17.2|a
+בִּסְעִיף|in the cleft of|Jdg.15.8|n
+סְעִיף|the cleft of|Jdg.15.11|n
+וַיְנַקְּרוּ|and they gouged out|Jdg.16.21|a`,
+`חַנָּה|Channah|1Sa.1.2|p
+אֵפוֹד|an ephod|1Sa.2.28|n
 מִפְתַּן|the threshold of|1Sa.5.5|n
-מִזְבְּחִי|my altar|1Sa.2.28|n
 הָרָה|pregnant|1Sa.4.19|o
-יָמוּתוּ|they will die|1Sa.2.33|a
-לְהִתְפַּלֵּל|to pray|1Sa.1.12|o
-לַאֲנָשִׁים|men|1Sa.4.9|n
-וְעֵלִי|and Eli|1Sa.1.9|p
-וַיְבִאֻהוּ|and they brought it|1Sa.5.1|a
-נָפֶשׁ|soul|1Sa.1.10|n
-יֶחֱטָא|he will sin|1Sa.2.25|a
-וְאֵיפָה|and an ephah|1Sa.1.24|n
+רַגְלִי|foot soldier|1Sa.4.10|o
 מְזוּזַת|the doorpost of|1Sa.1.9|n
-וַיִּגְדַּל|and he grew up|1Sa.2.21|a
-וַיַּשְׁכִּמוּ|and they rose early|1Sa.1.19|a
-אֲמָתֶךָ|your maidservant|1Sa.1.11|n
-וְלָכֵן|and therefore|1Sa.3.14|o
 חָגוּר|girded|1Sa.2.18|o
-אַפְסֵי|the ends of|1Sa.2.10|n
 גְּבֹהָה|haughty|1Sa.2.3|o
-וּפִינְחָס|and Pinchas|1Sa.2.34|p
 וְשֵׁכָר|and strong drink|1Sa.1.15|n
-גִּבֹּרִים|warriors|1Sa.2.4|n
-בְּפַעַם|on time|1Sa.3.10|n
-וַיִּשְׁחֲטוּ|and they slaughtered|1Sa.1.25|a
-הַחֵלֶב|the fat|1Sa.2.15|n
-וְיַיִן|and wine|1Sa.1.15|n
-קְרֹא|to call|1Sa.3.6|o
-שְׁכָב|lie down|1Sa.3.5|a
-סָגַר|he had closed|1Sa.1.5|a
-מְשָׁרֵת|serving|1Sa.2.11|o
-לְאִישָׁהּ|to her husband|1Sa.1.22|n
-וָאֶשְׁפֹּךְ|and I have poured out|1Sa.1.15|a
 תְּרוּעָה|a shout|1Sa.4.5|n
-וַיֵּדְעוּ|and they knew|1Sa.4.6|a
-מִפִּיכֶם|from your mouth|1Sa.2.3|n
-אַכְרִית|I will cut off|1Sa.2.33|a
-גְּבוּלֶיהָ|its territories|1Sa.5.6|n
-אֹיְבֵינוּ|our enemies|1Sa.4.3|o
-וַאֲדָמָה|and earth|1Sa.4.12|n
-וַתִּכְבַּד|and it was heavy|1Sa.5.6|a
-כְּפַעַם|as time|1Sa.3.10|n
-תִּשְׁעִים|ninety|1Sa.4.15|n
-וַתֹּאמַר|and she said|1Sa.1.11|a
-וַיָּבִיאוּ|and they brought|1Sa.1.25|a
-בְּבֵיתְךָ|in your house|1Sa.2.32|n
-וְלָמֶה|and why?|1Sa.1.8|o
-יָשֵׂם|may he appoint|1Sa.2.20|a
-לְנָבִיא|to a prophet|1Sa.3.20|n
-לִבָּהּ|her heart|1Sa.1.13|n
-בִּמְקוֹמוֹ|in his place|1Sa.3.9|n
-לַנָּעַר|the lad|1Sa.3.8|n
-וְיֹשִׁעֵנוּ|so it may deliver us|1Sa.4.3|o
-יִסֹּב|let it go round|1Sa.5.8|a
-הֵסַבּוּ|they had brought round|1Sa.5.9|a
-וַתִּבְכֶּה|and she wept|1Sa.1.7|a
-וַתִּתְפַּלֵּל|and she prayed|1Sa.1.10|a
-בְּשִׁלוֹ|at Shiloh|1Sa.3.21|p
-וְכִכַּר|and a round loaf of|1Sa.2.36|n
-הַשְּׁמֻעָה|the report|1Sa.2.24|n
+בָּד|linen|1Sa.2.18|n
 לַאֲמָתְךָ|to your maidservant of|1Sa.1.11|n
-וַיָּשֶׁת|and he set|1Sa.2.8|a
+הַתְּרוּעָה|the shout|1Sa.4.6|n
 בְּלִיָּעַל|worthlessness|1Sa.1.16|n
+הַשְּׁמֻעָה|the report|1Sa.2.24|n
 וּלְחַנָּה|and to Channah|1Sa.1.2|p
 וְחַנָּה|and Channah|1Sa.1.13|p
-הַתְּרוּעָה|the shout|1Sa.4.6|n
-יָקֵם|may he carry out|1Sa.1.23|a
-לַכֹּהֵן|to the kohen|1Sa.2.15|n
-וַתַּעַן|and she answered|1Sa.1.15|a
-לַאֲרוֹן|to the holy ark of|1Sa.5.8|n
-לְבָבֵךְ|your heart|1Sa.1.8|n
-וַתִּשָּׁבֵר|and it was broken|1Sa.4.18|a
-לְהַקְטִיר|to make smoke|1Sa.2.28|o
-חָנוּ|they encamped|1Sa.4.1|a
-מֵעָפָר|from dust|1Sa.2.8|n
-מִשִּׁלֹה|from Shiloh|1Sa.4.3|p
-דָּל|poor|1Sa.2.8|o
-וְנֵבֶל|and a skin of|1Sa.1.24|n
-נֶדֶר|a vow|1Sa.1.11|n
-נִדְרוֹ|his vow|1Sa.1.21|n`,
-`לִפְנֵי|before|1Sa.6.20|n
-עָלָיו|on him|1Sa.10.10|o
-וּבֵין|and between|1Sa.7.12|o
-וַיַּךְ|and he struck down|1Sa.6.19|a
-בֵּן|a son|1Sa.9.2|n
-בִּנְיָמִן|Binyamin|1Sa.9.16|p
-הֶעָרִים|the cities|1Sa.7.14|n
-מִמִּצְרַיִם|from Egypt|1Sa.8.8|p
-עֲלֵה|go up|1Sa.9.19|a
-עִמָּם|with them|1Sa.10.6|o
-זָקֵן|he was old|1Sa.8.1|a
-הַגִּלְגָּל|Gilgal|1Sa.10.8|p
-וְלָמָּה|and why?|1Sa.6.6|o
-לָקְחוּ|they had taken|1Sa.7.14|a
-לָאִישׁ|to the man|1Sa.9.7|n
-הַשֶּׁמֶן|oil|1Sa.10.1|n
-חֲדָשָׁה|new|1Sa.6.7|o
-סַרְנֵי|the rulers of|1Sa.6.4|n
-עֹלוֹת|burnt offerings|1Sa.6.15|n
-בַּמֶּה|how?|1Sa.6.2|o
-כָּעֵת|about this time|1Sa.9.16|n
-הָאֶבֶן|the stone|1Sa.6.15|n
-תִּהְיוּ|you will become|1Sa.8.17|a
-וְאַנְשֵׁי|and the people of|1Sa.6.15|n
-אֶלְעָזָר|Elazar|1Sa.7.1|p
-מִמִּצְרָיִם|from Egypt|1Sa.10.18|p
-יְחִי|may he live|1Sa.10.24|a
-וַיָּבִאוּ|and they brought|1Sa.7.1|a
-לִקְרָאתָם|to meet them|1Sa.9.14|o
-יִקָּח|he will take|1Sa.8.11|a
+יַרְעֵם|he will thunder|1Sa.2.10|a
+בַּטְּחֹרִים|with tumors|1Sa.5.6|n
+וַתֵּהֹם|and it was stirred|1Sa.4.5|a
+חָמִיהָ|her father-in-law|1Sa.4.19|n
+נְדִיבִים|noble|1Sa.2.8|o
+הַמִּפְתָּן|the threshold|1Sa.5.4|n
+וּמוֹרָה|and a razor|1Sa.1.11|n
+יַנְחִלֵם|he makes inherit them|1Sa.2.8|a
+הַשִּׁנַּיִם|the prongs|1Sa.2.13|n
+לְהַבְרִיאֲכֶם|by fattening yourselves|1Sa.2.29|o
+וְכִעֲסַתָּה|and she provoked her|1Sa.1.6|a
+תַּכְעִסֶנָּה|she provoked her|1Sa.1.7|a
+וְנֵר|and the lamp of|1Sa.3.3|n
+נְגָפָנוּ|he has defeated us|1Sa.4.3|a
+וַיִּתְיַצַּב|and he stood|1Sa.3.10|a
+וְכָבֵד|and heavy|1Sa.4.18|o
+נָעוֹת|quivering|1Sa.1.13|o
+וַתִּטֹּשׁ|and it spread out|1Sa.4.2|a
+מְשִׁיחִי|my anointed|1Sa.2.35|n
+מָרַת|bitter of|1Sa.1.10|o
+יִגָּמֵל|he will be weaned|1Sa.1.22|a
+גָּמְלֵךְ|wean you|1Sa.1.23|o
+גָּמְלָהּ|she had weaned|1Sa.1.23|o
+גְּמָלַתּוּ|she had weaned him|1Sa.1.24|a
+בָּעֳנִי|on the affliction of|1Sa.1.11|n
+קְשַׁת|hard of|1Sa.1.15|o
+מְצַפֶּה|watching|1Sa.4.13|o
+וַתִּכְרַע|and she bowed down|1Sa.4.19|a
+וְכַלָּתוֹ|and his daughter-in-law|1Sa.4.19|n
+וַתֵּינֶק|and she suckled|1Sa.1.23|a
+חֲסִידָיו|his faithful|1Sa.2.9|o
+כִּחֵד|he hid|1Sa.3.18|a
+וַתִּדֹּר|and she vowed|1Sa.1.11|a
+מַשְׁפִּיל|bringing low|1Sa.2.7|o
+יִדָּמּוּ|they will be silenced|1Sa.2.9|a
+מְבֻשָּׁל|boiled|1Sa.2.15|o
+וּמְעִיל|and a robe|1Sa.2.19|n
+קָשְׁתָה|it is hard|1Sa.5.7|a
+הָאַדִּירִים|mighty|1Sa.4.8|o
+וְכַעְסִי|and my provocation|1Sa.1.16|n
+רָחַב|it has opened wide|1Sa.2.1|a
+יִגְבַּר|he will prevail|1Sa.2.9|a
+עֲלִלוֹת|deeds|1Sa.2.3|n
+יָדִין|he will judge|1Sa.2.10|a
+יִכְבֶּה|it was extinguished|1Sa.3.3|a
+הַמְבַשֵּׂר|the bearer of news|1Sa.4.17|o
+בַּכִּיּוֹר|in the pot|1Sa.2.14|n
+וְגָדַעְתִּי|and I will cut off|1Sa.2.31|a
+נִשְׂכָּרוּ|they hire themselves out|1Sa.2.5|a
+הַצְּעָקָה|the outcry|1Sa.4.14|n
+וּרְעֵבִים|and hungry|1Sa.2.5|o
+תִּשְׁתַּכָּרִין|you will be drunk|1Sa.1.14|a
+מֵהַמַּעֲרָכָה|from the battle line|1Sa.4.12|n
+נִתְכְּנוּ|they are measured|1Sa.2.3|a
+וּמַעֲשִׁיר|and making rich|1Sa.2.7|o
+אָזְרוּ|they gird on|1Sa.2.4|a
+וַיַּצִּיגוּ|and they placed|1Sa.5.2|a
+שִׂיחִי|my complaint|1Sa.1.16|n
+שֵׁלָתֵךְ|your petition|1Sa.1.17|n
+שְׁאֵלָתִי|my petition|1Sa.1.27|n
+הַשְּׁאֵלָה|the petition|1Sa.2.20|n
+הַצֹּבְאוֹת|who were serving|1Sa.2.22|o
+הַכְּהֻנּוֹת|the priesthoods|1Sa.2.36|n
+מָנוֹת|portions|1Sa.1.4|n
+מָנָה|a portion|1Sa.1.5|n
+הַרְּעִמָהּ|to disconcert her|1Sa.1.6|o
+לְשִׁכֹּרָה|to a drunken|1Sa.1.13|o
+הַמַּרְאָה|the vision|1Sa.3.15|n
+צִרֶיהָ|her pangs|1Sa.4.19|n
+שְׂבֵעִים|satisfied|1Sa.2.5|o
+כִּהָה|he rebuked|1Sa.3.13|a
+עָלַץ|it rejoices|1Sa.2.1|a
+בַּדּוּד|in the kettle|1Sa.2.14|n
+טְחֹרִים|tumors|1Sa.5.9|n
+מֵאַשְׁפֹּת|from ash heap|1Sa.2.8|n
+וְהַמַּזְלֵג|and the fork|1Sa.2.13|n
+הַמַּזְלֵג|the fork|1Sa.2.14|n
+כֵּהוֹת|dim|1Sa.3.2|o
+דֵּעוֹת|knowledge|1Sa.2.3|n
+סְפָחֵנִי|attach me|1Sa.2.36|a
+חָרֵד|trembling|1Sa.4.13|o`,
+`חָלָב|milk|1Sa.7.9|n
 הָאֲתֹנוֹת|the she-asses|1Sa.9.3|n
-וַיִּלָּכֵד|and he was taken by lot|1Sa.10.21|a
-וָהָלְאָה|and beyond|1Sa.10.3|o
-וַתִּצְלַח|and it rushed|1Sa.10.10|a
-שִׁכְמוֹ|his shoulder|1Sa.10.9|n
 אָשָׁם|a guilt offering|1Sa.6.3|n
-מָאָסוּ|they have rejected|1Sa.8.7|a
-לַמּוֹעֵד|to the appointed time|1Sa.9.24|n
-לְנָגִיד|to ruler|1Sa.9.16|n
-הָעֲגָלָה|the cart|1Sa.6.8|n
 שֹׁחַד|a bribe|1Sa.8.3|n
-שְׁמָהּ|its name|1Sa.7.12|n
-לַעֲמֹד|to stand|1Sa.6.20|o
-וַיִּזְבְּחוּ|and they sacrificed|1Sa.6.15|a
-הָרֹאֶה|the seer|1Sa.9.9|n
-בֹּאוֹ|he comes|1Sa.9.13|o
-בִּשְׂדֵה|in the region of|1Sa.6.1|n
-הַלֶּחֶם|the bread|1Sa.9.7|n
-וָמָעְלָה|and up -wards|1Sa.10.23|o
-וּמֵעַל|and from on|1Sa.6.5|o
-אַגִּיד|I will tell|1Sa.9.19|a
-וַאֲכַלְתֶּם|and you will eat|1Sa.9.19|a
-הַחוּצָה|to the outside|1Sa.9.26|n
+שִׁלְשׁוֹם|three days ago|1Sa.10.11|n
 רֵיקָם|empty|1Sa.6.3|o
-עֹלִים|going up|1Sa.9.11|o
-הֶעֱלוּ|they offered up|1Sa.6.14|a
-הֵבִיאוּ|they brought|1Sa.10.27|a
-כַּעֲלוֹת|when came up|1Sa.9.26|o
-רְדוּ|come down|1Sa.6.21|a
-וַיִּתְנַבֵּא|and he prophesied|1Sa.10.10|a
-לְכֻלָּם|to all of them|1Sa.6.4|n
-בִּדְרָכָיו|in his ways|1Sa.8.3|n
-מָצָאוּ|they found|1Sa.9.4|a
-בְּלֶכְתּוֹ|when he went|1Sa.9.9|o
-וּשְׂמֹאול|and left|1Sa.6.12|n
 הַפָּרוֹת|the cows|1Sa.6.7|n
-וְהָיִינוּ|and we will be|1Sa.8.20|a
-לִבְנִי|for my son|1Sa.10.2|n
-תָּבֹאנָה|they will come|1Sa.10.7|a
-כְּבֹאֲכֶם|when you come|1Sa.9.13|o
-הָלַכְנוּ|we have walked|1Sa.9.6|a
-וְנוֹדַע|and it will be known|1Sa.6.3|a
-דַּרְכֵּנוּ|our journey|1Sa.9.6|n
-תָּשִׂימוּ|you will put|1Sa.6.8|a
-לְשִׁבְטֵיכֶם|to your tribes|1Sa.10.19|n
-הִתְקַבְּצוּ|they had gathered together|1Sa.7.7|a
-הָאֹתוֹת|the signs|1Sa.10.7|n
 וַיָּרִעוּ|and they shouted|1Sa.10.24|a
-הִתְיַצְּבוּ|present yourselves|1Sa.10.19|a
-דּוֹד|the uncle of|1Sa.10.14|n
+בְּמַעֲלֵה|on the ascent of|1Sa.9.11|n
 עָלוֹת|nursing|1Sa.6.7|o
-פַּךְ|the flask of|1Sa.10.1|n
-מַלְכֵּנוּ|our king|1Sa.8.20|n
-אַרְצְכֶם|your land|1Sa.6.5|n
-לַעֲבָדָיו|to his servants|1Sa.8.14|n
-מֵאַחֲרֵיהֶם|from after them|1Sa.6.7|o
-וָאַיִן|and there not|1Sa.9.4|n
-בִּדְרָכֶיךָ|in your ways|1Sa.8.5|n
-וְנִלְחַם|and he will fight|1Sa.8.20|a
-מִתְנַבְּאִים|prophesying|1Sa.10.5|o
-הַמַּעֲשִׂים|the deeds|1Sa.8.8|n
-זִבְחֵי|the sacrifices of|1Sa.10.8|n
-מָאֲסוּ|they have rejected|1Sa.8.7|a
-בַּחוּרֵיכֶם|your young men|1Sa.8.16|n
 עֲגָלָה|a cart|1Sa.6.7|n
-וְלָשׂוּם|and to appoint|1Sa.8.12|o
-וְיַעֲבֹר|so he may pass on|1Sa.9.27|o
-לַנָּבִיא|to the prophet|1Sa.9.9|n
-וְהִגִּיד|and he will tell|1Sa.9.8|a
-תִּמְצְאוּן|you will find|1Sa.9.13|a
-וַתַּעֲנֶינָה|and they answered|1Sa.9.12|a
-לְשָׁפְטֵנוּ|to judge us|1Sa.8.5|o
-מֵהַבָּמָה|from the high place|1Sa.9.25|n
-מְשָׁחֲךָ|he has anointed you|1Sa.10.1|a
-נֶחְבָּא|hiding himself|1Sa.10.22|o
 לְמָשָׁל|a proverb|1Sa.10.12|n
+נֶחְבָּא|hiding himself|1Sa.10.22|o
+פָּרוֹת|cows|1Sa.6.7|n
 בָּעֲגָלָה|on the cart|1Sa.6.7|n
 מִשִּׁכְמוֹ|from his shoulder|1Sa.9.2|n
-כְּהַיּוֹם|as the day|1Sa.9.13|n
-וְשִׁלַּחְתִּיךָ|and I will send you away|1Sa.9.19|a
-וּלְקַחְתֶּם|and you will take|1Sa.6.8|a
-עַבְדֵיכֶם|your servants|1Sa.8.16|n
-הַמְּקוֹמוֹת|the places|1Sa.7.16|n
-וַיַּעֲנֵהוּ|and he answered him|1Sa.7.9|a
-צֹאנְכֶם|your flock|1Sa.8.17|n
-קִבְצוּ|gather|1Sa.7.5|a
-וַיִּשְׁפְּכוּ|and they poured out|1Sa.7.6|a
-וַיָּרֻצוּ|and they ran|1Sa.10.23|a
-הַזֶּבַח|the sacrifice|1Sa.9.13|n
-כִּשְׁלֹשִׁים|about thirty|1Sa.9.22|n
-בַּעַדְכֶם|for you|1Sa.7.5|o
-הַקָּדוֹשׁ|holy|1Sa.6.20|o
-וְכַרְמֵיכֶם|and your vineyards|1Sa.8.15|n
-וְהַגִּלְגָּל|and Gilgal|1Sa.7.16|p
+צַלְמֵי|the images of|1Sa.6.5|n
+מִקְרֶה|chance|1Sa.6.9|n
+יַעְשֹׂר|he will take a tenth|1Sa.8.15|a
+טְחֹרֵי|the tumors of|1Sa.6.4|n
+וְדָאַג|and he will be anxious|1Sa.9.5|a
+עַכְבְּרֵי|the mice of|1Sa.6.4|n
+הָאַרְגַּז|the box|1Sa.6.11|n
 וַיִּנָּגְפוּ|and they were defeated|1Sa.7.10|a
-כִּכְּרוֹת|the round loaves of|1Sa.10.3|n
+הָאָשָׁם|the guilt offering|1Sa.6.4|n
 וַיְמָאֲנוּ|and they refused|1Sa.8.19|a
-הָאָשָׁם|the guilt offering|1Sa.6.4|n`,
-`לוֹ|to him|1Sa.11.5|o
-שָׁאוּל|Shaul|1Sa.11.4|p
-קוֹל|the sound of|1Sa.15.14|n
-טוֹב|good|1Sa.15.22|o
-אֲלָפִים|thousand|1Sa.13.2|n
-בְּיָדוֹ|in his hand|1Sa.14.27|n
-לְמֶלֶךְ|to king|1Sa.15.1|n
-פֶּן|lest|1Sa.13.19|o
-יִפְתָּח|Yiftach|1Sa.12.11|p
-וַיֵּרֶד|and he went down|1Sa.15.12|a
-לָעָם|to the people|1Sa.11.5|n
-לַיְלָה|night|1Sa.14.36|n
-בְּמָלְכוֹ|when he became king|1Sa.13.1|o
-עֵינַי|my eyes|1Sa.12.3|n
-הִגִּיד|he told|1Sa.14.1|a
-הַמְּלוּכָה|the kingship|1Sa.11.14|n
-וַיִּשְׁאַל|and he enquired|1Sa.14.37|a
-מְעַט|a little of|1Sa.14.29|n
-מְאוּמָה|anything|1Sa.12.4|n
+יוֹאֵל|Yoel|1Sa.8.2|p
+וַיִּשְׁאֲבוּ|and they drew|1Sa.7.6|a
+וְצַלְמֵי|and the images of|1Sa.6.5|n
+וַיְהֻמֵּם|and he routed them|1Sa.7.10|a
+וְחָלִיל|and flute|1Sa.10.5|n
+יֶחְדַּל|he should cease|1Sa.9.5|a
+וּבְפָרָשָׁיו|and among his horsemen|1Sa.8.11|n
+וַיַּצְעֵק|and he called together|1Sa.10.17|a
+קְצִירוֹ|his harvest|1Sa.8.12|n
+וַיְבַקְּעוּ|and they split|1Sa.6.14|a
+קֹצְרִים|harvesting|1Sa.6.13|o
+וְלִקְצֹר|and to harvest|1Sa.8.12|o
+יַעְצֹר|he will rule|1Sa.9.17|a
+לִשְׁכָּתָה|to room|1Sa.9.22|n
+תַּעְצֹר|she will retain|1Sa.10.1|a
+וּפָגַעְתָּ|and you will meet|1Sa.10.5|a
+תָּעִיד|you will warn|1Sa.8.9|a
+בְּמֶרְכַּבְתּוֹ|in his chariot|1Sa.8.11|n
+וַיִּבְזֻהוּ|and they despised him|1Sa.10.27|a
+לְסָרִיסָיו|to his officials|1Sa.8.15|n
+וְכִנּוֹר|and harp|1Sa.10.5|n
+אָן|where|1Sa.10.14|o
+נָטַשׁ|he has abandoned|1Sa.10.2|a
+וַיִּתְאַבְּלוּ|and they mourned|1Sa.6.19|a
+מִשְׁנֵהוּ|his second|1Sa.8.2|n
+וַיִּשָּׁקֵהוּ|and he kissed him|1Sa.10.1|a
+הָאֲתֹנֹת|the she-asses|1Sa.9.3|n
+וְלָאֲתֹנוֹת|and to the she-asses|1Sa.9.20|n
+מִצִּדּוֹ|from its side|1Sa.6.8|n
+לַטַּבָּח|to the cook|1Sa.9.23|n
+הַטַּבָּח|the cook|1Sa.9.24|n
+וְחָלַפְתָּ|and you will pass on|1Sa.10.3|a
+בִּמְסִלָּה|on a highway|1Sa.6.12|n
+זָקַנְתָּ|you have become old|1Sa.8.5|a
+וַיִשַּׁרְנָה|and they were straight|1Sa.6.12|a
+וְהָעֲגָלָה|and the cart|1Sa.6.14|n
+וּלְאֹפוֹת|and to bakers|1Sa.8.13|n
+הַמְּלֻכָה|the kingship|1Sa.10.25|n
+הַבָּצַע|unjust gain|1Sa.8.3|n
+הַצְּעִרָה|the insignificant|1Sa.9.21|o
+וּלְסַרְנֵיכֶם|and to your rulers|1Sa.6.4|n
+לְעַזָּה|for Azzah|1Sa.6.17|p
+וַיָּצוּמוּ|and they fasted|1Sa.7.6|a
+צַעֲקָתוֹ|its cry of distress|1Sa.9.16|n
+וְלַקֹּסְמִים|and the diviners|1Sa.6.2|o
+לִשְׁאֹב|to draw|1Sa.9.11|o
+הַלֹּחֲצִים|that were oppressing|1Sa.10.18|o
+וְתֹף|and tambourine|1Sa.10.5|n
+גְּדָיִים|kids|1Sa.10.3|n
+קְבֻרַת|the tomb of|1Sa.10.2|n
+וַיַּרְעֵם|and he thundered|1Sa.7.10|a
+הַמָּנָה|the portion|1Sa.9.23|n
+נְצִבֵי|the garrisons of|1Sa.10.5|n
+טְחֹרֵיכֶם|your tumors|1Sa.6.5|n
+טְחֹרֵיהֶם|their tumors|1Sa.6.11|n
+וּתְשֻׁבָתוֹ|and his return|1Sa.7.17|n
+מֵאִתְּמוֹל|from yesterday|1Sa.10.11|n
+רֶבַע|a fourth part of|1Sa.9.8|n
+עַכְבְּרֵיכֶם|your mice|1Sa.6.5|n
+וְעַכְבְּרֵי|and the mice of|1Sa.6.18|n`,
+`סִיסְרָא|Sisera|1Sa.12.9|p
+מִיכַל|Michal|1Sa.14.49|p
 בַּעֲבוּר|for the sake of|1Sa.12.22|n
-רְאוּ|see|1Sa.14.29|a
-יֹאכַל|he will eat|1Sa.14.24|a
-וַיַּגִּידוּ|and they told|1Sa.11.9|a
-לְכָה|come|1Sa.14.1|a
-פִּיו|his mouth|1Sa.14.26|n
-חָטָאנוּ|we have sinned|1Sa.12.10|a
-וְאַחַר|and after|1Sa.11.7|o
-הַדָּם|the blood|1Sa.14.32|n
-מוּל|opposite to|1Sa.14.5|n
-בַּגִּלְגָּל|at Gilgal|1Sa.13.7|p
-אַהֲרֹן|Aharon|1Sa.12.6|p
 פַּחַד|the dread of|1Sa.11.7|n
-לְהַעֲלוֹת|to offer up|1Sa.13.10|o
-אֵפוֹד|an ephod|1Sa.14.3|n
-הַגִּידָה|tell|1Sa.14.43|a
-הַלָּיְלָה|the night|1Sa.15.11|n
-יָמִין|right|1Sa.11.2|n
-נְתָנָם|he has given them|1Sa.14.10|a
-תֹּאמְרוּן|you will say|1Sa.11.9|a
-יוּמַת|he will be put to death|1Sa.11.13|a
-תִּירָאוּ|you be afraid|1Sa.12.20|a
-פִּינְחָס|Pinchas|1Sa.14.3|p
-אֵינֶנּוּ|he not|1Sa.11.7|n
-לְאֹהָלָיו|to his tents|1Sa.13.2|n
-גֵּי|the valley of|1Sa.13.18|n
-מִיִּשְׂרָאֵל|from Yisrael|1Sa.13.2|p
-לָקַחְתִּי|have I taken|1Sa.12.3|a
 מַצַּב|the garrison of|1Sa.13.23|n
-וּדְעוּ|and know|1Sa.12.17|a
-וְנֹשֵׂא|and bearer of|1Sa.14.13|o
-חֲנִית|a spear|1Sa.13.19|n
-עֵד|a witness|1Sa.12.5|n
 רֵאשִׁית|the choicest of|1Sa.15.21|n
-מִהְיוֹת|from being|1Sa.15.26|o
-בְּיָדֵנוּ|in our hand|1Sa.14.10|n
-קְצִיר|the harvest of|1Sa.12.17|n
-יִפְנֶה|it turned|1Sa.13.17|a
-וְיוֹנָתָן|and Yonatan|1Sa.13.16|p
-וַיִּשְׂמַח|and he rejoiced|1Sa.11.15|a
-הֶחֱרִים|he totally destroyed|1Sa.15.8|a
-אָמוּת|I will die|1Sa.14.43|a
+הַסֶּלַע|the rock|1Sa.14.4|n
 אָבוּ|they were willing|1Sa.15.9|a
-בְּחַרְתֶּם|you have chosen|1Sa.12.13|a
-בְּקוֹלָם|to their voice|1Sa.15.24|n
-יוֹסִף|may he add|1Sa.14.44|a
-וְהַבָּקָר|and the cattle|1Sa.15.9|n
 מְהוּמָה|panic|1Sa.14.20|n
-מַלְכְּכֶם|your king|1Sa.12.12|n
-הִתְהַלַּכְתִּי|I have walked about|1Sa.12.2|a
-וָאֵלֵךְ|and I went|1Sa.15.20|a
-מֵאַחֲרַי|from after me|1Sa.15.11|o
-בְּזֹאת|by this|1Sa.11.2|o
-וְשַׂמְתִּיהָ|and I will make it|1Sa.11.2|a
-הַנִּמְצְאִים|who were found|1Sa.13.15|o
-יָסַף|he repeated|1Sa.15.35|a
-וַיִּתְפֹּשׂ|and he seized|1Sa.15.8|a
-וַיַּחְמֹל|and he had compassion|1Sa.15.9|a
-אַלְפַּיִם|two thousand|1Sa.13.2|n
-וַיִּבְחַר|and he chose|1Sa.13.2|a
-לְעֵבֶר|to a side|1Sa.14.40|n
-וַתֹּאמְרוּ|and you said|1Sa.12.12|a
-וַתֵּשְׁבוּ|and you dwelt|1Sa.12.11|a
-וְשׁוּב|and return|1Sa.15.25|a
-נַעֲלֶה|we will go up|1Sa.14.9|a
-לְאַנְשֵׁי|to the men of|1Sa.11.9|n
-וּבְהַר|and in the hill country of|1Sa.13.2|n
-וְנַעַבְדֶךָּ|and we will serve you|1Sa.11.1|o
-לִשְׁמוּאֵל|to Shmuel|1Sa.15.11|p
-עָזַבְנוּ|we have forsaken|1Sa.12.10|a
-מַמְלַכְתְּךָ|your kingdom|1Sa.13.13|n
-הַגִּישׁוּ|bring near|1Sa.14.34|a
-כְּשֵׁשׁ|about six|1Sa.13.15|n
-מוֹתוֹ|his death|1Sa.15.35|n
-בִּכְנַף|on the skirt of|1Sa.15.27|n
-הַשָּׁלָל|the plunder|1Sa.14.32|n
+פִּנּוֹת|the corners of|1Sa.14.38|n
 הַמַּכָּה|the slaughter|1Sa.14.14|n
+הִתְיַצְּבוּ|present yourselves|1Sa.12.7|a
+מְשִׁיחוֹ|his anointed|1Sa.12.3|n
+הָבָה|give|1Sa.14.41|a
+יוֹנֵק|a small child|1Sa.15.3|n
 מֶרִי|rebellion|1Sa.15.23|n
-שׁוֹרוֹ|his ox|1Sa.14.34|n
-יוֹנֵק|a suckling-child|1Sa.15.3|n
 וּתְרָפִים|and teraphim|1Sa.15.23|n
-צִוְּךָ|he commanded you|1Sa.13.14|a
-וְאֶלֶף|and one thousand|1Sa.13.2|n
-וְשֵׁשֶׁת|and six|1Sa.13.5|n
-וַיִּטְבֹּל|and he dipped|1Sa.14.27|a
-מִתְהַלֵּךְ|walking about|1Sa.12.2|o
-וְנִשְׁלְחָה|so let us send|1Sa.11.3|o
-לָקַחְתָּ|you have taken|1Sa.12.4|a
-וְהִכִּיתָה|and you will attack|1Sa.15.3|a
-וְנַעְבְּרָה|so let us pass over|1Sa.14.1|o
-וְהָרֹאשׁ|and the company|1Sa.13.18|n
-תָּסוּרוּ|you turn aside|1Sa.12.20|a
-וַיִּפְקְדֵם|and he mustered them|1Sa.11.8|a
-וַיּוֹשַׁע|and he delivered|1Sa.14.23|a
-אֹסִפְךָ|I should destroy you|1Sa.15.6|a
-כַּלּוֹתָם|they destroy|1Sa.15.18|o
-מֵהָעֵבֶר|from the other side|1Sa.14.4|n
-וַיִּמְאָסְךָ|and he has rejected you|1Sa.15.23|a
-מִשְּׁלַל|any of the plunder of|1Sa.14.30|n
-בְּיוֹנָתָן|in Yonatan|1Sa.14.39|p
 חָרְדוּ|they trembled|1Sa.13.7|a
-נִהְיֶה|we will be|1Sa.14.40|a
-וּנְתָנָהּ|and he will give it|1Sa.15.28|a
-נֵצֵא|will we go out|1Sa.11.10|a
-וַיּוֹצִיאוּ|and they brought out|1Sa.12.8|a
-וַנַּעֲבֹד|and we have served|1Sa.12.10|a
-יְראוּ|fear|1Sa.12.24|a
-כְּעֶשְׂרִים|about twenty|1Sa.14.14|n
-נֶאֱסָפִים|gathering|1Sa.13.11|o
-חַטָּאתִי|my sin|1Sa.15.25|n
-וְגִלְעָד|and Gilad|1Sa.13.7|p
-וְהִשְׁתַּחֲוֵיתִי|and I will bow down|1Sa.15.30|a
-גֹּשׁוּ|draw near|1Sa.14.38|a
-וַיְסַפְּרוּ|and they recounted|1Sa.11.5|a
-הִתְפַּלֵּל|pray|1Sa.12.19|a
-וַיָּפֻצוּ|and they were scattered|1Sa.11.11|a
-בַּיָּעַר|in the forest|1Sa.14.25|n
-וַיִּשְׂמָחוּ|and they were glad|1Sa.11.9|a
-לְמוֹעֵד|to the appointed time of|1Sa.13.11|n
+נְצִיב|the garrison of|1Sa.13.3|n
+טָעַמְתִּי|I tasted|1Sa.14.29|a
+הַחֹרִים|the holes|1Sa.14.11|n
+וַיֹּאֶל|and he had put under oath|1Sa.14.24|a
+מֵיטַב|the best of|1Sa.15.9|n
+הֵלֶךְ|a flowing of|1Sa.14.26|n
 הַדְּבָשׁ|the honey|1Sa.14.27|n
-וַיַּדְבְּקוּ|and they pursued closely|1Sa.14.22|a
 זָקַנְתִּי|I am old|1Sa.12.2|a
-הוֹאִיל|he was determined|1Sa.12.22|a`,
-`שָׁם|there|1Sa.19.3|o
-בְּיַד|in the hand of|1Sa.17.50|n
-שְׁמוּאֵל|Shmuel|1Sa.16.1|p
-מִפְּנֵי|from before|1Sa.19.10|n
-בְּרִית|a covenant|1Sa.18.3|n
-הַשָּׂדֶה|the field|1Sa.20.11|n
-וַיִּשְׁמַע|and he heard|1Sa.17.11|a
-וַיָּשֶׂם|and he put|1Sa.17.40|a
-וְאָנֹכִי|and I|1Sa.16.3|o
-וְדָוִד|and David|1Sa.17.12|p
-אֶבֶן|a stone|1Sa.17.49|n
-וַיֵּצְאוּ|and they went out|1Sa.18.30|a
-עִמָּךְ|with you|1Sa.17.37|o
-אֲבָנִים|stones|1Sa.17.40|n
-וְהִיא|and she|1Sa.18.19|o
-וּשְׁמוֹ|and his name|1Sa.17.12|n
-מִיכַל|Michal|1Sa.18.20|p
-רַגְלָיו|his feet|1Sa.17.6|n
-וַתִּקַּח|and she took|1Sa.19.13|a
-הַמַּלְאָכִים|the messengers|1Sa.19.15|n
-בַּקִּיר|in the wall|1Sa.19.10|n
-וַיִּגַּשׁ|and he drew near|1Sa.17.16|a
-וַיָּקֻמוּ|and they arose|1Sa.17.52|a
-בָּאתִי|I have come|1Sa.16.2|a
-וַיַּשְׁכֵּם|and he rose early|1Sa.17.20|a
-בַּמֶּלֶךְ|to the king|1Sa.18.22|n
-הַחֹדֶשׁ|the new moon|1Sa.20.24|n
-כְּאַחַד|like one|1Sa.17.36|n
-וְלֵךְ|and go|1Sa.16.1|a
-הַחֲנִית|the spear|1Sa.18.11|n
-יֵלֵךְ|he will go|1Sa.17.32|a
-הַחִצִּים|the arrows|1Sa.20.20|n
-אֶשְׁלַח|I will send|1Sa.20.21|a
-קָם|he arose|1Sa.17.48|a
-וְחֵי|and life of|1Sa.20.3|o
-וְשָׁמַע|and he will hear|1Sa.16.2|a
-רֹעַ|the wickedness of|1Sa.17.28|n
-עֵינַיִם|eyes|1Sa.16.12|n
-יֵדַע|he know|1Sa.20.3|a
-שֶׂה|a sheep|1Sa.17.34|n
-הַמִּטָּה|the bed|1Sa.19.13|n
-וְאֶתְּנָה|so let me give|1Sa.17.44|o
-וּלְבֶהֱמַת|and to the animal of|1Sa.17.44|n
-יְפֵה|beautiful of|1Sa.16.12|o
-וַיִּרָא|and he was afraid|1Sa.18.12|a
-שַׁעֲרֵי|the gates of|1Sa.17.52|n
-מֵהַנְּעָרִים|from the young men|1Sa.16.18|n
-וַיַּאַסְפוּ|and they gathered|1Sa.17.1|a
-אֵשֵׁב|I will sit|1Sa.20.5|a
+הַכַּרְמֶלָה|to Carmel|1Sa.15.12|p
+הוֹאִיל|he was determined|1Sa.12.22|a
+גֹּלּוּ|roll|1Sa.14.33|a
+כְּאֶתְמוֹל|as yesterday|1Sa.14.21|n
+מִשַּׂעֲרַת|one of the hair of|1Sa.14.45|n
+קִדְמַת|the east of|1Sa.13.5|n
+וַיִּפְדּוּ|and they redeemed|1Sa.14.45|a
+מֵחֲדֹל|from ceasing|1Sa.12.23|o
+וּבַסְּלָעִים|and in cliffs|1Sa.13.6|n
+וְשֵׁן|and the tooth of|1Sa.14.4|n
+דְּבָשׁ|honey|1Sa.14.26|n
+מִגָּמָל|from a camel|1Sa.15.3|n
+וְהַחֲרַמְתֶּם|and you will totally destroy|1Sa.15.3|a
+וְהַחֲרַמְתָּה|and you will totally destroy|1Sa.15.18|a
+הֶחֱרַמְתִּי|I totally destroyed|1Sa.15.20|a
+מַשִּׂיג|reached|1Sa.14.26|o
+בְּגַדְתֶּם|you have acted treacherously|1Sa.14.33|a
+מִנְּעֻרַי|since my youth|1Sa.12.2|n
+וַחֲנִית|and a spear|1Sa.13.22|n
+תַּמְרוּ|you will rebel against|1Sa.12.14|a
+וַתָּאֹרְנָה|and they brightened|1Sa.14.27|a
+וְנָבֹזָה|and let us plunder|1Sa.14.36|o
+נֵצַח|the eminence of|1Sa.15.29|n
+וַיּוֹחֶל|and he waited|1Sa.13.8|a
+תַּחְמֹל|you must have compassion|1Sa.15.3|a
+וַיָּרֶב|and he lay in wait|1Sa.15.5|a
+חָמַל|it had compassion|1Sa.15.15|a
+יִטֹּשׁ|he will abandon|1Sa.12.22|a
+בַּמְּעָרוֹת|in caves|1Sa.13.6|n
+הִתְאַבֵּל|he mourned|1Sa.15.35|a
+וְחָרָשׁ|and a craftsman|1Sa.13.19|n
+עָשַׁקְתִּי|I have oppressed|1Sa.12.3|a
+עֲשַׁקְתָּנוּ|you have oppressed us|1Sa.12.4|a
+הַצֹּפִים|the watchmen|1Sa.14.16|o
+וְהַמִּשְׁנִים|and the second|1Sa.15.9|n
+יַרְשִׁיעַ|he acted wickedly|1Sa.14.47|a
+וַיִּתְחַבְּאוּ|and they hid themselves|1Sa.13.6|a
+הִתְחַבְּאוּ|they have hidden themselves|1Sa.14.11|a
+הַמִּתְחַבְּאִים|who had hidden themselves|1Sa.14.22|o
+הָרִמּוֹן|pomegranate tree|1Sa.14.2|n
+הַשְּׁבֻעָה|the oath|1Sa.14.26|n
+וְאַעְלִים|so I may hide|1Sa.12.3|o
+מְעִילוֹ|his robe|1Sa.15.27|n
+שִׁכְּלָה|it has made childless|1Sa.15.33|a
+תִּשְׁכַּל|she will become childless|1Sa.15.33|a
+נָפַץ|it was scattered|1Sa.13.11|a
+הַנִּשְׁקָף|which looks down|1Sa.13.18|o
+הַתֹּהוּ|emptiness|1Sa.12.21|n
+מֵעֹלֵל|from a child|1Sa.15.3|n
+רַצּוֹתִי|I have crushed|1Sa.12.3|a
+רַצּוֹתָנוּ|you have crushed us|1Sa.12.4|a
+הַחַטָּאִים|the sinners|1Sa.15.18|o
+נִבְאַשׁ|it has made itself odious|1Sa.13.4|a
+הַכָּרִים|the lambs|1Sa.15.9|n
+עָכַר|he has troubled|1Sa.14.29|a
+וּבַחֲוָחִים|and in thickets|1Sa.13.6|n
+טָעַם|it tasted|1Sa.14.24|a
+קֶסֶם|divination|1Sa.15.23|n
+וּנְחַדֵּשׁ|so we may renew|1Sa.11.14|o
+הַמַּצָּב|the garrison|1Sa.14.15|n
+וַיְנַתְּחֵהוּ|and he cut in pieces it|1Sa.11.7|a
+לְחֶרְדַּת|a trembling of|1Sa.14.15|n
+הַיּוֹתֵר|the rest|1Sa.15.15|n
+נִסְכָּלְתָּ|you have acted foolishly|1Sa.13.13|a
+אוּרִים|Urim|1Sa.14.41|n
+בְּאַשְׁמֹרֶת|in the watch of|1Sa.11.11|n
+וָאֶתְאַפַּק|and I forced myself|1Sa.13.12|a
+הַפְצַר|presumption|1Sa.15.23|o
+בִּנְקוֹר|by gouging out|1Sa.11.2|o
+הַבְּכִירָה|the firstborn|1Sa.14.49|n
+יְשַׁקֵּר|he will deal falsely|1Sa.15.29|a`,
+`הַחֲנִית|the spear|1Sa.18.11|n
+וָהָלְאָה|and beyond|1Sa.20.22|o
+הַתְּרָפִים|the teraphim|1Sa.19.13|n
+הַחַלּוֹן|the window|1Sa.19.12|n
 הַמַּעֲרָכָה|the battle line|1Sa.17.20|n
-אֶתֶּן|I will give|1Sa.18.17|a
-אַכֶּה|I will strike|1Sa.18.11|a
-בְּכַפּוֹ|in his palm|1Sa.19.5|n
-יִשָׁי|Yishai|1Sa.16.19|p
-תֹּאַר|form|1Sa.16.18|n
-וַיְבִאֵהוּ|and he brought him|1Sa.17.57|a
-וַיּוֹסֶף|and he repeated|1Sa.20.17|a
-מִצַּד|from the side of|1Sa.20.25|n
-וּמִיַּד|and from the hand of|1Sa.17.37|n
-אֵיפֹה|where?|1Sa.19.22|o
-וַיַּעֲבֵר|and he made pass by|1Sa.16.9|a
-נְתָנוֹ|he permitted him|1Sa.18.2|a
-כַּדְּבָרִים|according to the words|1Sa.17.23|n
-מֵעִמּוֹ|from with him|1Sa.18.13|o
-בְּשִׂמְחָה|with joy|1Sa.18.6|n
 מַעַרְכוֹת|the battle lines of|1Sa.17.10|n
 מִתַּעְרָהּ|from its sheath|1Sa.17.51|n
-וַיִּרְאֶה|and he saw|1Sa.17.42|a
-וְלִי|and to me|1Sa.18.8|o
-וַתָּשֶׂם|and she put|1Sa.19.13|a
-וַתַּגֵּד|and she told|1Sa.19.11|a
-שָׁלֹם|peace|1Sa.16.4|n
-מַרְאֵהוּ|his appearance|1Sa.16.7|n
 בְּאַהֲבָתוֹ|in his love|1Sa.18.3|n
-וַהֲסִרֹתִי|and I will remove|1Sa.17.46|a
-וַיִּקְרַב|and he drew near|1Sa.17.48|a
-הַשֻּׁלְחָן|the table|1Sa.20.34|n
-מֵהַכּוֹת|from striking down|1Sa.17.57|o
-בַּצֹּאן|the flock|1Sa.16.11|n
-הַקָּטָן|the young|1Sa.16.11|o
-וַיִּטֹּשׁ|and he left|1Sa.17.20|a
 חֵרֵף|he has defied|1Sa.17.26|a
+וַיִּטֹּשׁ|and he left|1Sa.17.20|a
 מְנַגֵּן|playing an instrument|1Sa.18.10|o
-הָעִזִּים|goat hair|1Sa.19.13|n
-הַעֲלוּ|bring up|1Sa.19.15|a
-אָזְנֶךָ|your ear|1Sa.20.12|n
-נִשְׁבַּעְנוּ|we have sworn an oath|1Sa.20.42|a
-מְשִׁיחוֹ|his anointed|1Sa.16.6|n
-גָּבְהוֹ|his height|1Sa.17.4|n
+וַיִּתְיַצֵּב|and he took his stand|1Sa.17.16|a
 הַצִּנָּה|the body shield|1Sa.17.7|n
-טָהוֹר|clean|1Sa.20.26|o
+גָּבְהוֹ|his height|1Sa.17.4|n
 וְכוֹבַע|and a helmet of|1Sa.17.5|n
-תָּבִיא|you will bring|1Sa.17.18|a
-שְׁלַח|send|1Sa.20.31|a
-מִמְּלֹךְ|from reigning|1Sa.16.1|o
-בֵּינֵיהֶם|between them|1Sa.17.3|o
-בְּמֵאָה|for a hundred|1Sa.18.25|n
-בְּשָׂרְךָ|your flesh|1Sa.17.44|n
-אֹהֵב|loving|1Sa.18.16|o
-הַמָּוֶת|death|1Sa.20.3|n
-קַשְׁתּוֹ|his bow|1Sa.18.4|n
+לְמוֹקֵשׁ|a snare|1Sa.18.21|n
+תְּמוֹל|yesterday|1Sa.20.27|n
+בְּתֻפִּים|with tambourines|1Sa.18.6|n
 נַגֵּן|to play|1Sa.16.18|o
-וְהַדָּבָר|and the matter|1Sa.20.23|n
-דִּבַּרְנוּ|we have spoken|1Sa.20.23|a
-וְנֵצֵא|so we may go out|1Sa.20.11|o
-יַכֶּנּוּ|he will strike him down|1Sa.17.25|a
-וְהִכִּתִיו|and I struck it|1Sa.17.35|a
-וַיַּעֲבִרֵהוּ|and he made pass by him|1Sa.16.8|a
-בָּאֵלֶּה|these|1Sa.16.10|o
-וַיִּכְרָת|and he cut off|1Sa.17.51|a
-מְצָא|find|1Sa.20.21|a
-לְאַחֶיךָ|to your brothers|1Sa.17.17|n
-וַיִּפָּקֵד|and it was empty|1Sa.20.25|a
-יַצִּילֵנִי|he will deliver me|1Sa.17.37|a
-וְגָלִיתִי|and I will uncover|1Sa.20.12|a
-בְּאֹיְבֵי|on enemies of|1Sa.18.25|o
-נִשְׁאַל|he asked for himself|1Sa.20.6|a
-וַיֶּאֱהָבֵהוּ|and he loved him|1Sa.16.21|a
-לִיהוֹנָתָן|to Yonatan|1Sa.20.13|p
-בַּזָּבַח|at the sacrifice|1Sa.16.3|n
-וּבַקִּיר|and the wall|1Sa.18.11|n
-חַסְדְּךָ|your covenant loyalty|1Sa.20.15|n
-וַיַּלְבֵּשׁ|and he clothed|1Sa.17.38|a
 וּבַחֲנִית|and with spear|1Sa.17.45|n
-יָרָה|he shot|1Sa.20.36|a
-מַעַרְכֹת|the battle lines of|1Sa.17.8|n
-מַעֲרָכָה|battle line|1Sa.17.21|n
-וַיִּשַׁר|and it was pleasing|1Sa.18.20|a
-וְנִגֵּן|and he will play|1Sa.16.16|a
+וַיְלַקֵּט|and he picked up|1Sa.20.38|a
 הִתְחַתֵּן|be son-in-law|1Sa.18.22|a
 לְהִתְחַתֵּן|to be son-in-law|1Sa.18.26|o
+וַיִּשַׁר|and it was pleasing|1Sa.18.20|a
+מַעַרְכֹת|the battle lines of|1Sa.17.8|n
+מַעֲרָכָה|battle line|1Sa.17.21|n
+וְנִגֵּן|and he will play|1Sa.16.16|a
 וַיָּטֶל|and he threw|1Sa.18.11|a
-וַיְשִׁבֻהוּ|and they brought him back|1Sa.17.30|a
-וַתֵּצֶאנָה|and they came out|1Sa.18.6|a
-אֶשְׁלָחֲךָ|I will send you|1Sa.16.1|a
-שַׁלְּחֵנִי|let me go|1Sa.20.29|a
-תִּקָּח|you will take|1Sa.17.18|a
-בְּעַבְדּוֹ|against his servant|1Sa.19.4|n
-עוֹדֶנִּי|I still|1Sa.20.14|o
-רֹאשְׁךָ|your head|1Sa.17.46|n
-וַיְסִרֵם|and he removed them|1Sa.17.39|a
-עֲוֹנִי|my iniquity|1Sa.20.1|n
-אָף|anger|1Sa.20.34|n
-מַלֵּא|fill|1Sa.16.1|a
-זַרְעִי|my offspring|1Sa.20.42|n
-רֻץ|run|1Sa.20.36|a
-הִתְקַדְּשׁוּ|consecrate yourselves|1Sa.16.5|a
-פַּעֲמָיִם|two times|1Sa.18.11|n
-וְהַשְּׁלִשִׁי|and the third|1Sa.17.13|o
-שְׁלִשִׁים|third|1Sa.19.21|o
-כְּתֵפָיו|his shoulders|1Sa.17.6|n
-מֵאֵצֶל|from beside|1Sa.20.41|n
-וַיֶּחֶרְדוּ|and they trembled|1Sa.16.4|a
-לְהִנָּקֵם|to avenge himself|1Sa.18.25|o
-מִמָּחֳרַת|from the next day of|1Sa.20.27|n
+הַדּוֹב|the bear|1Sa.17.34|n
+הַבֵּנַיִם|the champions|1Sa.17.4|n
 וּמִשְׁקַל|and the weight of|1Sa.17.5|n
-הַמְּעִיל|the robe|1Sa.18.4|n
-עֶגְלַת|a heifer of|1Sa.16.2|n`,
-`הָאָרֶץ|the land|1Sa.21.12|n
-לָךְ|to you|1Sa.24.12|o
-חַי|life|1Sa.25.26|o
-אֹתִי|me|1Sa.23.12|o
-עָלַי|on me|1Sa.22.8|o
-גָּד|Gad|1Sa.22.5|p
-יָדַעְתִּי|I know|1Sa.24.21|a
-מִזֶּה|from this|1Sa.23.26|o
-הַצֹּאן|the flock|1Sa.25.16|n
-בְּנִי|my son|1Sa.22.8|n
-קוּם|arise|1Sa.23.4|a
-וַאֲנָשָׁיו|and his men|1Sa.23.5|n
-בְּיָדִי|in my hand|1Sa.21.4|n
-וַיִּשְׁמְעוּ|and they heard|1Sa.22.1|a
-בַּעֲלֵי|the citizens of|1Sa.23.11|n
-וְשָׁאוּל|and Shaul|1Sa.22.6|p
-וְעָשִׂיתָ|and you will do|1Sa.24.5|a
-וַיִּלָּחֶם|and he fought|1Sa.23.5|a
-בִּשְׁמִי|in my name|1Sa.25.5|n
-מָאתַיִם|two hundred|1Sa.25.18|n
-מַכָּה|a defeat|1Sa.23.5|n
-הַמְּעָרָה|the cave|1Sa.24.4|n
-וַתָּקָם|and she arose|1Sa.25.41|a
-אֹתָךְ|you|1Sa.25.34|o
-וַיִּמָּלֵט|and he escaped|1Sa.22.1|a
-וַתֵּרֶא|and she saw|1Sa.25.23|a
-מֵאִישׁ|from man|1Sa.22.19|n
-יַגִּיד|he will tell|1Sa.22.22|a
-בְּמִדְבַּר|in the wilderness of|1Sa.23.14|n
-וְאַף|and indeed?|1Sa.21.6|o
-נְעָרִים|young men|1Sa.25.5|n
-בְּלִיַּעַל|worthlessness|1Sa.25.17|n
-בָּזֶה|in this|1Sa.21.10|o
-רֶשַׁע|wickedness|1Sa.24.14|n
-וְאוּלָם|and but|1Sa.25.34|o
-לְשַׁחֵת|to destroy|1Sa.23.10|o
-כְּנַף|the skirt of|1Sa.24.5|n
-וּבֶן|and son of|1Sa.22.13|n
-הַחַיִּים|the living|1Sa.25.29|o
-וַחֲמוֹר|and donkey|1Sa.22.19|n
-אַחֶרֶת|another|1Sa.21.10|o
-וַיִּרְדֹּף|and he pursued|1Sa.23.25|a
+הֶחָלָב|milk|1Sa.17.18|n
+מֵעִמָּדִי|from with me|1Sa.20.28|o
+עֶגְלַת|a heifer of|1Sa.16.2|n
+הַדֹּב|the bear|1Sa.17.37|n
+וְקָרֵב|and approaching|1Sa.17.41|o
+וּמַדָּיו|and his garments|1Sa.18.4|n
+וַיָּשֹׁסּוּ|and they plundered|1Sa.17.53|a
+כִּמְנוֹר|like a beam of|1Sa.17.7|n
+וַיֵּחַתּוּ|and they were dismayed|1Sa.17.11|a
+וְהַחֲנִית|and the spear|1Sa.18.10|n
+וְהֵרֵעוּ|and they shouted a war cry|1Sa.17.20|a
+וַיִּבְזֵהוּ|and he despised him|1Sa.17.42|a
+נִקְשְׁרָה|it was bound|1Sa.18.1|a
+מוֹשָׁבֶךָ|your seat|1Sa.20.18|n
+מוֹשָׁבוֹ|his seat|1Sa.20.25|n
+בַּכִּנּוֹר|on the harp|1Sa.16.16|n
+הַכִּנּוֹר|the harp|1Sa.16.23|n
+גְּבֹהַּ|height of|1Sa.16.7|o
+חֵרַפְתִּי|I defy|1Sa.17.10|a
+אֵיפַת|the ephah of|1Sa.17.17|n
+נָטַשְׁתָּ|you have left|1Sa.17.28|a
+מִתְאַבֵּל|mourning|1Sa.16.1|o
+מֵהָעֵדֶר|from the flock|1Sa.17.34|n
+אַהֲבַת|the love of|1Sa.20.17|n
+הִכְלִמוֹ|he had put him to shame|1Sa.20.34|a
+נִסָּה|he had put to test|1Sa.17.39|a
+נִסִּיתִי|I have put to test|1Sa.17.39|a
+הַמְשַׂחֲקוֹת|who were playing|1Sa.18.7|o
+וַיִּשְּׁקוּ|and they kissed|1Sa.20.41|a
+תִּתְחַתֵּן|you will be a son-in-law|1Sa.18.21|a
+וְנַחְבֵּאתָ|and you will hide yourself|1Sa.19.2|a
+צִדָּה|side|1Sa.20.20|n
+הָהֵנָּה|those|1Sa.17.28|o
+וּלְבֹשֶׁת|and to the shame of|1Sa.20.30|n
+בַּמִּטָּה|on the bed|1Sa.19.15|n
+אֶחְקֹר|I will sound out|1Sa.20.12|a
+וַיִּשְׁלְפָהּ|and he drew it out|1Sa.17.51|a
+רָשׁ|poor|1Sa.18.23|o
+וְקַלְּעוֹ|and his sling|1Sa.17.40|n
+פֶּגֶר|the corpse of|1Sa.17.46|n
+בַּקֶּלַע|with the sling|1Sa.17.50|n
+חוּשָׁה|make haste|1Sa.20.38|a
+וְלַהֶבֶת|and the blade of|1Sa.17.7|n
+מִמַּעַרְכוֹת|from the battle lines of|1Sa.17.23|n
+בִּזְקָנוֹ|on its beard|1Sa.17.35|n
+מַקְלוֹ|his stick|1Sa.17.40|n
+בַּמַּקְלוֹת|with sticks|1Sa.17.43|n
+יַעְשְׁרֶנּוּ|he will make him rich|1Sa.17.25|a
+יֵעָצֵב|he should be grieved|1Sa.20.3|a
+נֶעְצַב|he was grieved|1Sa.20.34|a
+וּבִעֲתַתּוּ|and it terrified him|1Sa.16.14|a
+מְבַעִתֶּךָ|terrifying you|1Sa.16.15|o
+וּגְדִי|and a kid of|1Sa.16.20|n
+הַמַּעְגָּלָה|to the camp|1Sa.17.20|n
+רְבָבוֹת|ten thousands|1Sa.18.8|n
+לְמַטָּרָה|to a target|1Sa.20.20|n
+לְנַגֵּן|to play|1Sa.16.17|o
+אֹרְגִים|weavers|1Sa.17.7|o
+מִצְחוֹ|his forehead|1Sa.17.49|n
+בְּמִצְחוֹ|in his forehead|1Sa.17.49|n
+רִמִּיתִנִי|you have deceived me|1Sa.19.17|a
+זְדֹנְךָ|your arrogance|1Sa.17.28|n
+מַדָּיו|his garments|1Sa.17.38|n
+וַיִּיקַר|and it was esteemed|1Sa.18.30|a
+וַתִּטְבַּע|and it sank|1Sa.17.49|a
+וְשִׁרְיוֹן|and the body armor of|1Sa.17.5|n
+הַשִּׁרְיוֹן|the body armor|1Sa.17.5|n
+שִׁרְיוֹן|body armor|1Sa.17.38|n
+וּבְכִידוֹן|and with javelin|1Sa.17.45|n
+מִדְּלֹק|from hotly pursuing|1Sa.17.53|o
+וַיִּפְטַר|and he escaped|1Sa.19.10|a
+וְשִׁלַּשְׁתָּ|and you will do three times|1Sa.20.19|a
+קַשְׂקַשִּׂים|scales|1Sa.17.5|n
+חֲגֹרוֹ|his belt|1Sa.18.4|n
+וְהַמְּחֹלוֹת|and the dancing|1Sa.18.6|n
+וָזָרֶת|and a span|1Sa.17.4|n
+וַיְקַלַּע|and he slung|1Sa.17.49|a
+וְנֹאד|and a skin-bottle of|1Sa.16.20|n
+בְּרוּ|commission|1Sa.17.8|a
+הַקָּלִיא|roasted grain|1Sa.17.17|n
+וְנִקְלֶה|and lightly esteemed|1Sa.18.23|o`,
+`חָלִילָה|far be it|1Sa.22.15|o
+לְנָגִיד|to ruler|1Sa.25.30|n
 אֲבִיגַיִל|Avigayil|1Sa.25.18|p
-בְּדָמִים|in blood|1Sa.25.26|n
-צֹאנוֹ|his sheep|1Sa.25.2|n
-עָלָי|on me|1Sa.21.16|o
-יֹסִיף|may he add|1Sa.25.22|a
-וַיִּסְפְּדוּ|and they mourned|1Sa.25.1|a
-בַּמְּעָרָה|in the cave|1Sa.24.11|n
+אֲמָתֶךָ|your maidservant|1Sa.25.24|n
 גָּלְיָת|Golyat|1Sa.21.10|p
-וְשָׁפַט|and he will judge|1Sa.24.16|a
-שְׁמֹנִים|eighty|1Sa.22.18|n
-יְבַקֵּשׁ|he seeks|1Sa.22.23|a
+וַיִּסְפְּדוּ|and they mourned|1Sa.25.1|a
+עִמָּדִי|with me|1Sa.22.23|o
 בַּכַּרְמֶל|in Carmel|1Sa.25.2|p
-מִבּוֹא|from coming|1Sa.25.26|o
-לְקַחְתָּהּ|to take her|1Sa.25.39|o
-אָזְנִי|my ear|1Sa.22.8|n
 אֲמָתְךָ|your maidservant|1Sa.25.24|n
 הָאֵפוֹד|the ephod|1Sa.21.10|n
-וּשְׁמַע|and hear|1Sa.25.24|a
-תִּקַּח|you will take|1Sa.21.10|a
-מִמֶּךָּ|from you|1Sa.24.13|o
-וְלֵב|and the heart of|1Sa.25.36|n
-דְּלָתַיִם|doors|1Sa.23.7|n
 בַּמְּצָדוֹת|in the strongholds|1Sa.23.14|n
-דַּע|know|1Sa.24.12|a
-בְּעֵינֵיהֶם|in their view|1Sa.21.14|n
-שָׂדוֹת|fields|1Sa.22.7|n
-רֹדֵף|pursuing|1Sa.24.15|o
 חֹל|profaneness|1Sa.21.5|o
-הַפָּנִים|the presence|1Sa.21.7|n
-אֵדַע|I will know|1Sa.22.3|a
-וְגָדוֹל|and great|1Sa.25.36|o
-יֹרְדִים|going down|1Sa.25.20|o
-וְיַגִּידוּ|so they may tell|1Sa.25.8|o
-הִגַּדְתָּ|you have told|1Sa.24.19|a
-מְקוֹמוֹ|his place|1Sa.23.22|n
-כָּלְתָה|it has been determined|1Sa.25.17|a
-בְּגִבְעַת|on the hill of|1Sa.23.19|n
-נִצָּבִים|standing|1Sa.22.6|o
-שִׁלְשֹׁם|three days ago|1Sa.21.6|n
 וּבְרִיחַ|and bar|1Sa.23.7|n
-לְדַרְכָּם|to their way|1Sa.25.12|n
-מֵרָעָה|from evil|1Sa.25.39|n
-לִקְרָאתָהּ|to meet her|1Sa.25.20|o
-וּפְגַע|and fall|1Sa.22.18|a
-וַחֲנִיתוֹ|and his spear|1Sa.22.6|n
-בָּד|linen|1Sa.22.18|n
+שִׁלְשֹׁם|three days ago|1Sa.21.6|n
 לוּלֵי|if not|1Sa.25.34|o
-וַיַּנְחֵם|and he led them|1Sa.22.4|a
-וְיָדִי|and my hand|1Sa.24.13|n
-לָזֶה|of this|1Sa.21.12|o
-רָאָהוּ|has he seen him|1Sa.23.22|a
-לַאֲנָשָׁיו|to his men|1Sa.24.7|n
-בַּכֹּהֲנִים|on the kohanim|1Sa.22.18|n
-הִגִּידָה|she told|1Sa.25.19|a
-אֲדֹנֵינוּ|our master|1Sa.25.14|n
-לַנְּעָרִים|to the young men|1Sa.25.5|n
-שָׁמַרְתִּי|I have guarded|1Sa.25.21|a
-נִפְקַד|it has been missing|1Sa.25.7|a
-לִשְׁאָל|to enquire|1Sa.22.15|o
-הִשָּׁבְעָה|swear an oath|1Sa.24.22|a
-מַהֲרָה|make haste|1Sa.23.27|a
-וַיֶּחֱרַד|and he trembled|1Sa.21.2|a
+קְשַׁרְתֶּם|you have conspired|1Sa.22.8|a
 וַיַּחְגְּרוּ|and they girded on|1Sa.25.13|a
 לְאֹרֵב|to an ambusher|1Sa.22.8|o
-לְאֶבְיָתָר|to Evyatar|1Sa.22.22|p
+וַיֶּחֱרַד|and he trembled|1Sa.21.2|a
 מֵהַמְּעָרָה|from the cave|1Sa.24.8|n
-קְשַׁרְתֶּם|you have conspired|1Sa.22.8|a
 מְעִילְךָ|your robe|1Sa.24.12|n
-וַיֵּלַךְ|and he went|1Sa.21.1|a
-וְנִתְּנָה|and it will be given|1Sa.25.27|a
-שְׁבָה|remain|1Sa.22.23|a
-וַיְשַׁמַּע|and he summoned|1Sa.23.8|a
-אָתְּ|you|1Sa.25.33|o
-קָח|take|1Sa.21.10|a
-כֶּן|so|1Sa.25.25|o
-יִמְצָא|he will find|1Sa.24.20|a
-מֵהַמִּדְבָּר|from the wilderness|1Sa.25.14|n
-וְהוֹשַׁעְתָּ|and you will deliver|1Sa.23.2|a
-וּלְבַקֵּשׁ|and to seek|1Sa.25.29|o
-בִּלְבָבוֹ|in his heart|1Sa.21.13|n
-בְּאָזְנֶיךָ|in your ears|1Sa.25.24|n
-לְבַדֶּךָ|to alone you|1Sa.21.2|n
-מִסְתַּתֵּר|hiding himself|1Sa.23.19|o
-בֹּרֵחַ|fleeing|1Sa.22.17|o
-מִיִּזְרְעֶאל|from Yizre’el|1Sa.25.43|p
+בַּמְּחֹלוֹת|with dances|1Sa.21.12|n
+וַיִּגֹּף|and he struck|1Sa.25.38|a
 מְעָרַת|the cave of|1Sa.22.1|n
-רִיבִי|my case|1Sa.24.16|n
-הַכַּרְמֶלָה|to Carmel|1Sa.25.40|p
-הַבְּרָכָה|the blessing|1Sa.25.27|n
-וָשֶׂה|and sheep|1Sa.22.19|n
-וַתָּחָס|and it looked with compassion|1Sa.24.11|a
 הַגֳּרָנוֹת|the threshing floors|1Sa.23.1|n
-מִקְנֵיהֶם|their livestock|1Sa.23.5|n
-בַּמְּצוּדָה|in the stronghold|1Sa.22.5|n`,
-`וַיָּבֹא|and he came|1Sa.30.3|a
-וְגַם|and also|1Sa.28.23|o
-לָנוּ|to us|1Sa.30.23|o
-לָלֶכֶת|to go|1Sa.29.11|o
-בְּכֹל|in all|1Sa.30.16|n
-וַיַּעֲמֹד|and he stood|1Sa.26.13|a
-אִתִּי|with me|1Sa.26.6|o
-בָּנָיו|his sons|1Sa.30.6|n
-כֵּלָיו|his armor|1Sa.31.4|n
-הַחֶרֶב|the sword|1Sa.31.4|n
-אֶבְיָתָר|Evyatar|1Sa.30.7|p
-הַמַּמְלָכָה|the kingdom|1Sa.28.17|n
-אֵי|where?|1Sa.26.16|o
-וְלַאֲשֶׁר|and for who|1Sa.30.27|o
-מָצָאתִי|I have found|1Sa.27.5|a
-מִיּוֹם|from day|1Sa.29.3|n
-אֲדֹנָיו|his master|1Sa.29.4|n
-עֲמָלֵק|Amalek|1Sa.30.18|p
-כֹּחַ|strength|1Sa.28.20|n
-חֲרוֹן|the burning of|1Sa.28.18|n
-דְּבָרֶיךָ|your words|1Sa.28.21|n
-כָּלֵב|Kalev|1Sa.30.14|p
-מֵעָלַי|from with me|1Sa.28.15|o
-לִיהוּדָה|to Yehudah|1Sa.30.14|p
-בְּדָוִד|in David|1Sa.27.12|p
-וַיֹּאכַל|and he ate|1Sa.30.11|a
-תֵּדַע|you will know|1Sa.28.1|a
-אֲחִי|the brother of|1Sa.26.6|n
-וַתָּשָׁב|and it returned|1Sa.30.12|a
-אֲדֹנֵיכֶם|your master|1Sa.26.16|n
-הָעֶרֶב|the evening|1Sa.30.17|n
-וְלִפְנֵי|and before|1Sa.28.25|n
-וּנְשֵׁיהֶם|and their wives|1Sa.30.3|n
-בְּיִזְרְעֶאל|in Yizre’el|1Sa.29.1|p
-שִׁפְחָתְךָ|your maidservant|1Sa.28.21|n
-וּבָנוֹת|and daughters|1Sa.30.19|n
-בְּחוֹמַת|on the wall of|1Sa.31.10|n
+הַמְּעִיל|the robe|1Sa.24.5|n
+הַבְּלִיַּעַל|worthlessness|1Sa.25.25|n
+וַתָּחָס|and it looked with compassion|1Sa.24.11|a
+בַּמְּצוּדָה|in the stronghold|1Sa.22.5|n
+בַּלָּט|in secrecy|1Sa.24.5|n
+נֹשֶׁא|a creditor|1Sa.22.2|o
+פְּלֹנִי|a certain one|1Sa.21.3|n
+פַּרְעֹשׁ|a flea|1Sa.24.15|n
+נִכַּר|he has alienated|1Sa.23.7|a
+בַּעֲבוּרִי|because of me|1Sa.23.10|n
+הַמִּתְפָּרְצִים|who break away|1Sa.25.10|o
+נֶעְצָר|detained|1Sa.21.8|o
+לִפְגֹעַ|to fall|1Sa.22.17|o
+כְּמִשְׁתֵּה|like the feast of|1Sa.25.36|n
+וִיפַת|and beautiful of|1Sa.25.3|o
+חֲמַלְתֶּם|you have had compassion|1Sa.23.21|a
+מַעֲלָלִים|deeds|1Sa.25.3|n
+מְעָרָה|a cave|1Sa.24.4|n
+מְשַׁל|the proverb of|1Sa.24.14|n
+לָצוּר|to lay siege|1Sa.23.8|o
+הֶכְלַמְנוּם|we have humiliated them|1Sa.25.7|a
+הָכְלַמְנוּ|we were humiliated|1Sa.25.15|a
+נִבְלֵי|the jars of|1Sa.25.18|n
+גְּמַלְתַּנִי|you have dealt out to me|1Sa.24.18|a
+גְּמַלְתִּיךָ|I have dealt out to you|1Sa.24.18|a
+בְּסֵתֶר|in the cover of|1Sa.25.20|n
+לְמִשְׁנֶה|second in rank|1Sa.23.17|n
+וּנְקָמַנִי|and he will avenge me|1Sa.24.13|a
+יִתְחַבֵּא|he hides himself|1Sa.23.23|a
+וַיִּנְהַג|and he drove away|1Sa.23.5|a
+בַּשִּׂמְלָה|in the cloak|1Sa.21.10|n
+מְנָעֲךָ|he has restrained you|1Sa.25.26|a
+מְנָעַנִי|he has restrained me|1Sa.25.34|a
+לְהָסֵךְ|to cover|1Sa.24.4|o
+וְחִפַּשְׂתִּי|and I will search out|1Sa.23.23|a
+וַיְשַׁנּוֹ|and he changed it|1Sa.21.14|a
+כַּרְמֶלָה|to Carmel|1Sa.25.5|p
+הַקָּלַע|sling|1Sa.25.29|n
+וַחֲתַן|and the son-in-law of|1Sa.22.14|n
+מֵעוֹלֵל|from child|1Sa.22.19|n
+זְקָנוֹ|his beard|1Sa.21.14|n
+אַבִּיר|mighty of|1Sa.21.8|o
+חֲסַר|lacking of|1Sa.21.16|o
+אֲבִגָיִל|Avigayil|1Sa.25.3|p
+וְלַאֲבִיגַיִל|and to Avigayil|1Sa.25.14|p
+לַאֲבִיגַל|to Avigayil|1Sa.25.32|p
+כְּלִתִנִי|you have restrained me|1Sa.25.33|a
+בַּאֲבִיגַיִל|with Avigayil|1Sa.25.39|p
+זוּלָתָהּ|except it|1Sa.21.10|n
+שֶׂכֶל|insight|1Sa.25.3|n
+גֹּזֵז|shearing|1Sa.25.4|o
+גֹּזְזִים|shearers|1Sa.25.7|o
+לְגֹזְזָי|for my shearers|1Sa.25.11|o
+וַתִּפְגֹּשׁ|and she met|1Sa.25.20|a
+וּלְמִכְשׁוֹל|and the stumbling of|1Sa.25.31|n
+וּנְבָלָה|and disgraceful folly|1Sa.25.25|n
+טַעְמֵךְ|your discernment|1Sa.25.33|n
+שִׁכֹּר|drunk|1Sa.25.36|o
+בִּמְצָדוֹת|in the strongholds of|1Sa.24.1|n
+טָבַחְתִּי|I have slaughtered|1Sa.25.11|a
+בִּצְרוֹר|in the bundle of|1Sa.25.29|n
+וְצֵידָה|and food|1Sa.22.10|n
+נֶחְפָּז|hurrying away|1Sa.23.26|o
+גִּדְרוֹת|the folds of|1Sa.24.4|n
+וַיְשַׁסַּע|and he reprimanded|1Sa.24.8|a
+סְאִים|seahs of|1Sa.25.18|n
+מִשְׁתַּגֵּעַ|behaving like a madman|1Sa.21.15|o
+מְשֻׁגָּעִים|madmen|1Sa.21.16|o
+לְהִשְׁתַּגֵּעַ|to behave like a madman|1Sa.21.16|o
+אַוַּת|the desire of|1Sa.23.20|n
+עֹטְרִים|surrounding|1Sa.23.26|o
+יְקַלְּעֶנָּה|he will sling it out|1Sa.25.29|a
+מָצוֹק|distress|1Sa.22.2|n
+יַעְרִם|he is crafty|1Sa.23.22|a
+קָלִי|roasted grain|1Sa.25.18|n`,
+`חֲרוֹן|the burning of|1Sa.28.18|n
 מְרַאֲשֹׁתָיו|his place of head|1Sa.26.7|n
-פַּעַם|a time|1Sa.26.8|n
-מַחֲנֵיהֶם|their armies|1Sa.28.1|n
 הַגְּדוּד|the marauding band|1Sa.30.8|n
-אָבוֹא|I will go|1Sa.29.8|a
-אֹכְלִים|eating|1Sa.30.16|o
-וַיִּכְרְתוּ|and they cut off|1Sa.31.9|a
-נִמְלַט|he escaped|1Sa.30.17|a
-וַתְּמַהֵר|and she made haste|1Sa.28.24|a
-אֵלָיִךְ|to you|1Sa.28.8|o
-וּמֵאֶרֶץ|and from the land of|1Sa.30.16|n
-נְשֵׁי|the wives of|1Sa.30.5|n
-וַיִּמְצְאוּ|and they found|1Sa.30.11|a
-הָאֹבוֹת|the necromancers|1Sa.28.3|n
-בְּעֵינָי|in my view|1Sa.26.24|n
-נִתֵּן|we will give|1Sa.30.22|a
-צֵאתְךָ|going you out|1Sa.29.6|o
-בַּדָּרֶךְ|on the way|1Sa.28.22|n
-בֶּהָרִים|in the mountains|1Sa.26.20|n
-נֹפְלִים|fallen|1Sa.31.8|o
-בַּקְּשׁוּ|seek|1Sa.28.7|a
-וְיִתֵּן|so he may give|1Sa.28.19|o
-וַיִּשְׂרְפוּ|and they burned|1Sa.31.12|a
-וַיֹּאכֵלוּ|and they ate|1Sa.28.25|a
-הַגִּישָׁה|bring near|1Sa.30.7|a
+וְסַרְנֵי|and the rulers of|1Sa.29.2|n
 הַיִּדְּעֹנִים|the soothsayers|1Sa.28.3|n
-בִּמְשִׁיחַ|on the anointed of|1Sa.26.9|n
 אוֹב|necromancy|1Sa.28.7|n
 צַפַּחַת|the jug of|1Sa.26.11|n
-מֵהַיּוֹם|from the day|1Sa.30.25|n
-נְתָנְךָ|he gave you|1Sa.26.23|a
-וַיְשַׁלְּחוּ|and they sent|1Sa.31.9|a
-לְדַרְכּוֹ|to his way|1Sa.26.25|n
-הַדָּרֶךְ|the way|1Sa.26.3|n
-וּבַמֶּה|and how?|1Sa.29.4|o
-וָאָשִׂים|and I have put|1Sa.28.21|a
-רוּחוֹ|his spirit|1Sa.30.12|n
-לְזִקְנֵי|to elders of|1Sa.30.26|o
-תּוּכָל|you will prevail|1Sa.26.25|a
-וּבְגָדִים|and clothes|1Sa.27.9|n
 וַיִּתְחַפֵּשׂ|and he disguised himself|1Sa.28.8|a
-וּבָנָיו|and his sons|1Sa.31.7|n
-וּבְעֵינֵי|and in the eyes of|1Sa.29.6|n
-סְבִיבֹתָיו|around him|1Sa.26.5|n
-עָנָהוּ|he answered him|1Sa.28.6|a
-וַיִּקָּבְצוּ|and they gathered together|1Sa.28.4|a
-וְאֵי|and where?|1Sa.30.13|o
+וַחֲנִיתוֹ|and his spear|1Sa.26.7|n
+וְאֵי|and where|1Sa.30.13|o
+מְרַגְּלִים|spies|1Sa.26.4|o
 הַסְּרָנִים|the rulers|1Sa.29.6|n
-עֲצַבֵּיהֶם|their idols|1Sa.31.9|n
-פַּת|a piece of|1Sa.28.22|n
-וּבֹאֲךָ|and coming in you|1Sa.29.6|o
-בֹּאֲךָ|coming in you|1Sa.29.6|o
-הֵמִיתוּ|they had killed|1Sa.30.2|a
-בְּרָאשֵׁי|by the heads of|1Sa.29.4|n
-וַיֹּרִדֵהוּ|and he took him down|1Sa.30.16|a
-הִכְרִית|he has cut off|1Sa.28.9|a
-עָנָנִי|he has answered me|1Sa.28.15|a
-וַיִּשְׁמֹר|and he has kept|1Sa.30.23|a
-וַיִּקְבְּצוּ|and they gathered together|1Sa.28.1|a
-בְּחוּרֵי|chosen of|1Sa.26.2|o
 הָאֵפֹד|the ephod|1Sa.30.7|n
 וּבְלִיַּעַל|and worthlessness|1Sa.30.22|n
-בַּחֲלֹמוֹת|by dreams|1Sa.28.6|n
-יוֹמוֹ|his day|1Sa.26.10|n
-לַדָּבָר|to the matter|1Sa.30.24|n
-מִיָּדֶךָ|from your hand|1Sa.28.17|n
-וָמֵת|and he will die|1Sa.26.10|a
-לַצָּבָא|for war|1Sa.28.1|n
-חַרְבְּךָ|your sword|1Sa.31.4|n
-בְּנַפְשִׁי|on my life|1Sa.28.9|n
-בְּקוֹלֶךָ|to your voice|1Sa.28.21|n
-וּבְנֹתֵיהֶם|and their daughters|1Sa.30.3|n
-וְלַאֲלָפִים|and to thousands|1Sa.29.2|n
-וּשְׁלֹשֶׁת|and three|1Sa.31.6|n
-וְנִלְחַמְתִּי|and I will fight|1Sa.29.8|a
-הַמִּדְבָּרָה|to the wilderness|1Sa.26.3|n
-צִדְקָתוֹ|his righteousness|1Sa.26.23|n
-לְרֵעֲךָ|to your neighbor|1Sa.28.17|n
-עַצְמֹתֵיהֶם|their bones|1Sa.31.13|n
-סִגַּר|he has delivered up|1Sa.26.8|a
-אָרַע|I will do harm|1Sa.26.21|a
-מֵרָחֹק|from a distance|1Sa.26.13|o
+בַּמַּעְגָּל|in the camp|1Sa.26.5|n
+פִּגְּרוּ|they were exhausted|1Sa.30.10|a
+אָבִיתִי|I was willing|1Sa.26.23|a
+וַיַּדְבְּקוּ|and they pursued closely|1Sa.31.2|a
+וַיַּכֵּר|and he recognized|1Sa.26.17|a
 בַּחֲנִית|with the spear|1Sa.26.8|n
-וּמָחָר|and tomorrow|1Sa.28.19|n
+לְשָׂטָן|an adversary|1Sa.29.4|n
 לְבַשֵּׂר|to bear news|1Sa.31.9|o
-וַיִּקְצְפוּ|and they were angry|1Sa.29.4|a
-הַמִּקְנֶה|the livestock|1Sa.30.20|n
-וַיַּכֵּר|and he recognized|1Sa.26.17|a`,
-`הִנֵּה|here|2Sa.1.18|o
-אֶתְכֶם|you|2Sa.4.11|o
-דִּבְרֵי|the words of|2Sa.3.8|n
-הַבַּיִת|the house|2Sa.4.6|n
-לָהּ|to her|2Sa.6.23|o
-אַבְשָׁלוֹם|Avshalom|2Sa.3.3|p
-הָאִשָּׁה|the woman|2Sa.3.8|n
-וַתְּהִי|and it was|2Sa.2.17|a
-הַמִּלְחָמָה|war|2Sa.3.6|n
-אַבְנֵר|Avner|2Sa.2.12|p
-בְּבֵית|in the house of|2Sa.3.6|n
-אֵיךְ|how|2Sa.1.19|o
-חַיִל|strength|2Sa.2.7|n
-לְעֵינֵי|to the eyes of|2Sa.6.20|n
-וַיַּכֵּהוּ|and he struck him down|2Sa.1.15|a
-נַפְשֶׁךָ|your self|2Sa.3.21|n
-חִירָם|Chiram|2Sa.5.11|p
-שׁוּב|return|2Sa.3.16|a
-תְּנָה|give|2Sa.3.14|a
-שְׁלֹשׁ|three|2Sa.2.31|n
-לְהָמִית|to kill|2Sa.3.37|o
-וַיַּכֵּם|and he struck them down|2Sa.5.20|a
-וִיהוֹנָתָן|and Yonatan|2Sa.1.4|p
-אֶחָיו|his brothers|2Sa.3.8|n
-נָפְלוּ|they have fallen|2Sa.1.19|a
-הַנְּעָרִים|the young men|2Sa.2.14|n
-וַיֹּסֶף|and he repeated|2Sa.2.22|a
-וּדְבַר|and the word of|2Sa.3.17|n
-וַיֵּדַע|and he knew|2Sa.5.12|a
-בְּגִבְעוֹן|at Givon|2Sa.3.30|p
+וַיִּקֹּד|and he bowed low|1Sa.28.14|a
+וַתֵּצֶר|and it was distress|1Sa.30.6|a
+צִמֻּקִים|bunches of raisins|1Sa.30.12|n
+הָאֶשֶׁל|the tamarisk tree|1Sa.31.13|n
+וּגְמַלִּים|and camels|1Sa.27.9|n
+הַגְּמַלִּים|the camels|1Sa.30.17|n
+בָּאַחֲרֹנָה|at the last|1Sa.29.2|o
+יִגָּפֶנּוּ|he will strike him|1Sa.26.10|a
+אֱמֻנָתוֹ|his faithfulness|1Sa.26.23|n
+וַיִּפְרְצוּ|and they urged|1Sa.28.23|a
+גֵּרְשׁוּנִי|they have driven me out|1Sa.26.19|a
+וַיִּפְשְׁטוּ|and they made raids|1Sa.27.8|a
+פְּשַׁטְתֶּם|you did make a raid|1Sa.27.10|a
+פָּשַׁטְנוּ|we had made a raid|1Sa.30.14|a
+הִרְגַּזְתַּנִי|you have disturbed me|1Sa.28.15|a
+נְטֻשִׁים|spread out|1Sa.30.16|o
+נִבְהַל|he was terrified|1Sa.28.21|a
+לְמָחֳרָתָם|of their next day|1Sa.30.17|n
+וַיִּנְהֲגוּ|and they had driven them away|1Sa.30.2|a
+נָהֲגוּ|they drove|1Sa.30.20|a
+וְיִנְהֲגוּ|so they may lead away|1Sa.30.22|o
+יִקְּרֵךְ|it will happen to you|1Sa.28.10|a
+וַתֹּפֵהוּ|and she baked it|1Sa.28.24|a
+אֶשְׁנֶה|I will repeat|1Sa.26.8|a
+לְסָקְלוֹ|to stone him|1Sa.30.6|o
+וָאֶשְׁגֶּה|and I have gone astray|1Sa.26.21|a
+קָסֳמִי|divine|1Sa.28.8|a
+וְנִסְפָּה|and he will be carried away|1Sa.26.10|a
+אֶסָּפֶה|I will be swept away|1Sa.27.1|a
+הֱסִיתְךָ|he has incited you|1Sa.26.19|a
+הִבְאִישׁ|he has become odious|1Sa.27.12|a
+בָּאוֹב|by necromancy|1Sa.28.8|n
+עֹטֶה|wrapped|1Sa.28.14|o
+וְחֹגְגִים|and celebrating|1Sa.30.16|o
+תָּאֳרוֹ|his appearance|1Sa.28.14|n
+גְּוִיָּתוֹ|his corpse|1Sa.31.10|n
+גְּוִיַּת|the corpse of|1Sa.31.12|n
+גְּוִיֹּת|the corpses of|1Sa.31.12|n
+רִמִּיתָנִי|you have deceived me|1Sa.28.12|a
+מֵהַנֶּשֶׁף|from the twilight|1Sa.30.17|n
+יָקְרָה|it was precious|1Sa.26.21|a
+הַיִּדְּעֹנִי|the soothsayer|1Sa.28.9|n
+נֶעְדַּר|it was missing|1Sa.30.19|a
+וְדָקְרֵנִי|and pierce through me|1Sa.31.4|a
+יְשֵׁנִים|sleeping|1Sa.26.12|o
+הִסְכַּלְתִּי|I have behaved foolishly|1Sa.26.21|a
+בָּאוּרִים|by Urim|1Sa.28.6|o
+תַּרְדֵּמַת|the deep sleep of|1Sa.26.12|n
+מֵהִסְתַּפֵּחַ|from having a share|1Sa.26.19|o
+וְנוֹאַשׁ|and he will desist|1Sa.27.1|a`,
+`חִירָם|Chiram|2Sa.5.11|p
 בְּרוֹשִׁים|fir trees|2Sa.6.5|n
-הֹלְכִים|going|2Sa.3.1|o
 הַבְּרֵכָה|the pool|2Sa.2.13|n
-הָיִיתָ|you were|2Sa.5.2|a
-לִשְׁלֹחַ|to stretch out|2Sa.1.14|o
-מֵעַבְדֵי|from the servants of|2Sa.2.15|n
-וֶאֱמֶת|and faithfulness|2Sa.2.6|n
-נָשָׁיו|his wives|2Sa.2.2|n
-וַיִּזְבַּח|and he sacrificed|2Sa.6.13|a
-מְשִׁיחַ|the anointed of|2Sa.1.14|n
-בְּקֶבֶר|in the tomb of|2Sa.2.32|n
-וְקַח|and take|2Sa.2.21|a
-יָדֶךָ|your hand|2Sa.3.34|n
-וְאַבְנֵר|and Avner|2Sa.2.8|p
-וְנָתָן|and Natan|2Sa.5.14|p
-מִיֶּדְכֶם|from your hand|2Sa.4.11|n
-מֵאַחֲרָיו|from after him|2Sa.2.21|o
-וַיִּקְבְּרֻהוּ|and they buried him|2Sa.2.32|a
-בְּאַחַת|in one of|2Sa.2.1|n
-אָחִיךָ|your brother|2Sa.2.22|n
-הַמַּגִּיד|who had told|2Sa.1.5|o
-תֶּחֱזַקְנָה|let them be strong|2Sa.2.7|a
+הָעֲגָלָה|the cart|2Sa.6.3|n
 מָרָה|bitter|2Sa.2.26|o
-לְמִי|to whom?|2Sa.3.12|o
-קֶבֶר|the grave of|2Sa.3.32|n
-לָקָחוּ|they took|2Sa.4.12|a
-מְבַקְשִׁים|seeking|2Sa.3.17|o
-אֱדֹם|Edom|2Sa.6.11|p
-אַחֲרֶיהָ|her after|2Sa.3.16|o
-מָלָךְ|he reigned|2Sa.2.10|a
-בִּקֵּשׁ|he sought|2Sa.4.8|a
-לְאַבְנֵר|to Avner|2Sa.3.8|p
-וַיִּמְשְׁחוּ|and they anointed|2Sa.2.4|a
+חֲנִיתוֹ|his spear|2Sa.1.6|n
 קָשָׁה|severe|2Sa.2.17|o
-נִשְׁעָן|leaning|2Sa.1.6|o
-וּשְׁלֹמֹה|and Shlomo|2Sa.5.14|p
-לְיוֹאָב|to Yoav|2Sa.3.23|p
-וַיְכַל|and he finished|2Sa.6.18|a
-וְשִׁשָּׁה|and six|2Sa.2.11|n
-הָעָרֶב|the evening|2Sa.1.12|n
-צִוָּהוּ|he had commanded him|2Sa.5.25|a
-וַיִּתְקַבְּצוּ|and they gathered together|2Sa.2.25|a
-הֱיִיתֶם|you were|2Sa.3.17|a
-וְלָדַעַת|and to know|2Sa.3.25|o
-רֹאשֶׁךָ|your head|2Sa.1.16|n
-מִדַּם|from the blood of|2Sa.1.22|n
-מִדְּמֵי|from the blood of|2Sa.3.28|n
-נְטֵה|turn aside|2Sa.2.21|a
-קָבְרוּ|they buried|2Sa.2.4|a
-בַּגִּבְעָה|on the hill|2Sa.6.3|n
-הַיָּמִין|the right|2Sa.2.19|n
-זְרֹעוֹ|his arm|2Sa.1.10|n
-חֶבְרוֹנָה|to Chevron|2Sa.5.1|p
-גָּרִים|sojourners|2Sa.4.3|o
-מָשְׁחוּ|people had anointed|2Sa.5.17|a
-בְּמִסְפָּר|by number|2Sa.2.15|n
+הַחֹמֶשׁ|the belly|2Sa.2.23|n
 וַיִּנָּטְשׁוּ|and they were spread out|2Sa.5.18|a
-וַאֲבִיגַיִל|and Avigayil|2Sa.2.2|p
+גֹּרֶן|the threshing floor of|2Sa.6.6|n
 תְּאַוֶּה|it desires|2Sa.3.21|a
 נִשְׁקְפָה|she looked down|2Sa.6.16|a
+נִשְׁעָן|leaning|2Sa.1.6|o
+וַאֲבִיגַיִל|and Avigayil|2Sa.2.2|p
 בְּשֹׂרָה|good news|2Sa.4.10|n
-וּבֵיתוֹ|and his household|2Sa.2.3|n
-וְאִתּוֹ|and with him|2Sa.3.20|o
-אִשְׁתִּי|my wife|2Sa.3.14|n
-אֶכְרֹת|I will make|2Sa.3.13|a
-בֵּרַךְ|he has blessed|2Sa.6.12|a
-וַיִּבְרְחוּ|and they fled|2Sa.4.3|a
-וּשְׁלָמִים|and peace offerings|2Sa.6.17|n
+מִמּוּל|from the in front of|2Sa.5.23|n
+גְּדוּדִים|marauding bands|2Sa.4.2|n
 כֶּלֶב|a dog|2Sa.3.8|n
 נְקָמוֹת|vengeance|2Sa.4.8|n
-וְהֵנָּה|and they|2Sa.4.6|o
-מִמּוּל|from the in front of|2Sa.5.23|n
-וַיָּשֹׁב|and he returned|2Sa.3.16|a
-וַיְמִתֻהוּ|and they killed him|2Sa.4.7|a
-וַיַּכֻּהוּ|and they struck him|2Sa.4.6|a
-וַיִּשָּׂאֻהוּ|and they carried it|2Sa.6.3|a
-וְיִכְרְתוּ|so they may make|2Sa.3.21|o
-לָסוּר|to turn aside|2Sa.2.21|o
-וַעֲצֵי|and the trees of|2Sa.5.11|n
-רַגְלָיִם|feet|2Sa.4.4|n
-וַיַּטֵּהוּ|and he turned aside him|2Sa.3.27|a
-בִּבְגָדָיו|on his garments|2Sa.1.11|n
-בָּמוֹתֶיךָ|your high places|2Sa.1.19|n
+עֲצַבֵּיהֶם|their idols|2Sa.5.21|n
+פָּרַץ|he has burst through|2Sa.5.20|a
 וְחָרָשֵׁי|and the craftsmen of|2Sa.5.11|n
 הַעִוְרִים|the blind|2Sa.5.6|o
-פָּרַץ|he has burst through|2Sa.5.20|a
-וָאֲבִיאֵם|and I brought them|2Sa.1.10|a
-וָבָיְתָה|and to inside|2Sa.5.9|n
-וּלְשָׁאוּל|and to Shaul|2Sa.3.7|p
-וְחַרְבּוֹ|and his sword|2Sa.2.16|n
-וּמָלַכְתָּ|and you will reign|2Sa.3.21|a
-הִנְנוּ|we here|2Sa.5.1|o
-אֲחִיהֶם|their brother|2Sa.3.30|n
-וַיַּחֲזִקוּ|and they took hold|2Sa.2.16|a
-וַיִּוָּלְדוּ|and they were born|2Sa.3.2|a
-יֻלְּדוּ|they were born|2Sa.3.5|a
-אֹיְבַי|my enemies|2Sa.5.20|o
-מִמַּחֲנֵה|from the camp of|2Sa.1.3|n
-מִבִּנְיָמִן|of Binyamin|2Sa.2.31|p
-בִּגְדֵיכֶם|your garments|2Sa.3.31|n
-לִבְכּוֹת|to weep|2Sa.3.34|o
-וְהַשֶּׁמֶשׁ|and the sun|2Sa.2.24|n
-בַּשָּׁמֶן|with oil|2Sa.1.21|n
-יְמִינְךָ|your right|2Sa.2.21|n
-וַיִּקְרָעֵם|and he tore them|2Sa.1.11|a
-פְּגַע|fall|2Sa.1.15|a
-וְהַשְּׁלָמִים|and the peace offerings|2Sa.6.18|n
-וְהָרְבִיעִי|and the fourth|2Sa.3.4|o
-וּמִיכַל|and Michal|2Sa.6.16|p
+וַיְקֹנֵן|and he lamented|2Sa.1.17|a
+שָׁנִי|scarlet|2Sa.1.24|n
 וּמִשְׁנֵהוּ|and his second|2Sa.3.3|n
-וַיָּצֻמוּ|and they fasted|2Sa.1.12|a
 מִנְּשָׁרִים|more than eagles|2Sa.1.23|n
-בְּכוֹרוֹ|his firstborn|2Sa.3.2|n
-בְּרֵכַת|the pool of|2Sa.2.13|n`,
-`דְּבַר|the word of|2Sa.7.4|n
-יָדוֹ|his hand|2Sa.8.3|n
-הָרַע|the evil|2Sa.12.9|o
-שְׁמוֹ|his name|2Sa.12.24|n
-הֹלֵךְ|going|2Sa.12.23|o
-וְעָשָׂה|and he will do|2Sa.12.18|a
-הַזָּהָב|gold|2Sa.8.7|n
-עָשִׂיתָ|you have done|2Sa.7.21|a
-לִבּוֹ|his heart|2Sa.7.27|n
-מִסָּבִיב|from round about|2Sa.7.1|n
-נֶגֶד|before|2Sa.12.12|o
-אֲרָזִים|cedar|2Sa.7.2|n
-וַיִּשְׁתַּחוּ|and he bowed down|2Sa.9.8|a
-הַיֶּלֶד|the child|2Sa.12.15|n
-לַעֲבָדִים|servants|2Sa.8.2|n
-וְיוֹאָב|and Yoav|2Sa.8.16|p
-וּלְכָל|and to all|2Sa.9.9|n
-וְזֹאת|and this|2Sa.7.19|o
-וּכְלֵי|and the articles of|2Sa.8.10|n
-לְהוֹשִׁיעַ|to deliver|2Sa.10.11|o
-יָחַד|together|2Sa.10.15|n
-הָלָךְ|he went|2Sa.8.6|a
-לִשְׁמִי|for my name|2Sa.7.13|n
-לְעַמִּי|for my people|2Sa.7.10|n
-וְאֶחָד|and one|2Sa.12.1|n
-הַשָּׁעַר|the gate|2Sa.10.8|n
-וַתְּדַבֵּר|and you have spoken|2Sa.7.19|a
-הוֹצִיא|he brought out|2Sa.12.30|a
-מָצָא|he has found|2Sa.7.27|a
-הַגִּבֹּרִים|the warriors|2Sa.10.7|n
-וּבְעַד|and for|2Sa.10.12|o
-בֶּאֱדוֹם|in Edom|2Sa.8.14|p
-נָגִיד|ruler|2Sa.7.8|n
-בֵּיתְךָ|your house|2Sa.7.16|n
-חֲזַק|be strong|2Sa.10.12|a
-יְקָרָה|precious|2Sa.12.30|o
-וּבָנֶיךָ|and your sons|2Sa.9.10|n
-קְטַנָּה|small|2Sa.12.3|o
-וּבְיָדוֹ|and in his hand|2Sa.8.10|n
-וַיְבַקֵּשׁ|and he sought|2Sa.12.16|a
-אֹיְבֵי|enemies of|2Sa.12.14|o
-שֻׁלְחַן|the table of|2Sa.9.13|n
-וַיְשַׁלְּחֵם|and he sent them away|2Sa.10.4|a
-בַּאֲרָם|among Aram|2Sa.8.5|p
-מֵהָאָרֶץ|from the ground|2Sa.12.20|n
-עֲטֶרֶת|the crown of|2Sa.12.30|n
-יוֹדֵעַ|knowing|2Sa.12.22|o
-מֵקִים|about to raise up|2Sa.12.11|o
-לְבַדָּם|to alone them|2Sa.10.8|n
+הַנֵּזֶר|the crown|2Sa.1.10|n
+וַיָּצֻמוּ|and they fasted|2Sa.1.12|a
+וּמִיכַל|and Michal|2Sa.6.16|p
+בְּרֵכַת|the pool of|2Sa.2.13|n
+עֲדִי|the ornament of|2Sa.1.24|n
+וַיְקַצְּצוּ|and they cut off|2Sa.4.12|a
+לוּלֵא|if not|2Sa.2.27|o
+אֶתְמוֹל|yesterday|2Sa.5.2|n
+נְכֵה|stricken of|2Sa.4.4|o
+יָחֻלוּ|let them whirl|2Sa.3.29|a
+אַמְהוֹת|the maidservants of|2Sa.6.20|n
+הָאֲמָהוֹת|the maidservants|2Sa.6.22|n
+הִדְבִּקֻהוּ|they overtook him|2Sa.1.6|a
+בָּאַחֲרוֹנָה|at the last|2Sa.2.26|o
+וַיִּרְפּוּ|and they dropped|2Sa.4.1|a
+מִשְׁכַּב|the lying of|2Sa.4.5|n
+מִשְׁכָּבוֹ|his lying down|2Sa.4.7|n
+וְחִגְרוּ|and gird yourselves|2Sa.3.31|a
+וַתִּבֶז|and she despised|2Sa.6.16|a
+וַיֵּאֹר|and it became light|2Sa.2.32|a
+מָשִׁיחַ|anointed|2Sa.1.21|n
+נִבְהָלוּ|they were terrified|2Sa.4.1|a
+אַהֲבָתְךָ|your love|2Sa.1.26|n
+מֵאַהֲבַת|more than the love of|2Sa.1.26|n
+וּבִנְבָלִים|and on lyres|2Sa.6.5|n
+וִישַׂחֲקוּ|and let them play|2Sa.2.14|o
+קָשִׁים|hard|2Sa.3.39|o
+וְשִׂחַקְתִּי|and I will play|2Sa.6.21|a
+הַצְּבִי|the beauty|2Sa.1.19|n
+לְבוּשְׁכֶן|your clothing|2Sa.1.24|n
+הַצְּבָיִם|the gazelles|2Sa.2.18|n
+מֵהַגְּדוּד|from the raid|2Sa.3.22|n
+נֹהֲגִים|leading|2Sa.6.3|o
+לְפַתֹּתְךָ|to deceive you|2Sa.3.25|o
+נִקְרֵיתִי|I found myself|2Sa.1.6|a
+מוֹצָאֲךָ|your exit|2Sa.3.25|n
+שְׁמֻעַת|the report of|2Sa.4.4|n
+וַיִּתְלוּ|and they hanged|2Sa.4.12|a
+נִפְרָדוּ|they were separated|2Sa.1.23|a
+גָּבֵרוּ|they were strong|2Sa.1.23|a
+תְּבַשְּׂרוּ|you bear news|2Sa.1.20|a
+הַצָּהֳרָיִם|noon|2Sa.4.5|n
+כִּמְבַשֵּׂר|like a bearer of news|2Sa.4.10|o
+מְצֻדַת|the stronghold of|2Sa.5.7|n
+בַּמְּצֻדָה|in the stronghold|2Sa.5.9|n
+הַמְּצוּדָה|the stronghold|2Sa.5.17|n
+הַקִּינָה|the lamentation|2Sa.1.17|n
+וּלְמִיכַל|and to Michal|2Sa.6.23|p
+לַאֲבִיגַיִל|of Avigayil|2Sa.3.3|p
+וַחֲסַר|and lacking of|2Sa.3.29|o
+וּבְתֻפִּים|and on tambourines|2Sa.6.5|n
+תַּעֲלֹזְנָה|they should exult|2Sa.1.20|a
+וַיַּצִּגוּ|and they set|2Sa.6.17|a
+וַיִּפְגְּשׁוּם|and they met them|2Sa.2.13|a
+וְהַפִּסְחִים|and the lame|2Sa.5.6|o
+הַפִּסְחִים|the lame|2Sa.5.8|o
+צְעָדִים|steps|2Sa.6.13|n
+חַלַּת|a cake of|2Sa.6.19|n
+הָרֵקִים|the worthless|2Sa.6.20|o
+וְהַנְּעִימִם|and pleasant|2Sa.1.23|o
+אֵרַשְׂתִּי|I betrothed|2Sa.3.14|a
+אֶטְעַם|I will taste|2Sa.3.35|a
+תֶּחֱרָץ|you will act decisively|2Sa.5.24|a
+נִגְעַל|it was defiled|2Sa.1.21|a
+בַּפֶּלֶךְ|on the spindle|2Sa.3.29|n
+בְּחָפְזָהּ|when she hurried|2Sa.4.4|o
+שָׁמְטוּ|they had stumbled|2Sa.6.6|a
+נָעַמְתָּ|you were pleasant|2Sa.1.26|a
+צָעֲדוּ|they had stepped|2Sa.6.13|a
+וַיִּפָּסֵחַ|and he became lame|2Sa.4.4|a
+לְהַבְרוֹת|to make to eat|2Sa.3.35|o
+וּבְצֶלְצֶלִים|and on cymbals|2Sa.6.5|n`,
+`צוֹם|a fast|2Sa.12.16|n
 עַוְלָה|injustice|2Sa.7.10|n
-עִמָּדִי|with me|2Sa.10.2|o
-מִפָּנֶיךָ|from before you|2Sa.7.9|n
-הִכִּיתָ|you struck down|2Sa.12.9|a
-הַגְּדֹלִים|the great|2Sa.7.9|o
-מִלְחֲמוֹת|the wars of|2Sa.8.10|n
-אֱסֹף|gather|2Sa.12.28|a
-הַתְּפִלָּה|the prayer|2Sa.7.27|n
-עֵקֶב|consequence|2Sa.12.6|n
-אֲרַם|Aram|2Sa.8.5|p
-וְלַעֲשׂוֹת|and to do|2Sa.7.23|o
-וְאֶעֱשֶׂה|so I may do|2Sa.9.1|o
-וָאֶתְּנָה|and I gave|2Sa.12.8|a
-נָשֶׁיךָ|your wives|2Sa.12.11|n
-וַאֲרוֹן|and the holy ark of|2Sa.7.2|n
-וַיַּהֲרֹג|and he killed|2Sa.10.18|a
-מַמְלַכְתּוֹ|his kingdom|2Sa.7.12|n
-וְצָדוֹק|and Tzadok|2Sa.8.17|p
-וַיַּעַרְכוּ|and they deployed|2Sa.10.8|a
-מַלְכָּם|their king|2Sa.12.30|n
-וַיְבִיאֵם|and he brought them|2Sa.8.7|a
-וְהַזָּהָב|and the gold|2Sa.8.11|n
-בִּלְבָבְךָ|in your heart|2Sa.7.3|n
-וַיַּעֲרֹךְ|and he deployed|2Sa.10.9|a
+הֲלֹם|here|2Sa.7.18|o
 נְצִבִים|garrisons|2Sa.8.6|n
-וְאֹתוֹ|and him|2Sa.12.9|o
-שְׁבוּ|remain|2Sa.10.5|a
-אֹכֵל|eating|2Sa.9.11|o
-וַהֲקִימֹתִי|and I will raise up|2Sa.7.12|a
-הַנָּעַר|the lad|2Sa.12.16|n
-וְשָׁכַן|and it will dwell|2Sa.7.10|a
-בַּחֶבֶל|with measuring-line|2Sa.8.2|n
-בְּבַיִת|in a house|2Sa.7.6|n
-לְעַבְדִּי|to my servant|2Sa.7.8|n
-לְמֵרָחוֹק|from distant|2Sa.7.19|o
-וְהֶעֱבִיר|and he caused to pass|2Sa.12.31|a
-תִּבְנֶה|will you build|2Sa.7.5|a
-וְשָׁכַב|and he will lie|2Sa.12.11|a
-מֵאֲרָם|from Aram|2Sa.8.12|p
-וּכְכֹל|and according to all|2Sa.7.17|n
-עַמֵּנוּ|our people|2Sa.10.12|n
-כְּעַמְּךָ|like your people|2Sa.7.23|n
-הַעֲלֹתִי|I brought up|2Sa.7.6|o
-וַעֲבָדֶיךָ|and your servants|2Sa.9.10|n
-מֵאַחַר|from after|2Sa.7.8|o
-אֶבְנֶה|I will build|2Sa.7.27|a
-וַיַּעַבְדוּם|and they served them|2Sa.10.19|a
-לִרְעוֹת|to shepherd|2Sa.7.7|o
-וּשְׁבַע|and seven|2Sa.8.4|n
-וְשָׁכַבְתָּ|and you will lie down|2Sa.7.12|a
-בָּרִאשׁוֹנָה|at the former|2Sa.7.10|o
-לְנַחֲמוֹ|to comfort him|2Sa.10.2|o
-קָטָן|young|2Sa.9.12|o
-וְחַסְדִּי|and my covenant loyalty|2Sa.7.15|n
-וַיָּבֶן|and he understood|2Sa.12.19|a
-לַעְזֹר|to help|2Sa.8.5|o
-וַיִּגֹּף|and he struck|2Sa.12.15|a
-הוֹאֵל|be willing|2Sa.7.29|a
-זוּלָתֶךָ|except you|2Sa.7.22|n`,
-`גַּם|also|2Sa.14.7|o
-וְאֵין|and there not|2Sa.14.6|n
-הַכֹּהֵן|the kohen|2Sa.15.27|n
-הַכֹּהֲנִים|the kohanim|2Sa.15.35|n
-אֶלֶף|thousand|2Sa.17.1|n
-שָׂרֵי|the commanders of|2Sa.18.1|n
-לְבִלְתִּי|to not|2Sa.14.7|n
-הָהָר|the mountain|2Sa.16.13|n
-שֶׁקֶר|falsehood|2Sa.18.13|n
-וַיִּקָּבֵר|and he was buried|2Sa.17.23|a
-וְאָמַר|and he will say|2Sa.17.9|a
-עַבְדֶּךָ|your servant|2Sa.14.22|n
-יָדַעְתָּ|you know|2Sa.17.8|a
-עֵינָיו|his eyes|2Sa.18.24|n
-שְׁנֵיהֶם|two of them|2Sa.14.6|n
-תִּשְׁמַע|you will hear|2Sa.15.35|a
-וַיַּגֵּד|and he told|2Sa.17.18|a
-עֲצַת|the counsel of|2Sa.15.31|n
-אָרְצָה|to ground|2Sa.14.11|n
-בְּנֵךְ|your son|2Sa.14.11|n
-לָרֹב|for multitude|2Sa.17.11|n
-הַנַּחַל|the wadi|2Sa.17.13|n
-וְהִכָּה|and he will strike|2Sa.15.14|a
-לַמִּשְׁפָּט|for judgment|2Sa.15.2|n
-דְּבָרוֹ|his word|2Sa.17.6|n
-יָשִׂימוּ|they will set|2Sa.18.3|a
-בְּלֵב|in the heart of|2Sa.18.14|n
-שֶׁמֶן|oil|2Sa.14.2|n
-לָתֶת|to give|2Sa.18.11|o
-עָשִׂיתָה|have you done|2Sa.16.10|a
-בִּגְדֵי|the garments of|2Sa.14.2|n
-בָּחַר|he has chosen|2Sa.16.18|a
-מַמְלְכוּת|the kingdom of|2Sa.16.3|n
-עָלָיִךְ|on you|2Sa.14.8|o
-דְּמֵי|the blood of|2Sa.16.8|n
-עוֹדֶנּוּ|he still|2Sa.18.14|o
-לַנַּעַר|to the young man|2Sa.18.5|n
-רָץ|running|2Sa.18.22|o
-כָּבֵד|heavy|2Sa.14.26|o
-יִשְׁמַע|he will hear|2Sa.14.16|a
-יָדָם|their hand|2Sa.18.28|n
-טוֹבִים|good|2Sa.15.3|o
-לְאַבְשָׁלוֹם|to Avshalom|2Sa.14.27|p
-בְּפִיו|in his mouth|2Sa.17.5|n
-בְּפִי|in the mouth of|2Sa.14.19|n
-אֶרְאֶה|let me see|2Sa.14.32|a
-וְהַשְּׁלִשִׁית|and the third|2Sa.18.2|o
-בִּמְקוֹם|in place|2Sa.15.21|n
-יָמֻתוּ|they will die|2Sa.18.3|a
-אַחֶיךָ|your brothers|2Sa.15.20|n
-אֵבֶל|mourning|2Sa.14.2|n
-כְּלֵב|like the heart of|2Sa.17.10|n
-הַשְּׁעָרִים|the gates|2Sa.18.24|n
-רֹכֵב|riding|2Sa.18.9|o
-הַפַּחַת|the pit|2Sa.18.17|n
-הָבִיא|to bring|2Sa.17.14|o
-נָמוּת|we will die|2Sa.14.14|a
-הַמִּשְׁפָּחָה|the clan|2Sa.14.7|n
+הַגְּדוּלָּה|the greatness|2Sa.7.21|n
+בַּמְּגֵרָה|at the saws|2Sa.12.31|n
+זוּלָתֶךָ|except you|2Sa.7.22|n
+וְהֹכַחְתִּיו|and I will reprove him|2Sa.7.14|a
+לִפְדּוֹת|to redeem|2Sa.7.23|o
+פָּדִיתָ|you redeemed|2Sa.7.23|a
+וּנְטַעְתִּיו|and I will plant it|2Sa.7.10|a
+הַיְרִיעָה|the tent curtain|2Sa.7.2|n
+וַיְמַדְּדֵם|and he measured them off|2Sa.8.2|a
+וַיְמַדֵּד|and he measured off|2Sa.8.2|a
+נִגַּף|it was defeated|2Sa.10.15|a
+נִגְּפוּ|they were defeated|2Sa.10.19|a
+וּמִשְׁקָלָהּ|and its weight|2Sa.12.30|n
+בָּזִיתָ|you have despised|2Sa.12.9|a
+בְּזִתָנִי|you despised me|2Sa.12.10|a
+יִרְגַּז|it will be agitated|2Sa.7.10|a
+וּמֵאָחוֹר|and from behind|2Sa.10.9|n
+חָמָל|he showed pity|2Sa.12.6|a
+וּמְלֹא|and the fullness of|2Sa.8.2|n
+נִכְלָמִים|humiliated|2Sa.10.5|o
+וַיַּכְנִיעֵם|and he subdued them|2Sa.8.1|a
+בַּסָּתֶר|in secret|2Sa.12.12|n
+הַנָּוֶה|the pasture|2Sa.7.8|n
+וּמִכֹּסוֹ|and from his cup|2Sa.12.3|n
+יְצַמַּח|it will grow back|2Sa.10.5|a
+מִמֵּעֶיךָ|from your inward parts|2Sa.7.12|n
+וַיְחַלֵּף|and he changed|2Sa.12.20|a
+חֲקוֹר|to explore|2Sa.10.3|o
+וּלְרַגְּלָהּ|and to spy on it|2Sa.10.3|o
+נִאֵץ|indeed|2Sa.12.14|o
+נִאַצְתָּ|you have declared contemptible|2Sa.12.14|a
+רָאשׁ|poor|2Sa.12.1|o
+וְלָרָשׁ|and to the poor|2Sa.12.3|o
+הָרָאשׁ|poor|2Sa.12.4|o
+וַיְגַלַּח|and he shaved|2Sa.10.4|a
+לְעָשִׁיר|to rich|2Sa.12.2|o
+הֶעָשִׁיר|rich|2Sa.12.4|o
+וַיִּשְׂכְּרוּ|and they hired|2Sa.10.6|a
+וַיָּצָם|and he fasted|2Sa.12.16|a
+צַמְתָּ|you fasted|2Sa.12.21|a
+צַמְתִּי|I fasted|2Sa.12.22|a
+צָם|fasting|2Sa.12.23|o
+זְקָנָם|their beard|2Sa.10.4|n
+זְקַנְכֶם|your beard|2Sa.10.5|n
+בְּהַעֲוֹתוֹ|when he does wrong|2Sa.7.14|o
+מִפִּתּוֹ|from his morsel|2Sa.12.3|n
+כִּבֵּשׁ|he had subdued|2Sa.8.11|a
+הַחִזָּיוֹן|the vision|2Sa.7.17|n
+וַיֵּאָנַשׁ|and he was sick|2Sa.12.15|a
+וַיָּסֶךְ|and he anointed himself|2Sa.12.20|a
+כִּבְשָׂה|a ewe-lamb|2Sa.12.3|n
+כִּבְשַׂת|the ewe-lamb of|2Sa.12.4|n
+הַכִּבְשָׂה|the ewe-lamb|2Sa.12.6|n
+וַיְעַקֵּר|and he hamstrung|2Sa.8.4|a
+שִׁלְטֵי|the shields of|2Sa.8.7|n
+לָאֹרֵחַ|for the traveler|2Sa.12.4|o`,
+`אֵבֶל|mourning|2Sa.14.2|n
+הַיַּעַר|the forest|2Sa.18.8|n
 הַגָּג|the roof|2Sa.16.22|n
-הַבָּיְתָה|to the house|2Sa.14.31|n
-וְאַבְשָׁלֹם|and Avshalom|2Sa.15.37|p
 הַחֶלְקָה|the portion of land|2Sa.14.30|n
-רָאִיתָ|you saw|2Sa.18.11|a
-תַּגִּיד|you will tell|2Sa.15.35|a
-מִמִּשְׁפַּחַת|from the clan of|2Sa.16.5|n
-סֹב|go around|2Sa.18.30|a
-גֹּאֵל|avenger of|2Sa.14.11|o
-שִׁלְחוּ|send|2Sa.17.16|a
-שְׁנָתַיִם|two years|2Sa.14.28|n
-וְאֶבְיָתָר|and Evyatar|2Sa.15.29|p
-נָוֵהוּ|his habitation|2Sa.15.25|n
-חֵי|life of|2Sa.14.19|o
-וַיַּשְׁלִיכוּ|and they threw|2Sa.18.17|a
-בַּפַּעַם|at the time|2Sa.17.7|n
-וְאַיֵּה|and where?|2Sa.16.3|o
-בְּאַחַד|in one of|2Sa.17.9|n
-לְצָדוֹק|to Tzadok|2Sa.15.25|p
+הַכֶּלֶב|the dog|2Sa.16.9|n
 אֲמָתוֹ|his maidservant|2Sa.14.15|n
 בְּשׂוֹרָה|news|2Sa.18.25|n
-וְעָלַי|and on me|2Sa.18.11|o
-בּוֹאֶךָ|coming you|2Sa.15.20|o
-לְהֵרָאוֹת|to be seen|2Sa.17.17|o
-נוֹדַע|it was known|2Sa.17.19|a
-וַיִּקָּרֵא|and it has been called|2Sa.18.18|a
-הַמְּקוֹמֹת|the places|2Sa.17.9|n
-אֶמְצָא|I will find|2Sa.15.25|a
-בְּאָזְנֵינוּ|in our ears|2Sa.18.12|n
-הָרָג|he killed|2Sa.14.7|a
-וַעֲצַת|and the counsel of|2Sa.16.23|n
 בַּיַּעַר|in the forest|2Sa.18.17|n
-מֶרְכָּבָה|a chariot|2Sa.15.1|n
-וּלְאֶבְיָתָר|and to Evyatar|2Sa.15.35|p
 הַזֵּיתִים|the olive trees|2Sa.15.30|n
-גַּל|a heap of|2Sa.18.17|n
-בְּמַעֲלֵה|on the ascent of|2Sa.15.30|n
-קַיִץ|summer fruit|2Sa.16.1|n
-מַגֵּפָה|a slaughter|2Sa.17.9|n
-רָעֵב|hungry|2Sa.17.29|o
-הַפֶּרֶד|the mule|2Sa.18.9|n
-עֲיֵפִים|exhausted|2Sa.16.14|o
 הָבוּ|give|2Sa.16.20|a
-בְּנֶךָ|your son|2Sa.16.8|n
-לַיָּמִים|to the days|2Sa.14.26|n
-יֹדֵעַ|knowing|2Sa.17.10|o
-וַיָּמֶת|and he killed|2Sa.14.6|a
-עֲצָתוֹ|his counsel|2Sa.17.23|n
-לְהַשְׁמִיד|to destroy|2Sa.14.16|o
-מַחֲשָׁבוֹת|plans|2Sa.14.14|n
-וּשְׂעֹרִים|and barley|2Sa.17.28|n
-תְּמוֹל|yesterday|2Sa.15.20|n
-וְהִרְאַנִי|and he will show me|2Sa.15.25|a
-לִשְׁמוֹר|to keep|2Sa.16.21|o
-וּכְלִי|and a vessel of|2Sa.17.28|n
-רֵעֶךָ|your friend|2Sa.16.17|n
-אָרוּץ|I will run|2Sa.18.23|a
-יְקַלֵּל|will he curse|2Sa.16.9|a
-וַיַּצִּבוּ|and they set up|2Sa.18.17|a
+גַּל|a heap of|2Sa.18.17|n
+מַגֵּפָה|a slaughter|2Sa.17.9|n
+קַיִץ|summer fruit|2Sa.16.1|n
+הַפֶּרֶד|the mule|2Sa.18.9|n
 תְּבַשֵּׂר|you will bear news|2Sa.18.20|a
-בָּאֵלָה|in the oak|2Sa.18.9|n
 וַיְסַקֵּל|and he stoned|2Sa.16.6|a
-וְאָבוֹא|so I may come|2Sa.17.2|o
-אִישִׁי|my husband|2Sa.14.5|n
-מֵעִירוֹ|from his city|2Sa.15.12|n
-וְאֶשְׁלְחָה|so let me send|2Sa.14.32|o
-וְעִבְרוּ|and pass over|2Sa.17.21|a
-וְלָכֶם|and to you|2Sa.16.10|o
-בְּחַיָּיו|in his life|2Sa.18.18|n
-צִוָּנִי|he commanded me|2Sa.14.19|a
-לְמֵאוֹת|to hundreds|2Sa.18.4|n
-לְאַפָּיו|to his face|2Sa.18.28|n
-רַגְלוֹ|his foot|2Sa.14.25|n
-נָנוּס|we will flee|2Sa.18.3|a
-מִרְדֹף|from pursuing|2Sa.18.16|o
-רוּץ|run|2Sa.18.23|a
-וּשְׁאֵרִית|and a remnant|2Sa.14.7|n
-בַּשֹּׁפָר|on the trumpet|2Sa.18.16|n
-לִרְכֹּב|to ride|2Sa.16.2|o
-וַיְקַלֵּל|and he cursed|2Sa.16.13|a
-לְמַשָּׂא|a burden|2Sa.15.33|n
-שִׁפְחָתֶךָ|your maidservant|2Sa.14.7|n
-וּמִשְּׂמֹאלוֹ|and from his left|2Sa.16.6|n
-וַיַּחֲבֹשׁ|and he saddled|2Sa.17.23|a
-נֵדֶר|a vow|2Sa.15.8|n
-בַּתְּחִלָּה|at the first|2Sa.17.9|n
-וַיִּשַּׁק|and he kissed|2Sa.14.33|a`,
-`אֶל|to|2Sa.19.6|o
-בְּכָל|in all|2Sa.19.10|n
-מַה|what?|2Sa.19.23|o
-יְהוֹנָתָן|Yonatan|2Sa.21.7|p
-עָרֵי|the cities of|2Sa.24.7|n
-לְדָוִד|to David|2Sa.20.11|p
-גִּלְעָד|Gilad|2Sa.21.12|p
-וַיָּמָת|and he died|2Sa.24.15|a
-זִקְנֵי|elders of|2Sa.19.12|o
-תָּמוּת|you will die|2Sa.19.24|a
-מִמֶּנָּה|from it|2Sa.22.23|o
-כֹּהֵן|a kohen|2Sa.20.26|n
-נָתָן|Natan|2Sa.23.36|p
-צָדוֹק|Tzadok|2Sa.19.12|p
-יָדָיו|his hands|2Sa.21.20|n
-הַמַּלְאָךְ|the angel|2Sa.24.16|n
-לְשָׁאוּל|to Shaul|2Sa.21.8|p
-מֵאַחֲרֵי|from after|2Sa.20.2|o
-נֹשֵׂא|bearer of|2Sa.23.37|o
-הַגְּדוֹלָה|great|2Sa.20.8|o
-וַיֻּגַּד|and it was told|2Sa.19.2|a
-חֲמֵשׁ|five|2Sa.24.9|n
-עַצְמוֹת|the bones of|2Sa.21.12|n
-הַבָּקָר|the ox|2Sa.24.22|n
-חָטָאתִי|I have sinned|2Sa.19.21|a
-בְּעֵמֶק|in the valley of|2Sa.23.13|n
-אֲבִישַׁי|Avishai|2Sa.19.22|p
-וַיִּלָּחֲמוּ|and they fought|2Sa.21.15|a
-וְלוֹ|and to him|2Sa.23.18|o
-אַבְשָׁלֹם|Avshalom|2Sa.19.2|p
-רָאָה|he saw|2Sa.20.12|a
-הַחַיִל|the army|2Sa.24.2|n
-כְּאִישׁ|like a man|2Sa.19.15|n
-צֵא|go out|2Sa.19.8|a
-אַרְבַּעַת|four|2Sa.21.22|n
-שְׂעֹרִים|barley|2Sa.21.9|n
-יָלְדָה|she had borne|2Sa.21.8|a
-עָנִי|afflicted|2Sa.22.28|o
-לִשְׁמֹר|to keep|2Sa.20.3|o
-אֶעֱלֶה|I will go up|2Sa.19.35|a
-תַּחְתֶּיךָ|in place of you|2Sa.19.1|n
-וְשָׂרֵי|and the commanders of|2Sa.24.4|n
-רִאשׁוֹן|first|2Sa.19.21|o
-וְנֶפֶשׁ|and the life of|2Sa.19.6|n
-מִפִּיו|from his mouth|2Sa.22.9|n
-הָאֲרִי|the lion|2Sa.23.20|n
-וַאֲבִישַׁי|and Avishai|2Sa.20.10|p
+בָּאֵלָה|in the oak|2Sa.18.9|n
+וְקָלִי|and roasted grain|2Sa.17.28|n
+וְנֵבֶל|and a skin of|2Sa.16.1|n
+וַיִּשַּׁק|and he kissed|2Sa.14.33|a
+שְׂעַר|the hair of|2Sa.14.26|n
+כְּדֹב|like a bear|2Sa.17.8|n
+שַׁכּוּל|robbed of cubs|2Sa.17.8|o
+לְאַט|to gentleness|2Sa.18.5|n
+וַעֲדָשִׁים|and lentils|2Sa.17.28|n
+וּפוֹל|and bean|2Sa.17.28|n
+בְּיַעַר|in the forest of|2Sa.18.6|n
+נִדְּחוֹ|his banished|2Sa.14.13|o
+יִדַּח|he will be cast out|2Sa.14.14|a
+נִדָּח|a banished|2Sa.14.14|o
+וְהִדִּיחַ|and he will thrust|2Sa.15.14|a
+וְהִשִּׂגָנוּ|and he will overtake us|2Sa.15.14|a
+וַיַּצִּקוּ|and they set down|2Sa.15.24|a
+וְהֵפַרְתָּה|and you will frustrate|2Sa.15.34|a
+יְבֻלַּע|it should be swallowed up|2Sa.17.16|a
+תִּתְיַצֵּב|you will stand|2Sa.18.13|a
+בַּקֹּשְׁרִים|among the conspirators|2Sa.15.31|o
+יְפַת|beautiful of|2Sa.14.27|o
+וְהִצְדַּקְתִּיו|and I will do justice him|2Sa.15.4|a
+אֹחִילָה|I will wait|2Sa.18.14|o
+וַיְגַנֵּב|and he stole|2Sa.15.6|a
+אֲנִיעֲךָ|I will make you wander|2Sa.15.20|a
+בְּצֵלַע|on the side of|2Sa.16.13|n
+הִתְאַבְּלִי|play mourner|2Sa.14.2|a
+מִתְאַבֶּלֶת|mourning|2Sa.14.2|o
+וְהַחֲרַדְתִּי|and I will terrify|2Sa.17.2|a
+הַבְּאֵר|the well|2Sa.17.19|n
+מֵהַבְּאֵר|from the well|2Sa.17.21|n
+וּמָרֵי|and bitter of|2Sa.17.8|o
+הַשֹּׁעֵר|the gatekeeper|2Sa.18.26|n
+וְנָשַׁק|and he kissed|2Sa.15.5|a
+חֲבֻשִׁים|saddled|2Sa.16.1|o
+קִלְלָתוֹ|his curse|2Sa.16.12|n
+תְּכַחֲדִי|you hide|2Sa.14.18|a
+מִמֵּעַי|from my inward parts|2Sa.16.11|n
+וְסַפּוֹת|and basins|2Sa.17.28|n
+יִכָּחֵד|it is hidden|2Sa.18.13|a
+נָדַר|he vowed|2Sa.15.8|a
+הַטַּל|the dew|2Sa.17.12|n
+וְחִטִּים|and wheat|2Sa.17.28|n
+וְהַצִּיתוּהָ|and set on fire it|2Sa.14.30|a
+וַיַּצִּתוּ|and they set on fire|2Sa.14.30|a
+כֻּתָּנְתּוֹ|his tunic|2Sa.15.32|n
+הַבְּלִיָּעַל|worthlessness|2Sa.16.7|n
+וַיִּישַׁר|and it was pleasing|2Sa.17.4|a
+הַמָּסָךְ|the covering|2Sa.17.19|n
+וְכִבּוּ|and they will extinguish|2Sa.14.7|a
+וַאֲבַשְּׂרָה|and let me bear news to|2Sa.18.19|o
+וּבִשַּׂרְתָּ|and you will bear news|2Sa.18.20|a
+יִתְבַּשֵּׂר|let him receive news|2Sa.18.31|a
+וּבְגַלְּחוֹ|and when he shaved|2Sa.14.26|o
+יְגַלֵּחַ|he shaved|2Sa.14.26|a
+וְגִלְּחוֹ|and he shaved it|2Sa.14.26|a
+לְתֻמָּם|to their innocence|2Sa.15.11|n
+לִמְנוּחָה|rest|2Sa.14.17|n
+וְלוּא|and if|2Sa.18.12|o
+מוּם|a blemish|2Sa.14.25|n
+הִמֵּס|surely|2Sa.17.10|o
+וְהַקַּיִץ|and the summer fruit|2Sa.16.2|n
+גַּחַלְתִּי|my coal|2Sa.14.7|n
+נִבְאַשְׁתָּ|you have made yourself odious|2Sa.16.21|a
+אֲבִיגַל|Avigayil|2Sa.17.25|p
+וְעָיֵף|and weary|2Sa.17.29|o
+הַקֶּשֶׁר|the conspiracy|2Sa.15.12|n
+וְצֶמֶד|and a pair of|2Sa.16.1|n
+וְהַפֶּרֶד|and the mule|2Sa.18.9|n
+וְקֶמַח|and flour|2Sa.17.28|n
+חָפוּי|covered|2Sa.15.30|o
+וַיִּנָּצוּ|and they struggled together|2Sa.14.6|a
+קָדְקֳדוֹ|his scalp|2Sa.14.25|n
+נֶעְדָּר|missing|2Sa.17.22|o
+הַנִּגָּרִים|which are spilled|2Sa.14.14|o
+הַפְּחָתִים|the ravines|2Sa.17.9|n
+וְחֶמְאָה|and curd|2Sa.17.29|n
+תָּסוּכִי|you anoint yourself|2Sa.14.2|a
+בַּקְרָב|in the battle|2Sa.17.11|n
+וְצָמֵא|and thirsty|2Sa.17.29|o
+סַכֶּל|make foolish|2Sa.15.31|a
+וַחֲגֹרָה|and a belt|2Sa.18.11|n
+אַמִּץ|strong|2Sa.15.12|o
+וַתִּשְׁטַח|and she spread|2Sa.17.19|a
+לַמַּצֶּבֶת|the pillar|2Sa.18.18|n`,
+`שְׂעֹרִים|barley|2Sa.21.9|n
+חֲנִית|a spear|2Sa.23.7|n
 דֶּבֶר|pestilence|2Sa.24.13|n
-לְמִן|from|2Sa.19.25|o
-עֲמֹד|stand|2Sa.20.4|a
+יִשְׁעִי|my salvation|2Sa.22.3|n
 עָשָׁן|smoke|2Sa.22.9|n
-וְעֵץ|and the wood of|2Sa.21.19|n
-הִנִּיחַ|he had left|2Sa.20.3|a
 הַמַּגֵּפָה|the plague|2Sa.24.21|n
-הַגִּלְגָּלָה|to Gilgal|2Sa.19.16|p
-חֲנִיתוֹ|his spear|2Sa.21.19|n
-דֶּשֶׁא|vegetation|2Sa.23.4|n
-הַדָּמִים|blood|2Sa.21.1|n
-הַשְּׁלֹשָׁה|the three|2Sa.23.19|n
-וָאֶהְיֶה|and I was|2Sa.22.24|a
-עֲבֹר|pass over|2Sa.19.34|a
-הִצִּיל|he delivered|2Sa.22.1|a
-וַיְמַהֵר|and he hurried|2Sa.19.17|a
-בַּצַּר|when it was distress|2Sa.22.7|o
+בִּמְחִיר|for a price|2Sa.24.24|n
+גְּדוּד|a marauding band|2Sa.22.30|n
+וַעֲרָפֶל|and thick darkness|2Sa.22.10|n
 הַמְסִלָּה|the highway|2Sa.20.12|n
 וַיָּעַף|and he was weary|2Sa.21.15|a
-הַחֹמֶשׁ|the belly|2Sa.20.10|n
-וְעֵינֶיךָ|and your eyes|2Sa.22.28|n
-חַיַּי|my life|2Sa.19.35|n
-כְּמַלְאַךְ|like the angel of|2Sa.19.28|n
-וַיִּרְכַּב|and he rode|2Sa.22.11|a
-מַרְאֶה|appearance|2Sa.23.21|n
-לִקְנוֹת|to buy|2Sa.24.21|o
+וַיַּחְמֹל|and he had compassion|2Sa.21.7|a
 הַמַּס|the forced labor|2Sa.20.24|n
-וַיִּקָּהֲלוּ|and they assembled|2Sa.20.14|a
 נְחוּשָׁה|bronze|2Sa.22.35|n
-דַּרְכֵי|the ways of|2Sa.22.22|n
-וּמִכַּף|and from the hand of|2Sa.22.1|n
-וַיִּזְעַק|and he cried out|2Sa.19.5|a
-תַּחְתֵּנִי|under me|2Sa.22.37|n
-בָּעֲרוּ|they burned|2Sa.22.9|a
-צוּרִי|my rock|2Sa.22.3|n
-בְּאַרְצֶךָ|in your land|2Sa.24.13|n
-וְאֵלֵךְ|so I may go|2Sa.19.27|o
-לִשְׁמוֹעַ|to hear|2Sa.22.45|o
-וַיְשִׂמֵהוּ|and he appointed him|2Sa.23.23|a
-תּוֹשִׁיעַ|you save|2Sa.22.28|a
-אֶשְׁתֶּה|I will drink|2Sa.19.36|a
-וְאַבְשָׁלוֹם|and Avshalom|2Sa.19.11|p
-נִשְׁבְּעוּ|they had sworn an oath|2Sa.21.2|a
-לִרְדֹּף|to pursue|2Sa.20.7|o
-וַיַּשְׁלִכוּ|and they threw|2Sa.20.22|a
-וַיִּנָּחֶם|and he relented|2Sa.24.16|a
-כְּרוּב|a cherub|2Sa.22.11|n
-נִכְבָּד|honored|2Sa.23.19|o
-הַשַּׂק|sackcloth|2Sa.21.10|n
-הַגֶּבֶר|the man|2Sa.23.1|n
-חֶלְקַת|the portion of|2Sa.23.11|n
-וַיִּתְיַצֵּב|and he took his stand|2Sa.23.12|a
-גֹּרֶן|the threshing floor of|2Sa.24.16|n
-הַגֹּרֶן|the threshing floor|2Sa.24.21|n
 אַחֲרֹנִים|last|2Sa.19.12|o
-מִבַּלְעֲדֵי|except|2Sa.22.32|o
-מַלְכּוֹ|his king|2Sa.22.51|n
-אֵינְךָ|not you|2Sa.19.8|n
-צָבָא|army|2Sa.19.14|n
-לְהַפִּיל|to make fall|2Sa.20.15|o
-מִמַּיִם|from waters|2Sa.22.17|n
-וּבְנֹתֶיךָ|and your daughters|2Sa.19.6|n
-אַפָּיו|his face|2Sa.24.20|n
-מֵהַבֹּקֶר|from the morning|2Sa.24.15|n
-נַחֲלֵי|the torrents of|2Sa.22.5|n
-צָרֶיךָ|your opponents|2Sa.24.13|n
-יִרְאַת|the fear of|2Sa.23.3|n
-בִּתְחִלַּת|at the beginning of|2Sa.21.9|n
 כְּטִיט|like the mud of|2Sa.22.43|n
-וַתִּתֶּן|and you gave|2Sa.22.36|a
-מִדְּבַר|more than the word of|2Sa.19.44|n
-וַיֵּרָאוּ|and they appeared|2Sa.22.16|a
-וַעֲבָדִים|and servants|2Sa.19.7|n
-מִשְׁפָּטָיו|his judgments|2Sa.22.23|n
-בִּשְׁלֹשָׁה|among three|2Sa.23.9|n
-לִשְׁתּוֹתָם|to drink them|2Sa.23.16|o
-כְּצִדְקָתִי|according to my righteousness|2Sa.22.21|n
-וּבְשָׂרִי|and my flesh|2Sa.19.13|n
-עַצְמִי|my bone|2Sa.19.13|n
-יִגְמְלֵנִי|will he reward me|2Sa.19.37|a
-מִנֹּגַהּ|from brightness|2Sa.22.13|n
+יִגְמְלֵנִי|he will reward me|2Sa.19.37|a
 בְּגֹרֶן|on the threshing floor of|2Sa.24.18|n
-בְּבֶן|in son of|2Sa.20.1|n
-וְיָדַעְתִּי|and I will know|2Sa.24.2|a
-מֵעִמְּךָ|from with you|2Sa.24.21|o
-וְעֵינֵי|and the eyes of|2Sa.24.3|n
-דַּרְכִּי|my way|2Sa.22.33|n
-לְרָע|and evil|2Sa.19.36|o
-יְקוּמוּן|they will rise|2Sa.22.39|a
-בֵּינֹתָם|between them|2Sa.21.7|o
-לְשָׂר|a commander|2Sa.23.19|n
-אַחֵינוּ|our brothers|2Sa.19.42|n
-וַחֲמֵשֶׁת|and five|2Sa.19.18|n
-וְאִמִּי|and my mother|2Sa.19.38|n
-תִּזְכֹּר|you remember|2Sa.19.20|a
-לְשַׁחֲתָהּ|to destroy it|2Sa.24.16|o
-רָדַף|he pursued|2Sa.20.10|a
-בָּמוֹתַי|my high places|2Sa.22.34|n
-וּבָרוּךְ|and blessed|2Sa.22.47|o
-קְרַב|draw near|2Sa.20.16|a
-יִשָּׂרְפוּ|they will be burned|2Sa.23.7|a
-וַיִּשְׁפֹּךְ|and he poured out|2Sa.20.10|a
-לְנֶגְדִּי|to before me|2Sa.22.23|o
-יִגַּע|he will touch|2Sa.23.7|a
-חֲכָמָה|wise|2Sa.20.16|o
-שֻׁלְחָנֶךָ|your table|2Sa.19.29|n
-הַמּוֹעֵד|the appointed time|2Sa.20.5|n
-וַתִּרְעַשׁ|and it quaked|2Sa.22.8|a
+וְאֶצְבְּעֹת|and the fingers of|2Sa.21.20|n
+וַיֵּעָתֵר|and he was entreated|2Sa.21.14|a
+מִנֹּגַהּ|from brightness|2Sa.22.13|n
+מִבֹּאר|from the well of|2Sa.23.15|n
 לִמְשִׁיחוֹ|to his anointed|2Sa.22.51|n
-רַחֲמָיו|his compassion|2Sa.24.14|n
+אִמְרַת|the word of|2Sa.22.31|n
+יַצְמִיחַ|he will make grow|2Sa.23.5|a
 נִתַּךְ|it was poured out|2Sa.21.10|a
-שָׁרִים|singers|2Sa.19.36|o
-אוֹדְךָ|I will give thanks you|2Sa.22.50|a`,
-`בֶּן|son of|1Ki.1.5|n
-וְאִם|and if|1Ki.1.52|o
-יוֹאָב|Yoav|1Ki.1.7|p
-עָלֶיךָ|on you|1Ki.1.20|o
-עֲבָדָיו|his servants|1Ki.1.2|n
-אַחֲרָיו|after him|1Ki.1.20|o
-שְׁלֹשִׁים|thirty|1Ki.2.11|n
-שְׁתַּיִם|two|1Ki.3.16|n
-עֲבָדֶיךָ|your servants|1Ki.2.39|n
-יוֹנָתָן|Yonatan|1Ki.1.42|p
-וְהַמֶּלֶךְ|and the king|1Ki.1.1|n
-הַלַּיְלָה|the night|1Ki.3.20|n
-רָב|numerous|1Ki.3.8|o
-בְּחֶבְרוֹן|in Chevron|1Ki.2.11|p
-לְשֵׁם|for the name of|1Ki.3.2|n
-גְּדֹלוֹת|large|1Ki.4.13|o
+כָּאַיָּלוֹת|like does|2Sa.22.34|n
+מוֹסְדוֹת|the foundations of|2Sa.22.8|n
+עָל|height|2Sa.23.1|n
+סַלְעִי|my rock|2Sa.22.2|n
+דָּבְקוּ|they clung|2Sa.20.2|a
+צְרֻרוֹת|locked up|2Sa.20.3|o
+וַתִּדְבַּק|and it cleaved|2Sa.23.10|a
+חִצִּים|arrows|2Sa.22.15|n
+כִּבֵּס|he had washed|2Sa.19.25|a
+הָאַחֲרֹנִים|last|2Sa.23.1|o
+וַיִּבְקְעוּ|and they broke through|2Sa.23.16|a
+תְּבַלַּע|you will swallow up|2Sa.20.19|a
+אֲבַלַּע|I will swallow up|2Sa.20.20|a
+נֵירִי|my lamp|2Sa.22.29|n
+מִנְּעֻרֶיךָ|since your youth|2Sa.19.8|n
+וְתֵעָצַר|so it may be restrained|2Sa.24.21|o
+וַתֵּעָצַר|and it was restrained|2Sa.24.25|a
+יְחַלְּצֵנִי|he rescued me|2Sa.22.20|a
+וְיַחְגְּרוּ|and they may girdethemselves|2Sa.22.46|o
+מֵרְחֹב|from the open square of|2Sa.21.12|n
+וַיִּרְגַּז|and he was agitated|2Sa.19.1|a
+וַיְחָרֵף|and he taunted|2Sa.21.21|a
+אָמְצוּ|they were strong|2Sa.22.18|a
+בְּחָרְפָם|when they defied|2Sa.23.9|o
+וַיִּתְגַּנֵּב|and it acted stealthily|2Sa.19.4|a
+יִתְגַּנֵּב|it acts stealthily|2Sa.19.4|a
+גְּנָבוּךָ|they did steal you|2Sa.19.42|a
+וַיִּתְאַבֵּל|and he mourned|2Sa.19.2|a
+הַנִּכְלָמִים|who are ashamed|2Sa.19.4|o
+כִּלְכַּל|he had supplied|2Sa.19.33|a
+וְכִלְכַּלְתִּי|and I will supply|2Sa.19.34|a
+וַיְכַלְכְּלֵם|and he sustained them|2Sa.20.3|a
+וּמִלָּתוֹ|and his speech|2Sa.23.2|n
+מִמָּטָר|from rain|2Sa.23.4|n
+אֶחֱסֶה|I take refuge|2Sa.22.3|a
+פְּעָלִים|deeds|2Sa.23.20|n
+מָעוּזִּי|my place of refuge|2Sa.22.33|n
+יִשְׁעֶךָ|your salvation|2Sa.22.36|n
+תַּכְרִיעַ|you make bow down|2Sa.22.40|a
+לִנְשָׁק|to kiss|2Sa.20.9|o
+הַתְּשֻׁעָה|the deliverance|2Sa.19.3|n
+בְּקַנֹּאתוֹ|because he was zealous|2Sa.21.2|o
+רָשַׁעְתִּי|I have acted wickedly|2Sa.22.22|a
+אֶחְבְּשָׁה|let me saddle|2Sa.19.27|o
+לְבֻשׁוּ|his clothing|2Sa.20.8|n
+צְרוּפָה|refined|2Sa.22.31|o
+מֵעָיו|his bowels|2Sa.20.10|n
+עָבֵי|the dark clouds of|2Sa.22.12|n
+תַּשְׁפִּיל|you bring low|2Sa.22.28|a
+עָבוֹת|clouds|2Sa.23.4|n
+דִּמָּה|he planned|2Sa.21.5|a
+וַיִּגְזֹל|and he seized|2Sa.23.21|a
+וַיִּקֶשׁ|and it was hard|2Sa.19.44|a
+מֻנָד|chased away|2Sa.23.6|o
+מְנֵה|count|2Sa.24.1|a
+מֹקְשֵׁי|the snares of|2Sa.22.6|n
+נְקָמֹת|vengeance|2Sa.22.48|n
+וּמְפַלְטִי|and my deliverer|2Sa.22.2|o
+קִדְּמֻנִי|they confronted me|2Sa.22.6|a
+וַיָּעֹף|and he flew|2Sa.22.11|a
+יְקַדְּמֻנִי|they confronted me|2Sa.22.19|a
+וַתְּפַלְּטֵנִי|and you rescued me|2Sa.22.44|a
+יָגְעָה|it was weary|2Sa.23.10|a
+וַיִּתְאַוֶּה|and he desired|2Sa.23.15|a
+וַיְרַגֵּל|and he has slandered|2Sa.19.28|a
+תַּרְחִיב|you enlarge|2Sa.22.37|a
+יִבֹּלוּ|they withered|2Sa.22.46|a
+נָדוֹן|quarrelling|2Sa.19.10|o
+תְּכַבֶּה|you will extinguish|2Sa.21.17|a
+מִנִּשְׁמַת|from the breathing of|2Sa.22.16|n
+אֵידִי|my calamity|2Sa.22.19|n
+מִתְּחִלַּת|from the beginning of|2Sa.21.10|n
+יִתְכַּחֲשׁוּ|they cringed|2Sa.22.45|a
+וַיַּשְׁקֵף|and he looked down|2Sa.24.20|a
+וּמְצֻדָתִי|and my stronghold|2Sa.22.2|n
+מְשַׁוֶּה|making|2Sa.22.34|o
+הַשָּׁלִשִׁי|the three|2Sa.23.8|o
+הַשָּׁלֶג|the snow|2Sa.23.20|n
+בִּזְקַן|on the beard of|2Sa.20.9|n
+אֲפִקֵי|the channels of|2Sa.22.16|n
+מִתְגֹּלֵל|wallowing|2Sa.20.12|o
+גֶּחָלִים|coals|2Sa.22.9|n
+נָבָר|purifies himself|2Sa.22.27|o
+תִּתָּבָר|you show yourself pure|2Sa.22.27|a
+וַיָּסֶת|and he incited|2Sa.24.1|a
+נֶעֱצַב|he is grieved|2Sa.19.3|a
+הֶעֱוָה|he did perversely|2Sa.19.20|a
+וַיּוֹחֶר|and he was delayed|2Sa.20.5|a
+מִשְׂגַּבִּי|my refuge|2Sa.22.3|n
+מִמִּסְגְּרוֹתָם|from their strongholds|2Sa.22.46|n
+חֹזֵה|the seer of|2Sa.24.11|n
+הֶעֱוֵיתִי|I have done wrong|2Sa.24.17|a
+יְבַעֲתֻנִי|they overwhelmed me|2Sa.22.5|a
+וַתַּזְרֵנִי|and you have girded me|2Sa.22.40|a
+בְּגַעֲרַת|at the rebuke of|2Sa.22.16|n
+וָאַצְמִיתֵם|and I destroyed them|2Sa.22.41|a
+יִשְׁעוּ|they looked|2Sa.22.42|a
+וַיָּהֹם|and he routed|2Sa.22.15|a
+צַעֲדִי|my step|2Sa.22.37|n
+וָאֶמְחָצֵם|and I shattered them|2Sa.22.39|a
+בְּתַעְרָהּ|in its sheath|2Sa.20.8|n
+בְּחִיר|chosen one of|2Sa.21.6|o
+בִּילִידֵי|among the those born of|2Sa.21.16|n
+בִּילִדֵי|among the those born of|2Sa.21.18|n
+אֲדִקֵּם|I pulverized them|2Sa.22.43|a
+וּנְעִים|and pleasant of|2Sa.23.1|o
+שׁוּט|go about|2Sa.24.2|a
+וַיָּשֻׁטוּ|and they went about|2Sa.24.8|a
+רִמָּנִי|he betrayed me|2Sa.19.27|a
+אָבֵלָה|to Avel|2Sa.20.14|p
+בְּאָבֵלָה|in Avel|2Sa.20.15|p
+כְּקוֹץ|like thorn|2Sa.23.6|n
+יִטְעַם|he will taste|2Sa.19.36|a
+מִדּוֹ|his robe|2Sa.20.8|n
+וְשַׁוְעָתִי|and my cry for help|2Sa.22.7|n
+עִקֵּשׁ|a perverse|2Sa.22.27|o
+וְנִחַת|and it will stretch|2Sa.22.35|a
+אֶרְקָעֵם|I beat them out|2Sa.22.43|a
+וּמַצַּב|and a garrison of|2Sa.23.14|n
+וַיִּתְגָּעַשׁ|and it shook back and forth|2Sa.22.8|a
+חֲגוֹר|a belt of|2Sa.20.8|n
+אֱמוּנֵי|faithful of|2Sa.20.19|o
+נִסְכַּלְתִּי|I have acted foolishly|2Sa.24.10|a
+בַּחֵל|by the rampart|2Sa.20.15|n
+מָעֲדוּ|they slip|2Sa.22.37|a
+מִגְדּוֹל|tower|2Sa.22.51|n
+לַמֶּרְחָב|to roomy place|2Sa.22.20|n
+יַגִּיהַּ|he lightens|2Sa.22.29|a
+זְמִרוֹת|the songs of|2Sa.23.1|n`,
+`הַמְּלוּכָה|the kingship|1Ki.2.15|n
 כָּכָה|thus|1Ki.1.6|o
-עֵצָה|counsel|1Ki.1.12|n
-מִשְׁמֶרֶת|the charge of|1Ki.2.3|n
-מִקֵּץ|from the end of|1Ki.2.39|n
-עִמְּךָ|with you|1Ki.2.8|o
-עֲבָדִים|servants|1Ki.2.39|n
-בְּרַגְלָיו|on his feet|1Ki.2.5|n
-פָּנָי|my face|1Ki.2.16|n
-יִמְלֹךְ|he will reign|1Ki.1.13|a
 חִנָּם|without cause|1Ki.2.31|o
-תְּנוּ|give|1Ki.3.26|a
-יִפֹּל|it will fall|1Ki.1.52|a
-דָּוִיד|David|1Ki.3.14|p
-אֹיְבֶיךָ|your enemies|1Ki.3.11|o
-לִזְבֹּחַ|to sacrifice|1Ki.3.4|o
-דְּבָרָיו|his words|1Ki.1.7|n
-חֶבֶל|the region of|1Ki.4.13|n
-אַפַּיִם|face|1Ki.1.31|n
-בַּבָּשָׁן|in Bashan|1Ki.4.13|p
-שׁוֹר|ox|1Ki.1.19|n
-יָדָע|he knew|1Ki.2.32|a
-הַמִּשְׁפָּט|the judgment|1Ki.3.28|n
-חָכְמַת|the wisdom of|1Ki.3.28|n
-הַחַי|the living one|1Ki.3.22|o
-הָאַחַת|one|1Ki.3.17|n
-וְטוֹב|and good|1Ki.1.42|o
-שָׁאַלְתָּ|you asked|1Ki.3.11|a
-וַיַּרְכִּבוּ|and they caused to ride|1Ki.1.38|a
-זָר|a stranger|1Ki.3.18|o
+נָגִיד|ruler|1Ki.1.35|n
 וּמְרִיא|and fatling|1Ki.1.9|n
-בַּבָּיִת|in the house|1Ki.3.17|n
-יָדָעְתָּ|you know|1Ki.1.18|a
-חֲלוֹם|a dream|1Ki.3.15|n
 אָמֵן|amen|1Ki.1.36|o
-רֹאוֹת|seeing|1Ki.1.48|o
-וְצֹאן|and sheep|1Ki.1.19|n
-אָבֵל|Hevel|1Ki.4.12|p
-אֹמֶרֶת|saying|1Ki.3.22|o
-וְהָלַכְתָּ|and you will go|1Ki.2.42|a
-לִשְׁפֹּט|to judge|1Ki.3.9|o
-בְּחֻקּוֹת|in the statutes of|1Ki.3.3|n
+וּפָרָשִׁים|and horsemen|1Ki.1.5|n
+מִשְׁתֶּה|a feast|1Ki.3.15|n
+אָבֵל|Avel|1Ki.4.12|p
 וַיִּפְגַּע|and he fell|1Ki.2.25|a
 עֹשֶׁר|wealth|1Ki.3.11|n
-פָּנָיִךְ|your face|1Ki.2.17|n
-מֵאִתָּךְ|from with you|1Ki.2.16|o
-לִקְרָאתִי|to meet me|1Ki.2.8|o
 פָּדָה|he has ransomed|1Ki.1.29|a
-יָמֶיךָ|your days|1Ki.3.13|n
-כַּכָּתוּב|according to is written|1Ki.2.3|o
-לְבָרֵךְ|to bless|1Ki.1.47|o
-וּבְנִי|and my son|1Ki.1.21|n
-בְּקַרְנוֹת|on the horns of|1Ki.1.50|n
-נַעֲרָה|a young woman|1Ki.1.2|n
-וַתְּדַבֵּרְנָה|and they spoke|1Ki.3.22|a
-מְדַבֶּרֶת|speaking|1Ki.1.14|o
-אַחֲרַיִךְ|after you|1Ki.1.14|o
-הַקְּרֻאִים|those were invited|1Ki.1.41|o
-לְעֹלָם|for ever|1Ki.2.33|n
-וְשֹׁתִים|and drinking|1Ki.1.25|o
-שָׁפַט|he had judged|1Ki.3.28|a
-הַחֶסֶד|the covenant loyalty|1Ki.3.6|n
-אָנֶה|where?|1Ki.2.36|o
-וָאָנָה|and where?|1Ki.2.36|o
+אָנֶה|where|1Ki.2.36|o
+וָאָנָה|and where|1Ki.2.36|o
 שְׁאֵלָה|a petition|1Ki.2.16|n
 רֵעֶה|the friend of|1Ki.4.5|n
-וְאָמַרְתְּ|and you will say|1Ki.1.13|a
-יֻתַּן|let it be given|1Ki.2.21|a
-תִּמָּצֵא|it will be found|1Ki.1.52|a
-דָּמְךָ|your blood|1Ki.2.37|n
-וּבִצְדָקָה|and in righteousness|1Ki.3.6|n
-הָאַחֶרֶת|other|1Ki.3.22|o
-וְהַמַּמְלָכָה|and the kingdom|1Ki.2.46|n
-הָבִין|to understand|1Ki.3.11|o
 וַיְגָרֶשׁ|and he drove out|1Ki.2.27|a
+וּפְגַע|and fall|1Ki.2.31|a
 קְלָלָה|a curse|1Ki.2.8|n
-וּבְנֵךְ|and your son|1Ki.3.22|n
-וָבֹא|and to come|1Ki.3.7|o
-תְּמִיתֻהוּ|you kill him|1Ki.3.26|a
-וָאָקֻם|and I rose|1Ki.3.21|a
-וּבְרֹאשׁ|and on the head of|1Ki.2.33|n
-תַּחְתָּי|in place of me|1Ki.1.30|n
-נִבְנָה|it had been built|1Ki.3.2|a
-בְּשָׁלֹם|in peace|1Ki.2.5|n
-שֹׁאֶלֶת|asking|1Ki.2.20|o
-וַיַּהַרְגֵם|and he killed them|1Ki.2.5|a
-שָׁפַךְ|he has shed|1Ki.2.31|a
-הַחֲצִי|half|1Ki.3.25|n
-וִיגַדֵּל|and may he make great|1Ki.1.37|o
-הַקִּרְיָה|the town|1Ki.1.41|n
+אֲבָל|indeed|1Ki.1.43|o
 יָפָה|beautiful|1Ki.1.3|o
 הַכָּבֵד|massive|1Ki.3.9|o
-וּתְנוּ|and give|1Ki.3.25|a
-וְיִתֶּן|so he may give|1Ki.2.17|o
-וְנָתַתָּ|and you will give|1Ki.3.9|a
-לְדַבֶּר|to speak|1Ki.2.19|o
-וְעַבְדְּךָ|and your servant|1Ki.3.8|n
-אֲמִיתֶךָ|I will put to death you|1Ki.2.26|a
-וְהָאִשָּׁה|and the woman|1Ki.3.17|n
-נַפְשֵׁךְ|your life|1Ki.1.12|n
-וּמִשְׁפָּטָיו|and his judgments|1Ki.2.3|n
-וְשָׁמַרְתָּ|and you will keep|1Ki.2.3|a
-וַיֶּאֱהַב|and he loved|1Ki.3.3|a
-וּלְזַרְעוֹ|and to his offspring|1Ki.2.33|n
-וַיִּקְרְבוּ|and they drew near|1Ki.2.1|a
-רָצִים|running|1Ki.1.5|o
-בְּתוֹרַת|in the law of|1Ki.2.3|n
-סֹפְרִים|scribes|1Ki.4.3|n
-יִסָּפֵר|it will be counted|1Ki.3.8|a
-וּתְקַעְתֶּם|and you will give a blast|1Ki.1.34|a
-וַיִּמְשַׁח|and he anointed|1Ki.1.39|a
-חֻקַּי|my statutes|1Ki.3.14|n
+הַקִּרְיָה|the town|1Ki.1.41|n
+שֵׂיבָתוֹ|his grey hair|1Ki.2.6|n
+וַתִּקֹּד|and she bowed low|1Ki.1.16|a
+פִּרְדַּת|the mule of|1Ki.1.38|n
+פְּגַע|fall|1Ki.2.29|a
+וַיֶּחֶרְדוּ|and they trembled|1Ki.1.49|a
 וְכִלְכְּלוּ|and they supplied|1Ki.4.7|a
-בְּאָשֵׁר|in Asher|1Ki.4.16|p
-שְׁבֻעַת|the oath of|1Ki.2.43|n`,
-`אֲשֶׁר|which|1Ki.5.9|o
-הַזֹּאת|this|1Ki.8.54|o
-לְכָל|to all|1Ki.6.38|n
-לֵב|heart|1Ki.5.9|n
-הַגָּדוֹל|great|1Ki.8.42|o
-שְׁנֵי|two|1Ki.6.23|n
-הָאֲדָמָה|the ground|1Ki.7.46|n
-מֵאָה|one hundred|1Ki.7.2|n
-לַמִּלְחָמָה|for battle|1Ki.8.44|n
-אֹרֶךְ|length|1Ki.6.20|n
-רֹחַב|breadth|1Ki.6.20|n
-הַדֶּרֶךְ|the way|1Ki.8.36|n
-הַמִּנְחָה|the flour offering|1Ki.8.64|n
-חֳדָשִׁים|months|1Ki.5.28|n
-וַיְצַו|and he commanded|1Ki.5.31|a
-הַפְּנִימִי|inner|1Ki.6.27|o
-וַחֲצִי|and half of|1Ki.7.31|n
-נָפַל|it has fallen|1Ki.8.56|a
-דִּבֵּר|he has spoken|1Ki.8.56|a
-הַנְּחֹשֶׁת|bronze|1Ki.8.64|n
-הַכְּרוּבִים|the cherubim|1Ki.6.27|n
-הָאָרוֹן|the holy ark|1Ki.8.3|n
-תּוֹךְ|the middle of|1Ki.6.27|n
-אַרְצָם|their land|1Ki.8.48|n
-וַיָּבוֹא|and he came|1Ki.7.14|a
-הַכְּרוּב|the cherub|1Ki.6.24|n
-הַפְּנִימִית|inner|1Ki.6.36|o
-וְנָתַתָּה|and you will give|1Ki.8.36|a
-דַּלְתוֹת|the doors of|1Ki.6.31|n
-הָאוֹפַנִּים|the wheels|1Ki.7.32|n
-וּשְׁלֹשָׁה|and three|1Ki.7.25|n
-שְׁנֵים|two|1Ki.7.44|n
-עַזָּה|Azzah|1Ki.5.4|p
-וּמֵאָה|and one hundred|1Ki.5.3|n
-דְּבָרִי|my word|1Ki.6.12|n
-כָּזֹאת|like this|1Ki.7.37|o
+וַיַּחֲבֹשׁ|and he saddled|1Ki.2.40|a
+שְׁבֻעַת|the oath of|1Ki.2.43|n
+שְׂמֵחִים|joyful|1Ki.1.45|o
+חַטָּאִים|sinners|1Ki.1.21|o
+וַיִּקַץ|and he awoke|1Ki.3.15|a
+לַאֲמָתֶךָ|to your maidservant|1Ki.1.17|n
+וַאֲמָתְךָ|and your maidservant|1Ki.3.20|n
+הַמִּשְׁכָּב|the bed|1Ki.1.47|n
+רַחֲמֶיהָ|her compassion|1Ki.3.26|n
+תְּנַקֵּהוּ|you leave unpunished him|1Ki.2.9|a
+וָאָעִד|and I did warn|1Ki.2.42|a
+הַחַדְרָה|to the room|1Ki.1.15|n
+וְהַאַרַכְתִּי|and I will make long|1Ki.3.14|a
+וַיִּתְחַתֵּן|and he became son-in-law|1Ki.3.1|a
+לְהֵינִיק|to suckle|1Ki.3.21|o
+יִמָּנֶה|it will be numbered|1Ki.3.8|a
+וְהַשְּׁמֻעָה|and the report|1Ki.2.28|n
+וּבְנַעֲלוֹ|and on his sandal|1Ki.2.5|n
+וְעֹג|and Og|1Ki.4.19|p
+יִחַם|it was warm|1Ki.1.1|a
+וְחַם|and it will be warm|1Ki.1.2|a
+וּשְׂמֵחִים|and joyful|1Ki.4.20|o
+עֲצָבוֹ|he had rebuked him|1Ki.1.6|a
+גִּזְרוּ|cut|1Ki.3.25|a
+גְּזֹרוּ|cut|1Ki.3.26|a
+וּנְצִיב|and an overseer|1Ki.4.19|n
+יְשֵׁנָה|sleeping|1Ki.3.20|o
+בַּחֲגֹרָתוֹ|on his belt|1Ki.2.5|n
+מִשַּׂעֲרָתוֹ|one of his hair|1Ki.1.52|n
+בַּחֲלִלִים|with flutes|1Ki.1.40|n`,
+`הַפְּנִימִי|inner|1Ki.6.27|o
+הַמְּכֹנוֹת|the stands|1Ki.7.27|n
+פָּרָשִׁים|horsemen|1Ki.5.6|n
 קוֹמָתוֹ|its height|1Ki.6.2|n
-וְאַרְבַּעַת|and four|1Ki.7.32|n
-אָרְכּוֹ|its length|1Ki.6.2|n
-הַקֳּדָשִׁים|the holy places|1Ki.6.16|o
-כְּרוּבִים|cherubim|1Ki.6.23|n
-וּבָקָר|and cattle|1Ki.8.5|n
-מְלָאכָה|work|1Ki.7.14|n
-בִּנְךָ|your son|1Ki.5.19|n
-הָאַמָּה|cubit|1Ki.7.31|n
-כָּנָף|wing|1Ki.6.27|n
-אֻלָם|the porch of|1Ki.7.7|n
-יִבְנֶה|he will build|1Ki.5.19|a
-כְּנָפַיִם|wings|1Ki.8.7|n
-הַכִּסֵּא|the throne|1Ki.7.7|n
-לְכַסּוֹת|to cover|1Ki.7.18|o
-דְּרָכָיו|his ways|1Ki.8.39|n
-דְּבָרְךָ|your word|1Ki.8.26|n
-וְאַרְבָּעִים|and forty|1Ki.6.17|n
-נָתַתָּה|you gave|1Ki.8.36|a
-כָּרַת|he made|1Ki.8.9|a
-וְהִתְפַּלְלוּ|and they will pray|1Ki.8.33|a
+קוֹמַת|the height of|1Ki.6.26|n
 צִפָּה|he overlaid|1Ki.6.15|a
 טוּרִים|rows|1Ki.7.4|n
 הַדְּבִיר|the innermost room|1Ki.6.20|n
-כְּנָפָיו|its wings|1Ki.6.24|n
-וּמִשְׁפַּט|and the justice of|1Ki.8.59|n
-הַנְּטוּיָה|outstretched|1Ki.8.42|o
-הַשְּׂבָכָה|the network|1Ki.7.18|n
-קְצוֹת|the ends of|1Ki.6.24|n
-קָדְשֵׁי|the holy things of|1Ki.7.51|n
-מִצְוֹתַי|my commandments|1Ki.6.12|n
-פֹּנִים|turning|1Ki.7.25|o
-רָחְבּוֹ|its breadth|1Ki.6.2|n
+וַיְצַף|and he overlaid|1Ki.6.15|a
+וְסָלַחְתָּ|and you will forgive|1Ki.8.34|a
+יְקָרוֹת|costly|1Ki.5.31|o
 לַכֹּתֶרֶת|for the capital|1Ki.7.17|n
 הַכֹּתָרֹת|the capitals|1Ki.7.18|n
 הַמְּכוֹנָה|the stand|1Ki.7.27|n
-וְסָלַחְתָּ|and you will forgive|1Ki.8.34|a
-וַיְצַף|and he overlaid|1Ki.6.15|a
-יְקָרוֹת|costly|1Ki.5.31|o
 צִצִּים|flowers|1Ki.6.18|n
 בְּיֶרַח|in the month of|1Ki.6.37|n
 כֹּר|the cor of|1Ki.5.2|n
 מוּצָק|cast|1Ki.7.23|o
-שְׁמֹר|keep|1Ki.8.25|a
-נִשְׁבּוּ|they have been taken captive|1Ki.8.47|a
 לִפְנִימָה|to within|1Ki.6.30|o
-מְכוֹן|the place of|1Ki.8.39|n
-וְכַנְפֵיהֶם|and their wings|1Ki.6.27|n
-לְשָׁרֵת|to serve|1Ki.8.11|o
-אוּלָם|the porch of|1Ki.7.6|n
-הַמִּזְרָקוֹת|the bowls|1Ki.7.40|n
-הַיָּעִים|the shovels|1Ki.7.40|n
-אַרְצְךָ|your land|1Ki.8.36|n
-לְבָבֶךָ|your heart|1Ki.8.18|n
-בִּרְכָּיו|his knees|1Ki.8.54|n
-פִּנּוֹת|the corners of|1Ki.7.34|n
-מִבַּיִת|from inside|1Ki.6.16|n
-מִשְׁפָּטָם|their justice|1Ki.8.45|n
-יֶחֶטְאוּ|they will sin|1Ki.8.33|a
-חִירוֹם|Chiram|1Ki.5.24|p
-הַמְּכֹנָה|the stand|1Ki.7.34|n
 בְּצַלְעוֹת|with the boards of|1Ki.6.15|n
-תְּחִנַּת|the supplication of|1Ki.8.30|n
 וְטוּר|and a row of|1Ki.6.36|n
+תְּחִנַּת|the supplication of|1Ki.8.30|n
+הַמְּכֹנָה|the stand|1Ki.7.34|n
+חִירוֹם|Chiram|1Ki.5.24|p
 וּפְטוּרֵי|and spread out of|1Ki.6.18|o
 מֶחֱזָה|window|1Ki.7.4|n
 הַשְׁלַבִּים|the cross bars|1Ki.7.28|n
-לְעַמּוֹ|to his people|1Ki.8.56|n
-וְשִׁבְעַת|and seven|1Ki.8.65|n
-הָאֶרֶז|the cedar|1Ki.5.13|n
-צוֹר|Tzor|1Ki.5.15|p
-חֶפְצִי|my desire|1Ki.5.23|n
 הַצֵּלָע|the side-chamber|1Ki.6.8|n
-הָרָב|great|1Ki.5.21|o
-לְבַדְּךָ|to alone you|1Ki.8.39|n
-הָאוֹפַן|the wheel|1Ki.7.32|n
-יְדֹתֶיהָ|its hands|1Ki.7.35|n
-שִׁבְתֶּךָ|your dwelling|1Ki.8.39|o
-לִשְׁמֶךָ|for your name|1Ki.8.44|n
-בְּהִבָּנֹתוֹ|when it was built|1Ki.6.7|o
-וּבַעֲצֵי|and in the wood of|1Ki.5.22|n
-לְקֹדֶשׁ|to holy place of|1Ki.6.16|o
-בָּאָרוֹן|in the holy ark|1Ki.8.9|n
-יָסֹב|it went round|1Ki.7.15|a
-וַיְכַלֵּהוּ|and he finished it|1Ki.6.9|a
-כְּמַעֲשֵׂה|like the work of|1Ki.7.26|n
-בָּחַרְתָּ|you have chosen|1Ki.8.44|a
-וּמִחוּץ|and from outside|1Ki.7.9|n
-פְּתֻחוֹת|open|1Ki.8.29|o
-בָּאֶרֶז|with cedar|1Ki.7.3|n
-חֹרֵשׁ|a worker|1Ki.7.14|o
+חֶפְצִי|my desire|1Ki.5.23|n
+יֻסַּד|it was founded|1Ki.6.37|a
+וְצִפָּה|and he overlaid|1Ki.6.32|a
+הַנָּכְרִי|the foreigner|1Ki.8.41|o
+הָרִנָּה|the cry of entreaty|1Ki.8.28|n
+טוּרֵי|the rows of|1Ki.6.36|n
 וְלַחִיצוֹן|and to the outer|1Ki.6.29|o
 וְכֹתָרֹת|and capitals|1Ki.7.19|n
-תְּפִלָּתָם|their prayer|1Ki.8.45|n
-הֱטִיבֹתָ|you did well|1Ki.8.18|a
-וְתִמֹרֹת|and palm trees|1Ki.6.29|n
-וְתִמֹרוֹת|and palm trees|1Ki.6.32|n
-וְהִתְחַנְּנוּ|and they will seek favor|1Ki.8.33|a
-חֶלְבֵי|the fat of|1Ki.8.64|n
-וְצִפָּה|and he overlaid|1Ki.6.32|a
-הָרִנָּה|the cry of entreaty|1Ki.8.28|n
-מְזוּזוֹת|the doorposts of|1Ki.6.31|n
-טוּרֵי|the rows of|1Ki.6.36|n
-וְהוֹדוּ|and they will praise|1Ki.8.33|a
-הַנָּכְרִי|the foreigner|1Ki.8.41|o
 הַכִּיּוֹר|the laver|1Ki.7.38|n
-וָיוֹם|and day|1Ki.8.29|n
-וַעֲבָדַי|and my servants|1Ki.5.20|n
-וּמִתַּחַת|and from under|1Ki.7.29|n
-בֹּנֶה|building|1Ki.6.12|o
-הַקִּירוֹת|the walls|1Ki.6.16|n
-וְהַשְּׁלִישִׁית|and third|1Ki.6.6|o
-וּזְרֹעֲךָ|and your arm|1Ki.8.42|n
-בְּחֻקֹּתַי|in my statutes|1Ki.6.12|n
-קְרוֹבָה|near|1Ki.8.46|o
-וּפָרַשׂ|and he will spread out|1Ki.8.38|a
-הָעוֹף|the bird|1Ki.5.13|n
-וְחֻקָּיו|and his statutes|1Ki.8.58|n
-הֶחָג|the festival|1Ki.8.65|n
-בֶּחָג|at the festival|1Ki.8.2|n
-וְהֶעָנָן|and the cloud|1Ki.8.10|n
-הֶעָנָן|the cloud|1Ki.8.11|n
-צְלָעוֹת|side-chambers|1Ki.6.5|n
-וּשְׂכַר|and the wage of|1Ki.5.20|n
-מְנוּחָה|a resting place|1Ki.8.56|n
-וּתְבוּנָה|and understanding|1Ki.5.9|n`,
-`דָּוִד|David|1Ki.9.4|p
-בֵּית|the house of|1Ki.9.1|n
-אַחֲרֵי|after|1Ki.11.2|o
-בָּאָרֶץ|in the land|1Ki.9.18|n
-לֶחֶם|bread|1Ki.13.8|n
-וַיִּקְחוּ|and they took|1Ki.9.28|a
-שִׁבְטֵי|the tribes of|1Ki.11.32|n
-שְׁכֶם|Shechem|1Ki.12.1|p
-וַיִּבֶן|and he built|1Ki.12.25|a
-דָּן|Dan|1Ki.12.30|p
-יִשַׁי|Yishai|1Ki.12.16|p
-בַּדֶּרֶךְ|by the way|1Ki.13.9|n
-בַּיִת|a house|1Ki.11.18|n
-לְבַבְכֶם|your heart|1Ki.11.2|n
-וַיָּמֹת|and he died|1Ki.12.18|a
-רְחַבְעָם|Rechavam|1Ki.11.43|p
-אַחַר|after|1Ki.13.33|o
-וַיְדַבְּרוּ|and they spoke|1Ki.12.3|a
-וַיִּשְׁלְחוּ|and they sent|1Ki.12.20|a
-לִשְׁלֹמֹה|to Shlomo|1Ki.9.19|p
-לָשׂוּם|to put|1Ki.11.36|o
-הַחֲמוֹר|the donkey|1Ki.13.13|n
-וְזָהָב|and gold|1Ki.10.2|n
-וְהָיִיתִי|and I will be|1Ki.11.38|a
-כֹּהֲנֵי|the kohanim of|1Ki.12.32|n
-מְבַקֵּשׁ|seeking|1Ki.11.22|o
-חֲצִי|half of|1Ki.13.8|n
-דִּבְּרוּ|they have spoken|1Ki.12.9|a
-לְבָבוֹ|his heart|1Ki.11.4|n
-וְהֵם|and they|1Ki.11.2|o
-הָאֶחָת|one|1Ki.10.16|n
-בָּחַרְתִּי|I have chosen|1Ki.11.32|a
-דְּבָרִים|words|1Ki.12.7|n
-וְאַרְבַּע|and four|1Ki.10.26|n
-מֵאִתִּי|from with me|1Ki.12.24|o
-מִלֵּא|he filled|1Ki.11.6|a
-תָּבֹאוּ|you must go|1Ki.11.2|a
-בָּאתָ|you came|1Ki.13.14|a
-שָׁמַרְתָּ|you have kept|1Ki.13.21|a
-רִכְבּוֹ|his chariotry|1Ki.9.22|n
-חָכְמָה|wisdom|1Ki.10.7|n
-לֵוִי|Levi|1Ki.12.31|p
-וְאֶבֶן|and stone|1Ki.10.2|n
-מִיהוּדָה|from Yehudah|1Ki.13.1|p
-הֻגַּד|it was told|1Ki.10.7|a
-הַנִּצָּבִים|the overseers|1Ki.9.23|o
-בֵּיתֶךָ|your house|1Ki.13.18|n
-חָיִל|strength|1Ki.11.28|n
+וְתִמֹרֹת|and palm trees|1Ki.6.29|n
+מְזוּזוֹת|the doorposts of|1Ki.6.31|n
+וְתִמֹרוֹת|and palm trees|1Ki.6.32|n
+שׁוֹשָׁן|lili|1Ki.7.22|n
+מִפְּנִימָה|from within|1Ki.6.19|o
+הַיָּצִיעַ|the extension|1Ki.6.6|n
+קַרְקַע|the floor of|1Ki.6.15|n
+וְקָלַע|and he carved|1Ki.6.32|a
+מִקְלְעוֹת|the carvings of|1Ki.6.29|n
+גְּלִילִים|revolving|1Ki.6.34|n
+כְּרֻתֹת|the beams of|1Ki.6.36|n
+לֹיוֹת|garlands|1Ki.7.29|n
+הַדָּגִים|the fish|1Ki.5.13|n
+יְצֻקִים|cast|1Ki.7.24|o
+יְצָקָם|he cast them|1Ki.7.46|a
+וְהַנֵּרֹת|and the lamps|1Ki.7.49|n
+בְּהֵעָצֵר|when are shut up|1Ki.8.35|o
+וְסָלָחְתָּ|and you will forgive|1Ki.8.30|a
+קוֹמָתָהּ|its height|1Ki.7.27|n
+לְרַחֲמִים|into compassion|1Ki.8.50|n
+לְיַסֵּד|to found|1Ki.5.31|o
+וּמְיֻסָּד|and founded|1Ki.7.10|o
+לֻחוֹת|the tablets of|1Ki.8.9|n
+הַתְּבוּנָה|the skill|1Ki.7.14|n
+הִבְדַּלְתָּם|you have separated them|1Ki.8.53|a
+וּלְהַצְדִּיק|and to declare righteous|1Ki.8.32|o
+צְלָעִים|sides|1Ki.6.34|n
+הַצְּלָעֹת|the side-chambers|1Ki.7.3|n
+יִטְּשֵׁנוּ|he abandon us|1Ki.8.57|a
+יַקְהֵל|he called together|1Ki.8.1|a
+יָכִיל|it contained|1Ki.7.38|a
+יְכַלְכְּלוּךָ|they contain you|1Ki.8.27|a
+מֵהָכִיל|for containing|1Ki.8.64|o
+וּמוּל|and front|1Ki.7.5|n
+יְקָרֹת|costly|1Ki.7.9|o
+מִכְּרֹעַ|from bowing down|1Ki.8.54|o
+אוֹפַנֵּי|the wheels of|1Ki.7.30|n
+וְהַשְּׂעֹרִים|and the barley|1Ki.5.8|n
+וְהָאוּלָם|and the porch|1Ki.6.3|n
+לָאוּלָם|to the porch|1Ki.7.8|n
+כָּאוּלָם|like the porch|1Ki.7.8|n
+וּלְאֻלָם|and to the porch of|1Ki.7.12|n
+בָּאוּלָם|in the porch|1Ki.7.19|n
+וַיַּאֲרִכוּ|and they were long|1Ki.8.8|a
+לְהַרְשִׁיעַ|to condemn as guilty|1Ki.8.32|o
+רָשָׁעְנוּ|we have acted wickedly|1Ki.8.47|a
+וְהָרִמּוֹנִים|and the pomegranates|1Ki.7.20|n
+רִמֹּנִים|pomegranates|1Ki.7.42|n
+וְהַסִּפּוֹת|and the basins|1Ki.7.50|n
+וְהַמִּזְרָקוֹת|and the bowls|1Ki.7.50|n
+חַלּוֹנֵי|the windows of|1Ki.6.4|n
+הַנּוֹעָדִים|who were gathered|1Ki.8.5|o
+יִמָּנוּ|they were numbered|1Ki.8.5|a
+וַיֶּחְכַּם|and he was wise|1Ki.5.11|a
+נֶחְקַר|it was ascertained|1Ki.7.47|a
+הַטּוּר|the row|1Ki.7.3|n
+טֻרִים|rows|1Ki.7.20|n
+חֹצֵב|stone-cutter|1Ki.5.29|o
+מְיֻשָּׁר|made smooth|1Ki.6.35|o
+תְּחִנָּתוֹ|his supplication|1Ki.8.28|n
+וְהַתְּחִנָּה|and the supplication|1Ki.8.54|n
+כֹּתָרֹת|capitals|1Ki.7.16|n
+לַכֹּתָרֹת|to the capitals|1Ki.7.17|n
+לַמְּכוֹנָה|to the stand|1Ki.7.30|n
+בַּמְּכוֹנָה|on the stand|1Ki.7.32|n
+וַיָּסֹכּוּ|and they covered|1Ki.8.7|a
+מַס|forced labor|1Ki.5.27|n
+לַכִּיֹּר|to the laver|1Ki.7.30|n
+כִּיֹּרוֹת|lavers|1Ki.7.38|n
+כִּיּוֹר|a laver|1Ki.7.38|n
+הַכִּיֹּרוֹת|the lavers|1Ki.7.40|n
+הַכִּיֹּרֹת|the lavers|1Ki.7.43|n
+קְלָעִים|curtains|1Ki.6.34|n
+וְהַמַּחְתּוֹת|and the fire pans|1Ki.7.50|n
+הַתִּמֹרוֹת|the palm trees|1Ki.6.32|n
+וְהַמְּזוּזוֹת|and the doorposts|1Ki.7.5|n
+מַקִּפִים|surrounding|1Ki.7.24|o
+וְהַתֶּבֶן|and the straw|1Ki.5.8|n
+שׁוּשַׁן|lili|1Ki.7.19|n
+מִסְגְּרֹת|rims|1Ki.7.28|n
+וּמִסְגְּרֹת|and rims|1Ki.7.28|n
+הַמִּסְגְּרוֹת|the rims|1Ki.7.29|n
+וּמִסְגְּרֹתֵיהֶם|and their rims|1Ki.7.31|n
+לַמִּסְגְּרוֹת|to the rims|1Ki.7.32|n
+וּמִסְגְּרֹתֶיהָ|and its rims|1Ki.7.35|n
+מִסְגְּרֹתֶיהָ|its rims|1Ki.7.36|n
+וְהַפֶּרַח|and the blossom|1Ki.7.49|n
+מָכוֹן|a place|1Ki.8.13|n
+וְהֶעֱוִינוּ|and we have done wrong|1Ki.8.47|a
+וְלַדְּבִיר|and the innermost room|1Ki.6.5|n
+לִדְבִיר|to an innermost room|1Ki.6.16|n
+וּדְבִיר|and an innermost room|1Ki.6.19|n
+לַדְּבִיר|to the innermost room|1Ki.6.22|n
+בַּדְּבִיר|in the innermost room|1Ki.6.23|n
+שְׂבָכִים|networks|1Ki.7.17|n
+שְׂבָכָה|a network|1Ki.7.17|n
+וְהַשְּׂבָכוֹת|and the networks|1Ki.7.41|n
+הַשְּׂבָכוֹת|the networks|1Ki.7.42|n
+לַשְּׂבָכָה|to the network|1Ki.7.42|n
+וְגֻלֹּת|and the bowls of|1Ki.7.41|n
+בָּעֲרָפֶל|in thick darkness|1Ki.8.12|n
+קָמַח|flour|1Ki.5.2|n
+מְמֹרָט|polished|1Ki.7.45|o
+וְאָנַפְתָּ|and you will be angry|1Ki.8.46|a
+בְּרִאִים|fat|1Ki.5.3|o
+הַתַּחְתֹּנָה|lower|1Ki.6.6|o
+וְגַבֵּיהֶם|and their rims|1Ki.7.33|n
+הַקָּרֵב|approaching|1Ki.5.7|o
+מֵאַיָּל|from deer|1Ki.5.3|n
+יְעַדְּרוּ|they left lacking|1Ki.5.7|a
+וְהַתִּיכֹנָה|and the middle|1Ki.6.6|o
+פִּתּוּחֵי|the engravings of|1Ki.6.29|n
+הָאֵזוֹב|the hyssop|1Ki.5.13|n
+וּפְטֻרֵי|and spread out of|1Ki.6.35|o
+אֲטֻמִים|shut|1Ki.6.4|o
+יָצִיעַ|an extension|1Ki.6.5|n
+מִקַּרְקַע|from the floor of|1Ki.6.15|n
+הַקַּרְקַע|the floor|1Ki.6.16|n
+מֵהַקַּרְקַע|from the floor|1Ki.7.7|n
+הַקַּרְקָע|the floor|1Ki.7.7|n
+קָלַע|he carved|1Ki.6.29|a
+שַׁרְשְׁרוֹת|chains|1Ki.7.17|n
+לְהַאֲלֹתוֹ|to put under an oath him|1Ki.8.31|o
+וַיִּפְסְלוּ|and they cut to shape|1Ki.5.32|a
+וַיִּסְפֹּן|and he covered|1Ki.6.9|a
+וְסָפֻן|and paneled|1Ki.7.3|o
+מְגֹרָרוֹת|sawn|1Ki.7.9|o
+מוֹרָד|hanging|1Ki.7.29|n
+עֲגֻלּוֹת|round|1Ki.7.31|o
+וְהַמֶּלְקַחַיִם|and the tongs|1Ki.7.49|n
+שִׁדָּפוֹן|blight|1Ki.8.37|n
+יֵרָקוֹן|mildew|1Ki.8.37|n
+חָסִיל|locust|1Ki.8.37|n
+מַחֲלָה|sickness|1Ki.8.37|n`,
+`אֵי|where|1Ki.13.12|o
+אָכֵן|truly|1Ki.11.2|o
+יְקָרָה|precious|1Ki.10.2|o
 שָׁלֵם|complete|1Ki.11.4|o
 הַנְּבֵלָה|the corpse|1Ki.13.24|n
 אֳנִי|the ship of|1Ki.10.11|n
-נִהְיָה|it has occurred|1Ki.12.24|a
-וַהֲלַכְתֶּם|and you will walk|1Ki.9.6|a
-וּנְתַתִּיהָ|and I will give it|1Ki.11.11|a
-בָּרַח|he had fled|1Ki.11.23|a
 הַקָּשָׁה|hard|1Ki.12.4|o
-מֵעָלֶיךָ|from with you|1Ki.11.11|o
-וַיָּשִׁבוּ|and they brought back|1Ki.12.16|a
-צִוִּיתִיךָ|I have commanded you|1Ki.9.4|a
-יִשֹּׁם|he will be appalled|1Ki.9.8|a
-אֲחוֹת|the sister of|1Ki.11.19|n
-נִבְלָתוֹ|his corpse|1Ki.13.24|n
-שֵׁן|ivory|1Ki.10.18|n
-בִּמְחִיר|for a price|1Ki.10.28|n
-אֹכַל|I will eat|1Ki.13.8|a
-בְּמִצְרָיִם|in Egypt|1Ki.12.2|p
-וַיַּמְלִיכוּ|and they made king|1Ki.12.20|a
-וּמִשְׁפָּטַי|and my judgments|1Ki.9.4|n
-גְּדוּד|a marauding band|1Ki.11.24|n
-בְּשָׁנָה|in a year|1Ki.10.14|n
-וּפָרָשִׁים|and horsemen|1Ki.10.26|n
-מֻשְׁלֶכֶת|thrown down|1Ki.13.24|o
-וַיַּטּוּ|and they turned aside|1Ki.11.3|a
-לְאַהֲבָה|to love|1Ki.11.2|n
-וַיִּוָּעַץ|and he consulted|1Ki.12.6|a
 שָׂטָן|an adversary|1Ki.11.14|n
 עָגֹל|round|1Ki.10.19|o
-בִּדְרָכַי|in my ways|1Ki.11.33|n
-וּשְׁנֵים|and two|1Ki.10.20|n
-עֲזָבוּנִי|they have forsaken me|1Ki.11.33|a
-כְּבָרִאשֹׁנָה|as at the former|1Ki.13.6|o
-שֵׁשֶׁת|six|1Ki.11.16|n
-מִצֹּר|from Tzor|1Ki.9.12|p
-נִבְלַת|the corpse of|1Ki.13.29|n
-חָג|a festival|1Ki.12.32|n
-מִקְצוֹת|from the ends of|1Ki.12.31|n
 אַשְׁרֵי|how blessed|1Ki.10.8|n
-זְבָחִים|sacrifices|1Ki.12.27|n
-מִשְׁקַל|the weight of|1Ki.10.14|n
-הֱשִׁיבוֹ|he had brought him back|1Ki.13.20|a
-הִקְדַּשְׁתִּי|I have consecrated|1Ki.9.3|a
-הִכְבִּיד|he made heavy|1Ki.12.10|a
-גָּדְלוּ|they had grown up|1Ki.12.8|a
-הָקֵל|lighten|1Ki.12.4|a
-הַיְלָדִים|the young men|1Ki.12.8|n
+מִקְצוֹת|from the ends of|1Ki.12.31|n
+גְּמַלִּים|camels|1Ki.10.2|n
 עֻלְּכֶם|your yoke|1Ki.12.11|n
-הָעֹשִׂים|who were doing|1Ki.9.23|o
-לֶכֶת|to walk|1Ki.11.10|o
-אֶקַּח|I will take|1Ki.11.34|a
-אֲבֹתָם|their ancestors|1Ki.9.9|n
-בְּלִבּוֹ|in his heart|1Ki.10.24|n
-וָטוֹב|and good|1Ki.10.7|o
-וּבָנִיתִי|and I will build|1Ki.11.38|a
-וַיִּמְצָאֵהוּ|and it met him|1Ki.13.24|a
-וּמַלְאָךְ|and an angel|1Ki.13.18|n
-וְהִתְפַּלֵּל|and pray|1Ki.13.6|a
-וְחֻקֹּתַי|and my statutes|1Ki.11.11|n
-חָכְמָתֶךָ|your wisdom|1Ki.10.6|n
-בַּמֶּרְכָּבָה|in the chariot|1Ki.12.18|n
-שָׁחוּט|beaten|1Ki.10.16|o
-הַשְּׁמוּעָה|the report|1Ki.10.7|n
-לְחִירָם|to Chiram|1Ki.9.11|p
-חֶפְצוֹ|his desire|1Ki.9.11|n
 וַיְצַפֵּהוּ|and he overlaid it|1Ki.10.18|a
-מוֹפֵת|a sign|1Ki.13.3|n
+מֶרְכָּבָה|a chariot|1Ki.10.29|n
+חֶפְצוֹ|his desire|1Ki.9.11|n
 צִנָּה|body shield|1Ki.10.16|n
-קְרָעִים|pieces|1Ki.11.30|n
-מֵעָלֵינוּ|from on us|1Ki.12.10|o
-יְרוּשָׁלְַמָה|to Yerushalayim|1Ki.10.2|p
-וָשֵׁשׁ|and six|1Ki.10.14|n
-וְהַחֲמוֹר|and the donkey|1Ki.13.24|n
-הַמַּעֲלוֹת|the steps|1Ki.10.20|n
-וּשְׁמֹנִים|and eighty|1Ki.12.21|n
-אֹסִיף|I will add|1Ki.12.14|a
-הַזָּקֵן|old|1Ki.13.25|o
-לַכִּסֵּה|to the throne|1Ki.10.19|n
-הַנִּיחוּ|place|1Ki.13.31|a
-וְהָאַרְיֵה|and the lion|1Ki.13.24|n
-נִקְרָע|about to be torn apart|1Ki.13.3|a
-נוֹעָצִים|counseling|1Ki.12.6|o
-יְעָצֻהוּ|they had counseled him|1Ki.12.8|a
-עֻלֵּנוּ|our yoke|1Ki.12.4|n
-חִבְשׁוּ|saddle|1Ki.13.13|a
+לְחִירָם|to Chiram|1Ki.9.11|p
 יִסַּר|he disciplined|1Ki.12.11|a
 אֲיַסֵּר|I will discipline|1Ki.12.11|a
-וְאֹתְךָ|and you|1Ki.11.37|o
-בִּהְיֹתוֹ|when he was|1Ki.12.6|o
-וַתִּרְאֶינָה|and they saw|1Ki.10.7|a
-לְעַבְדֶּךָ|to your servant|1Ki.11.11|n
-וֶאֱכֹל|and eat|1Ki.13.15|a
-וְלִבִּי|and my heart|1Ki.9.3|n
-תִּשְׁמְרוּ|you will keep|1Ki.9.6|a
-וְהַמִּזְבֵּחַ|and the altar|1Ki.13.5|n
-כְּתֻבִים|written|1Ki.11.41|o
-כִּלְבַב|like the heart of|1Ki.11.4|n
-וְהִשְׁתַּחֲוִיתֶם|and you will bow down|1Ki.9.6|a
-בָּמָה|a high place|1Ki.11.7|n
-בָּחָרְתִּי|I have chosen|1Ki.11.13|a
-יִשְׂרְפוּ|people will burn|1Ki.13.2|a
-הַחֲלָלִים|the slain|1Ki.11.15|o
-חֻקֹּתַי|my statutes|1Ki.9.6|n
-וּלְהַשְׁמִיד|and to destroy|1Ki.13.34|o
-וּמִצְוֹתַי|and my commandments|1Ki.11.38|n
-בְּדַמָּשֶׂק|in Damesek|1Ki.11.24|p
-הַחֲדָשָׁה|new|1Ki.11.30|o
-בַּמְּלָאכָה|the work|1Ki.9.23|n
-עֶגְלֵי|the calves of|1Ki.12.28|n
-סֹחֲרֵי|traders of|1Ki.10.28|o
+עֻלֵּנוּ|our yoke|1Ki.12.4|n
+מַלְכַּת|queen of|1Ki.10.4|o
+חִבְשׁוּ|saddle|1Ki.13.13|a
+וּבְשָׂמִים|and spices|1Ki.10.10|n
+חָסֵר|lacking|1Ki.11.22|o
+הַדֶּשֶׁן|the fatty ash|1Ki.13.3|n
+בַּשּׁוֹטִים|with whips|1Ki.12.11|n
+הַגְּבִירָה|the queen|1Ki.11.19|n
+בָּעַקְרַבִּים|with scorpions|1Ki.12.11|n
+חֵשֶׁק|the desire of|1Ki.9.1|n
+אַלְמֻגִּים|almug|1Ki.10.11|n
 הָרֹדִים|who ruled|1Ki.9.23|o
-וּפְרָדִים|and mules|1Ki.10.25|n`,
-`הַהוּא|that|1Ki.16.16|o
-שְׁלֹמֹה|Shlomo|1Ki.14.21|p
-בֵּין|between|1Ki.14.30|o
-הַיָּמִים|the days|1Ki.14.19|n
-לֵךְ|go|1Ki.17.3|a
-מִכֹּל|from all|1Ki.14.21|n
-בֵּיתוֹ|his house|1Ki.16.3|n
-אֲבֹתָיו|his ancestors|1Ki.14.20|n
-וַיִּשְׁכַּב|and he lay down|1Ki.14.20|a
-בְּשֵׁם|in the name of|1Ki.18.32|n
-בָּעֵת|at the time|1Ki.14.1|n
-מִזְבֵּחַ|an altar|1Ki.16.32|n
-יֹאכְלוּ|they will devour|1Ki.14.11|a
-בָּנָה|he built|1Ki.15.23|a
-הַכֹּל|everything|1Ki.14.26|n
-לִקְרָאתוֹ|to meet him|1Ki.18.7|o
-וַיִּקְרְאוּ|and they called out|1Ki.18.28|a
-מָתַי|when?|1Ki.18.21|o
-וַתֵּלֶךְ|and she went|1Ki.14.4|a
-וַיִּפְּלוּ|and they fell|1Ki.18.39|a
-וַיִּתְּנֵם|and he gave them|1Ki.15.18|a
-וְאַחַת|and one|1Ki.14.21|n
-בֵּינִי|between me|1Ki.15.19|o
-הִנָּם|they there|1Ki.14.19|o
+סֹחֲרֵי|traders of|1Ki.10.28|o
+וַיִּרְגְּמוּ|and they stoned|1Ki.12.18|a
+וּפְרָדִים|and mules|1Ki.10.25|n
+וַתִּיבַשׁ|and it dried up|1Ki.13.4|a
+דָּבַק|he cleaved|1Ki.11.2|a
+נִבְלָתְךָ|your corpse|1Ki.13.22|n
+נָכְרִיּוֹת|foreign|1Ki.11.1|o
+הַנָּכְרִיּוֹת|foreign|1Ki.11.8|o
+מָרִיתָ|you have been disobedient to|1Ki.13.21|a
+וּמוֹשַׁב|and the seating of|1Ki.10.5|n
+וְכִנֹּרוֹת|and harps|1Ki.10.12|n
+הִתְאַמֵּץ|he proved himself strong|1Ki.12.18|a
+וַיִּפְשְׁעוּ|and they have rebelled|1Ki.12.19|a
+וּמֵעֻלּוֹ|and some of his yoke|1Ki.12.4|n
+הָעֹל|the yoke|1Ki.12.9|n
+חֶפְצָהּ|her desire|1Ki.10.13|n
+וַיַּקְהֵל|and he called together|1Ki.12.21|a
+וּנְבָלִים|and lyres|1Ki.10.12|n
+לְעֹשֶׁר|to wealth|1Ki.10.23|n
+וַתִּגְמְלֵהוּ|and she weaned him|1Ki.11.20|a
+לְנַסֹּתוֹ|to put him to test|1Ki.10.1|o
+הַמּוֹפֵת|the sign|1Ki.13.3|n
+כַּמּוֹפֵת|according to the sign|1Ki.13.5|n
+וּמַלְכַּת|and queen of|1Ki.10.1|o
+לְמַלְכַּת|to queen of|1Ki.10.13|o
+לָעֲגָלִים|to the calves|1Ki.12.32|n
+וַיַּחְבְּשׁוּ|and they saddled|1Ki.13.13|a
+וַיַּחֲבָשׁ|and he saddled|1Ki.13.23|a
+וַיַּחֲבֹשׁוּ|and they saddled|1Ki.13.27|a
+לִמְאוּמָה|to anything|1Ki.10.21|n
+וּלְהַכְחִיד|and to annihilate|1Ki.13.34|o
+וּמַאֲכַל|and the food of|1Ki.10.5|n
+לִסְפֹּד|to mourn|1Ki.13.29|o
+בְּשָׂמִים|spices|1Ki.10.2|n
+כַּבֹּשֶׂם|like the spice|1Ki.10.10|n
+נֶעְלָם|hidden|1Ki.10.3|o
+וּפַחוֹת|and the governors of|1Ki.10.15|n
+הִקְשָׁה|he made hard|1Ki.12.4|a
+וּמוֹצָא|and the export of|1Ki.10.28|n
+תְּחִנָּתְךָ|your supplication|1Ki.9.3|n
+יָשְׁרוּ|they were pleasing|1Ki.9.12|a
+בְּתָם|in the integrity of|1Ki.9.4|n
+וְשָׁלִשָׁיו|and his officers|1Ki.9.22|n
+וּמַשְׁקָיו|and his cup-bearers|1Ki.10.5|n
+בְּחִידוֹת|by difficult matters|1Ki.10.1|n
+הָרֹכְלִים|the traders|1Ki.10.15|o
+בְּשַׂלְמָה|with a cloak|1Ki.11.29|n
+בַּשַּׂלְמָה|the cloak|1Ki.11.30|n
+וּבְיֹשֶׁר|and in uprightness|1Ki.9.4|n
+וְשָׁרָק|and he will hiss|1Ki.9.8|a
+וּסְעָדָה|and sustain|1Ki.13.7|a
+הֶחָפֵץ|the desiring|1Ki.13.33|o
+חָשַׁק|he desired|1Ki.9.19|a
+וְנֵשֶׁק|and weaponry|1Ki.10.25|n
+וַיָּקָץ|and he loathed|1Ki.11.25|a
+הֶעְמִיס|he loaded|1Ki.12.11|a
+וּמַלְבֻּשֵׁיהֶם|and their clothes|1Ki.10.5|n
+הַמִּסְכְּנוֹת|storage|1Ki.9.19|n
+וָאֳנִי|and ship|1Ki.9.26|n
+בָּאֳנִי|in the ship|1Ki.9.27|n
+כַּשִּׁקְמִים|like the sycamores|1Ki.10.27|n
+הַשָּׁבֶת|the sitting|1Ki.10.19|n
+זִקְנַת|the old age of|1Ki.11.4|n
+מַתָּת|a gift|1Ki.13.7|n`,
+`מִדֵּי|as often as|1Ki.14.28|n
 הַכַּרְמֶל|Carmel|1Ki.18.19|p
-הָעֹלָה|the burnt offering|1Ki.18.34|n
-קֵדְמָה|east -ward|1Ki.17.3|n
-לְאָסָא|of Asa|1Ki.15.25|p
-הָאֲבָנִים|the stones|1Ki.18.32|n
-נִלְכְּדָה|it was captured|1Ki.16.18|a
-וַיִּשְׂרֹף|and he burned|1Ki.15.13|a
-בְּקִיר|on a wall|1Ki.14.10|n
-וּשְׁמֹנֶה|and eight|1Ki.16.29|n
-בְּנַחַל|at the wadi of|1Ki.17.3|n
-יִזְרְעֶאלָה|to Yizre’el|1Ki.18.45|p
-וּגְבוּרָתוֹ|and his might|1Ki.16.5|n
-וְיֵדְעוּ|so they may know|1Ki.18.37|o
-לַמִּזְבֵּחַ|the altar|1Ki.18.32|n
-הַיָּלֶד|the child|1Ki.14.12|n
 נְשָׁמָה|breath|1Ki.17.17|n
-וְאֵשׁ|and fire|1Ki.18.23|n
-בְּפִיךָ|in your mouth|1Ki.17.24|n
-לְעֵת|to the time of|1Ki.15.23|n
 טַל|dew|1Ki.17.1|n
-לְבַדִּי|to alone me|1Ki.18.22|n
 מָטָר|rain|1Ki.18.1|n
-וּמִלְחָמָה|and war|1Ki.14.30|n
-וּבְחַטָּאתוֹ|and in his sin|1Ki.15.26|n
-עֲשִׂי|make|1Ki.17.13|a
-תְּנִי|give|1Ki.17.19|a
-וּבִשְׁנַת|and in year|1Ki.15.1|n
-וּמֵת|and he will die|1Ki.14.12|a
-וַיִּקָּחֵהוּ|and he took him|1Ki.17.19|a
-נְבִאִים|prophets|1Ki.18.4|n
-וַיָּצֻרוּ|and they laid siege|1Ki.16.17|a
-אֲחֹרַנִּית|backwards|1Ki.18.37|o
-עִמָּהּ|with her|1Ki.17.20|o
-וְיָשַׁבְתָּ|and you will dwell|1Ki.17.9|a
-יִוָּדַע|let it be known|1Ki.18.36|a
-הָרַבִּים|the many|1Ki.18.25|o
-רַגְלֶיהָ|her feet|1Ki.14.6|n
-וַיִּתְנַבְּאוּ|and they prophesied|1Ki.18.29|a
+נִיר|a lamp|1Ki.15.4|n
+בַּמְּעָרָה|in the cave|1Ki.18.4|n
 דְּבַשׁ|honey|1Ki.14.3|n
-אִמְרִי|say|1Ki.14.7|a
-וַתַּעֲשֶׂה|and you have made|1Ki.14.9|a
-לָקָח|he took|1Ki.14.26|a
-וּבֵינֶךָ|and between you|1Ki.15.19|o
-בְּמַעֲשֵׂה|by the work of|1Ki.16.7|n
-הַקָּנֶה|reed|1Ki.14.15|n
-גְּבוּרָתוֹ|his might|1Ki.15.23|n
-אִיזָבֶל|Izevel|1Ki.18.19|p
+וַיִּקְשֹׁר|and he conspired|1Ki.15.27|a
 עָב|a cloud|1Ki.18.44|n
-וּבָאת|and you will go|1Ki.14.3|a
-הַשְּׁלִישִׁית|third|1Ki.18.1|o
-וַיַּעֲלֶה|and he went up|1Ki.16.17|a
-לַאדֹנֶיךָ|to your master|1Ki.18.8|n
-וּבָשָׂר|and meat|1Ki.17.6|n
+אִיזָבֶל|Izevel|1Ki.18.19|p
 וְצַפַּחַת|and the jug of|1Ki.17.14|n
-וָאֶתֶּנְךָ|and I made you|1Ki.14.7|a
-וְהַמֵּת|and the dies|1Ki.14.11|o
-וּנְבִיאֵי|and the prophets of|1Ki.18.19|n
-וָמָיִם|and water|1Ki.18.4|n
-תַּחְתָּם|in place of them|1Ki.14.27|n
-מִלְאוּ|fill|1Ki.18.34|a
-הָרָכֶב|the chariotry|1Ki.16.9|n
-וּבִעַרְתִּי|and I will sweep away|1Ki.14.10|a
-חֹנִים|encamped|1Ki.16.15|o
-לְהַכְעִיסֵנִי|to provoke to anger me|1Ki.14.9|o
 וַיֶּחְדַּל|and he ceased|1Ki.15.21|a
-הַגָּשֶׁם|rain|1Ki.18.41|n
 וּמָטָר|and rain|1Ki.17.1|n
+הַגָּשֶׁם|rain|1Ki.18.41|n
 בַּצָּהֳרַיִם|at the noontide|1Ki.18.27|n
 קָשֶׁב|attention|1Ki.18.29|n
 וַיִּגְהַר|and he crouched|1Ki.18.42|a
-וְיַד|and the hand of|1Ki.18.46|n
-אֱכֹל|eat|1Ki.18.41|a
-שֶׁם|the name of|1Ki.16.24|n
-הַשָּׁנִים|the years|1Ki.17.1|n
-וְלִשְׁתּוֹת|and to drink|1Ki.18.42|o
-רַגְלַיִךְ|your feet|1Ki.14.12|n
-חַטֹּאתָיו|his sins|1Ki.16.19|n
 חָלְיוֹ|his sickness|1Ki.17.17|n
-יָשֵׁן|sleeping|1Ki.18.27|o
+פַּת|a piece of|1Ki.17.11|n
 בִּגְלַל|on the account of|1Ki.14.16|n
-וּבָאתִי|and I will go|1Ki.17.12|a
-וְיִתְּנוּ|and let people give|1Ki.18.23|o
-בְּיָדֵךְ|in your hand|1Ki.14.3|n
-עֹנֶה|answered|1Ki.18.26|o
-עֲנֵנִי|answer me|1Ki.18.37|a
-וְכֵלִים|and utensils|1Ki.15.15|n
-בְּחַטֹּאתָם|by their sins|1Ki.14.22|n
-בְּחַטֹּאות|in the sins of|1Ki.16.31|n
-קִרְבּוֹ|his inward part|1Ki.17.21|n
-הֲרִימֹתִיךָ|I raised you up|1Ki.14.7|a
-הֶעָפָר|the dust|1Ki.16.2|n
-מָגִנֵּי|the shields of|1Ki.14.26|n
-בְּהַבְלֵיהֶם|with their vanities|1Ki.16.13|n
 מִתְנַכֵּרָה|acted as a stranger|1Ki.14.5|o
+נָדָב|Nadav|1Ki.14.20|p
+וְנָדָב|and Nadav|1Ki.15.25|p
+כַּד|the jar of|1Ki.17.14|n
 הַקֶּמַח|flour|1Ki.17.14|n
 הַתְּעָלָה|the trench|1Ki.18.35|n
-וָבָא|and coming|1Ki.15.17|o
-וּבֵיתָהּ|and her household|1Ki.17.15|n
-וְכָזֶה|and like this|1Ki.14.5|o
-רְאִי|see|1Ki.17.23|a
-וְהֵקִים|and he will raise up|1Ki.14.14|a
-לַעֲבָר|to pass|1Ki.18.6|o
-וְהִנְנִי|and here I am|1Ki.17.12|o
-כְּמִשְׁפָּטָם|according to their custom|1Ki.18.28|n
-וַיִּבְנֶה|and he built|1Ki.18.32|a
-וְהַשָּׁמַיִם|and the heavens|1Ki.18.45|n
-וַתַּחֲטִא|and you have caused to sin|1Ki.16.2|a
-לְהַזְכִּיר|to bring to remembrance|1Ki.17.18|o
-וְהַבָּמוֹת|and the high places|1Ki.15.14|n
-בַּחֲרוּ|choose|1Ki.18.25|a
-וּפָנִיתָ|and you will turn|1Ki.17.3|a
-רִאשֹׁנָה|first|1Ki.18.25|o
-וְאֵלִיָּהוּ|and Eliyahu|1Ki.18.42|p
-וַיַּשְׁמֵד|and he destroyed|1Ki.16.12|a
-אֱסֹר|harness|1Ki.18.44|a
-אֹצְרוֹת|the treasures of|1Ki.14.26|n
-לְהַכְעִיסוֹ|to provoke to anger him|1Ki.16.7|o
-הַבֵּט|look|1Ki.18.43|a
-וַיִּקֶן|and he bought|1Ki.16.24|a
-בָּעָרֶב|in the evening|1Ki.17.6|n
-וְסָפְדוּ|and they will mourn|1Ki.14.13|a
-וַיִּשְׁחָטֵם|and he slaughtered them|1Ki.18.40|a
+מְקֹשֶׁשֶׁת|gathering|1Ki.17.10|o
 קָשַׁר|he has conspired|1Ki.16.16|a
-הַחֲמִישִׁית|fifth|1Ki.14.25|o`,
-`לֵאמֹר|saying|1Ki.19.2|o
-וַיֵּלֶךְ|and he went|1Ki.19.3|a
-כֹּל|all|1Ki.20.9|n
-הַנָּבִיא|the prophet|1Ki.20.22|n
-בְּנוֹ|his son|1Ki.21.29|n
-אָבִיךָ|your father|1Ki.20.34|n
-וְעֶשְׂרִים|and twenty|1Ki.22.42|n
-עַמּוֹ|his people|1Ki.20.42|n
-כְּתוּבִים|written|1Ki.22.39|o
-מַלְאַךְ|the angel of|1Ki.19.7|n
-וִידַעְתֶּם|and you will know|1Ki.20.28|a
-אָמְרוּ|they said|1Ki.20.23|a
-וַיַּכּוּ|and they struck down|1Ki.20.20|a
-הַמְּלָכִים|the kings|1Ki.20.24|n
-שִׁבְעַת|seven|1Ki.19.18|n
-בְּעִיר|in the city of|1Ki.22.51|n
-בְּגָדִים|garments|1Ki.22.10|n
-אָסָא|Asa|1Ki.22.41|p
-וְנָתַן|and he will give|1Ki.22.12|a
-קָטֹן|small|1Ki.22.31|o
-וַיִּקְבְּרוּ|and people buried|1Ki.22.37|a
-לָעִיר|of the city|1Ki.21.13|n
-צוֹם|a fast|1Ki.21.9|n
-כֶּרֶם|the vineyard of|1Ki.21.7|n
-עוֹף|the bird of|1Ki.21.24|n
-וַיַּכֶּה|and he struck|1Ki.22.24|a
-הַשָּׁנָה|the year|1Ki.20.22|n
-הָרוּחַ|the spirit|1Ki.22.21|n
-וַתִּפֹּל|and it fell|1Ki.20.30|a
-וַיָּסַר|and he removed|1Ki.20.41|a
-בַּבָּמוֹת|at the high places|1Ki.22.44|n
-נַעֲרֵי|the young men of|1Ki.20.15|n
-וַיְבַקְשׁוּ|and they have sought|1Ki.19.10|a
-יָצָאוּ|they have come out|1Ki.20.18|a
-עָזְבוּ|they have forsaken|1Ki.19.10|a
-וַיִּפְקֹד|and he mustered|1Ki.20.15|a
-יִזְרְעֶאל|Yizre’el|1Ki.21.23|p
-דַּבְּרוּ|speak|1Ki.20.11|a
-לְאַחְאָב|to Achav|1Ki.21.21|p
-נֶגְדּוֹ|before him|1Ki.21.10|o
+עָבִים|clouds|1Ki.18.45|n
+וְסָפְדוּ|and they will mourn|1Ki.14.13|a
+מַעְיְנֵי|the springs of|1Ki.18.5|n
+וְקִשְׁרוֹ|and his conspiracy|1Ki.16.20|n
+כָּזֹה|like this|1Ki.14.5|o
+סָאתַיִם|two seahs|1Ki.18.32|n
+עֻגָה|a bread cake|1Ki.17.13|n
+וַיִּיבַשׁ|and it dried up|1Ki.17.7|a
+הָאַלְמָנָה|the widow|1Ki.17.20|n
+מַכְעִיסִים|provoking to anger|1Ki.14.15|o
+וַיִּתְמֹדֵד|and he stretched himself|1Ki.17.21|a
+הָפֵרָה|break|1Ki.15.19|a
+וְיִצְקוּ|and pour|1Ki.18.34|a
+וַיַּכִּרֵהוּ|and he recognized him|1Ki.18.7|a
+מִנְּעֻרָי|since my youth|1Ki.18.12|n
+יַעַצָרְכָה|it will hold you back|1Ki.18.44|a
+יִסְּדָהּ|he founded it|1Ki.16.34|a
+הֶהָרוּס|that was torn down|1Ki.18.30|o
+וְזֵרָם|and he will scatter them|1Ki.14.15|a
+לְכַלְכֶּלְךָ|to supply you|1Ki.17.4|o
+לְכַלְכְּלֶךָ|to supply you|1Ki.17.9|o
+וְכִלְכְּלָם|and he supplied them|1Ki.18.4|a
+וָאֲכַלְכְּלֵם|and I supplied them|1Ki.18.13|a
+וַיְקַנְאוּ|and they made jealous|1Ki.14.22|a
+וַיַּחְבִּיאֵם|and he hid them|1Ki.18.4|a
+וָאַחְבִּא|and I hid|1Ki.18.13|a
+בְּסַף|at the threshold of|1Ki.14.17|n
+וּמַצֵּבוֹת|and sacred pillars|1Ki.14.23|n
+וּמַסֵּכוֹת|and molten images|1Ki.14.9|n
+בְּכַעְסוֹ|by his provocation|1Ki.15.30|n
+צְעִירוֹ|his young|1Ki.16.34|o
+תֶּחְסָר|it will be lacking|1Ki.17.14|a
+וְהִשְׁתַּנִּית|and you will disguise yourself|1Ki.14.2|a
+לְצִידוֹן|to Tzidon|1Ki.17.9|p
+שְׁנוּ|do again|1Ki.18.34|a
+וַיִּשְׁנוּ|and they did again|1Ki.18.34|a
+וְנָתַשׁ|and he will pluck up|1Ki.14.15|a
+בַּכַּד|in jar|1Ki.17.12|n
+כַּדִּים|jars|1Ki.18.34|n
+הִתְקַדְּרוּ|they grew dark|1Ki.18.45|a
+מַחֲצִית|half of|1Ki.16.9|n
+וָפֶרֶד|and mule|1Ki.18.5|n
+וּבָרְמָחִים|and with lances|1Ki.18.28|n
+מִתֹּשָׁבֵי|one of the resident aliens of|1Ki.17.1|n
+עָכַרְתִּי|I have troubled|1Ki.18.18|a
+שִׂיחַ|musing|1Ki.18.27|n
+תָּא|the guardroom of|1Ki.14.28|n
+וְיִקָץ|so he may awake|1Ki.18.27|o
+בַּתְּעָלָה|in the trench|1Ki.18.38|n
+הָעֹרְבִים|the ravens|1Ki.17.4|n
+וְהָעֹרְבִים|and the ravens|1Ki.17.6|n
+וַיְהַתֵּל|and he mocked|1Ki.18.27|a
+וִינַתְּחֻהוּ|and let them cut in pieces it|1Ki.18.23|o
+וַיְנַתַּח|and he cut it in pieces|1Ki.18.33|a
+שַׁלֵּשׁוּ|do a third time|1Ki.18.34|a
+וַיְשַׁלֵּשׁוּ|and they did a third time|1Ki.18.34|a
+וַיִּתְגֹּדְדוּ|and they cut themselves|1Ki.18.28|a
+בַּצַּפָּחַת|in jug|1Ki.17.12|n
+פֹּסְחִים|limping|1Ki.18.21|o
+וַיְפַסְּחוּ|and they limped around|1Ki.18.26|a
+מִגְּבִירָה|from queen-mother|1Ki.15.13|n
+זִקְנָתוֹ|his old age|1Ki.15.23|n
+לִחֵכָה|it licked up|1Ki.18.38|a`,
+`אִיזֶבֶל|Izevel|1Ki.19.2|p
+אָבָה|he was willing|1Ki.22.50|a
+הַמְּעָרָה|the cave|1Ki.19.9|n
 אֳנִיּוֹת|the ships of|1Ki.22.49|n
-בֹּאִי|I come|1Ki.22.27|o
-מְזַבְּחִים|sacrificing|1Ki.22.44|o
-בְּיָמָיו|in his days|1Ki.21.29|n
-לָרֶדֶת|to go down|1Ki.21.16|o
-הֶהָמוֹן|the multitude|1Ki.20.13|n
-תָּשִׂים|you will make|1Ki.20.34|a
-בַּמָּה|how?|1Ki.22.21|o
-וַיַּעֲבֹד|and he served|1Ki.22.54|a
-הַסּוּס|the horse|1Ki.20.21|n
-וְלוֹא|and not|1Ki.20.8|o
-עִירוֹ|his city|1Ki.21.11|n
-רַגְלִי|foot soldier|1Ki.20.29|o
-יִתְהַלֵּל|he boast|1Ki.20.11|a
-וַיָּשׁוּבוּ|and they turned back|1Ki.22.33|a
-וְעַבְדֵי|and the servants of|1Ki.20.23|n
-יָמִית|he will put to death|1Ki.19.17|a
-וַיַּנַּח|and he left|1Ki.19.3|a
-וַעֲשֵׂה|and do|1Ki.22.22|a
-וּמַיִם|and water|1Ki.22.27|n
-יַעֲשׂוּן|may they do|1Ki.19.2|a
+בְּלִיַּעַל|worthlessness|1Ki.21.10|n
+וְאוּלָם|and but|1Ki.20.23|o
 הַמְּדִינוֹת|the provinces|1Ki.20.14|n
-נְבִיאֶיךָ|your prophets|1Ki.19.10|n
-מַלְאָךְ|an angel|1Ki.19.5|n
-כְּאַרְבַּע|about four|1Ki.22.6|n
-וְעַמְּךָ|and your people|1Ki.20.42|n
-מִפָּנַי|from before me|1Ki.21.29|n
-וַתִּשְׁלַח|and she sent|1Ki.19.2|a
-הַטּוֹבִים|good|1Ki.20.3|o
-שֹׁתֶה|drinking|1Ki.20.12|o
 שִׁכּוֹר|drunken|1Ki.20.16|o
-אֵצֵא|I will go out|1Ki.22.22|a
-וַיַּבֵּט|and he looked|1Ki.19.6|a
 מִטָּתוֹ|his bed|1Ki.21.4|n
 לַחַץ|oppression|1Ki.22.27|n
-בְּעִירוֹ|in his city|1Ki.21.8|n
-מִקַּחַת|from taking|1Ki.22.3|o
-אֱכוֹל|eat|1Ki.19.5|a
-כַּצֹּאן|like flock|1Ki.22.17|n
-הָרַג|he had killed|1Ki.19.1|a
-תִּפְשׂוּם|seize them|1Ki.20.18|a
+בַּמֶּרְכָּבָה|in the chariot|1Ki.22.35|n
 כָּרְעוּ|they have bowed down|1Ki.19.18|a
-הַשֵּׁן|ivory|1Ki.22.39|n
-הַכֶּלֶא|imprisonment|1Ki.22.27|n
-אָחִי|my brother|1Ki.20.32|n
-כַּרְמִי|my vineyard|1Ki.21.6|n
-עֲפַר|the dust of|1Ki.20.10|n
-דַּמָּשֶׂק|Damesek|1Ki.19.15|p
 שַׂק|sackcloth|1Ki.21.27|n
 אַדַּרְתּוֹ|his cloak|1Ki.19.19|n
-וְהַמְּלָכִים|and the kings|1Ki.20.12|n
-וָמֶלֶךְ|and king|1Ki.21.10|n
-אֶתְּנָה|I will give|1Ki.21.2|o
-וְהוֹשִׁיבוּ|and make sit|1Ki.21.9|a
-בְּכֹה|by thus|1Ki.22.20|o
-שָׁלְחָה|she had sent|1Ki.21.11|a
-וּבְדֶרֶךְ|and in the way of|1Ki.22.53|n
-וְנָשֶׁיךָ|and your wives|1Ki.20.3|n
-הַכֵּינִי|strike me|1Ki.20.35|a
-מִזְבְּחֹתֶיךָ|your altars|1Ki.19.10|n
-כַּסְפְּךָ|your silver|1Ki.20.3|n
-נֶחֱזַק|we will be strong|1Ki.20.23|a
-וּזְהָבְךָ|and your gold|1Ki.20.3|n
-בַּסְּפָרִים|in the letters|1Ki.21.9|n
-וַתִּכְתֹּב|and she wrote|1Ki.21.8|a
-יִתְנַבֵּא|he prophesies|1Ki.22.8|a
-וְנִדְרְשָׁה|so we may enquire|1Ki.22.7|o
-וָאִוָּתֵר|and I am left|1Ki.19.10|a
-וְיִטַב|so it may be good|1Ki.21.7|o
-בִּעֵר|he destroyed|1Ki.22.47|a
-כַּרְמְךָ|your vineyard|1Ki.21.2|n
-בַּקֶּשֶׁת|on the bow|1Ki.22.34|n
-תִּמְשַׁח|you will anoint|1Ki.19.16|a
-וְהַצְלַח|and succeed|1Ki.22.12|a
 הָרָסוּ|they have torn down|1Ki.19.10|a
-לְאִיזֶבֶל|to Izevel|1Ki.19.1|p
-בַּמִּישׁוֹר|on the level ground|1Ki.20.23|n
-בַּסֻּכּוֹת|in the booths|1Ki.20.12|n
-סֻקַּל|he has been stoned|1Ki.21.14|a
 נִכְנַע|he has humbled himself|1Ki.21.29|a
-וּכְבֵית|and like the house of|1Ki.21.22|n
-כְּעַמִּי|as my people|1Ki.22.4|n
-כְּעַמֶּךָ|as your people|1Ki.22.4|n
-מִתִּתִּי|than I to give|1Ki.21.3|o
-כִּדְבָרְךָ|according to your word|1Ki.20.4|n
-וְיָמֹת|so may he die|1Ki.21.10|a
-כַּמֶּה|how many?|1Ki.22.16|o
-לְהַכֹּתוֹ|to strike him|1Ki.20.35|o
-לְקֹלָם|to their voice|1Ki.20.25|n
-בְּרֹאשֵׁנוּ|on our head|1Ki.20.31|n
-וְעָמַדְתָּ|and you will stand|1Ki.19.11|a
-מִמְּקֹמוֹ|from his place|1Ki.20.24|n
-הָסֵר|remove|1Ki.20.24|a
-וְהַחַיִל|and the army|1Ki.20.19|n
-הֶעָשָׂר|the ten|1Ki.19.19|n
-וְהִשְׁאַרְתִּי|and I will leave|1Ki.19.18|a
-דְּרָשׁ|seek|1Ki.22.5|a
-מִימִינוֹ|from his right|1Ki.22.19|n
-נֹגֵעַ|touching|1Ki.19.5|o
-לִיהוֹשָׁפָט|of Yehoshafat|1Ki.22.52|p
-מֵאֶצְלוֹ|from beside him|1Ki.20.36|n
-בְּדַמֶּשֶׂק|in Damesek|1Ki.20.34|p
-וּמָשַׁחְתָּ|and you will anoint|1Ki.19.15|a
-חֶרְמִי|my total destruction|1Ki.20.42|n
-הַבְּלִיַּעַל|worthlessness|1Ki.21.13|n
+בַּסֻּכּוֹת|in the booths|1Ki.20.12|n
+בַּמִּישׁוֹר|on the level ground|1Ki.20.23|n
+לְאִיזֶבֶל|to Izevel|1Ki.19.1|p
+סֻקַּל|he has been stoned|1Ki.21.14|a
+לִתְשׁוּבַת|to the return of|1Ki.20.22|n
+לְהֵחָבֵה|to hide yourself|1Ki.22.25|o
+רֹתֶם|a broom plant|1Ki.19.4|n
+סַר|sullen|1Ki.20.43|o
+וְזָעֵף|and furious|1Ki.20.43|o
 בָּאֳנִיּוֹת|in ships|1Ki.22.50|n
-פַּחוֹת|governors|1Ki.20.24|n
+מָנַעְתִּי|I withheld|1Ki.20.7|a
 הָרַעַשׁ|the earthquake|1Ki.19.12|n
-מָנַעְתִּי|I withheld|1Ki.20.7|a`,
-`הַמֶּלֶךְ|the king|2Ki.1.6|n
-כֹּה|thus|2Ki.1.4|o
-יָרָבְעָם|Yeravam|2Ki.3.3|p
-אֵלִיָּהוּ|Eliyahu|2Ki.1.10|p
-עַבְדְּךָ|your servant|2Ki.4.1|n
-יַד|the hand of|2Ki.3.15|n
-הַנַּעַר|the lad|2Ki.4.30|n
-אִשָּׁה|a woman|2Ki.4.8|n
-וַיֹּאמַר|and he said|2Ki.1.8|a
-מַדּוּעַ|why?|2Ki.4.23|o
-וַיָּשֻׁבוּ|and they returned|2Ki.2.18|a
-אַיֵּה|where?|2Ki.2.14|o
-וְשָׁם|and there|2Ki.4.8|o
-וַתָּבֹא|and she came|2Ki.4.7|a
-דַּמֶּשֶׂק|Damesek|2Ki.5.12|p
-בֹּא|go|2Ki.5.5|a
-מֵרָחוֹק|from a distance|2Ki.2.7|o
-מַחֲנֵה|the camp of|2Ki.3.24|n
-וַיַּעַבְרוּ|and they passed over|2Ki.2.8|a
-מֵעָלָיו|from on him|2Ki.2.13|o
-לֶאֱכֹל|to eat|2Ki.4.40|o
-הַצָּבָא|the army|2Ki.4.13|n
-וּמֶלֶךְ|and the king of|2Ki.3.9|n
-וַיֵּרְדוּ|and they went down|2Ki.2.2|a
-יֶשׁ|there|2Ki.4.2|o
-מִנֶּגֶד|from before|2Ki.2.7|o
-וַתֹּאכַל|and it consumed|2Ki.1.10|a
-אֵם|the mother of|2Ki.4.30|n
-נַעֲמָן|Naaman|2Ki.5.2|p
-בָּנַיִךְ|your children|2Ki.4.4|n
-נָפְלָה|it had fallen|2Ki.2.13|a
-גֶּשֶׁם|rain|2Ki.3.17|n
-וַתֵּצֵא|and she went out|2Ki.4.21|a
-וְאִשָּׁה|and a woman|2Ki.4.1|n
-וְדַבֵּר|and speaking|2Ki.2.11|o
-וּשְׁנֵי|and two|2Ki.2.24|n
-תֵּרֵד|you will come down|2Ki.1.4|a
-וַיָּסֹבּוּ|and they went around|2Ki.3.9|a
-וֶאֱלִישָׁע|and Elisha|2Ki.2.1|p
-הַמָּיִם|the waters|2Ki.3.20|n
+נֶחְדָּל|we will refrain|1Ki.22.15|a
+צָעַק|he cried out|1Ki.20.39|a
+תֹּאבֶה|you must be willing|1Ki.20.8|a
+הִכְעַסְתָּ|you have provoked to anger|1Ki.21.22|a
+וַיַּכְעֵס|and he provoked to anger|1Ki.22.54|a
+וַיִּצֶק|and it flowed|1Ki.22.35|a
+וַיְעִדֻהוּ|and they testified against him|1Ki.21.13|a
+לְגַן|to a garden of|1Ki.21.2|n
+מֵאֵן|he refused|1Ki.21.15|a
+וְכָלְכְּלוּ|and they were supplied|1Ki.20.27|a
+בְּחֶדֶר|in a room|1Ki.22.25|n
+חֵיק|the bottom of|1Ki.22.35|n
+נָשַׁק|it has kissed|1Ki.19.18|a
+אֶשְּׁקָה|I want to kiss|1Ki.19.20|o
+וַיִּשְׁטֹף|and someone washed off|1Ki.22.38|a
+בִּשְּׁלָם|he cooked them|1Ki.19.21|a
+תִּמְנֶה|you will muster|1Ki.20.25|a
+יְפַתֶּה|he will deceive|1Ki.22.20|a
+אֲפַתֶּנּוּ|I will deceive him|1Ki.22.21|a
+תְּפַתֶּה|you will deceive|1Ki.22.22|a
+וַתַּחְתֹּם|and she sealed|1Ki.21.8|a
+הַבִּרְכַּיִם|the knees|1Ki.19.18|n
+הַכַּעַס|the provocation|1Ki.21.22|n
+וְחִפְּשׂוּ|and they will search|1Ki.20.6|a
+הִתְחַפֵּשׂ|I will disguise myself|1Ki.22.30|o
+לְתֻמּוֹ|to his innocence|1Ki.22.34|n
+תִּשְׁקוֹל|you will weigh out|1Ki.20.39|a
+וְסִקְלֻהוּ|and stone him|1Ki.21.10|a
+וַיִּסְקְלֻהוּ|and they stoned him|1Ki.21.13|a
+וַיַּתְעֵב|and he acted abominably|1Ki.21.26|a
+וַיָּצוֹם|and he fasted|1Ki.21.27|a
+הַלֶּחִי|the cheek|1Ki.22.24|n
+וַיִּישַׁן|and he slept|1Ki.19.5|a
+הֵסַתָּה|she incited|1Ki.21.25|a
+חֹרֵב|Chorev|1Ki.19.8|p
+בָּרַעַשׁ|in the earthquake|1Ki.19.11|n
+דַּקָּה|soft|1Ki.19.12|o
+בְּחֹתָמוֹ|with his seal|1Ki.21.8|n
+וְהַחֹרִים|and the nobles|1Ki.21.11|n
+בְּאַדַּרְתּוֹ|in his cloak|1Ki.19.13|n
+יְנַחֲשׁוּ|they observed signs|1Ki.20.33|a
+חָרָצְתָּ|you have decided|1Ki.20.40|a
+תְּנַגַּח|you will gore|1Ki.22.11|a
+מְפָרֵק|tearing|1Ki.19.11|o
+יִשְׂפֹּק|it will suffice|1Ki.20.10|a
+הַשִּׁרְיָן|the body armor|1Ki.22.34|n
+עֻגַת|a bread cake of|1Ki.19.6|n
+לָקְקוּ|they licked up|1Ki.21.19|a
+יָלֹקּוּ|they will lick up|1Ki.21.19|a
+בְּחֵל|in the rampart of|1Ki.21.23|n
+וַיָּלֹקּוּ|and they licked up|1Ki.22.38|a
+מֵאָבֵל|from Avel|1Ki.19.16|p`,
+`נַעֲמָן|Naaman|2Ki.5.2|p
+הַמִּטָּה|the bed|2Ki.1.4|n
 כָּרִים|lambs|2Ki.3.4|n
-שְׁאַל|ask|2Ki.2.9|a
-וְתֹאכַל|and let it consume|2Ki.1.10|o
-בְּבֹאוֹ|when he comes|2Ki.4.10|o
-בַּיַּרְדֵּן|in the Yarden|2Ki.5.10|p
 צֶמֶד|a pair of|2Ki.5.17|n
 מְלֹא|the fullness of|2Ki.4.39|n
-וַיֵּלֵכוּ|and they went|2Ki.5.24|a
-וִיהוֹשָׁפָט|and Yehoshafat|2Ki.3.12|p
 קֶמַח|flour|2Ki.4.41|n
 גֵּבִים|ditches|2Ki.3.16|n
-שִׁלְחָה|send|2Ki.4.22|a
-וַתַּעֲמֹד|and she stood|2Ki.4.12|a
-חַיָּה|living|2Ki.4.16|o
-לְנַעֲרוֹ|to his servant|2Ki.4.38|n
-לְהִלָּחֶם|to fight|2Ki.3.21|o
-יִמָּלֵא|it will be filled|2Ki.3.17|a
-אֶעֶזְבֶךָּ|I will leave you|2Ki.2.2|a
-אֵלִיָּה|Eliyahu|2Ki.1.3|p
 מוֹשַׁב|the location of|2Ki.2.19|n
 הָעֲלִיָּה|the upper room|2Ki.4.11|n
-בָּנֶיהָ|her children|2Ki.4.5|n
-תֵּן|give|2Ki.4.42|a
-לֹקֵחַ|about to take|2Ki.2.3|o
-לְעַבְדְּךָ|to your servant|2Ki.5.17|n
-וַתִּשְׁתַּחוּ|and she bowed down|2Ki.4.37|a
-כַּפָּיו|his palms|2Ki.4.34|n
-וָהֵנָּה|and hither|2Ki.2.8|o
 הַסִּיר|the pot|2Ki.4.38|n
-בְּמֶלֶךְ|against the king of|2Ki.3.5|n
-וְעָמַד|and he will stand|2Ki.5.11|a
-וַיַּחֲזֵק|and he took hold|2Ki.2.12|a
-שֵׁב|remain|2Ki.2.2|a
-מֵאִתּוֹ|from with him|2Ki.4.5|o
-עָמַדְתִּי|I stand|2Ki.3.14|a
-יְלָדִים|boys|2Ki.2.24|n
-שַׁבָּת|Shabbat|2Ki.4.23|n
-אַבִּיט|I will look|2Ki.3.14|a
-אַדֶּרֶת|the cloak of|2Ki.2.13|n
 חָשַׂךְ|he has restrained|2Ki.5.20|a
-וּמִשָּׁם|and from there|2Ki.2.25|o
-וְשַׂמְתָּ|and you will put|2Ki.4.29|a
-לִשְׁאוֹל|to ask|2Ki.2.10|o
-וּפָרָשָׁיו|and its horsemen|2Ki.2.12|n
-מֶלַח|salt|2Ki.2.20|n
-הַבְּכוֹר|the firstborn|2Ki.3.27|n
-שְׁבַע|seven|2Ki.3.26|n
-וַאֲרָם|and Aram|2Ki.5.2|p
+אַדֶּרֶת|the cloak of|2Ki.2.13|n
 וַיְמָאֵן|and he refused|2Ki.5.16|a
-וָלֵךְ|and go|2Ki.4.24|a
-עָלִיתָ|you have gone up|2Ki.1.4|a
-וְיֹאכֵלוּ|so they may eat|2Ki.4.41|o
-וַתֵּרֶד|and it came down|2Ki.1.10|a
-כֵּלִים|vessels|2Ki.4.3|n
-וַחֲמִשָּׁיו|and his fifty|2Ki.1.9|n
-הַחֲמִשִּׁים|the fifty|2Ki.1.10|n
+בִּרְכָּיו|his knees|2Ki.1.13|n
 מִצָּרַעְתּוֹ|from his skin disease|2Ki.5.3|n
-וַיְבִיאֵהוּ|and he brought him|2Ki.4.20|a
-לֶךְ|come|2Ki.5.5|a
-וְאִישָׁהּ|and her husband|2Ki.4.14|n
-לֶאֱכָל|to eat|2Ki.4.8|o
-בִּשְׁנֵי|in two|2Ki.5.23|n
-וּשְׁתִיתֶם|and you will drink|2Ki.3.17|a
-מַחֲנֵהוּ|his camp|2Ki.5.15|n
 הַצָּהֳרַיִם|the noontide|2Ki.4.20|n
+מֵחֳלִי|from sickness|2Ki.1.2|n
 וַיִּפְקַח|and he opened|2Ki.4.35|a
+מְצֹרָע|having a skin disease|2Ki.5.1|o
 חֲלִיפוֹת|the changes of|2Ki.5.5|n
 אֲדֻמִּים|red|2Ki.3.22|o
+בֶּחָרָבָה|on the dry ground|2Ki.2.8|n
 שְׁפֹת|put on|2Ki.4.38|a
-מֵאוֹתוֹ|from him|2Ki.3.11|o
-הַיַּרְדֵּנָה|to the Yarden|2Ki.2.6|p
-שַׁאֲלִי|ask|2Ki.4.3|a
-אִמֶּךָ|your mother|2Ki.3.13|n
-וָמַעְלָה|and up -wards|2Ki.3.21|o
-הַגֵּאָיוֹת|the valleys|2Ki.2.16|n
-גְּדוּדִים|marauding bands|2Ki.5.2|n
-מַעְיַן|the spring of|2Ki.3.25|n
-אֲבָל|indeed|2Ki.4.14|o
-רֵדָה|come down|2Ki.1.9|a
-תֵּרֶד|let it come down|2Ki.1.10|a
-חֲמִשֶּׁיךָ|your fifty|2Ki.1.10|n
-חֲמִשָּׁיו|his fifty|2Ki.1.10|n
-וַתִּסְגֹּר|and she shut|2Ki.4.5|a
+קְרָעִים|pieces|2Ki.2.12|n
+וַיִּצָּעֲקוּ|and they were summoned|2Ki.3.21|a
 פָּשַׁע|he has rebelled|2Ki.3.7|a
-וּטְהָר|and be clean|2Ki.5.10|a
 וַיִּכְרַע|and he bowed down|2Ki.1.13|a
 בַּסְעָרָה|by the whirlwind|2Ki.2.1|n
-יִסְלַח|may he forgive|2Ki.5.18|a
 הֶחֱשׁוּ|be silent|2Ki.2.3|a
-וֶאֱמָר|and say|2Ki.4.26|a
-מֵעִמָּךְ|from with you|2Ki.2.9|o
-לִשְׁנַיִם|into two|2Ki.2.12|n
-וּשְׁנֵיהֶם|and two of them|2Ki.2.7|n
-תַּפִּילוּ|you will make fall|2Ki.3.19|a
-וְהַמַּיִם|and the waters|2Ki.2.19|n
-מֵימֵי|the waters of|2Ki.5.12|n
-אֲבָנֶיהָ|its stones|2Ki.3.25|n
-כְּסוּסַי|as my horses|2Ki.3.7|n
-כְּסוּסֶיךָ|as your horses|2Ki.3.7|n
-וְעֶשֶׂר|and ten|2Ki.5.5|n
-לִקְרָאתֵנוּ|to meet us|2Ki.1.6|o
-יָכֹלוּ|they were able|2Ki.3.26|a
-וְכַפָּיו|and his palms|2Ki.4.34|n
-מַגִּשִׁים|bringing|2Ki.4.5|o
-לְנֶגֶד|to before|2Ki.1.13|o
-מֶרְכַּבְתּוֹ|his chariot|2Ki.5.26|n
-צָעֲקָה|she cried out|2Ki.4.1|a
+וַיֵּחָצוּ|and they were divided|2Ki.2.8|a
+מִשְׁעַנְתִּי|my staff|2Ki.4.29|n
+חֲלִפוֹת|the changes of|2Ki.5.22|n
+תִּיקַר|let it be precious|2Ki.1.13|a
+מִבְחוֹר|choice|2Ki.3.19|n
 וַיִּשְׁבּוּ|and they had taken captive|2Ki.5.2|a
-בַּסִּיר|in the pot|2Ki.4.40|n
 הַרְפֵּה|refrain|2Ki.4.27|a
+מֶרְכַּבְתּוֹ|his chariot|2Ki.5.26|n
+בַּסִּיר|in the pot|2Ki.4.40|n
+מַצְּבַת|the sacred pillar of|2Ki.3.2|n
 מִטָּה|a bed|2Ki.4.10|n
-בִּרְכֶּיהָ|her knees|2Ki.4.20|n`,
-`עַד|until|2Ki.6.25|o
-עָשָׂה|he did|2Ki.8.23|a
-אֲלֵיהֶם|to them|2Ki.6.11|o
-אִתּוֹ|with him|2Ki.6.32|o
-עִיר|the city of|2Ki.10.25|n
-רֹאשׁ|the head of|2Ki.6.25|n
-וַיֵּצֵא|and he went out|2Ki.6.15|a
-אֱלִישָׁע|Elisha|2Ki.6.1|p
-וַיִּמְלֹךְ|and he became king|2Ki.8.15|a
-יֵהוּא|Yehu|2Ki.9.2|p
-בִּירוּשָׁלִָם|in Yerushalayim|2Ki.8.17|p
-בְּשֹׁמְרוֹן|in Shomron|2Ki.6.25|p
-תַּעֲשֶׂה|you will do|2Ki.8.12|a
-וַיִּרְאוּ|and they saw|2Ki.6.20|a
-רֹאֶה|seeing|2Ki.9.17|o
-תֹּאמַר|you will say|2Ki.10.5|a
-סָר|he turned aside|2Ki.10.29|a
-שְׁלָחַנִי|he has sent me|2Ki.8.9|a
-נַעֲשֶׂה|we will do|2Ki.10.5|a
-אֹתְךָ|you|2Ki.8.13|o
-הָרֶכֶב|the chariotry|2Ki.8.21|n
-בְּעֵינַי|in my view|2Ki.10.30|n
-אִיזֶבֶל|Izevel|2Ki.9.10|p
-שָׂרִיד|a survivor|2Ki.10.11|n
-וְאַרְבָּעָה|and four|2Ki.7.3|n
-בַּשּׁוֹפָר|on the trumpet|2Ki.9.13|n
-וַיַּגֶּד|and he told|2Ki.10.8|a
-קִרְאוּ|summon|2Ki.10.19|a
-הַזְּקֵנִים|the elders|2Ki.6.32|o
-חַטֹּאות|the sins of|2Ki.10.31|n
+שֵׂעָר|hair|2Ki.1.8|n
+בִּרְכֶּיהָ|her knees|2Ki.4.20|n
+הוֹאֵל|be willing|2Ki.5.23|a
+רֵקִים|empty|2Ki.4.3|o
+מְצַעֵק|crying out|2Ki.2.12|o
+צָעָקוּ|they cried out|2Ki.4.40|a
+דָּבֵק|he clung|2Ki.3.3|a
+תִּדְבַּק|it will cling|2Ki.5.27|a
+וַתְּבַקַּעְנָה|and they tore in pieces|2Ki.2.24|a
+לְהַבְקִיעַ|to break through|2Ki.3.26|o
+יָצַק|he poured|2Ki.3.11|a
+וְיָצַקְתְּ|and you will pour out|2Ki.4.4|a
+מוֹצָקֶת|pouring out|2Ki.4.5|o
+וַיִּצְקוּ|and they poured out|2Ki.4.40|a
+צַק|pour out|2Ki.4.41|a
+הַקֹּצְרִים|the harvesters|2Ki.4.18|o
+וַיִּפְרָץ|and he urged|2Ki.5.23|a
+תַּעֲצָר|you hold back|2Ki.4.24|a
+יַהֲרֹסוּ|they tore down|2Ki.3.25|a
+וּמְנוֹרָה|and a lampstand|2Ki.4.10|n
+נֶחֶרְבוּ|they have fought one another|2Ki.3.23|a
+חָרַדְתְּ|you have taken care|2Ki.4.13|a
+לְלַקֵּט|to gather|2Ki.4.39|o
+וְצָרַעַת|and the skin disease of|2Ki.5.27|n
+הָאָתוֹן|the donkey|2Ki.4.24|n
+וַתַּחֲבֹשׁ|and she saddled|2Ki.4.24|a
+נְהַג|lead on|2Ki.4.24|a
+הִקְשִׁיתָ|you have made difficult|2Ki.2.10|a
+הֶעְלִים|he has hidden|2Ki.4.27|a
+וּבַשֵּׁל|and cook|2Ki.4.38|a
+וַיַּפְרִדוּ|and they separated|2Ki.2.11|a
+מְשַׁכָּלֶת|causing abortions|2Ki.2.19|o
+תַּמְעִיטִי|you make few|2Ki.4.3|a
+בַּעֲלִיָּתוֹ|in his upper room|2Ki.1.2|n
+שְׁכֵנָיִךְ|your neighbors|2Ki.4.3|n
+הַמְּצֹרָע|the having a skin disease|2Ki.5.11|o
+זָרְחָה|it shone|2Ki.3.22|a
+בִּכּוּרִים|bikkurim|2Ki.4.42|n
+אָזוּר|girded|2Ki.1.8|o
+צָמֶר|wool|2Ki.3.4|n
+תְּכַזֵּב|you tell a lie|2Ki.4.16|a
+וְנַעֲמָן|and Naaman|2Ki.5.1|p
+פְּרָדִים|mules|2Ki.5.17|n
+וְאֵזוֹר|and a loincloth of|2Ki.1.8|n
+תִּסְתֹּמוּ|you will stop up|2Ki.3.19|a
+יִסְתֹּמוּ|they stopped up|2Ki.3.25|a
+חֹבֶקֶת|embracing|2Ki.4.16|o
+דֻּבִּים|bears|2Ki.2.24|n
+וְהַנֹּשֶׁה|and the creditor|2Ki.4.1|o
+לְהָדְפָהּ|to drive her away|2Ki.4.27|o
+הַחֲרָדָה|the care|2Ki.4.13|n
+גְּבִרְתָּהּ|her mistress|2Ki.5.3|n
+תַּכְאִבוּ|you will spoil|2Ki.3.19|a
+חֲגֹרָה|a belt|2Ki.3.21|n
+וַיִּפְצְרוּ|and they urged|2Ki.2.17|a
+וַיִּפְצַר|and he urged|2Ki.5.16|a
+נָזִיד|cooked food|2Ki.4.38|n
+מֵהַנָּזִיד|some of the cooked food|2Ki.4.40|n`,
+`אֲהָהּ|alas|2Ki.6.5|o
 הַכְּלָבִים|the dogs|2Ki.9.10|n
-וְלָקַחְתָּ|and you will take|2Ki.9.3|a
-וַיֹּאכְלוּ|and they ate|2Ki.6.23|a
-בַּשַּׁעַר|in the gate|2Ki.7.17|n
-תְּדַבֵּר|you speak|2Ki.6.12|a
-הָרָצִים|the runners|2Ki.10.25|o
-הַדֶּלֶת|the door|2Ki.6.32|n
-וַיִּכְתֹּב|and he wrote|2Ki.10.1|a
-אִתָּנוּ|with us|2Ki.6.16|o
-וְיֵהוּא|and Yehu|2Ki.9.11|p
-בַּאֲשֶׁר|in where|2Ki.8.1|o
-יֵשְׁבוּ|they will sit|2Ki.10.30|a
-כְּבֵית|like the house of|2Ki.8.27|n
-אַחֲרַי|after me|2Ki.6.19|o
-הַחַלּוֹן|the window|2Ki.9.30|n
-הֶחֱיָה|he had restored to life|2Ki.8.1|a
-בְּשֶׁקֶל|for a shekel|2Ki.7.1|n
-שֹׁמְעִים|listening|2Ki.10.6|o
-וַיָּצַר|and he laid siege|2Ki.6.24|a
-תִּחְיֶה|you will live|2Ki.8.10|a
-וְשִׁלַּמְתִּי|and I will repay|2Ki.9.26|a
-הַמַּכִּים|the wounds|2Ki.8.29|n
-וַתַּעַשׂ|and she did|2Ki.8.2|a
-וַיַּעֲלֵהוּ|and he took him up|2Ki.10.15|a
-תֹּאכֵל|you will eat|2Ki.7.19|a
-נִשְׁאֲרוּ|they are left|2Ki.7.13|a
-הַחֵצִי|the arrow|2Ki.9.24|n
-וְיֹאמַר|and he may say|2Ki.9.17|o
-דְּעוּ|know|2Ki.10.10|a
-אַחֲרָי|after me|2Ki.9.18|o
-הַחֹמָה|the wall|2Ki.6.26|n
-וַיְמַהֲרוּ|and they hurried|2Ki.9.13|a
-נִיר|a lamp|2Ki.8.19|n
-טוּב|the good thing of|2Ki.8.9|n
-וַיַּמְלִכוּ|and they made king|2Ki.8.20|a
-וּרְאִיתֶם|and you will see|2Ki.10.3|a
-הַגֶּד|tell|2Ki.9.12|a
+אָנָה|where|2Ki.6.6|o
+סָרִיס|a court-official|2Ki.8.6|n
+הַמִּגְדָּל|the tower|2Ki.9.17|n
+צָרִים|laying siege|2Ki.6.25|o
 אֵפוֹא|then|2Ki.10.10|o
-מְשַׁחְתִּיךָ|I anoint you|2Ki.9.3|a
-מֵעֲבָדָיו|from his servants|2Ki.6.12|n
-עָבַד|he served|2Ki.10.18|a
-יִפָּקֵד|he will be missing|2Ki.10.19|a
-וַיִּשְׁתּוּ|and they drank|2Ki.6.23|a
-וְרֶכֶב|and the chariotry of|2Ki.6.17|n
 סֹלֶת|fine flour|2Ki.7.1|n
 אֲרֻבּוֹת|windows|2Ki.7.2|n
-וַיָּקוּמוּ|and they arose|2Ki.7.5|a
-בַּשָּׁעַר|in the gate|2Ki.9.31|n
-הַשָּׁלוֹם|peace|2Ki.9.22|n
-אִמְּךָ|your mother|2Ki.9.22|n
-וְהַבָּשָׁן|and Bashan|2Ki.10.33|p
-פְּקַח|open|2Ki.6.17|a
-הַבַּיְתָה|to the house|2Ki.9.6|n
-וְהַיָּמִים|and the days|2Ki.10.36|n
-הַךְ|strike|2Ki.6.18|a
-בִּגְדוֹ|his garment|2Ki.9.13|n
-הַכֶּלֶב|the dog|2Ki.8.13|n
-בְּרִכְבּוֹ|in his chariot|2Ki.9.21|n
-אָסוּר|tied up|2Ki.7.10|o
-בְּחֵלֶק|in the territory of|2Ki.9.10|n
 הַשָּׁלִישׁ|the officer|2Ki.7.2|n
 בַּנֶּשֶׁף|at twilight|2Ki.7.5|n
-אָמְרָה|she said|2Ki.6.28|a
-בֵּיתָהּ|her house|2Ki.8.3|n
-לֵכוּ|go|2Ki.6.2|a
-וָמָתְנוּ|and we will die|2Ki.7.4|a
-כֹּהֲנָיו|his kohanim|2Ki.10.19|n
-הִנְּךָ|here you|2Ki.7.19|o
-מָצְאוּ|they found|2Ki.9.35|a
-וּלְשָׁלוֹם|and to peace|2Ki.9.18|n
-וַיִּמָּלֵא|and it was filled|2Ki.10.21|a
-וַיָּנוּסוּ|and they fled|2Ki.7.7|a
-סוּסֵיהֶם|their horses|2Ki.7.7|n
-זְכֹר|remember|2Ki.9.25|a
-וַיִּפְתַּח|and he opened|2Ki.9.10|a
-וְנִקַּמְתִּי|and I will avenge|2Ki.9.7|a
+הַשַּׂק|sackcloth|2Ki.6.30|n
 חֶדֶר|a room|2Ki.9.2|n
-בְּחֶלְקַת|in the portion of|2Ki.9.25|n
-מֵחֳלִי|from sickness|2Ki.8.8|n
+הַגֹּרֶן|the threshing floor|2Ki.6.27|n
+וְנִקַּמְתִּי|and I will avenge|2Ki.9.7|a
 עֲצָרָה|an assembly|2Ki.10.20|n
-בַּפּוּךְ|with eye-paint|2Ki.9.30|n
-מִבָּיִת|from inside|2Ki.6.30|n
-וְעָזוּב|and freed|2Ki.9.8|o
-וְהַגִּלְעָד|and Gilad|2Ki.10.33|p
-לְהַשְׁחִית|to destroy|2Ki.8.19|o
-אָהֳלֵיהֶם|their tents|2Ki.7.7|n
-וַיִּפְרֹשׂ|and he spread out|2Ki.8.15|a
+פַּךְ|the flask of|2Ki.9.1|n
 פָּלִיט|an escapee|2Ki.9.15|n
-וְיֵלְכוּ|and they may go|2Ki.6.22|o
-וְאִתְּכֶם|and with you|2Ki.10.2|o
-וְנֹאכְלֶנּוּ|so we may eat him|2Ki.6.28|o
-יַכֻּהוּ|they wounded him|2Ki.8.29|a
-שָׂדָהּ|her field|2Ki.8.3|n
-בְּהִלָּחֲמוֹ|when he fought|2Ki.8.29|o
-וַיָּנֹס|and he fled|2Ki.9.10|a
-וְהַזְּקֵנִים|and the elders|2Ki.6.32|o
-הַשְׁלִכֵהוּ|throw him|2Ki.9.25|a
-לְהִתְרַפֵּא|to get himself healed|2Ki.8.29|o
+וַיִּטְבֹּל|and he dipped|2Ki.8.15|a
 וַיִּתְּצוּ|and they pulled down|2Ki.10.27|a
-בַּחֶלְקָה|on the portion of land|2Ki.9.26|n
 וַיַּטְמִנוּ|and they hid|2Ki.7.8|a
-וּבֹאוּ|and come|2Ki.10.6|a
-הוֹצֵא|bring out|2Ki.10.22|a
-בְּחַרְבְּךָ|by your sword|2Ki.6.22|n
-מַפִּיל|making fall|2Ki.6.5|o
-לָפֶה|to mouth|2Ki.10.21|n
-וַיִּמְצָאֻהוּ|and they found him|2Ki.9.21|a
-הִשָּׁמֶר|take care|2Ki.6.9|a
-וְחַיִל|and an army|2Ki.6.14|n
-בִּלְבָבִי|in my heart|2Ki.10.30|n
-בֹּשׁ|was ashamed|2Ki.8.11|o
-וָרָכֶב|and chariotry|2Ki.6.15|n
-וָאֶהְרְגֵהוּ|and I killed him|2Ki.10.9|a
-וַיַּשְׁלֶךְ|and he threw|2Ki.6.6|a
-לָרָצִים|to the runners|2Ki.10.25|o
-בֹּכֶה|weeping|2Ki.8.12|o
-מְסַפֵּר|recounting|2Ki.8.5|o
-וַיִּתְפְּשׂוּם|and they seized them|2Ki.10.14|a
-צַדִּקִים|righteous|2Ki.10.9|o
-חֲגֹר|gird up|2Ki.9.1|a
-וְעָצוּר|and shut up|2Ki.9.8|o
+בַּחֶלְקָה|on the portion of land|2Ki.9.26|n
+סְאָה|a seah of|2Ki.7.1|n
+וְסָאתַיִם|and two seahs|2Ki.7.1|n
+בַּסַּנְוֵרִים|with sudden blindness|2Ki.6.18|n
+צָעֲקָה|she cried out|2Ki.6.26|a
 וַיִּצֹק|and he poured|2Ki.9.6|a
-מַצְּבוֹת|the sacred pillars of|2Ki.10.26|n
-מַצְּבַת|the sacred pillar of|2Ki.10.27|n
-צְמָדִים|pairs|2Ki.9.25|n
+וְעָצוּר|and shut up|2Ki.9.8|o
+חֲגֹר|gird up|2Ki.9.1|a
+עֶגְלֵי|the calves of|2Ki.10.29|n
+וְעֹלְלֵיהֶם|and their children|2Ki.8.12|n
 חֲתַן|the son-in-law of|2Ki.8.27|n
-וְעֹלְלֵיהֶם|and their children|2Ki.8.12|n`,
-`וַיְהִי|and it was|2Ki.12.7|a
-אֹתָם|them|2Ki.11.4|o
-בְּעֵינֵי|in the eyes of|2Ki.12.3|n
-שָׁנִים|years|2Ki.11.3|n
-פָּנָיו|his face|2Ki.12.18|n
-לְמַלְכֵי|of the kings of|2Ki.12.20|n
-אִמּוֹ|his mother|2Ki.12.2|n
-יְהוֹשָׁפָט|Yehoshafat|2Ki.12.19|p
-צָפוֹנָה|north -ward|2Ki.16.14|n
-יְהוֹיָדָע|Yehoyada|2Ki.11.4|p
-וּבֵית|and the house of|2Ki.12.19|n
-רָאוּ|they saw|2Ki.13.21|a
-פְּעָמִים|times|2Ki.13.18|n
-וִיהוּדָה|and Yehudah|2Ki.14.10|p
-הִשְׁאִיר|he left|2Ki.13.7|a
-יוֹנָה|Yonah|2Ki.14.25|p
-הַשַּׁבָּת|the Shabbat|2Ki.11.5|n
-בְּשַׁעַר|at the gate of|2Ki.11.6|n
-וּשְׁתַּיִם|and two|2Ki.15.2|n
-בְּנָהּ|her son|2Ki.11.1|n
-כִּכַּר|the talent of|2Ki.15.19|n
-סָרוּ|they were removed|2Ki.12.4|a
+צְמָדִים|pairs|2Ki.9.25|n
+פְּנִימָה|within|2Ki.7.11|o
+זֹה|this|2Ki.6.19|o
+וַיִּצְעַק|and he cried out|2Ki.6.5|a
+לִצְעֹק|to cry out|2Ki.8.3|o
+צֹעֶקֶת|crying out for help|2Ki.8.5|o
+וְיָצַקְתָּ|and you will pour|2Ki.9.3|a
+שָׁבִיתָ|you have taken captive|2Ki.6.22|a
+הַמְרַצֵּחַ|the murderer|2Ki.6.32|o
+מִשְׁכָּבֶךָ|your lying down|2Ki.6.12|n
+וּבַחֻרֵיהֶם|and their young men|2Ki.8.12|n
+וַיִּתְקַשֵּׁר|and he conspired|2Ki.9.14|a
+קָשַׁרְתִּי|I conspired|2Ki.10.9|a
+וַיָּבֹזּוּ|and they plundered|2Ki.7.16|a
+תְּבוּאֹת|the produce of|2Ki.8.6|n
+אוֹחִיל|I will wait|2Ki.6.33|a
+תִּפְשַׁע|it rebelled|2Ki.8.22|a
+בְּחָדֶר|in a room|2Ki.9.2|n
+שֹׁעֵר|the gatekeeper of|2Ki.7.10|n
+הַשֹּׁעֲרִים|the gatekeepers|2Ki.7.11|n
+מִבְצְרֵיהֶם|their fortifications|2Ki.8.12|n
+וַתַּחְבִּא|and she had hidden|2Ki.6.29|a
+חֲטָאֵי|the sins of|2Ki.10.29|n
+יִנְהָג|he drives|2Ki.9.20|a
+וַנְּבַשֵּׁל|and we cooked|2Ki.6.29|a
+וַיִּז|and it spattered|2Ki.9.33|a
+חַפְּשׂוּ|search|2Ki.10.23|a
+וְהִזְהִירוֹ|and he warned him|2Ki.6.10|a
+וְאִיזֶבֶל|and Izevel|2Ki.9.30|p
+וַתַּשְׁקֵף|and she looked down|2Ki.9.30|a
+וַיַּשְׁקִיפוּ|and they looked down|2Ki.9.32|a
+שָׂכַר|he has hired|2Ki.7.6|a
+מְצֹרָעִים|having a skin disease|2Ki.7.3|o
+הַמְצֹרָעִים|the having a skin disease|2Ki.7.8|o
+רְעֵבִים|hungry|2Ki.7.12|o
+שָׁלִשׁוֹ|his officer|2Ki.9.25|n
+וְלַשָּׁלִשִׁים|and to the officers|2Ki.10.25|n
+וְהַשָּׁלִשִׁים|and the officers|2Ki.10.25|n
+הוֹאֶל|be willing|2Ki.6.3|a
+וַיַּקִּפוּ|and they surrounded|2Ki.6.14|a
+וּלְחַצְתֶּם|and you will push|2Ki.6.32|a
+וַיִּרְמְסֻהוּ|and they trampled him|2Ki.7.17|a
+וַיִּרְמְסוּ|and they trampled|2Ki.7.20|a
+וַיִּרְמְסֶנָּה|and he trampled her|2Ki.9.33|a
+הַיָּקֶב|the wine press|2Ki.6.27|n
+וְהָרֹתֵיהֶם|and their pregnant|2Ki.8.12|o
+וְחִכִּינוּ|and we will delay|2Ki.7.9|a
+תְּחַכֶּה|you must delay|2Ki.9.3|a
+שִׂיחוֹ|his talk|2Ki.9.11|n
+וַיִּגְזְרוּ|and they cut down|2Ki.6.4|a
+הַגֻּלְגֹּלֶת|the skull|2Ki.9.35|n
+וְהַנָּשֶׁק|and weaponry|2Ki.10.2|n
+בְּחָפְזָם|in hurrying of them|2Ki.7.15|o
+וּסְאָה|and a seah of|2Ki.7.18|n
+שִׁמְטוּהָ|let fall her|2Ki.9.33|a
+וַיִּשְׁמְטוּהָ|and they let fall her|2Ki.9.33|a
+בַּדּוּדִים|in baskets|2Ki.10.7|n
+הַמַּלְבּוּשׁ|the clothing|2Ki.10.22|n
+וַיִּסָּעֵר|and it was enraged|2Ki.6.11|a
+תְּרַטֵּשׁ|you will dash in pieces|2Ki.8.12|a
+וּכְשָׁפֶיהָ|and her sorceries|2Ki.9.22|n`,
+`יוֹנָה|Yonah|2Ki.14.25|p
+דְּמוּת|the likeness of|2Ki.16.10|n
 הַחִיצוֹנָה|outer|2Ki.16.18|o
-תַּחְתֶּיהָ|under it|2Ki.16.17|n
-מוֹשִׁיעַ|a deliverer|2Ki.13.5|o
-אַבְרָהָם|Avraham|2Ki.13.23|p
-לַכֹּהֲנִים|to the kohanim|2Ki.12.17|n
-הַנִּמְצָא|which was found|2Ki.12.11|o
-אָבוֹת|fathers|2Ki.14.6|n
-וַיְמִיתֵהוּ|and he killed him|2Ki.15.10|a
-וַחֲמִשִּׁים|and fifty|2Ki.15.2|n
-נִלְחַם|he waged war|2Ki.13.12|a
-לְיָרָבְעָם|of Yeravam|2Ki.15.1|p
-וַיַּקְרֵב|and he brought near|2Ki.16.14|a
-וַיִּפֶן|and he turned|2Ki.13.23|a
-וְשָׁלֹשׁ|and three|2Ki.12.7|n
-קֶשֶׁר|a conspiracy|2Ki.14.19|n
+הַחִצִּים|the arrows|2Ki.13.18|n
+רַעֲנָן|luxuriant|2Ki.16.4|o
 מְבוֹא|the entrance of|2Ki.11.16|n
-הָעַמּוּד|the pillar|2Ki.11.14|n
-אֲנָשָׁיו|his men|2Ki.11.9|n
-הַשְּׁלִשִׁית|the third|2Ki.11.5|o
-מֵעֲלֵיהֶם|from on them|2Ki.16.17|o
-הֵמִית|he put to death|2Ki.14.6|a
-כְּדָוִד|like David|2Ki.14.3|p
-וּבַשָּׁנָה|and in the year|2Ki.11.4|n
-וּלְבִלְתִּי|and to not|2Ki.12.9|n
-הַמֵּאוֹת|the hundreds|2Ki.11.4|n
-וִהְיוּ|and be|2Ki.11.8|a
-תִּקְחוּ|you take|2Ki.12.8|a
-וַיְצַוֶּה|and he commanded|2Ki.16.15|a
-וּמְקַטְּרִים|and making smoke|2Ki.12.4|o
-הַמִּזְבְּחוֹת|the altars|2Ki.11.18|n
-בְּרִיתוֹ|his covenant|2Ki.13.23|n
-אַשּׁוּרָה|to Ashur|2Ki.15.29|p
-הַשְּׁלָמִים|the peace offerings|2Ki.16.13|n
-וָתֵשַׁע|and nine|2Ki.14.2|n
-הַיְמָנִית|south|2Ki.11.11|o
-יָמָיו|his days|2Ki.12.3|n
-לְהַכּוֹת|to strike|2Ki.13.19|o
-לְיוֹאָשׁ|of Yoash|2Ki.13.1|p
-וּמִבֵּין|and from between|2Ki.16.14|o
-וְכֵלָיו|and his weapons|2Ki.11.8|n
-לְחַזֵּק|to repair|2Ki.12.13|o
-וְיָרָבְעָם|and Yeravam|2Ki.13.13|p
-עֹזֵר|a helper|2Ki.14.26|o
+עָצוּר|shut up|2Ki.14.26|o
+וַיָּצֻרוּ|and they laid siege|2Ki.16.5|a
 וַיִּנָּגֶף|and it was defeated|2Ki.14.12|a
-וַיִּקְשֹׁר|and he conspired|2Ki.15.10|a
 לָחַץ|he oppressed|2Ki.13.4|a
-וַיַּעֲשֶׂה|and he did|2Ki.13.11|a
-וְלָקַח|and he took|2Ki.14.14|a
-אֵינְכֶם|not you|2Ki.12.8|n
-שְׁנָתָיִם|two years|2Ki.15.23|n
-וְהַכֶּסֶף|and the silver|2Ki.14.14|n
-הַמּוּבָא|which was brought|2Ki.12.10|o
-מֵחַטֹּאות|from the sins of|2Ki.13.6|n
-עֹלַת|the burnt offering of|2Ki.16.15|n
-מִנְחָתוֹ|his flour offering|2Ki.16.13|n
-וּבָנִים|and sons|2Ki.14.6|n
-וְשֵׁב|and remain|2Ki.14.10|a
-וְהִכִּיתָ|and you will strike down|2Ki.13.17|a
-וַיְחִי|and he lived|2Ki.13.21|a
-כָּף|a palm|2Ki.11.12|n
-וַיְחַל|and he entreated|2Ki.13.4|a
-מִיָּמִין|from right|2Ki.12.10|n
-הַקֶּשֶׁת|the bow|2Ki.13.16|n
-מִדַּמֶּשֶׂק|from Damesek|2Ki.16.11|p
+וּפָרָשָׁיו|and its horsemen|2Ki.13.14|n
 וְאֶפֶס|and there not|2Ki.14.26|n
 פְּקֻדּוֹת|overseers|2Ki.11.18|n
-מְצֹרָע|having a skin disease|2Ki.15.5|o
-הִכֻּהוּ|they struck him down|2Ki.12.22|a
-וְהַכֹּהֵן|and the kohen|2Ki.12.11|n
-לִבֶּךָ|your heart|2Ki.14.10|n
-חַטֹּאת|the sins of|2Ki.13.2|n
-שִׁבְּרוּ|they broke|2Ki.11.18|a
-מִכֶּתֶף|from the side of|2Ki.11.11|n
-יוּמְתוּ|they will be put to death|2Ki.14.6|a
-וַתִּקְרַע|and she tore|2Ki.11.14|a
+כִּתְמוֹל|as yesterday|2Ki.13.5|n
 וְחִצִּים|and arrows|2Ki.13.15|n
-הַיָּדוֹת|the hands|2Ki.11.7|n
-וַתִּשְׁמַע|and she heard|2Ki.11.13|a
-כִּרְאוֹתָם|when they saw|2Ki.12.11|o
-וַיֹּרִידוּ|and they took down|2Ki.11.19|a
-לֶב|the heart of|2Ki.12.5|n
-כַּמִּשְׁפָּט|according to the custom|2Ki.11.14|n
-וַיְצַוֵּם|and he commanded them|2Ki.11.5|a
-וְשָׁמְרוּ|and they will keep|2Ki.11.7|a
-וַיּוֹשִׁיעֵם|and he delivered them|2Ki.14.27|a
-שֹׁמְרוֹנָה|to Shomron|2Ki.14.14|p
-לַאֲרָם|to Aram|2Ki.16.6|p
-עֹלָתוֹ|his burnt offering|2Ki.16.13|n
-הִשְׁלִיכָם|he threw them|2Ki.13.23|a
-בְּאָהֳלֵיהֶם|in their tents|2Ki.13.5|n
-פְּתַח|open|2Ki.13.17|a
-וַיְקַטֵּר|and he made smoke|2Ki.16.4|a
-בְּאֹצְרוֹת|in the treasuries of|2Ki.12.19|n
-וְלִקְנוֹת|and to acquire|2Ki.12.13|o
+וַיְקַצֵּץ|and he cut off|2Ki.16.17|a
+הַחוֹחַ|thornbush|2Ki.14.9|n
 קָשָׁר|he conspired|2Ki.15.15|a
 וַיִּקְצֹף|and he was angry|2Ki.13.19|a
-וַיַּסֵּךְ|and he poured out|2Ki.16.13|a
 הַפִּנָּה|the corner|2Ki.14.13|n
-וְקִשְׁרוֹ|and his conspiracy|2Ki.15.15|n
-זְכַרְיָהוּ|Zecharyah|2Ki.15.8|p`,
-`וְלֹא|and not|2Ki.17.4|o
-וְעַתָּה|and now|2Ki.19.19|o
-פְּנֵי|the face of|2Ki.18.24|n
-מֵאוֹת|hundred|2Ki.18.14|n
-סֵפֶר|the scroll of|2Ki.20.20|n
-מֵאֵת|from with|2Ki.20.9|o
-כְּכֹל|according to all|2Ki.18.3|n
-הִכָּה|he struck down|2Ki.18.8|a
-תַּחְתָּיו|in place of him|2Ki.21.24|n
-אָחָז|Achaz|2Ki.18.1|p
-סוּסִים|horses|2Ki.18.23|n
-הַסֹּפֵר|the scribe|2Ki.18.18|n
-וַיָּבֵא|and he brought|2Ki.17.24|a
-וְזֶה|and this|2Ki.19.29|o
-עֹשִׂים|doing|2Ki.17.34|o
-וְאַחֲרֵי|and after|2Ki.17.15|o
-עֲבָדַי|my servants|2Ki.17.13|n
-יְדֵי|the hands of|2Ki.19.18|n
-שָׁקֵה|commander|2Ki.18.17|o
-מִתַּחַת|from under|2Ki.17.7|n
-וַיַּעַמְדוּ|and they stood|2Ki.18.17|a
-בְּרָכָה|a blessing|2Ki.18.31|n
-מִפָּנָיו|from before him|2Ki.17.20|n
-חָלָה|he became sick|2Ki.20.1|a
-שְׂדֵה|the field of|2Ki.18.17|n
-וַיִּשְׁתַּחֲווּ|and they bowed down|2Ki.17.16|a
-בְּבֵיתוֹ|in his house|2Ki.20.13|n
-בְּגָדָיו|his clothes|2Ki.19.1|n
-הַכְּרֻבִים|the cherubim|2Ki.19.15|n
-חִזְקִיָּה|Chizkiyahu|2Ki.18.1|p
-מָרוֹם|height|2Ki.19.22|n
-וְאִכְלוּ|and eat|2Ki.18.31|a
+וַיַּסֵּךְ|and he poured out|2Ki.16.13|a
+הַשְּׁלָטִים|the shields|2Ki.11.10|n
+חֹר|a hole|2Ki.12.10|n
+וְחֵץ|and an arrow of|2Ki.13.17|n
+בֶּאֱמֻנָה|in faithfulness|2Ki.12.16|n
+וַיִּפְרֹץ|and he made a breach|2Ki.14.13|a
+וַיְרַחֲמֵם|and he had compassion on them|2Ki.13.23|a
+וַיִּקְשָׁר|and he conspired|2Ki.15.30|a
+וַיִּתְּצֻהוּ|and they pulled it down|2Ki.11.18|a
+שָׁקָטָה|it was at peace|2Ki.11.20|a
+וַתִּגְנֹב|and she stole|2Ki.11.2|a
+לְחָרָשֵׁי|to the craftsmen of|2Ki.12.12|n
+עֳנִי|the affliction of|2Ki.14.26|n
+לִמְחוֹת|to wipe out|2Ki.14.27|o
+וַיִּזְרֹק|and he sprinkled|2Ki.16.13|a
+תִּזְרֹק|you will sprinkle|2Ki.16.15|a
+מֵינִקְתּוֹ|his suckling-nurse|2Ki.11.2|n
+מִתְחַבֵּא|hiding himself|2Ki.11.3|o
+עֶרְכּוֹ|his valuation|2Ki.12.5|n
+וּגְדוּדֵי|and the marauding bands of|2Ki.13.20|n
+סִפּוֹת|the basins of|2Ki.12.14|n
+מִזְרָקוֹת|bowls|2Ki.12.14|n
+בְּאַרְמוֹן|in the fortress of|2Ki.15.25|n
+הַמִּטּוֹת|the beds|2Ki.11.2|n
+וְהַחֲצֹצְרוֹת|and the trumpets|2Ki.11.14|n
+בַּחֲצֹצְרוֹת|on trumpets|2Ki.11.14|n
+חֲצֹצְרוֹת|trumpets|2Ki.12.14|n
+וַיִּמְנוּ|and they counted|2Ki.12.11|a
+וּלְחֹצְבֵי|and to cutters of|2Ki.12.13|o
+הַכִּיֹּר|the laver|2Ki.16.17|n
+שָׂמֵחַ|joyful|2Ki.11.14|o
+שָׁלִישׁוֹ|his officer|2Ki.15.25|n
+תַּבְנִיתוֹ|its pattern|2Ki.16.10|n
+וְהִקַּפְתֶּם|and you will surround|2Ki.11.8|a
+וַיִּקֹּב|and he bored|2Ki.12.10|a
+וַתִּרְמֹס|and it trampled|2Ki.14.9|a
+הַמְתֻכָּן|weighed out|2Ki.12.12|o
+צְלָמָיו|its images|2Ki.11.18|n
+לָדֻשׁ|to trample|2Ki.13.7|o
+הֶהָרוֹתֶיהָ|its pregnant|2Ki.15.16|o
+תִּתְגָּרֶה|you will engage in strife|2Ki.14.10|a
+יֶרַח|a month of|2Ki.15.13|n
+לְבֶדֶק|for the damage of|2Ki.12.8|n
+הַשְּׂמָאלִית|north|2Ki.11.11|o
+וַיְנַשֵּׁל|and he cleared out|2Ki.16.6|a
+לְבַקֵּר|to consult|2Ki.16.15|o`,
+`שָׁקֵה|commander|2Ki.18.17|o
+מָצוֹר|Egypt|2Ki.19.24|p
 וּדְבַשׁ|and honey|2Ki.18.32|n
-יְרֵאִים|fearing|2Ki.17.32|o
-וּלְמַעַן|and for sake of|2Ki.19.34|o
-שָׁלַחְתִּי|I sent|2Ki.17.13|a
-אֲבֹתֵיכֶם|your ancestors|2Ki.17.13|n
-פָּנֶיהָ|its face|2Ki.21.13|n
 לְהַכְעִיס|to provoke to anger|2Ki.17.11|o
 בְּגַן|in the garden of|2Ki.21.18|n
-לְמַעֲנִי|my for own sake|2Ki.19.34|o
-כָּרַתִּי|I made|2Ki.17.38|a
-עָרֵיהֶם|their cities|2Ki.17.9|n
-אֹיְבֵיכֶם|your enemies|2Ki.17.39|o
-בְּכִי|weeping|2Ki.20.3|n
-יַצִּילֵנוּ|he will deliver us|2Ki.18.30|a
-הִצִּילוּ|they have delivered|2Ki.18.34|a
-וַיַּעֲזֹב|and he forsook|2Ki.21.22|a
-תִּשְׁתַּחֲווּ|you will bow down|2Ki.17.36|a
-בְּכַף|with the sole of|2Ki.19.24|n
+וַיָּצַר|and he laid siege|2Ki.17.5|a
+עֵשֶׂב|the vegetation of|2Ki.19.26|n
+וְתִירוֹשׁ|and new wine|2Ki.18.32|n
 לְחָרֵף|to taunt|2Ki.19.4|o
-חֵרַפְתָּ|have you taunted|2Ki.19.22|a
-יָדָעְתִּי|I know|2Ki.19.27|a
-וְנָשָׂאתָ|and you will lift up|2Ki.19.4|a
-וּבִזְרוֹעַ|and by an arm|2Ki.17.36|n
-קִנְאַת|the zeal of|2Ki.19.31|n
-לְהַצִּיל|to deliver|2Ki.18.29|o
-וּכְרָמִים|and vineyards|2Ki.18.32|n
-בְּצֻרוֹת|fortified|2Ki.19.25|o
-בַּדְּבָרִים|the words|2Ki.19.4|n
-תָּשִׁיב|will you turn back|2Ki.18.24|a
-עָלִיתִי|have I come up|2Ki.18.25|a
-דַּבֶּר|speak|2Ki.18.26|a
+חֵרַפְתָּ|you have taunted|2Ki.19.22|a
+הַגִּלֻּלִים|the idols|2Ki.17.12|n
+יַרְכְּתֵי|the remotest parts of|2Ki.19.23|n
+אֲחֹרַנִּית|backwards|2Ki.20.10|o
 חַתּוּ|they were dismayed|2Ki.19.26|a
 בַּשָּׂק|with sackcloth|2Ki.19.1|n
-הִתְרַגֶּזְךָ|raging you|2Ki.19.27|o
 בָּזָה|she has despised|2Ki.19.21|a
+הִתְרַגֶּזְךָ|raging you|2Ki.19.27|o
 שֹׁרֶשׁ|a root|2Ki.19.30|n
+מֶמְשַׁלְתּוֹ|his realm|2Ki.20.13|n
 הַתִּיכֹנָה|middle|2Ki.20.4|o
 וְגַנּוֹתִי|and I will defend|2Ki.19.34|a
-מֶמְשַׁלְתּוֹ|his realm|2Ki.20.13|n
-אֵינָם|they not|2Ki.17.26|n
-וְנִטְעוּ|and plant|2Ki.19.29|a
-וּגְבוּרָה|and strength|2Ki.18.20|n
-מַסֵּכָה|a molten image|2Ki.17.16|n
 הָעֶלְיוֹנָה|upper|2Ki.18.17|o
-מִשֹּׁמְרוֹן|from Shomron|2Ki.17.28|p
-זְכָר|remember|2Ki.20.3|a
-וּמֵאַיִן|and from where?|2Ki.20.14|o
-הִגְלוּ|they had taken into exile|2Ki.17.28|a
-הַצֵּל|the shadow|2Ki.20.9|n
+עָרְפָּם|their neck|2Ki.17.14|n
+מַסֵּכָה|a molten image|2Ki.17.16|n
+לְבַז|spoil|2Ki.21.14|n
 מִמִּגְדַּל|from a tower of|2Ki.17.9|n
-לְבֵיתֶךָ|to your household|2Ki.20.1|n
-שָׁמָעְתִּי|I have heard|2Ki.19.20|a
-תָּמֻתוּ|you will die|2Ki.18.32|a
-וְאֵינָם|and they not|2Ki.17.34|n
-יָרְדָה|it had gone down|2Ki.20.11|a
-מִזְבְּחֹתָיו|his altars|2Ki.18.22|n
-מִזְבְּחֹת|altars|2Ki.21.3|n
-הַסְּפָרִים|the letters|2Ki.19.14|n
-וַיֶּגֶל|and he took into exile|2Ki.17.6|a
-תּוֹלִיד|you will father|2Ki.20.18|a
-וְשִׁבַּר|and he broke|2Ki.18.4|a
 מַכְעִסִים|provoking to anger|2Ki.21.15|o
-וּבְאֹצְרוֹת|and in the treasuries of|2Ki.18.15|n
 לְהַחֲרִימָם|by totally destroying them|2Ki.19.11|o
 בַּשַּׂקִּים|with sackcloth|2Ki.19.2|n
-וְנָטַשְׁתִּי|and I will abandon|2Ki.21.14|a
 וַיִּקְשְׁרוּ|and they conspired|2Ki.21.23|a
-גַּגּוֹת|roofs|2Ki.19.26|n
-נָסַע|he had departed|2Ki.19.8|a
+וְנָטַשְׁתִּי|and I will abandon|2Ki.21.14|a
 גַּלִּים|heaps|2Ki.19.25|n
-יַשְׂכִּיל|he prospered|2Ki.18.7|a
-סָרִיסִים|eunuchs|2Ki.20.18|n
+גַּגּוֹת|roofs|2Ki.19.26|n
 וּפְלֵיטָה|and an escaped remnant|2Ki.19.31|n
-שֹׁסִים|plunderers|2Ki.17.20|o
 מִשְׁעֶנֶת|the staff of|2Ki.18.21|n
+שֹׁסִים|plunderers|2Ki.17.20|o
 גִּדְּפוּ|they have blasphemed|2Ki.19.6|a
-פִּרְיָם|their fruit|2Ki.19.29|n
-זִרְעוּ|sow|2Ki.19.29|a
-הַבְּצֻרוֹת|fortified|2Ki.18.13|o
-דִּמְעָתֶךָ|your tear|2Ki.20.5|n
-לְמָטָּה|downwards|2Ki.19.30|o
-חָרָן|Charan|2Ki.19.12|p
-וַיֹּשֶׁב|and he caused to dwell|2Ki.17.6|a
-מֵהַכֹּהֲנִים|from the kohanim|2Ki.17.27|n
-עֹבְדִים|serving|2Ki.17.33|o
-הָאֲרָיוֹת|lions|2Ki.17.25|n
-נוֹצְרִים|watchmen|2Ki.17.9|o
-וְאֵלֶיךָ|and to you|2Ki.18.27|o
-מֶלֶך|the king of|2Ki.19.9|n
-הֶרְאָם|he showed them|2Ki.20.13|a
-וּצְאוּ|and come out|2Ki.18.31|a
-וְצֵאתְךָ|and going you out|2Ki.19.27|o
-כַּגּוֹיִם|like the nations|2Ki.17.11|n
-וְהִפַּלְתִּיו|and I will make fall him|2Ki.19.7|a
-סְבִיבֹתָם|around them|2Ki.17.15|n
-כְּמִשְׁפַּט|according to the custom of|2Ki.17.33|n
-וְהַטּוֹב|and the good|2Ki.20.3|o
-וְאֶכְרֹת|so I may cut down|2Ki.19.23|o
-הַנִּמְצָאָה|which is found|2Ki.19.4|o
-תַּעֲנֻהוּ|you must answer him|2Ki.18.36|a
-וָאֶבֶן|and stone|2Ki.19.18|n
-בְּחֵיל|with an army|2Ki.18.17|n
-וּשְׁתוּ|and drink|2Ki.18.31|a
-הוֹשִׁיעֵנוּ|save us|2Ki.19.19|a
-וְשָׁתִיתִי|and I have drunk|2Ki.19.24|a
-לְהוֹשִׁיעָהּ|to deliver it|2Ki.19.34|o
-בְּאַפֶּךָ|in your nose|2Ki.19.28|n
-תִּנָּצֵל|will you be delivered?|2Ki.19.11|a
-אַצִּילְךָ|I will deliver you|2Ki.20.6|a
-לְלֵדָה|for giving birth|2Ki.19.3|n
-מֵחַטָּאתוֹ|from his sin|2Ki.21.16|n
-וְיָסְפָה|and it will add|2Ki.19.30|a
-אָזְנְךָ|your ear|2Ki.19.16|n
-מִשְׁתַּחֲוֶה|bowing down|2Ki.19.37|o
-לְרֶכֶב|for chariotry|2Ki.18.24|n
-וְהַשְׁחִיתָהּ|and destroy it|2Ki.18.25|a
-בָּמֹתָיו|his high places|2Ki.18.22|n
-נִמְלְטוּ|they escaped|2Ki.19.37|a
-מִתְכַּסִּים|covered|2Ki.19.2|o
-בָּטָחְנוּ|we trust|2Ki.18.22|a
-יַבְטַח|he make trust|2Ki.18.30|a
-וַיִּתְפְּשֵׂם|and he seized them|2Ki.18.13|a
-וִיצַרְתִּיהָ|and I planned it|2Ki.19.25|a
-אֲרָזָיו|its cedars|2Ki.19.23|n
-בִּשְׂפָתֶיךָ|on your lips|2Ki.19.28|n
-נָקֵל|it is trifling|2Ki.20.10|a
-הֶחֱרִיבוּ|they have made desolate|2Ki.19.17|a
-וַיִּפְרְשֵׂהוּ|and he spread it out|2Ki.19.14|a
-קִצּוֹ|its end|2Ki.19.23|n
+וַיַּנְחֵם|and he led them|2Ki.18.11|a
+וַיַּקְשׁוּ|and they stiffened|2Ki.17.14|a
+וַיִּמְרֹד|and he rebelled|2Ki.18.7|a
+יִצְהָר|fresh oil|2Ki.18.32|n
+בִּתְחִלַּת|at the beginning of|2Ki.17.25|n
+הַתְּשִׁיעִית|ninth|2Ki.17.6|o
+כֶּלֶא|imprisonment|2Ki.17.4|n
+וּלְפָרָשִׁים|and for horsemen|2Ki.18.24|n
+לְהַכְעִיסוֹ|to provoke to anger him|2Ki.17.17|o
+וְקִצְרוּ|and reap|2Ki.19.29|a
+יִסָּמֵךְ|he will support himself|2Ki.18.21|a
 בְּמַעֲלוֹת|on the steps of|2Ki.20.11|n
 בַּמַּעֲלוֹת|on the steps|2Ki.20.11|n
+הֶחֱרִיבוּ|they have made desolate|2Ki.19.17|a
 הֵנִיעָה|she has shaken|2Ki.19.21|a
-וְקִצְרוּ|and reap|2Ki.19.29|a
-אַיּוֹ|he where ?|2Ki.19.13|o
+וְאַחְרִב|so I may dry up|2Ki.19.24|o
+אַיּוֹ|he where|2Ki.19.13|o
 עֲגָלִים|calves|2Ki.17.16|n
-בְּרֹשָׁיו|its pines|2Ki.19.23|n
-מָרַדְתָּ|you have rebelled|2Ki.18.20|a
-פְּגָרִים|corpses|2Ki.19.35|n
 מַצֵּבוֹת|sacred pillars|2Ki.17.10|n
+הַבְּשָׂמִים|the spices|2Ki.20.13|n
+וְתוֹכֵחָה|and rebuke|2Ki.19.3|n
+פְּלֵיטַת|the escaped remnant of|2Ki.19.30|n
+בִּמְסִלַּת|on the highway of|2Ki.18.17|n
+יְקַדְּמֶנָּה|he will confront it|2Ki.19.32|a
+מָרַדְתָּ|you have rebelled|2Ki.18.20|a
+הִתְעָרֶב|make a wager|2Ki.18.23|a
+פְּגָרִים|corpses|2Ki.19.35|n
+חֲצִיר|the grass of|2Ki.19.26|n
+בְּרֹשָׁיו|its pines|2Ki.19.23|n
 הָרָצוּץ|crushed|2Ki.18.21|o
-יִסָּמֵךְ|he will support himself|2Ki.18.21|a
-בִּתְעָלַת|at the conduit of|2Ki.18.17|n`,
-`לִי|to me|2Ki.22.10|o
-יְרוּשָׁלִַם|Yerushalayim|2Ki.23.2|p
-אַנְשֵׁי|the men of|2Ki.24.16|n
-רַב|the chief of|2Ki.25.8|n
-וַאֲשֶׁר|and which|2Ki.25.15|o
-בִּשְׁנַת|in year|2Ki.24.12|n
-גְּדוֹלָה|great|2Ki.22.13|o
-הַבָּיִת|the house|2Ki.22.5|n
-יֹאשִׁיָּהוּ|Yoshiyahu|2Ki.22.1|p
-מַעֲשֵׂה|the work of|2Ki.22.17|n
-שָׁמַעְתִּי|I have heard|2Ki.22.19|a
-בְּעָרֵי|in the cities of|2Ki.23.5|n
-יִשְׁמָעֵאל|Yishmael|2Ki.25.25|p
-הֶחֱטִיא|he caused to sin|2Ki.23.15|a
-הַיָּשָׁר|the right|2Ki.22.2|o
-עֵצִים|wood|2Ki.22.6|n
-תֹּאמְרוּ|you will say|2Ki.22.18|a
-וַיִּרְדְּפוּ|and they pursued|2Ki.25.5|a
-הַמְּלָאכָה|the work|2Ki.22.5|n
-עָלוּ|they went up|2Ki.24.10|a
-נִמְצְאוּ|they were found|2Ki.25.19|a
-שָׂרַף|he burned|2Ki.23.11|a
-דַּם|the blood of|2Ki.24.4|n
-שְׁמֹנֶה|eight|2Ki.22.1|n
-וְהָאֲנָשִׁים|and the men|2Ki.25.23|n
-לִירוּשָׁלִַם|of Yerushalayim|2Ki.23.4|p
-קוֹמַת|the height of|2Ki.25.17|n
-בְּעֶשְׂרִים|on twenty|2Ki.25.27|n
-נְבוּכַדְנֶאצַּר|Nevuchadnetzar|2Ki.24.11|p
+וּנְקָבָהּ|and it will pierce it|2Ki.18.21|a
+לָעֲגָה|she has mocked|2Ki.19.21|a
+יַשִּׁאֲךָ|he deceive you|2Ki.19.10|a
+וַיִּתְאַנַּף|and he was angry|2Ki.17.18|a
+בִּקְבֻרָתוֹ|in his grave|2Ki.21.26|n
+הַשְּׁחִין|the boil|2Ki.20.7|n
+בִּתְעָלַת|at the conduit of|2Ki.18.17|n
+נִצִּים|ruined|2Ki.19.25|o
+וְשַׁאֲנַנְךָ|and your arrogance|2Ki.19.28|o
+אָמְנָם|truly|2Ki.19.17|o
+וְגִדַּפְתָּ|and you have blasphemed|2Ki.19.22|a
+חַחִי|my hook|2Ki.19.28|n
+קַרְתִּי|I have dug|2Ki.19.24|a
+וּנְאָצָה|and insult|2Ki.19.3|n
+וִירַק|and the greenery of|2Ki.19.26|n
+אֲרָרָט|Ararat|2Ki.19.37|p
+תִּצַּלְנָה|they will tingle|2Ki.21.12|a
+נְכֹתוֹ|his treasure|2Ki.20.13|n
+וַיַּדַּח|and he enticed away|2Ki.17.21|a
+וַיִּדְבַּק|and he clung|2Ki.18.6|a
+וַיַּתְעֵם|and he misled them|2Ki.21.9|a
+לַצֵּל|to the shadow|2Ki.20.10|n
+וַיַּעַצְרֵהוּ|and he arrested him|2Ki.17.4|a
+נְגִיד|the ruler of|2Ki.20.5|n
+הַקֹּשְׁרִים|those had conspired|2Ki.21.24|o
+זֵית|the olive tree of|2Ki.18.32|n
+וּמָחִיתִי|and I will wipe clean|2Ki.21.13|a
+יִמְחֶה|someone wipes clean|2Ki.21.13|a
+מָחָה|he wipes clean|2Ki.21.13|a
+כְּעֹרֶף|like the neck of|2Ki.17.14|n
+הַמַּצֵּבֹת|the sacred pillars|2Ki.18.4|n
+נְחַשׁ|the snake of|2Ki.18.4|n
+לְהָנִיד|to make wander|2Ki.21.8|o
+פְּסִילֵיהֶם|their idols|2Ki.17.41|n
+וַיִּקְסְמוּ|and they divined|2Ki.17.17|a
+וְכִתַּת|and he crushed to pieces|2Ki.18.4|a
+יַשִּׁיא|he deceive|2Ki.18.29|a
+קִצַּץ|he cut off|2Ki.18.16|a
+קְסָמִים|divinations|2Ki.17.17|n
+וַיְנַחֵשׁוּ|and they practiced divination|2Ki.17.17|a
+וְעוֹנֵן|and he practiced soothsaying|2Ki.21.6|a
+וְנִחֵשׁ|and he practiced divination|2Ki.21.6|a
+וְיִדְּעֹנִים|and soothsayers|2Ki.21.6|n
+חֲטָאָה|a sin|2Ki.17.21|n
+לַהְשׁוֹת|to make desolate|2Ki.19.25|o
+וּשְׁדֵפָה|and scorching|2Ki.19.26|n
+וְלִמְשִׁסָּה|and plunder|2Ki.21.14|n`,
+`טַבָּחִים|bodyguards|2Ki.25.8|n
+נָקִי|innocent|2Ki.24.4|o
 גּוֹלָה|exile|2Ki.24.15|n
 וְלִקְלָלָה|and a curse|2Ki.22.19|n
-הָרֹאשׁ|the head|2Ki.25.18|n
-וַעֲבָדָיו|and his servants|2Ki.24.11|n
-מִצְוֹתָיו|his commandments|2Ki.23.3|n
-חֲמַת|the anger of|2Ki.22.13|n
-נְבֻכַדְנֶאצַּר|Nevuchadnetzar|2Ki.24.1|p
 בֶּדֶק|the damage of|2Ki.22.5|n
-שֹׁמְרֵי|keepers of|2Ki.22.4|o
 הַכֹּתֶרֶת|the capital|2Ki.25.17|n
-וְשָׂרָיו|and his officials|2Ki.24.12|n
-אַדְמָתוֹ|its land|2Ki.25.21|n
-וַיִּחַן|and he encamped|2Ki.25.1|a
-יָרְאוּ|they were afraid|2Ki.25.26|a
-וַיְמַלֵּא|and he filled|2Ki.23.14|a
-שִׁקֻּץ|the detestable thing of|2Ki.23.13|n
 גְּדוּדֵי|the marauding bands of|2Ki.24.2|n
-הַמַּשְׁחִית|destruction|2Ki.23.13|n
-בִּשְׁתֵּי|in two|2Ki.23.12|n
-בְּבָבֶל|in Bavel|2Ki.25.28|p
-לְמָלְכוֹ|of his reigning|2Ki.24.12|o
-הַגִּלֻּלִים|the idols|2Ki.23.24|n
-לְהוֹצִיא|to bring out|2Ki.23.4|o
-עֹשֵׂי|doers of|2Ki.22.5|o
-בִּשְׁנֵים|in two|2Ki.25.27|n
-הָעֲצָמוֹת|the bones|2Ki.23.16|n
-מִימִין|from south|2Ki.23.13|n
-אֵילֵי|the leaders of|2Ki.24.15|n
+שִׁקֻּץ|the detestable thing of|2Ki.23.13|n
+בַּמָּצוֹר|in state of siege|2Ki.24.10|n
+הַשְּׂבָכָה|the network|2Ki.25.17|n
+הָאֹבוֹת|the necromancers|2Ki.23.24|n
 לִשְׁכַּת|the room of|2Ki.23.11|n
-טֹבוֹת|good|2Ki.25.28|n
-בְּשִׁבְעָה|on seven|2Ki.25.8|n
-וַיְקַטְּרוּ|and they have made smoke|2Ki.22.17|a
-הָעֲשִׂירִי|tenth|2Ki.25.1|o
-גַּן|the garden of|2Ki.25.4|n
-וְשִׁשִּׁים|and sixty|2Ki.25.19|n
-לְעֹשֵׂי|to doers of|2Ki.22.5|o
-לְעַם|to the people of|2Ki.25.3|n
-וַיֹּלֶךְ|and he brought|2Ki.25.20|a
-הַשֹּׁלֵחַ|who sent|2Ki.22.18|o
-וַיִּקְרָאֵהוּ|and he read it|2Ki.22.8|a
-וְאָכַל|and he ate|2Ki.25.29|a
-הָקִים|to carry out|2Ki.23.24|o
-וְהַנְּבִיאִים|and the prophets|2Ki.23.2|n
-לְהָסִיר|to remove|2Ki.24.3|o
-הֲסִרֹתִי|I removed|2Ki.23.27|a
-הַמֻּפְקָדִים|who were appointed|2Ki.22.5|o
-בַּבְּרִית|in the covenant|2Ki.23.3|n
-הַכְּתֻבִים|which were written|2Ki.23.3|o
-הַכַּפּוֹת|the pans|2Ki.25.14|n
-עַצְמֹתָיו|his bones|2Ki.23.18|n
-לַשֶּׁמֶשׁ|to the sun|2Ki.23.5|n
-בַּעֲדִי|for me|2Ki.22.13|o
+הַמִּזְרָקוֹת|the bowls|2Ki.25.15|n
 וַתִּבָּקַע|and it was broken into|2Ki.25.4|a
+הַפֶּסַח|the Pesach|2Ki.23.23|o
 הַמִּשְׁנֶה|the second rank|2Ki.23.4|n
 עֲלִיַּת|the upper room of|2Ki.23.12|n
 וְהַמַּסְגֵּר|and the smith|2Ki.24.16|n
-הַפֶּסַח|the Pesach|2Ki.23.23|o
-וּמַלְכֵי|and the kings of|2Ki.23.22|n
-בְּיוֹמוֹ|in its day|2Ki.25.30|n
-וַיִּגֶל|and it went into exile|2Ki.25.21|a
-הַחֹמֹתַיִם|the two walls|2Ki.25.4|n
-בִּשְׁלֹשִׁים|in thirty|2Ki.25.27|n
-וַיִּתְפְּשׂוּ|and they seized|2Ki.25.6|a
+מִשְׁקָל|weight|2Ki.25.16|n
 וְקוֹמַת|and the height of|2Ki.25.17|n
-וְיִשְׁמָעֵאל|and Yishmael|2Ki.25.23|p
-בְּתִשְׁעָה|on nine|2Ki.25.3|n
-כֶּלֶא|imprisonment|2Ki.25.27|n
-וַיַּמְלֵךְ|and he made king|2Ki.23.34|a
-לְפַרְעֹה|to Pharaoh|2Ki.23.35|o
-עֲפָרָם|their dust|2Ki.23.4|n
-לְעָפָר|to dust|2Ki.23.6|n
-הַקְּבָרִים|the graves|2Ki.23.16|n
-מֵעַם|from the people of|2Ki.25.19|n
-כִּרְאֹתוֹ|when he saw|2Ki.23.29|o
-וּבִיהוּדָה|and in Yehudah|2Ki.24.20|p
-מִירוּשָׂלִָם|from Yerushalayim|2Ki.24.8|p
-וּלְאַנְשֵׁיהֶם|and to their men|2Ki.25.24|n
-וְכָאֵלֶּה|and like these|2Ki.25.17|o
-חַיָּו|his life|2Ki.25.30|n
-מְקוֹמָם|their place|2Ki.23.14|n
-וְלַבֹּנִים|and to the builders|2Ki.22.6|o
-אָסִיר|I will remove|2Ki.23.27|a
-וַיַּפְקֵד|and he appointed|2Ki.25.22|a
-וּבַחֹדֶשׁ|and in the month|2Ki.25.8|n
-חַצְרוֹת|the courtyards of|2Ki.23.12|n
-בְּאָזְנֵיהֶם|in their ears|2Ki.23.2|n
-בְּגָדֶיךָ|your clothes|2Ki.22.19|n
-מִנַּחַל|from the wadi of|2Ki.24.7|n
-חוֹמֹת|the walls of|2Ki.25.10|n
-נְחֻשְׁתָּם|their bronze|2Ki.25.13|n
-לְמִקָּטֹן|from small|2Ki.23.2|o
-מֵהֵיכַל|from the temple of|2Ki.23.4|n
-לַעַמּוּד|to the pillar|2Ki.25.17|n
-עֲפָרָהּ|its dust|2Ki.23.6|n
 הַכְעִיסֵנִי|to provoke to anger me|2Ki.22.17|o
-מַרְכְּבוֹת|the chariots of|2Ki.23.11|n
-נָתְצוּ|they broke down|2Ki.25.10|a
-וְהֶחָרָשׁ|and the craftsman|2Ki.24.16|n
-וְכֹתֶרֶת|and a capital|2Ki.25.17|n
-הַנָּקִי|the innocent|2Ki.24.4|o
 וַיַּשִּׂגוּ|and they overtook|2Ki.25.5|a
+מַרְכְּבוֹת|the chariots of|2Ki.23.11|n
+הַנָּקִי|the innocent|2Ki.24.4|o
+נָתְצוּ|they broke down|2Ki.25.10|a
+נָתָץ|he tore down|2Ki.23.15|a
+וְהֶחָרָשׁ|and the craftsman|2Ki.24.16|n
 וַיִּמְרָד|and he rebelled|2Ki.24.1|a
-וְלַיָּרֵחַ|and to the moon|2Ki.23.5|n
-וּשְׂבָכָה|and a network|2Ki.25.17|n`,
-`עַל|on|Isa.1.1|o
-וְעַד|and to|Isa.1.6|o
-זֹאת|this|Isa.1.12|o
-אַשּׁוּר|Ashur|Isa.7.18|p
-הַיָּם|the sea|Isa.8.23|n
-אָבִיו|his father|Isa.3.6|n
-מִלְחָמָה|war|Isa.3.2|n
-גּוֹי|a nation|Isa.1.4|n
-מֵי|the waters of|Isa.8.6|n
-צֹאן|sheep|Isa.7.21|n
-בִּירוּשָׁלִַם|in Yerushalayim|Isa.4.3|p
-יְשַׁעְיָהוּ|Yeshayahu|Isa.1.1|p
-שֵׁשׁ|six|Isa.6.2|o
-בְּדֶרֶךְ|in the way of|Isa.8.11|n
-וְחָמֵשׁ|and five|Isa.7.8|o
-קְדוֹשׁ|holy of|Isa.1.4|o
-לָאָרֶץ|to the ground|Isa.3.26|n
-יָיִן|wine|Isa.5.22|n
-שְׁאוֹל|the grave|Isa.5.14|n
-וָאֶרְאֶה|and I saw|Isa.6.1|a
-יֵבֹשׁוּ|they will be ashamed|Isa.1.29|a
-וּשְׁתֵּי|and two|Isa.7.21|o
-עָם|people|Isa.3.7|n
-אַרְצוֹ|its land|Isa.2.7|n
-מִמַּעַל|from above|Isa.6.2|o
-הַהֵיכָל|the temple|Isa.6.1|n
-פֶּה|mouth|Isa.9.11|n
-כַּדָּבָר|according to the manner|Isa.8.20|n
-הַבָּשָׁן|Bashan|Isa.2.13|p
-תָּקוּם|it will stand|Isa.7.7|a
-שָׁמֶן|oil|Isa.5.1|n
-קִרְיָה|a town|Isa.1.21|n
-נָכוֹן|established|Isa.2.2|o
-דֹּבֵר|speaking|Isa.9.16|o
-לְשׁוֹן|a tongue of|Isa.5.24|n
-יָתוֹם|fatherless|Isa.1.17|n
-וִירוּשָׁלִָם|and Yerushalayim|Isa.1.1|p
-גְּדֹלִים|great|Isa.5.9|o
-חֹמֶר|a homer|Isa.5.10|n
-וְדֶרֶךְ|and the way of|Isa.3.12|n
-בְּאָזְנָי|in my ears|Isa.5.9|n
-נָפָל|it has fallen|Isa.3.8|a
-בְּתוֹכוֹ|in middle of it|Isa.5.2|n
-וְרָעוּ|and they will graze|Isa.5.17|a
-יְכַסֶּה|he covered|Isa.6.2|a
-תִּפְאֶרֶת|the splendor of|Isa.3.18|n
+וְכֹתֶרֶת|and a capital|2Ki.25.17|n
+הַמַּחְתּוֹת|the fire pans|2Ki.25.15|n
+וּשְׂבָכָה|and a network|2Ki.25.17|n
+הַמַּצְבִּא|who mustered|2Ki.25.19|o
+כִּלְאוֹ|his imprisonment|2Ki.25.29|n
+וּמִדַּלַּת|and some of the poor people of|2Ki.25.12|n
+הַנְּבִיאָה|the prophetess|2Ki.22.14|n
+וַאֲרֻחָתוֹ|and his allowance|2Ki.25.30|n
+אֲרֻחַת|an allowance of|2Ki.25.30|n
+לְכֹרְמִים|to vinedressers|2Ki.25.12|n
+הַמְזַמְּרוֹת|the snuffers|2Ki.25.14|n
+הַכְּמָרִים|the pagan kohanim|2Ki.23.5|n
+מַחְצֵב|hewing|2Ki.22.6|n
+וּלְיֹגְבִים|and to ploughmen|2Ki.25.12|o
+הִכְעִיסוֹ|he had provoked to anger him|2Ki.23.26|a
+פֶּסַח|a Pesach|2Ki.23.21|o
+כַּפֶּסַח|like the Pesach|2Ki.23.22|o
+לִסְלֹחַ|to forgive|2Ki.24.4|o
+וְנָתַץ|and he broke down|2Ki.23.8|a
+הַסָּרִיס|the court-official|2Ki.23.11|n
+וְסָרִיסָיו|and his court-officials|2Ki.24.12|n
+סָרִיסָיו|his court-officials|2Ki.24.15|n
+יָנַע|he disturb|2Ki.23.18|a
+לֶחָרָשִׁים|to the craftsmen|2Ki.22.6|n
+בַּמִּשְׁנֶה|in the second district|2Ki.22.14|n
+הַסִּירֹת|the pots|2Ki.25.14|n
+כְּעֶרְכּוֹ|according to his valuation|2Ki.23.35|n
+הַמַּצֵּבוֹת|the sacred pillars|2Ki.23.14|n
+וְרִמֹּנִים|and pomegranates|2Ki.25.17|n
+הַשִּׁקֻּצִים|the detestable things|2Ki.23.24|n
+הַכְּעָסִים|the provocations|2Ki.23.26|n
+וְהַמְּכֹנוֹת|and the stands|2Ki.25.16|n
+נָגַשׂ|he exacted|2Ki.23.35|a
+הִתִּיכוּ|they have poured out|2Ki.22.9|a
+זוּלַת|except|2Ki.24.14|n
+אֹרְגוֹת|weaving|2Ki.23.7|o
+וַיָּדֶק|and he crushed|2Ki.23.6|a
+הֵדַק|he crushed|2Ki.23.15|a
+דַּלַּת|the poor people of|2Ki.24.14|n
+בְּשַׁדְמוֹת|in the fields of|2Ki.23.4|n`,
+`שְׁמָמָה|a desolation|Isa.1.7|n
+נֵס|a standard|Isa.5.26|n
 שֵׁכָר|strong drink|Isa.5.11|n
-וּמַעֲשֵׂה|and the work of|Isa.5.12|n
-יָכֹל|he was able|Isa.7.1|a
-וְנָבִיא|and prophet|Isa.3.2|n
-יוֹעֵץ|a counselor|Isa.9.5|o
+קַל|swift|Isa.5.26|o
 וְאָבְלוּ|and they will mourn|Isa.3.26|a
+מְכוֹן|the place of|Isa.4.5|n
+רִשְׁעָה|wickedness|Isa.9.17|n
 אֵזוֹר|the waistband of|Isa.5.27|n
-אֱלִילֵי|the idols of|Isa.2.20|n
-מֵעַתָּה|from now|Isa.9.6|o
-וּכְתֹב|and write|Isa.8.1|a
-עֲמֹרָה|Amorah|Isa.1.10|p
-בַּטּוֹב|the good|Isa.7.15|o
 וָחֹתּוּ|and be shattered|Isa.8.9|a
-טְמֵא|impure of|Isa.6.5|o
 וּמֵהֲדַר|and from the splendor of|Isa.2.10|n
 רוּם|the pride of|Isa.2.11|n
-הָיִינוּ|we were|Isa.1.9|a
 יֵחַת|it will be shattered|Isa.7.8|a
 כִּנּוֹר|harp|Isa.5.12|n
-נֶחְשָׁבוּ|they are regarded|Isa.5.28|a
-וְכָשְׁלוּ|and they will stumble|Isa.8.15|a
-כּוֹבֵס|washer|Isa.7.3|o
-בְּעַמּוֹ|on his people|Isa.5.25|n
-יֵלֶךְ|will he go|Isa.6.8|a
-מִלֶּכֶת|from walking|Isa.8.11|o
-וּשְׁמַעְתֶּם|and you will obey|Isa.1.19|a
-עֵינָיִם|of eyes|Isa.3.16|n
-וְקָרָא|and he called|Isa.6.3|a
-וְקָרָאת|and she will call|Isa.7.14|a
-לָרַע|of evil|Isa.5.20|o
-בָּרָע|the evil|Isa.7.15|o
-בְּקוּמוֹ|when he arises|Isa.2.19|o
-וּנְשׂוּא|and uplifted of|Isa.3.3|o
-בִּשְׁתַּיִם|with two|Isa.6.2|o
-וּבִשְׁתַּיִם|and with two|Isa.6.2|o
-וּבְתוֹךְ|and in among|Isa.6.5|n
-הִגִּידוּ|they have declared|Isa.3.9|a
-וּבְרוּחַ|and by a spirit of|Isa.4.4|n
-כַּסְפּוֹ|its silver|Isa.2.20|n
-בְּאַפּוֹ|in his nostril|Isa.2.22|n
-זְהָבוֹ|its gold|Isa.2.20|n
-וּלְבָבוֹ|and its heart|Isa.6.10|n
-תּוֹסִיפוּ|will you increase?|Isa.1.5|a
-וְזָקֵן|and elder|Isa.3.2|o
-יִשְׁתַּחֲווּ|they bow down|Isa.2.8|a
-וּכְבוֹדוֹ|and its honor|Isa.5.13|n
-תַּרְבּוּ|you will multiply|Isa.1.15|a
-הִרְבִּיתָ|you will multiply|Isa.9.2|a
-יַקְרִיבוּ|they bring near|Isa.5.8|a
-הָרָמִים|that are lofty|Isa.2.13|o
-אֶנָּחֵם|I will ease myself|Isa.1.24|a
-לְהָכִין|to establish|Isa.9.6|o
-הוֹתִיר|he had left|Isa.1.9|a
-לְרָשָׁע|to wicked|Isa.3.11|n
-בְּעֶבְרֵי|on other sides|Isa.7.20|n
-בְּאוֹר|in the light of|Isa.2.5|n
-בִּעַרְתֶּם|you have consumed|Isa.3.14|a
-לְכַרְמִי|for my vineyard|Isa.5.4|n
-נֶחְשָׁב|to be accounted|Isa.2.22|o
-וַיַּגַּע|and he made touch|Isa.6.7|a
-שָׂמְחוּ|they will rejoice|Isa.9.2|a
-יֶלֶד|a child|Isa.9.5|n
+אֱלִילִים|idols|Isa.2.8|n
+צַוָּאר|neck|Isa.8.8|n
+אֲבִיר|mighty one of|Isa.1.24|o
+חִדְלוּ|cease|Isa.1.16|a
+בַּחִצִּים|with arrows|Isa.7.24|n
+מַתְעִים|misleading|Isa.3.12|o
 גְּאוֹנוֹ|his majesty|Isa.2.19|n
 לְגָאוֹן|exaltation|Isa.4.2|n
-וּנְבוֹן|and understanding of|Isa.3.3|o
-יִמְשְׁלוּ|they will rule|Isa.3.4|a
-יְמַהֵר|let it hurry|Isa.5.19|a
-חָפָצְתִּי|I am pleased|Isa.1.11|a
-מַתְעִים|misleading|Isa.3.12|o
-חִדְלוּ|cease|Isa.1.16|a
-בְּקֶרֶן|on a horn of|Isa.5.1|n
-בַּחִצִּים|with arrows|Isa.7.24|n
-עֲנִיִּים|poor|Isa.3.15|o
-וְרִיב|and the lawsuit of|Isa.1.23|n
-וְאִנָּקְמָה|and I will avenge myself|Isa.1.24|o
 וַיְקַו|and he waited|Isa.5.2|a
+מִגְדָּל|tower|Isa.2.15|n
+וּמְרִיתֶם|and you will rebel|Isa.1.20|a
+וְאָעִידָה|and I will call as witness|Isa.8.2|o
+וּפֹעֲלוֹ|and his work|Isa.1.31|n
+אֲנַסֶּה|I will put to test|Isa.7.12|a
+וְאִנָּקְמָה|and I will avenge myself|Isa.1.24|o
+בְּעֶבְרַת|by the wrath of|Isa.9.18|n
 וַיִּשְׁפַּל|and he has become low|Isa.2.9|a
 וְשָׁפֵל|and low|Isa.2.12|o
-מִגְדָּל|tower|Isa.2.15|n
-וְאָעִידָה|and I will call as witness|Isa.8.2|o
-בְּעֶבְרַת|by the wrath of|Isa.9.18|n
-וּמְרִיתֶם|and you will rebel|Isa.1.20|a
-בְּרַעַשׁ|with shaking|Isa.9.4|n
-וּמְשׂוֹשׂ|and rejoicing|Isa.8.6|n
-קָשֶׁר|conspiracy|Isa.8.12|n
-וּפֹעֲלוֹ|and his work|Isa.1.31|n
-אָשִׁירָה|let me sing|Isa.5.1|o
+שִׂמְלָה|a cloak|Isa.3.6|n
+בֹּשֶׂם|perfume|Isa.3.24|n
 נִאֲצוּ|they have spurned|Isa.1.4|a
-עָיֵף|a weary|Isa.5.27|o
-בְּתַעַר|with a razor|Isa.7.20|n
-וְרָעֵב|and hungry|Isa.8.21|o
 וַיִּשַּׁח|and he has been humbled|Isa.2.9|a
 וְשַׁח|and it will be humbled|Isa.2.11|a
+וְנִשְׂגַּב|and he will be exalted|Isa.2.11|a
+וְרָעֵב|and hungry|Isa.8.21|o
 צָמָא|thirst|Isa.5.13|n
+עָיֵף|a weary|Isa.5.27|o
+חָשַׁךְ|it has become dark|Isa.5.30|a
+וּמְשׂוֹשׂ|and rejoicing|Isa.8.6|n
+בְּרַעַשׁ|with shaking|Isa.9.4|n
+הִתְאַזְּרוּ|gird yourselves|Isa.8.9|a
+קָשֶׁר|conspiracy|Isa.8.12|n
+כָּלִיל|completely|Isa.2.18|o
+לַעֲרֹץ|to terrify|Isa.2.19|o
+בְּתַעַר|with a razor|Isa.7.20|n
+פֶּלֶא|a wonder|Isa.9.5|n
+וּבְגֹדֶל|and with the greatness of|Isa.9.8|n
 יִשְׁרֹק|he will whistle|Isa.7.18|a
-הַיָּד|the hand|Isa.8.11|n
-וְשָׁבָה|and it will return|Isa.6.13|a
-וּמִיהוּדָה|and from Yehudah|Isa.3.1|p
-יָסִיר|he will remove|Isa.3.18|a
-וְדַם|and the blood of|Isa.1.11|n
-בְּיַעֲקֹב|in Yaakov|Isa.9.7|p
-וְנִשְׁבָּרוּ|and they will be broken|Isa.8.15|a
-כַּפֵּיכֶם|your hands|Isa.1.15|n
-בָּעֵר|burning|Isa.4.4|o
-גִּדַּלְתִּי|I have brought up|Isa.1.2|a
-צַדִּיקִים|righteous|Isa.5.23|o
-לְמִקְדָּשׁ|a sanctuary|Isa.8.14|n
-הַצֶּדֶק|righteousness|Isa.1.26|n
-כָּשְׁלָה|it has stumbled|Isa.3.8|a
-נָזֹרוּ|they have become estranged|Isa.1.4|a
-וְחֵלֶב|and the fat of|Isa.1.11|n
+מִזֶּרֶם|from storm|Isa.4.6|n
+יֵרַךְ|it be weak|Isa.7.4|a
+וָשָׁיִת|and bush|Isa.5.6|n
+וָשַׁיִת|and bush|Isa.7.24|n
+מַצֶּבֶת|a stump|Isa.6.13|n
+לְאִתִּים|plowshares|Isa.2.4|n
+מִשְׁעַן|the support of|Isa.3.1|n
+לָחַשׁ|charming|Isa.3.3|n
+וְיִנְהֹם|so it may growl|Isa.5.29|o
+לְמַזְמֵרוֹת|pruning knives|Isa.2.4|n
+גַּבְהוּת|the haughtiness of|Isa.2.11|n
+בְּאֻשִׁים|wild grapes|Isa.5.2|n
+הַמִּשְׂרָה|the dominion|Isa.9.5|n
+בְּאֹרְחֹתָיו|in his paths|Isa.2.3|n
+אֶצְבְּעֹתָיו|his fingers|Isa.2.8|n
 לִפְלֵיטַת|for the escaped remnant of|Isa.4.2|n
-מֵחֹרֶב|from heat|Isa.4.6|n
 שָׁחַר|dawn|Isa.8.20|n
-וּכְגַנָּה|and like a garden|Isa.1.30|n`,
-`הוּא|he|Isa.19.16|o
-אֹתוֹ|him|Isa.20.1|o
-אֵשׁ|fire|Isa.10.16|n
-תַּחַת|under|Isa.10.4|n
-עָרִים|cities|Isa.14.21|n
-כֶּסֶף|silver|Isa.13.17|n
-אֱדוֹם|Edom|Isa.11.14|p
-לִהְיוֹת|to be|Isa.10.2|o
-חֲמִשָּׁה|five|Isa.17.6|o
-אֵלֵינוּ|to us|Isa.14.10|o
-אָוֶן|wickedness|Isa.10.1|n
-שְׁנַיִם|two|Isa.17.6|o
-אֲבוֹתָם|their ancestors|Isa.14.21|n
-מְקוֹם|the place of|Isa.18.7|n
-הַבָּמוֹת|the high places|Isa.15.2|n
-לוֹא|not|Isa.16.14|o
-אַרְבָּעָה|four|Isa.17.6|o
-אַפִּי|my anger|Isa.10.5|n
-הֵילִילוּ|wail|Isa.13.6|a
-בִּלְתִּי|not|Isa.14.6|n
-נֵס|a standard|Isa.11.12|n
-צְבִי|the beauty of|Isa.13.19|n
-מֵאָז|from then|Isa.14.8|o
-בְּמִצְרַיִם|in Egypt|Isa.19.23|p
-יַמִּים|seas|Isa.17.12|n
-קָמָה|standing grain|Isa.17.5|n
-קוֹלָם|their voice|Isa.15.4|n
-שָׁלָל|plunder|Isa.10.6|n
-יָדַיִם|hands|Isa.13.7|n
-רִנָּה|a shout of joy|Isa.14.7|n
-חֲכָמִים|wise|Isa.19.11|o
-בְּלִי|not|Isa.14.6|n
-לְבַב|the heart of|Isa.10.12|n
+מֵחֹרֶב|from heat|Isa.4.6|n
+חָנֵף|godless|Isa.9.16|o
+וּכְגַנָּה|and like a garden|Isa.1.30|n
+וְזָנָב|and tail|Isa.9.13|n
+וְנוֹקְשׁוּ|and they will be ensnared|Isa.8.15|a
+סֻבֳּלוֹ|its burden|Isa.9.3|n
+כִּפָּה|palm branch|Isa.9.13|n
+וְאָנוּ|and they will lament|Isa.3.26|a
+תִּפָּדֶה|it will be redeemed|Isa.1.27|a
+אֹרְחֹתֶיךָ|your paths|Isa.3.12|n
+וַיִּטָּעֵהוּ|and he planted it|Isa.5.2|a
+וְרִחַק|and he will send far away|Isa.6.12|a
+וּבָרָא|and he will create|Isa.4.5|a
+מְנֻדָּח|thrust out|Isa.8.22|o
+תֹּאבוּ|you will be willing|Isa.1.19|a
+בַּקָּצִיר|at the harvest|Isa.9.2|n
+הַשָּׁוְא|emptiness|Isa.5.18|n
+הַחִתֹּתָ|you will shatter|Isa.9.3|a
+וְנַבְקִעֶנָּה|and let us break into it|Isa.7.6|o
+וְהָאַחֲרוֹן|and the latter|Isa.8.23|o
+וְתֻפָר|so it may be frustrated|Isa.8.10|o
+גְּאֹנוֹ|his majesty|Isa.2.10|n
+הַטַּבָּעוֹת|the signet rings|Isa.3.21|n
+לְצֵל|for shade|Isa.4.6|n
+קִוֵּיתִי|I did wait|Isa.5.4|a
+וְקִוֵּיתִי|and I will wait eagerly|Isa.8.17|a
+מְבֻלָּעִים|confused|Isa.9.15|o
+מְרַצְּחִים|murderers|Isa.1.21|o
+וַחֲנִיתוֹתֵיהֶם|and their spears|Isa.2.4|n
+יִרְפֶּה|it sinks down|Isa.5.24|a
+נָכְרִים|foreigners|Isa.2.6|o
+לַמְרוֹת|to rebel toward|Isa.3.8|o
+לְמַרְכְּבֹתָיו|to its chariots|Isa.2.7|n
+וְנִקָּתָה|and it will be emptied|Isa.3.26|a
+כַּתּוֹלָע|like crimson|Isa.1.18|n
+וְיִסְּרֵנִי|and he will instruct me|Isa.8.11|a
+כַּשָּׁנִים|like scarlet|Isa.1.18|n
+וְחָרְבוֹת|and the ruins of|Isa.5.17|n
+יְתֹמָיו|its fatherless ones|Isa.9.16|n
+וְהַאֲזִינִי|and give ear|Isa.1.2|a
+כֶּבֶד|heavy of|Isa.1.4|o
+תְּמָאֲנוּ|you will refuse|Isa.1.20|a
+וּמַעַלְלֵיהֶם|and their deeds|Isa.3.8|n
+גְּבֹהִים|proud|Isa.5.15|o
+וַיִּרְגְּזוּ|and they have quaked|Isa.5.25|a
+וְהַשְׁקֵט|and show quietness|Isa.7.4|a
+מֵאָחוֹר|from west|Isa.9.11|n
+יַחְמֹלוּ|they spared|Isa.9.18|a
+נָטַשְׁתָּה|you have abandoned|Isa.2.6|a
+וַיָּנֻעוּ|and they shook|Isa.6.4|a
+וַיָּנַע|and it shook|Isa.7.2|a
+בִּמְעָרוֹת|in the caves of|Isa.2.19|n
+וָנֶבֶל|and lyre|Isa.5.12|n
+גָּמְלוּ|they have done|Isa.3.9|a
+וּלְמוֹפְתִים|and for portents|Isa.8.18|n
+וַיִּגְבַּה|and he was exalted|Isa.5.16|a
+וְהִתְקַצַּף|and it will be enraged|Isa.8.21|a
+חֻבָּשׁוּ|they have been bound up|Isa.1.6|a
+חֲטָאֵיכֶם|your sins|Isa.1.18|n
+וְאֶצְרֹף|so I may refine|Isa.1.25|o
+חֹבֵשׁ|a wrapper|Isa.3.7|o
+לִצְבִי|beauty|Isa.4.2|n
+כִּחֵדוּ|they have hidden|Isa.3.9|a
+כַּכְּפִירִים|like young lions|Isa.5.29|n
+כְּסֻכָּה|like a shelter|Isa.1.8|n
+וְהִטָּמֵן|and hide yourself|Isa.2.10|a
+שָׁפֵל|it will become low|Isa.2.11|a
+וְסֻכָּה|and a shelter|Isa.4.6|n
+הֶעָבִים|the clouds|Isa.5.6|n
+תִּשְׁפַּלְנָה|they will become low|Isa.5.15|a
+הָעֲצוּמִים|mighty|Isa.8.7|o
+שָׁטַף|it will overflow|Isa.8.8|a
+הֲדָרָהּ|its splendor|Isa.5.14|n
+וְשִׂמְלָה|and cloak|Isa.9.4|n
+וַתִּצַּת|and it has kindled|Isa.9.17|a
+אַעְלִים|I will hide|Isa.1.15|a
+יַחֲלֹף|it will pass away|Isa.2.18|a
+וְשַׂעַר|and the hair of|Isa.7.20|n
+וְחָלַף|and it will pass on|Isa.8.8|a
+נִקְשֶׁה|hard pressed|Isa.8.21|o
+נַחֲלִיף|we will substitute|Isa.9.9|a
+נִתַּק|it has been torn apart|Isa.5.27|a
+מְסִלַּת|the highway of|Isa.7.3|n
+וְיַפְלִיט|so it may carry off|Isa.5.29|o
+יְעוֹפֵף|he flew|Isa.6.2|a
+וַיָּעָף|and he flew|Isa.6.6|a
+חֲתוֹם|seal up|Isa.8.16|a
+חֲמַדְתֶּם|you have desired|Isa.1.29|a
+נֹבֶלֶת|withering|Isa.1.30|o
+חָצֵב|he dug out|Isa.5.2|a
+הִרְחִיבָה|it will enlarge|Isa.5.14|a
+נִאֵצוּ|they have spurned|Isa.5.24|a
+וְהַמַּהְגִּים|and who mutter|Isa.8.19|o
+לָחֳלִי|for sickness|Isa.1.5|n
+לָדִין|to judge|Isa.3.13|o
+וְכַעֲבוֹת|and like the rope of|Isa.5.18|n
+יְסַכְסֵךְ|he provoked|Isa.9.10|a
+מִקְרָא|convocation|Isa.1.13|n
+וְנִגַּשׂ|and it will oppress|Isa.3.5|a
+נֹגְשָׂיו|its oppressors|Isa.3.12|o
+מִקְרָאֶהָ|its convocations|Isa.4.5|n
+יְגַלַּח|he will shave|Isa.7.20|a
+כְּבַתְּחִלָּה|as at the beginning|Isa.1.26|n
+מְתַיִךְ|your men|Isa.3.25|n
+וַיְסַקְּלֵהוּ|and he cleared of stones it|Isa.5.2|a
+נְעָלָיו|its sandals|Isa.5.27|n
+גֻּדָּעוּ|they have been cut down|Isa.9.9|a
+הַחֶמְדָּה|desire|Isa.2.16|n
+כַּשֶּׁלֶג|like snow|Isa.1.18|n
+וְהָאֱלִילִים|and the idols|Isa.2.18|n
+וְקֹסֵם|and diviner|Isa.3.2|o
+מְעוֹלֵל|acting like children|Isa.3.12|o
+וּלְמַחְסֶה|and for refuge|Isa.4.6|n
+יָחִישָׁה|let it make haste|Isa.5.19|a
+יִישָׁן|anyone will sleep|Isa.5.27|a
+וַיְשַׂגֵּב|and he set on high|Isa.9.10|a
+רְמֹס|to trample|Isa.1.12|o
+וְחַטָּאִים|and sinners|Isa.1.28|o
+הַלְאוֹת|to make weary|Isa.7.13|o
+תַּלְאוּ|you will make weary|Isa.7.13|a
+הַזָּקָן|the beard|Isa.7.20|n
+אֲפִיקָיו|its channels|Isa.8.7|n
+בְּגַאֲוָה|with pride|Isa.9.8|n
+עָלֶהָ|its leafage|Isa.1.30|n
+תְּדַכְּאוּ|you crush|Isa.3.15|a
+וּשְׁאוֹנָהּ|and its uproar|Isa.5.14|n
+מֶרְחַקֵּי|the distant places of|Isa.8.9|n
+מְגוֹלָלָה|rolled|Isa.9.4|o
+וְתַחְפְּרוּ|and you may be abashed|Isa.1.29|o
+וְנִזְמֵי|and the rings of|Isa.3.21|n
+מֵהַמְטִיר|from raining|Isa.5.6|o
+תֹּף|tambourine|Isa.5.12|n
+וּפִרְחָם|and their blossom|Isa.5.24|n
+אַשְּׁרוּ|set right|Isa.1.17|a
+כַּצֶּמֶר|like wool|Isa.1.18|n
+יֶקֶב|a wine vat|Isa.5.2|n
+כַּסּוּפָה|like storm-wind|Isa.5.28|n
+צִמְדֵּי|the acres of|Isa.5.10|n
+נִדְמֵיתִי|I am destroyed|Isa.6.5|a
+תַּעֲרִיצוּ|you must regard with awe|Isa.8.12|a
+כַּלָּבִיא|like lion|Isa.5.29|n
+וְחִכִּיתִי|and I will wait|Isa.8.17|a
+כְּאֵלָה|like an oak|Isa.1.30|n
+כָּאֵלָה|like terebinth|Isa.6.13|n
+יִרְעַב|it will be hungry|Isa.8.21|a
+לִשְׂרֵפָה|for burning|Isa.9.4|n
+וַיִּגְזֹר|and it devoured|Isa.9.19|a
+וְחַבְרֵי|and the companions of|Isa.1.23|n
+מֵהַגַּנּוֹת|from the gardens|Isa.1.29|n
+וּמַשְׁעֵנָה|and support|Isa.3.1|n
+קָצִין|a ruler|Isa.3.6|n
+קְצִין|a ruler of|Isa.3.7|n
+גְּדֵרוֹ|its wall|Isa.5.5|n
+לְמָתוֹק|into sweet|Isa.5.20|o
+וּמָתוֹק|and sweet|Isa.5.20|o
+וְשָׁרַק|and he will whistle|Isa.5.26|a
+מוֹרָאוֹ|its fear|Isa.8.12|n
+מוֹרַאֲכֶם|your fear|Isa.8.13|n
+וּלְסַעֲדָהּ|and to sustain it|Isa.9.6|o
+לְבֵנִים|bricks|Isa.9.9|n
+וַעֲצָרָה|and solemn assembli|Isa.1.13|n
+וְעֹנְנִים|and soothsayers|Isa.2.6|o
+קָדְקֹד|the scalp of|Isa.3.17|n
+יֵעָדֵר|it will be hoed|Isa.5.6|a
+וְגַלְגִּלָּיו|and its wheels|Isa.5.28|n
+תְּעָלַת|the conduit of|Isa.7.3|n
+זַנְבוֹת|the stumps of|Isa.7.4|n
+לַשָּׁמִיר|the thorn|Isa.7.23|n
+יֵעָדֵרוּן|they were hoed|Isa.7.25|a
+וְגָזִית|and hewn|Isa.9.9|n
+הַזָּנָב|the tail|Isa.9.14|n
+יַאְדִּימוּ|they are red|Isa.1.18|a
+יַשְׂפִּיקוּ|they clap hands|Isa.2.6|a
+לְמִשְׁלַח|the pastureland of|Isa.7.25|n
+שַׁעֲשׁוּעָיו|his delight|Isa.5.7|n
+יַדְלִיקֵם|it inflames them|Isa.5.11|a
+שְׁנוּנִים|sharpened|Isa.5.28|o
+הָשַׁע|seal over|Isa.6.10|a
+וּנְקִיצֶנָּה|and let us demolish it|Isa.7.6|o
+קָץ|feeling dread|Isa.7.16|o
+פֶּצַע|bruise|Isa.1.6|n
+רֻכְּכָה|it has been softened|Isa.1.6|a
+מְרִיאִים|fatlings|Isa.1.11|n
+הִזַּכּוּ|cleanse yourselves|Isa.1.16|a
+יַלְבִּינוּ|they will become white|Isa.1.18|a
+לְסִיגִים|dross|Isa.1.22|n
+סִיגָיִךְ|your dross|Isa.1.25|n
+אַלּוֹנֵי|the oaks of|Isa.2.13|n
+תִּטְחָנוּ|you grind|Isa.3.15|a
+גָּרוֹן|of neck|Isa.3.16|n
+חֲגוֹרָה|a belt|Isa.3.24|n
+וְכָאַלּוֹן|and like oak|Isa.6.13|n
+וְחַבּוּרָה|and welt|Isa.1.6|n
+הַפְּאֵרִים|the head-dresses|Isa.3.20|n
+שְׁאָגָה|roaring|Isa.5.29|n
+שְׂרָפִים|seraphim|Isa.6.2|o
+הַשְּׂרָפִים|the seraphim|Isa.6.6|o
+הָעַלְמָה|the young woman|Isa.7.14|n
+וּלְמִרְמַס|and a trampling place of|Isa.7.25|n
+נֶגֶף|striking|Isa.8.14|n
+בְּדִילָיִךְ|your slag|Isa.1.25|n
+וּבִסְעִפֵי|and in the clefts of|Isa.2.21|n
+וְהַנִּקְלֶה|and the lightly esteemed|Isa.3.5|o
+גְּזֵלַת|the plunder of|Isa.3.14|n
+וְשִׂפַּח|and he will make scabby|Isa.3.17|a
+כָּאָבָק|like dust|Isa.5.24|n
+יָנוּם|anyone will slumber|Isa.5.27|a
+בְּמֶלְקַחַיִם|with tongs|Isa.6.6|n
+תִּשָּׁאֶה|it will be devastated|Isa.6.11|a
+בְּלִמֻּדָי|among my disciples|Isa.8.16|n
+נָגַהּ|it will shine|Isa.9.1|a
+מַשְׁעֵן|support|Isa.3.1|n
+וְהַלְּחָשִׁים|and the amulets|Isa.3.20|n`,
+`רִנָּה|a shout of joy|Isa.14.7|n
 וּשְׁאָר|and the remnant of|Isa.10.19|n
-וְנִלְחֲמוּ|and they will fight|Isa.19.2|a
-הַמַּשָּׂא|the oracle|Isa.14.28|n
-מַלְאֲכֵי|the messengers of|Isa.14.32|n
+שְׁאָר|the remnant of|Isa.10.20|n
 קָו|strength|Isa.18.2|n
-וּזְרֹעוֹ|and his arm|Isa.17.5|n
 עָרִיצִים|ruthless|Isa.13.11|o
-יַרְכְּתֵי|the remotest parts of|Isa.14.15|n
-כְּמַהְפֵּכַת|like the overthrow of|Isa.13.19|n
 יְיֵלִיל|it is wailing|Isa.15.2|a
 נִדְמָה|it was destroyed|Isa.15.1|a
-וְיֹאמְרוּ|and they may say|Isa.14.10|o
-בַּשֵּׁבֶט|with the rod|Isa.10.24|n
+וְרָבְצוּ|and they will lie down|Isa.13.21|a
 צִירִים|pangs|Isa.13.8|n
 מִזְעָר|a little|Isa.10.25|n
-מָתְנָיו|his hips|Isa.11.5|n
-זַעְמִי|my indignation|Isa.10.5|n
-אָזְנָיו|his ears|Isa.11.3|n
-גִּבְעַת|the hill of|Isa.10.32|n
-יְאֹרֵי|the canals of|Isa.19.6|n
-וְנַעַר|and a child|Isa.10.19|n
-כִּשְׁנֵי|like the years of|Isa.16.14|n
 מְסִלָּה|a highway|Isa.11.16|n
 לִשְׁלֹל|to plunder|Isa.10.6|o
+זֵדִים|arrogant|Isa.13.11|o
 וּמְבוּסָה|and trampling|Isa.18.2|n
-וְעָרָיו|and its cities|Isa.14.17|n
-וְשָׁכְנוּ|and they will dwell|Isa.13.21|a
-וְנִשְׁבַּת|and it will cease|Isa.17.3|a
-צִיִּים|desert-dwellers|Isa.13.21|n
-שָׂכִיר|a hired laborer|Isa.16.14|o
-אַסִּיר|prisoner|Isa.10.4|n
-כֻּלֵּךְ|all of you|Isa.14.29|n
-הָיָתָה|it has happened|Isa.14.24|a
-וְיָבֹאוּ|so they may go|Isa.13.2|o
-בָּיְתָה|to home|Isa.14.17|n
-בְּצֵאתוֹ|when it goes forth|Isa.13.10|o
-יְשַׁלַּח|he will send|Isa.10.16|a
-הוֹדִיעוּ|make known|Isa.12.4|a
-עֵינָם|their eye|Isa.13.18|n
-בִּשְׁמוֹ|on his name|Isa.12.4|n
-וְקַמְתִּי|and I will rise up|Isa.14.22|a
-יַכֶּכָּה|it will strike you|Isa.10.24|a
-וּנְשָׂאוֹ|and he will raise it|Isa.10.26|a
-יִשָּׂאוּם|they carry them off|Isa.15.7|a
-וְאוֹרִיד|and I may bring down|Isa.10.13|o
-לַיָּם|the sea|Isa.11.9|n
-לְאֵשׁ|a fire|Isa.10.17|n
-צִוֵּיתִי|I have commanded|Isa.13.3|a
-וְכָרַת|and he will cut off|Isa.18.5|a
-לְהִנָּצֵל|to be delivered|Isa.20.6|o
-וְאָסַף|and he will gather|Isa.11.12|a
-לְהַטּוֹת|to turn aside|Isa.10.2|o
-וּמִשֹּׁמְרוֹן|and more than Shomron|Isa.10.10|p
-תַּעַזְבוּ|will you leave|Isa.10.3|a
-עֲזֻבוֹת|abandoned|Isa.10.14|o
-הַזְכִּירוּ|bring to remembrance|Isa.12.4|a
-בְּלֵיל|in a night|Isa.15.1|n
-יִשָּׁאֵר|it will remain|Isa.11.11|a
-יְקַבֵּץ|he will assemble|Isa.11.12|a
-וּמַטֵּהוּ|and its staff|Isa.10.24|n
-וָבֹשׁוּ|and they will be ashamed|Isa.20.5|a
-שָׁבַר|he has broken|Isa.14.5|a
-שִׁחַתָּ|you have ruined|Isa.14.20|a
-וּמַמְלָכָה|and kingship|Isa.17.3|n
-בְּאֹהֶל|in the tent of|Isa.16.5|n
-פִּתְחֵי|the doors of|Isa.13.2|n
-יִדְרֹשׁוּ|they will seek|Isa.11.10|a
-אֶבְכֶּה|I weep|Isa.16.9|a
-הָמוֹן|a tumult|Isa.13.4|n
-וְהוּכַן|and it will be established|Isa.16.5|a
-וְהַלְּבָנוֹן|and the Levanon|Isa.10.34|p
 יַעְרוֹ|his forest|Isa.10.18|n
-עוֹרֵר|it has roused|Isa.14.9|a
-יָגוּרוּ|let them sojourn|Isa.16.4|a
-הַדֹּרֵךְ|the treader|Isa.16.10|o
-מַכַּת|a blow|Isa.14.6|n
 תִּטְּעִי|you plant|Isa.17.10|a
 תִּפְאַרְתָּם|their boasting|Isa.20.5|n
-הָאִי|the coast|Isa.20.6|n
-נִטְּשׁוּ|they were spread out|Isa.16.8|a
-רָגְזָה|it is excited|Isa.14.9|a
-כְּעוֹף|like a bird|Isa.16.2|n
-יָבֹזּוּ|they will plunder|Isa.10.2|a
-עֻלּוֹ|its yoke|Isa.14.25|n
-הַיְשׁוּעָה|salvation|Isa.12.3|n
+מַכַּת|a blow|Isa.14.6|n
 יָרִיעוּ|they are shouting|Isa.15.4|a
-בַּבֶּכִי|in weeping|Isa.15.3|n
-אָשִׁית|I will put|Isa.15.9|a
-כְּשֹׁד|like devastation|Isa.13.6|n
+יָבֹזּוּ|they will plunder|Isa.10.2|a
 יִסַּד|he has founded|Isa.14.32|a
+רָגְזָה|it is excited|Isa.14.9|a
+עֻלּוֹ|its yoke|Isa.14.25|n
+נִטְּשׁוּ|they were spread out|Isa.16.8|a
+וְהֵנִיף|and he will brandish|Isa.11.15|a
+מֵנִיף|brandishing|Isa.19.16|o
+סֵתֶר|a shelter|Isa.16.4|n
+הָאִי|the coast|Isa.20.6|n
 וְעֶבְרָתוֹ|and its arrogance|Isa.16.6|n
+לְבוּשׁ|the clothing of|Isa.14.19|n
 כְּחֹמֶר|like the mud of|Isa.10.6|n
+בַּבֶּכִי|in weeping|Isa.15.3|n
+לִשְׁאָר|to the remnant of|Isa.11.16|n
+רֹדֶה|ruled|Isa.14.6|o
+כְּשֹׁד|like devastation|Isa.13.6|n
+וּפָחַד|and it will be in dread|Isa.19.16|a
+נֹגֵשׂ|oppressor|Isa.14.4|o
+מְנֻחָתוֹ|his resting place|Isa.11.10|n
 לְנֵס|for a standard of|Isa.11.10|n
+יִמָּס|it will melt|Isa.13.7|a
+הָאֱלִיל|the idol|Isa.10.10|n
+שִׁבֳּלִים|ears of grain|Isa.17.5|n
+זַעֲקַת|a cry of|Isa.15.5|n
+כִּשְׁאוֹן|like the uproar of|Isa.17.12|n
+פֶּרַח|bud|Isa.18.5|n
+כַּר|a lamb|Isa.16.1|n
 אֻמְלָל|it has withered|Isa.16.8|a
 אֻמְלָלוּ|they will languish|Isa.19.8|a
-הָאֱלִיל|the idol|Isa.10.10|n
-לִשְׁאָר|to the remnant of|Isa.11.16|n
-יִמָּס|it will melt|Isa.13.7|a
-כִּשְׁאוֹן|like the uproar of|Isa.17.12|n
-נֹגֵשׂ|oppressor|Isa.14.4|o
-וּפָחַד|and it will be in dread|Isa.19.16|a
-רֹדֶה|ruled|Isa.14.6|o
-כַּר|a lamb|Isa.16.1|n
-סֵתֶר|a shelter|Isa.16.4|n
-מְנֻחָתוֹ|his resting place|Isa.11.10|n
-הוֹדוּ|give thanks|Isa.12.4|a
-וְהֵנִיף|and he will brandish|Isa.11.15|a
-זַעֲקַת|a cry of|Isa.15.5|n
+יִשְׁעֶה|he will look|Isa.17.7|a
 וּמוֹרָט|and smooth skinned|Isa.18.2|o
-מֵנִיף|brandishing|Isa.19.16|o
-לְבוּשׁ|the clothing of|Isa.14.19|n
-הָבִיאִי|bring|Isa.16.3|a
-וְאָדָם|and humankind|Isa.13.12|n
-אָרִים|I will raise|Isa.14.13|a
-וְאַרְיֵה|and lion|Isa.11.7|n
-כַּבָּקָר|like the ox|Isa.11.7|n
-שְׂפָתָיו|his lips|Isa.11.4|n
+צַהֲלִי|cry aloud|Isa.10.30|a
+יִתְמָהוּ|they will look in astonishment|Isa.13.8|a
+הָלְמוּ|they have struck down|Isa.16.8|a
+וְנָמֵר|and leopard|Isa.11.6|n
+יִשָּׁאוּן|they are in an uproar|Isa.17.12|a
+יִלְלָתָהּ|its wailing|Isa.15.8|n
+מָסַךְ|he has mixed|Isa.19.14|a
+וְיָחֵף|and barefoot|Isa.20.3|o
+צַח|dazzling|Isa.18.4|o
+נוֹאֲלוּ|they have become fools|Isa.19.13|a
+בְּקִיאוֹ|in his vomit|Isa.19.14|n
+רָזוֹן|leanness|Isa.10.16|n
+בּוֹדֵד|an isolated|Isa.14.31|o
+חִקְקֵי|the decrees of|Isa.10.1|n
+עֹנֶג|delight|Isa.13.22|n
+בָּזְאוּ|they divide|Isa.18.2|a
+תַּרְתָּן|supreme commander|Isa.20.1|n
 נִדְחֵי|banished of|Isa.11.12|o
 וְלָבֹז|and to take as spoil|Isa.10.6|o
+יִשְׁעֵךְ|your salvation|Isa.17.10|n
 יִשְׁפָּלוּ|they will become low|Isa.10.33|a
 יִרְבָּץ|it will lie down|Isa.11.6|a
-מְעוֹפֵף|flying|Isa.14.29|o`,
-`כַּאֲשֶׁר|just as|Isa.25.11|o
-עִם|with|Isa.25.11|o
-מֵאֶרֶץ|from the land of|Isa.23.1|n
-אַף|also|Isa.26.8|o
-וַיַּעַן|and he answered|Isa.21.9|a
-בַּבֹּקֶר|in the morning|Isa.28.19|n
-בְּהַר|on the mountain of|Isa.24.23|n
-בָּעִיר|in the city|Isa.24.12|n
-מִמֶּנִּי|from me|Isa.29.13|o
-מָחָר|tomorrow|Isa.22.13|n
-תָּמִיד|continually|Isa.21.8|n
-חַלְלֵי|slain of|Isa.22.2|o
-מֵעִם|from with|Isa.28.29|o
-אַפּוֹ|his anger|Isa.30.27|n
-קֶשֶׁת|a bow|Isa.21.15|n
-יָדְךָ|your hand|Isa.26.11|n
-נָשִׁים|women|Isa.27.11|n
-מַמְלְכוֹת|the kingdoms of|Isa.23.17|n
-לָגוּר|to sojourn|Isa.23.7|o
-תֵּבֵל|world|Isa.24.4|n
-שְׁמֶךָ|your name|Isa.26.13|n
-מָלְאוּ|they are full|Isa.21.3|a
-קֹרֵא|calling|Isa.21.11|o
-שִׁמְךָ|your name|Isa.25.1|n
-מִדְבַּר|the wilderness of|Isa.21.1|n
-מְרִי|rebellion|Isa.30.9|n
-הַחוֹמָה|the city wall|Isa.22.10|n
-תֹּהוּ|formlessness|Isa.24.10|n
-הַיַּיִן|wine|Isa.24.11|n
-שׁוֹטֵף|overflowing|Isa.28.15|o
-יֹאכֵלוּ|they will eat|Isa.30.24|a
-אֲמַרְתֶּם|you have said|Isa.28.15|a
-קַו|line|Isa.28.10|n
-הֶעָוֹן|the iniquity|Isa.22.14|n
-קִיר|a wall|Isa.25.4|n
+מְעוֹפֵף|flying|Isa.14.29|o
+גַּאֲוָתוֹ|its haughtiness|Isa.16.6|n
+תֶּבֶן|straw|Isa.11.7|n
+דֵּעָה|knowledge|Isa.11.9|n
+צִפְעוֹנִי|a viper|Isa.11.8|n
+יוֹכִיחַ|he will decide|Isa.11.3|a
+וּשְׂעִירִים|and goats|Isa.13.21|n
+יִיבַשׁ|it will be dry|Isa.19.7|a
+יְחִילוּן|they will be in anguish|Isa.13.8|a
+אַלְמָנוֹת|widows|Isa.10.2|n
+בְּאַלְמנוֹתָיו|in its palaces|Isa.13.22|n
+תִּזְרָעֶנּוּ|you sow it|Isa.17.10|a
+מֻדָּח|hunted|Isa.13.14|o
+יִצְעֲקוּ|they will cry out|Isa.19.20|a
+וְצֹרְרֵי|and opposing of|Isa.11.13|o
+יָצֹר|it will be opposed to|Isa.11.13|a
+וָרֹנִּי|and cry out|Isa.12.6|a
+קְצִירֵךְ|your harvest|Isa.16.9|n
+יְרֻנָּן|anything will be sung|Isa.16.10|a
+וְהֶחֱרִים|and he will divide|Isa.11.15|a
+יָפֵר|he will frustrate|Isa.14.27|a
+הִתְעוּ|they have misled|Isa.19.13|a
+וְהִתְעוּ|and they have misled|Isa.19.14|a
+כְּהִתָּעוֹת|as is made to stagger|Isa.19.14|o
+וְהָאֱמוּנָה|and faithfulness|Isa.11.5|n
+גְּאוֹנֶךָ|your pride|Isa.14.11|n
+צִלֵּךְ|your shade|Isa.16.3|n
+יִקְצוֹר|someone will reap|Isa.17.5|a
+אֲבַלֵּעַ|I will confuse|Isa.19.3|a
+וְנָגַף|and he will strike|Isa.19.22|a
+כְּמַכַּת|like the defeat of|Isa.10.26|n
+שֹׁבִים|taking captive|Isa.14.2|o
+לְשֹׁבֵיהֶם|their captors|Isa.14.2|o
+הַקּוֹמָה|height|Isa.10.33|n
+וְיִרְאַת|and the fear of|Isa.11.2|n
+בְּיִרְאַת|in the fear of|Isa.11.3|n
+זַמְּרוּ|sing praises to|Isa.12.5|a
+חָגְרוּ|they have girded on|Isa.15.3|a
+חֲלֻצֵי|armed of|Isa.15.4|o
+יְרֹעָע|anything will be shouted|Isa.16.10|a
+תַּחֲלֹץ|you will take off|Isa.20.2|a
+תּוֹלֵעָה|worm|Isa.14.11|n
+הָרָס|he tore down|Isa.14.17|a
+יְתוֹמִים|fatherless ones|Isa.10.2|n
+כַּכִּנּוֹר|like harp|Isa.16.11|n
+וְאָנָה|and where|Isa.10.3|o
+וְהַגְּבֹהִים|and the tall|Isa.10.33|o
+וַחֲרוֹן|and the burning of|Isa.13.9|n
+אַרְגִּיז|I will make tremble|Isa.13.13|a
+מַרְגִּיז|made tremble|Isa.14.16|o
+אֶשְׁקֳטָה|I will remain quiet|Isa.18.4|o
+תֶּחֱרָף|it will pass winter|Isa.18.6|a
+וְעֻלּוֹ|and its yoke|Isa.10.27|n
+יֶחֱרַב|it will become dry|Isa.19.5|a
+וְחָרְבוּ|and they will become dry|Isa.19.6|a
+חָרְדָה|it has trembled|Isa.10.29|a
+וְנִבְהָלוּ|and they will be terrified|Isa.13.8|a
+אַיָּם|they where|Isa.19.12|o
+וְחָרַד|and it will tremble|Isa.19.16|a
+וּבִינָה|and understanding|Isa.11.2|n
+לַעֲדָרִים|for flocks|Isa.17.2|n
+יְנֹפֵף|he will shake|Isa.10.32|a
+גָּמוּל|a weaned|Isa.11.8|o
+הָנִיפוּ|wave|Isa.13.2|a
+כּוֹכְבֵי|the stars of|Isa.13.10|n
+יֶחֱסוּ|they will take refuge|Isa.14.32|a
+כִּמְלַקֵּט|like gathers|Isa.17.5|o
+גֹּמֵל|ripening|Isa.18.5|o
+וּמֵאִיֵּי|and from the islands of|Isa.11.11|n
+יִמָּשֵׁכוּ|they will be prolonged|Isa.13.22|a
+מָעֻזּוֹ|his refuge|Isa.17.9|n
+מָעֻזֵּךְ|your refuge|Isa.17.10|n
+תַּפְרִיחִי|you cause to sprout|Isa.17.11|a
+וּמוֹפֵת|and a portent|Isa.20.3|n
+וְעֵגֶל|and calf|Isa.11.6|n
+וְעֶבְרָה|and wrath|Isa.13.9|n
+בְּעֶבְרָה|in wrath|Isa.14.6|n
+יֶהֱמוּ|they make a sound|Isa.16.11|a
+יֶהֱמָיוּן|they roar|Isa.17.12|a
+מִשָּׁרָשָׁיו|from his roots|Isa.11.1|n
+כִּצְבִי|like a gazelle|Isa.13.14|n
+מִשֹּׁרֶשׁ|from the root of|Isa.14.29|n
+שָׁרְשֵׁךְ|your root|Isa.14.30|n
+פְּקֻדָּה|punishment|Isa.10.3|n
+וּכְפִיר|and young lion|Isa.11.6|n
+וּפְקֻדָּתָם|and their store|Isa.15.7|n
+וּמַצֵּבָה|and a pillar|Isa.19.19|n
+נֹהֵג|leading|Isa.11.6|o
+אַשְׁפִּיל|I will bring low|Isa.13.11|a
+כְּעָב|like a cloud of|Isa.18.4|n
+וְנָדְרוּ|and they will vow|Isa.19.21|a
+יִנְהַג|he will lead away|Isa.20.4|a
+וְלִגְזֹל|and to take away|Isa.10.2|o
+יְדַמֶּה|he intended|Isa.10.7|a
+יִרְבְּצוּ|they will lie down|Isa.11.7|a
+וְתִרְעַשׁ|and it may shake|Isa.13.13|o
+יַרְבִּצוּ|they will make lie down|Isa.13.20|a
+אֶדַּמֶּה|I will make myself like|Isa.14.14|a
+דִּמִּיתִי|I have intended|Isa.14.24|a
+יִרְבָּצוּ|they will lie down|Isa.14.30|a
+לְבֶכִי|for weeping|Isa.15.2|n
+גַּגּוֹתֶיהָ|its roofs|Isa.15.3|n
+תְּנוּפַת|the brandishing of|Isa.19.16|n
+יִפְרֶה|it will bear fruit|Isa.11.1|a
+עַתּוּדֵי|the leaders of|Isa.14.9|n
+וּפְלֵיטַת|and the escaped remnant of|Isa.10.20|n
+נָדְדָה|it has fled|Isa.10.31|a
+וְתַנִּים|and jackals|Isa.13.22|n
+חָשָׂךְ|anyone restrained|Isa.14.6|a
+נוֹדֵד|fluttering|Isa.16.2|o
+וָסוּף|and rush|Isa.19.6|n
+וְחֻבַּל|and it will be broken|Isa.10.27|a
+בְּאַדִּיר|by a mighty|Isa.10.34|o
+וּפָרָה|and cow|Isa.11.7|n
+וְעָפוּ|and they will fly|Isa.11.14|a
+וְנִלְוָה|and he will join himself|Isa.14.1|a
+וְרָדוּ|and they will rule|Isa.14.2|a
+אֱוִלִים|fools|Isa.19.11|o
+אֶפְחָד|I will be in dread|Isa.12.2|a
+תֶּהְגּוּ|you will groan|Isa.16.7|a
+יִפְחָד|he will be in dread|Isa.19.17|a
+עֲלִילֹתָיו|his deeds|Isa.12.4|n
+תָּחוּס|it will look with pity|Isa.13.18|a
+וְסִכְסַכְתִּי|and I will provoke|Isa.19.2|a
+וּפְסִילֵיהֶם|and their images|Isa.10.10|n
+כְּחוֹל|like the sand of|Isa.10.22|n
+בְּמִישׁוֹר|with uprightness|Isa.11.4|n
+מִמַּעַיְנֵי|from the springs of|Isa.12.3|n
+דִּמְעָתִי|my tear|Isa.16.9|n
+לְהִשָּׁעֵן|to depend|Isa.10.20|o
+וְנִשְׁעַן|and it will depend|Isa.10.20|a
+גְּדוּעִים|cut down|Isa.10.33|o
+לְעַנְוֵי|for humble of|Isa.11.4|o
+וּנְפֻצוֹת|and scattered of|Isa.11.12|o
+בַּנְּעָלִים|in sandals|Isa.11.15|n
+בְּשָׂשׂוֹן|with joy|Isa.12.3|n
+נִגְדַּעְתָּ|you have been cut down|Isa.14.12|a
+נִתְעָב|abhorred|Isa.14.19|o
+כְּפֶגֶר|like a corpse|Isa.14.19|n
+גְּרוּעָה|diminished|Isa.15.2|o
+וְנַעַלְךָ|and your sandal|Isa.20.2|n
+כִּמְסֹס|as wastes away|Isa.10.18|o
+שִׁכְמֶךָ|your shoulder|Isa.10.27|n
+יִמַּס|it will melt|Isa.19.1|a
+וְלֶאֱלִילֶיהָ|and to its idols|Isa.10.11|n
+הָאֱלִילִים|the idols|Isa.19.3|n
+וְהֶאֶזְנִיחוּ|and they will stink|Isa.19.6|a
+וְנֶעְתַּר|and he will be entreated|Isa.19.22|a
+לְלֶהָבָה|a flame|Isa.10.17|n
+וְנִקַּף|and he will cut down|Isa.10.34|a
+וּשְׁאַבְתֶּם|and you will draw|Isa.12.3|a
+גַּאֲוָתִי|my pride|Isa.13.3|n
+וְחַטָּאֶיהָ|and its sinners|Isa.13.9|o
+וְגַאֲוַת|and the haughtiness of|Isa.13.11|n
+הִקִּיפָה|it has gone around|Isa.15.8|a
+רֹמֵס|trampler|Isa.16.4|o
+נִלְאָה|it has wearied itself|Isa.16.12|a
+לֹחֲצִים|oppressors|Isa.19.20|o
+הַזְּעָקָה|the cry|Isa.15.8|n
+וּשְׁאוֹן|and the uproar of|Isa.17.12|n
+מְדֻכָּאִים|crushed|Isa.19.10|o
+כַּאבִּיר|like a mighty|Isa.10.13|o
+וְכַרְמִלּוֹ|and his orchard|Isa.10.18|n
+בִּמְכוֹנִי|in my place|Isa.18.4|n
+יְבַצַּע|he will finish|Isa.10.12|a
+נִמְשָׁלְתָּ|you have become like|Isa.14.10|a
+בַּיְקָבִים|in the wine presses|Isa.16.10|n
+נִשְּׁאוּ|they have been deceived|Isa.19.13|a
+וּפֹצֶה|and opening|Isa.10.14|o
+אָנַפְתָּ|you were angry|Isa.12.1|a
+בִּקְבוּרָה|in burial|Isa.14.20|n
+אֲרַיָּוֶךְ|I water abundantly you|Isa.16.9|a
+וְגָעַר|and he will rebuke|Isa.17.13|a
+וּלְשׁוֹאָה|and to devastation|Isa.10.3|n
+גֹּדֶל|the greatness of|Isa.10.12|n
+כַּקֵּן|like nest|Isa.10.14|n
+קֵן|a nest|Isa.16.2|n
+קַלִּים|swift|Isa.18.2|o
+וָדֹב|and bear|Isa.11.7|n
+לְהָבִים|flames|Isa.13.8|n
+מוּבָס|trodden down|Isa.14.19|o
+אֲבוּסֶנּוּ|I will tread it down|Isa.14.25|a
+שׁוֹשֵׂתִי|I have plundered|Isa.10.13|a
+וּשְׁמִירוֹ|and his thorn|Isa.10.17|n
+מַעְבָּרָה|pass|Isa.10.29|n
+וַהֲרִיחוֹ|and he delighting|Isa.11.3|o
+אוֹקִיר|I will make precious|Isa.13.12|a
+יִדָּקֵר|he will be pierced through|Isa.13.15|a
+אֲסִירָיו|his prisoners|Isa.14.17|n
+מַעְבָּרֹת|fords|Isa.16.2|n
+וּכְגַלְגַּל|and like whirling dust|Isa.17.13|n
+שׁוֹסֵינוּ|plunder us|Isa.17.14|o
+גְּבוּלֹת|the boundaries of|Isa.10.13|n
+מִשְׁלוֹח|the stretching out of|Isa.11.14|n
+בַּלָּהָה|sudden terror|Isa.17.14|n
+יֵקַד|it will burn|Isa.10.16|a
+וְשִׁעֲשַׁע|and he will play|Isa.11.8|a
+מִפָּז|more than pure gold|Isa.13.12|n
+מִכֶּתֶם|more than the gold of|Isa.13.12|n
+יְרַקְּדוּ|they will leap about|Isa.13.21|a
+וְאַגְמֵי|and the reed-pools of|Isa.14.23|n
+יִדַּל|it will become low|Isa.17.4|a
+וְנָבְקָה|and it will be disturbed|Isa.19.3|a
+דָּלֲלוּ|they will be low|Isa.19.6|a
+נִדַּף|it will be driven about|Isa.19.7|a
+מָלוֹן|a lodging place|Isa.10.29|n
+פָּצְחוּ|they have broken forth|Isa.14.7|a
+וְהָחַמָּנִים|and the incense altars|Isa.17.8|n
+הָעַיִט|the bird of prey|Isa.18.6|n
+מִרְמָס|a trampling place|Isa.10.6|n
+בְּמִשְׁמַנָּיו|on his fat ones|Isa.10.16|n
+שִׁיתוֹ|his bush|Isa.10.17|n
+פֻּארָה|bough|Isa.10.33|n
+וּמֵרָגְזֶךָ|and from your turmoil|Isa.14.3|n
+רִמָּה|maggot|Isa.14.11|n
+שָׂרָף|a serpent|Isa.14.29|n
+מְשַׁמּוֹת|wastes|Isa.15.6|n
+וּמִשְׁמַן|and the fatness of|Isa.17.4|n
+הַחֹרֶשׁ|the forest|Isa.17.9|n
+בֵּיצִים|eggs|Isa.10.14|n
+פָּתֶן|a cobra|Isa.11.8|n
+יַגִּיהַ|it will make shine|Isa.13.10|a
+יְרֻטְּשׁוּ|they will be dashed in pieces|Isa.13.16|a
+יִשַּׁסּוּ|they will be plundered|Isa.13.16|a
+תְּרַטַּשְׁנָה|they will dash in pieces|Isa.13.18|a
+יֶרֶק|greenery|Isa.15.6|n
+הֱוִי|be|Isa.16.4|a
+שַׁדְמוֹת|the fields of|Isa.16.8|n
+עוֹלֵלֹת|gleanings|Isa.17.6|n
+בִּסְעִפֶיהָ|on its branches|Isa.17.6|n
+וּכְאֵב|and pain|Isa.17.11|n
+צִלְצַל|the whirring of|Isa.18.1|n
+הָאִטִּים|the mutterer|Isa.19.3|n`,
+`קַו|line|Isa.28.10|n
 מְשׂוֹשׂ|the gaiety of|Isa.24.8|n
-צַו|command|Isa.28.10|n
-לֵבָב|heart|Isa.30.29|n
-וְנֶגֶד|and before|Isa.24.23|o
-עֵינֵיכֶם|your eyes|Isa.29.10|n
-שְׁמָנִים|fat things|Isa.25.6|n
 יוֹעִילוּ|they will confer profit|Isa.30.5|a
 גֵּאוּת|the pride of|Isa.28.1|n
-וּבַל|and not|Isa.26.10|o
-מִמֶּרְחָק|from a distance|Isa.30.27|n
-קוֹלֵךְ|your voice|Isa.29.4|n
-קַל|swift|Isa.30.16|o
-יִרְעֶה|it will graze|Isa.27.10|a
 לָקָו|to line|Isa.28.10|n
 לָצָו|to command|Isa.28.10|n
 זְעֵיר|a little|Isa.28.10|n
-מֵרְאוֹת|from seeing|Isa.21.3|o
-עוֹלָמִים|everlastingness|Isa.26.4|n
-בְּמוֹ|in|Isa.25.10|o
-מִמָּרוֹם|from a high place|Isa.24.18|n
-צָמֵא|thirsty|Isa.21.14|o
-בָּגָדוּ|they act treacherously|Isa.24.16|a
+יָרֹנּוּ|they will shout for joy|Isa.24.14|a
 תִּפְאַרְתּוֹ|its splendor|Isa.28.1|n
+בָּגָדוּ|they act treacherously|Isa.24.16|a
 אִי|coastland|Isa.23.2|n
-עֲבֹדָתוֹ|his work|Isa.28.21|n
-כְּזֶרֶם|like a storm of|Isa.28.2|n
-שׁוֹט|a scourge|Isa.28.15|n
+בָּרָד|hail|Isa.28.2|n
 שָׁגוּ|they reeled|Isa.28.7|a
 גַּעֲרַת|the threat of|Isa.30.17|n
-בָּרָד|hail|Isa.28.2|n
+שׁוֹט|a scourge|Isa.28.15|n
+כְּזֶרֶם|like a storm of|Isa.28.2|n
 הַחַמָּה|the sun|Isa.24.23|n
 קֶצַח|black cumin|Isa.28.25|n
-וְיֵבֹשׁוּ|and they may be ashamed|Isa.26.11|o
+בַּמָּרוֹם|in the height|Isa.24.21|n
 וּסְעָרָה|and a tempest|Isa.29.6|n
-צַוָּאר|neck|Isa.30.28|n
-בָּצִיר|grape harvest|Isa.24.13|n
-מוֹסְדֵי|the foundations of|Isa.24.18|n
-בִּרְאֹתוֹ|when it sees|Isa.29.23|o
-קְחִי|take|Isa.23.16|a
-מִנֵּי|from|Isa.30.11|o
-לַגּוֹי|to the nation|Isa.26.15|n
-הִכָּהוּ|has he struck it|Isa.27.7|a
-לָזֹאת|this|Isa.30.7|o
-שָׂמָהּ|it made it|Isa.23.13|a
-שַׂמְתָּ|you have made|Isa.25.2|a
-יַעֲבָר|it has passed by|Isa.26.20|a
-עָבְרוֹ|passes by it|Isa.28.19|o
-וּבְמַיִם|and on waters|Isa.23.3|n
-וְלִבּוֹ|and its heart|Isa.29.13|n
-בְּרוּחוֹ|by his wind|Isa.27.8|n
-וְרוּחוֹ|and his breath|Isa.30.28|n
-מִשְׁפָּטֶיךָ|your judgments|Isa.26.8|n
-בְּמָקוֹם|in a place|Isa.22.23|n
-עָנָךְ|he will answer you|Isa.30.19|a
-בְּלַחְמוֹ|with his bread|Isa.21.14|n
-יִפָּקֵדוּ|they will be visited|Isa.24.22|a
-לִפְקֹד|to visit|Isa.26.21|o
-תִּפָּקֵד|you will be visited|Isa.29.6|a
-בַּשָּׁבֶט|with rod|Isa.28.27|n
-הַטּוּ|turn aside|Isa.30.11|a
-יָסַפְתָּ|you have added|Isa.26.15|a
-תִּזָּכֵרִי|you may be remembered|Isa.23.16|a
-בְּרֶכֶב|with the chariotry of|Isa.22.6|n
-רָכֶב|chariotry|Isa.22.7|n
-וַתְּאַבֵּד|and you have destroyed|Isa.26.14|a
-יָנִיחַ|he will place|Isa.30.32|a
-נִגַּשׁ|it has drawn near|Isa.29.13|a
-וּפָתַח|and he will open|Isa.22.22|a
-בַּיַּיִן|with wine|Isa.28.7|n
-יָרוּם|he is rising up|Isa.30.18|a
-תְּכַסֶּה|it will cover|Isa.26.21|a
-תִּזְעַק|she cries out|Isa.26.17|a
-נִכְבַּדֵּי|honored of|Isa.23.8|o
-פַּעֲמֵי|the footsteps of|Isa.26.6|n
-כְּאוֹר|like the light of|Isa.30.26|n
-וְסָגַר|and he will shut|Isa.22.22|a
-יִתָּקַע|it will be blown|Isa.27.13|a
-חָנָה|he camped|Isa.29.1|a
-וְהֵפִיץ|and he will scatter|Isa.24.1|a
-הִגִּיעַ|he will make touch|Isa.25.12|a
-לְהָקֵל|to treat with contempt|Isa.23.9|o
-וּמֵעָפָר|and from dust|Isa.29.4|n
-וּלְשׁוֹנוֹ|and his tongue|Isa.30.27|n
-קָבֶר|a tomb|Isa.22.16|n
-קִבְרוֹ|his tomb|Isa.22.16|n
-כִּמְעַט|like a little of|Isa.26.20|n
-וְאוֹפַן|and a wheel of|Isa.28.27|n
-תָּלִינוּ|you will lodge|Isa.21.13|a
-תָּחִיל|she is in labor|Isa.26.17|a
-מְלֻמָּדָה|has been taught|Isa.29.13|o
-יַעְזֹרוּ|they will help|Isa.30.7|a
-תִּזְרֵם|you will throw them away|Isa.30.22|a
-אַרְמְנוֹתֶיהָ|its palaces|Isa.23.13|n
-יָשִׁית|he sets|Isa.26.1|a
+אַסִּיר|prisoner|Isa.24.22|n
+גָּמָל|a camel|Isa.21.7|n
+הַפַּחַד|the dread|Isa.24.18|n
+מִשְׁתֵּה|a feast of|Isa.25.6|n
 יְסָדָהּ|it allocated it|Isa.23.13|a
+לוּחַ|a tablet|Isa.30.8|n
+וּבְכִנֹּרוֹת|and with harps|Isa.30.32|n
+תִּזְרֵם|you will throw them away|Isa.30.22|a
+הַנְּבָלִים|the jars|Isa.22.24|n
+אִמְרָתֵךְ|your utterance|Isa.29.4|n
+וּפָרַח|and it will bud|Isa.27.6|a
+וְסֵתֶר|and shelter|Isa.28.17|n
+וַיֶּאְשְׁמוּ|and they have been held guilty|Isa.24.6|a
+וְאוֹפַן|and a wheel of|Isa.28.27|n
+אַרְמְנוֹתֶיהָ|its palaces|Isa.23.13|n
+דֹּמּוּ|be silent|Isa.23.2|a
 לְבֹשֶׁת|shame|Isa.30.3|n
+יַחֲלֹם|he dreams|Isa.29.8|a
+נָדָדוּ|they have fled|Isa.21.15|a
+וְהַמַּסֵּכָה|and the woven stuff|Isa.25.7|n
+הַיָּתֵד|the tent peg|Isa.22.25|n
 נָבְלָה|it has withered|Isa.24.4|a
 נֹבֵל|withering|Isa.28.1|o
-לְהוֹעִיל|to confer profit|Isa.30.5|o
-גָּמָל|a camel|Isa.21.7|n
-נָדָדוּ|they have fled|Isa.21.15|a
-הַנְּבָלִים|the jars|Isa.22.24|n
-וַיֶּאְשְׁמוּ|and they have been held guilty|Isa.24.6|a
-הַשִּׁיר|the song|Isa.26.1|n
 נָסַךְ|he has poured out|Isa.29.10|a
-דֹּמּוּ|be silent|Isa.23.2|a
-וְהַמַּסֵּכָה|and the woven stuff|Isa.25.7|n
-לְהַפְלִיא|to deal wonderfully with|Isa.29.14|o
-יְכֻפַּר|it will be atoned for|Isa.22.14|a
-וּפָרַח|and it will bud|Isa.27.6|a
-הַיָּתֵד|the tent peg|Isa.22.25|n
-מִשְׁתֵּה|a feast of|Isa.25.6|n
-וְסֵתֶר|and shelter|Isa.28.17|n
+הוֹד|the majesty of|Isa.30.30|n
+לְהוֹעִיל|to confer profit|Isa.30.5|o
+יִמְעָטוּ|they will be few|Isa.21.17|a
 הַמְּנוּחָה|the resting place|Isa.28.12|n
 וְהֵקִיץ|and he awakes|Isa.29.8|a
-וּבְכִנֹּרוֹת|and with harps|Isa.30.32|n
-הַפַּחַד|the dread|Isa.24.18|n
-וְלַהַב|and a flame of|Isa.29.6|n
+הֵשַׁח|he will lay low|Isa.25.12|a
 כְּפֶרֶץ|like a breach|Isa.30.13|n
-מַעֲבַר|the blow of|Isa.30.32|n
 שֵׁמַע|a report|Isa.23.5|n
 כְּשֵׁמַע|like the report of|Isa.23.5|n
-בִּקְדוֹשׁ|in holy of|Isa.29.19|o
-וְיֹצְרוֹ|and formed it|Isa.27.11|o`,
-`כָּל|all|Isa.32.13|n
-מֶלֶךְ|the king of|Isa.36.1|n
-בָּבֶל|Bavel|Isa.39.1|p
-וַיִּקַּח|and he took|Isa.37.14|a
-הָיוּ|they were|Isa.37.27|a
-שֹׁמְרוֹן|Shomron|Isa.36.19|p
-אַחַת|one|Isa.34.16|o
-עָלֵינוּ|on us|Isa.32.15|o
-עַבְדֵי|the servants of|Isa.36.9|n
-מָיִם|water|Isa.32.20|n
-הַכֶּסֶף|the silver|Isa.39.2|n
-הָאֲרָצוֹת|the lands|Isa.36.20|n
-בַּל|not|Isa.33.20|o
-לְדַבֵּר|to speak|Isa.32.4|o
-בְּאָזְנֵי|in the ears of|Isa.36.11|n
-אֲדֹנֶיךָ|your master|Isa.36.12|n
-שׁוּבוּ|return|Isa.31.6|a
-אָלֶף|thousand|Isa.37.36|o
-שָׁמַעְתָּ|you have heard|Isa.37.6|a
-שָׂדֶה|field|Isa.37.27|n
-לָמוֹ|to them|Isa.35.8|o
-וַיִּמְצָא|and he found|Isa.37.8|a
-וּרְאֵה|and see|Isa.37.17|a
-יוֹרְדֵי|go down of|Isa.38.18|o
-הַשֵּׁנִית|second|Isa.37.30|o
-מִיָּדִי|from my hand|Isa.36.19|n
-וַיִּתְפַּלֵּל|and he prayed|Isa.37.15|a
-פָּרָשִׁים|horsemen|Isa.31.1|n
-וְאֵיךְ|and how?|Isa.36.9|o
-הָאַרְיֵה|the lion|Isa.31.4|n
+הַצֹּבְאִים|which wage war|Isa.29.7|o
+וְלַהַב|and a flame of|Isa.29.6|n
+מַעֲבַר|the blow of|Isa.30.32|n
+חִזָּיוֹן|vision|Isa.22.1|n
+סַחְרָהּ|its profit|Isa.23.18|n
+לְפֶתַע|to suddenness|Isa.29.5|n
+מוֹרֶיךָ|your teachers|Isa.30.20|n
+חָזוּת|a vision|Isa.21.2|n
+שְׁמָרִים|old wine|Isa.25.6|n
+הֶרֶג|slaughter|Isa.30.25|n
+תְּשֻׁאוֹת|noises|Isa.22.2|n
+נְכֹחוֹת|straightforwardness|Isa.26.10|o
+לְמַפֵּלָה|a ruin|Isa.23.13|n
+עָרְבָה|it has become evening|Isa.24.11|a
+הַלְּבָנָה|the moon|Isa.24.23|n
+וְכַמֹּן|and cumin|Isa.28.25|n
+כַּדּוּר|a ball|Isa.22.18|n
+רָזִי|leanness|Isa.24.16|n
+הַלּוֹט|the covering|Isa.25.7|n
+בֹּחַן|testing|Isa.28.16|n
+חֶרֶשׂ|a potsherd|Isa.30.14|n
+כַּבִּירִים|mighty|Isa.28.2|o
+אָפֵס|he will come to an end|Isa.29.20|a
+כְּנֹקֶף|like the beating of|Isa.24.13|n
+יִבְלֵי|the watercourses of|Isa.30.25|n
+וְלַמּוֹכִיחַ|and for the adjudicates|Isa.29.21|o
+חָדַל|it has stopped|Isa.24.8|a
+וְהַשּׁוֹדֵד|and the destroyer|Isa.21.2|o
+וְהַפָּרָשִׁים|and the horsemen|Isa.22.7|n
+פָּעַלְתָּ|you have done|Isa.26.12|a
+רִחַקְתָּ|you have extended|Isa.26.15|a
+רִחַק|it has made far away|Isa.29.13|a
+וְהַחֲזָקָה|and mighty|Isa.27.1|o
+לִזְרֹעַ|to sow|Isa.28.24|o
+גָּפֶן|vine|Isa.24.7|n
+יֶחֱזָיוּן|they behold|Isa.26.11|a
+יֶחֱזוּ|they will behold|Isa.26.11|a
+תֶּחֱזוּ|you must see|Isa.30.10|a
+חֲזוּ|see|Isa.30.10|a
+הַמָּרוֹם|the height|Isa.24.21|n
+וְרַנְּנוּ|and shout for joy|Isa.26.19|a
+קְצִירָהּ|its branch|Isa.27.11|n
+אָבוּא|they were willing|Isa.28.12|a
+אֲבִיתֶם|you were willing|Isa.30.15|a
+תָּעָה|it has wandered|Isa.21.4|a
+בְּתוּלוֹת|young women|Isa.23.4|n
+פּוֹר|utterly|Isa.24.19|o
+הִתְפּוֹרְרָה|it has been split through|Isa.24.19|a
+מוּסָרְךָ|your chastening|Isa.26.16|n
+הַבּוֹגֵד|the traitor|Isa.21.2|o
+בּוֹגֵד|acting treacherously|Isa.21.2|o
+וּבִלַּע|and he will swallow up|Isa.25.7|a
+בִּלַּע|he will swallow up|Isa.25.8|a
+קִוִּינוּךָ|we have waited for you|Isa.26.8|a
+נִבְלְעוּ|they were confused|Isa.28.7|a
+קָצַר|it is short|Isa.28.20|a
+נְבֵלָתִי|my corpse|Isa.26.19|n
+מִגְדָּלִים|towers|Isa.30.25|n
+מַכָּתוֹ|his blow|Isa.30.26|n
+לַדָּל|for the poor|Isa.25.4|o
+יְרַחֲמֶנּוּ|he will have compassion on it|Isa.27.11|a
+לְרַחֶמְכֶם|to have compassion on you|Isa.30.18|o
+וְהִקְשִׁיב|and he will pay attention|Isa.21.7|a
+נָגִילָה|let us be glad|Isa.25.9|o
+נָכְרִיָּה|alien|Isa.28.21|o
+יִרְאָתָם|their fear|Isa.29.13|n
+שִׁבְרָהּ|its breaking|Isa.30.13|n
+כְּשֵׁבֶר|like the breaking of|Isa.30.14|n
+מֵחָלָב|from milk|Isa.28.9|n
+יֶהֶרְסֶךָ|he will tear you down|Isa.22.19|a
+תִּבּוֹז|it will be plundered|Isa.24.3|a
+הָרִינוּ|we were pregnant|Isa.26.18|a
+מְאִירוֹת|setting light to|Isa.27.11|o
+מוּסָּד|founded|Isa.28.16|o
+וְיִסְּרוֹ|and he instructs him|Isa.28.26|a
+וַתִּתְצוּ|and you pulled down|Isa.22.10|a
+תְּבוּאָתָהּ|her revenue|Isa.23.3|n
+תְּבוּאַת|the produce of|Isa.30.23|n
+הִרְגִּיז|he has made tremble|Isa.23.11|a
+יִרְגָּז|he will rage|Isa.28.21|a
+נְטוּשָׁה|drawn|Isa.21.15|o
+נוֹעַ|wildly|Isa.24.20|o
+תָּנוּעַ|it will stagger|Isa.24.20|a
+נָעוּ|they have staggered|Isa.29.9|a
+נִבְהַלְתִּי|I am terrified|Isa.21.3|a
+זֹרֶה|winnowing|Isa.30.24|o
+הִתְמוֹטְטָה|it has been shaken|Isa.24.19|a
+בַּחֲדָרֶיךָ|in your rooms|Isa.26.20|n
+בִּינוֹת|understanding|Isa.27.11|n
+וְצַרְתִּי|and I will lay siege|Isa.29.3|a
+וּבִינַת|and the understanding of|Isa.29.14|n
+מְטַר|the rain of|Isa.30.23|n
+לְבַצֵּר|to fortify|Isa.22.10|o
+וּמִבְצַר|and the fortification of|Isa.25.12|n
+תְּלֻקְּטוּ|you will be gathered|Isa.27.12|a
+גְּמוּלֵי|weaned|Isa.28.9|o
+וְלַחְסוֹת|and to seek refuge|Isa.30.2|o
+לַהֲנָפָה|for shaking|Isa.30.28|n
+גָּרְנִי|my threshing floor|Isa.21.10|n
+מָעֻזְנֶיהָ|its strongholds|Isa.23.11|n
+בְּאִיֵּי|in the islands of|Isa.24.15|n
+תַּכְנִיעַ|you will subdue|Isa.25.5|a
+וּמָחָה|and he will wipe away|Isa.25.8|a
+בְּמָעוּזִּי|on my protection|Isa.27.5|n
+יִקְרַת|the preciousness of|Isa.28.16|n
+בְּמָעוֹז|in the refuge of|Isa.30.2|n
+יִזְרֹק|he does sprinkle|Isa.28.25|a
+לַגָּל|into heap|Isa.25.2|n
+וּשְׂעֹרָה|and barley|Isa.28.25|n
+חֲבֹשׁ|binds up|Isa.30.26|o
+וְהִשְׁפִּיל|and he will bring low|Isa.25.11|a
+הִשְׁפִּיל|he will bring low|Isa.25.12|a
+יַשְׁפִּילֶנָּה|he will bring low it|Isa.26.5|a
+יַשְׁפִּילָהּ|he will bring low it|Isa.26.5|a
+טַלֶּךָ|your dew|Isa.26.19|n
+שֹׁטְפִים|overflowing|Isa.28.2|o
+יִשְׁטֹפוּ|they will overflow|Isa.28.17|a
+וְשָׁפַלְתְּ|and you will become low|Isa.29.4|a
+לַגַּגּוֹת|to the roofs|Isa.22.1|n
+לִבְכִי|for weeping|Isa.22.12|n
+וַיִּרְעֲשׁוּ|and they have shaken|Isa.24.18|a
+לִכְלִמָּה|ignominy|Isa.30.3|n
+תְּנוּפָה|brandishing|Isa.30.32|n
+כֻּתָּנְתֶּךָ|your tunic|Isa.22.21|n
+חֲלָקוֹת|flattering|Isa.30.10|o
+לַחֲלֹף|to sweep on|Isa.21.1|o
+חָלְפוּ|they have overstepped|Isa.24.5|a
+הַתַּנִּין|the sea monster|Isa.27.1|n
+תִּתְלוֹצָצוּ|you show yourself a mocker|Isa.28.22|a
+לֵץ|mocker|Isa.29.20|o
+מַסֵּכַת|the molten image of|Isa.30.22|n
+וְתָלוּ|and they will hang|Isa.22.24|a
+קִדְּמוּ|they met|Isa.21.14|a
+כַּמַּלְוֶה|as the lender|Isa.24.2|o
+כַּלֹּוֶה|as the borrower|Isa.24.2|o
+אִוִּיתִיךָ|I have desired you|Isa.26.9|a
+חָתוּם|sealed|Isa.29.11|o
+חָצַבְתָּ|you have dug out|Isa.22.16|a
+חֹצְבִי|digging out|Isa.22.16|o
+עֶגְלָתוֹ|his cart|Isa.28.28|n
+וְלִנְסֹךְ|and by pouring out|Isa.30.1|o
+הִרְחִב|someone has made large|Isa.30.33|a
+וְהִתְנוֹדְדָה|and it will sway|Isa.24.20|a
+נִשְׁמַת|the breath of|Isa.30.33|n
+וּלְזִכְרְךָ|and for your memory|Isa.26.8|n
+זֵכֶר|remembrance|Isa.26.14|n
+לַעֲטֶרֶת|a crown of|Isa.28.5|n
+וּבַשֵּׁכָר|and with strong drink|Isa.28.7|n
+בַּשֵּׁכָר|with strong drink|Isa.28.7|n
+הַשֵּׁכָר|strong drink|Isa.28.7|n
+וְנִגְדְּעָה|and it will be cut down|Isa.22.25|a
+מְנֻפָּצוֹת|pulverized|Isa.27.9|o
+וַתִּשָּׁעֲנוּ|and you have depended|Isa.30.12|a
+אָתָה|it will come|Isa.21.12|a
+רָבּוּ|they were many|Isa.22.9|a
+סֹחֵר|trader of|Isa.23.2|o
+סֹחֲרֶיה|its traders|Isa.23.8|o
+שִׂמְחֵי|joyful of|Isa.24.7|o
+לְקָו|a measuring-line|Isa.28.17|n
+שִׁוָּה|he has leveled|Isa.28.25|a
+תִּשַּׁח|it will be humbled|Isa.29.4|a
+לְעֵזֶר|for help|Isa.30.5|n
+וְכַנֵּס|and like standard|Isa.30.17|n
+לְחָיֵי|the jaws of|Isa.30.28|n
+תָּמוּשׁ|it will be removed|Isa.22.25|a
+מַחְסֶה|a shelter|Isa.25.4|n
+תַּאֲוַת|the desire of|Isa.26.8|n
+מַחְסֵנוּ|our refuge|Isa.28.15|n
+יָחִישׁ|he will make haste|Isa.28.16|a
+מַחְסֵה|the refuge of|Isa.28.17|n
+הָרָעֵב|the hungry|Isa.29.8|o
+וַיְעַצֵּם|and he has shut|Isa.29.10|a
+בַּתֹּהוּ|with emptiness|Isa.29.21|n
+חֹקְקִי|cutting|Isa.22.16|o
+תִּרְמְסֶנָּה|it will trample it|Isa.26.6|a
+מִשִּׁבֹּלֶת|from the flowing stream of|Isa.27.12|n
+תֵּרָמַסְנָה|they will be trampled|Isa.28.3|a
+בֶּחָרוּץ|with threshing sledge|Isa.28.27|n
+יִנְקֹפוּ|let them go around|Isa.29.1|a
+שָׁכְרוּ|they have become drunk|Isa.29.9|a
+סְפוֹת|to add|Isa.30.1|o
+חֻקָּהּ|inscribe it|Isa.30.8|a
+יֹבִלוּהָ|they have carried it|Isa.23.7|a
+נַעֲוֵיתִי|I am bent over|Isa.21.3|a
+וְעֹטְךָ|and about to grasp you|Isa.22.17|o
+קְלוֹן|the disgrace of|Isa.22.18|n
+וּמֶמְשֶׁלְתְּךָ|and your authority|Isa.22.21|n
+תֻּפִּים|tambourines|Isa.24.8|n
+יֻכַּת|it will be crushed|Isa.24.12|a
+וְחָפְרָה|and it will be abashed|Isa.24.23|a
+מִשְׂגַּב|the refuge of|Isa.25.12|n
+לֶעָיֵף|to the weary|Isa.28.12|o
+כְּאוֹב|like a necromancer|Isa.29.4|n
+וּבְרַעַשׁ|and with earthquake|Isa.29.6|n
+וְלַחֹזִים|and to the seers|Isa.30.10|n
+כָּתוּת|crushed|Isa.30.14|o
+כְּסוּפוֹת|like storm-winds|Isa.21.1|n
+בִּעֲתָתְנִי|it has overwhelmed me|Isa.21.4|a
+אֲמָרֵר|I will show bitterness|Isa.22.4|a
+וּלְמִסְפֵּד|and for wailing|Isa.22.12|n
+לַעְלוֹז|to exult|Isa.23.12|o
+יֵמַר|it will be bitter|Isa.24.9|a
+כְּחֹרֶב|like heat|Isa.25.5|n
+וְנָדוֹשׁ|and it will be trampled down|Isa.25.10|a
+כְּהִדּוּשׁ|as is trampled down|Isa.25.10|o
+מַעְגַּל|the track of|Isa.26.7|n
+יוּדַשׁ|it is threshed|Isa.28.27|a
+יְדוּשֶׁנּוּ|anyone threshes it|Isa.28.28|a
+שְׁעוּ|look away|Isa.22.4|a
+בְּעָלוּנוּ|they have ruled us over|Isa.26.13|a
+וְצִיץ|and a flower|Isa.28.1|n
+יַעֲרִיצוּ|they will regard with awe|Isa.29.23|a
+בְּעֹשֶׁק|in oppression|Isa.30.12|n
+יֶחֱצֶה|it reaches|Isa.30.28|a
+מְטַלְטֶלְךָ|about to hurl you away|Isa.22.17|o
+וְהָמַם|and he sets in motion|Isa.28.28|a
+דַּק|fine|Isa.29.5|o
+צֹבֶיהָ|wage war against it|Isa.29.7|o
+וְרֵיקָה|and empty|Isa.29.8|o
+יְחַכֶּה|he is waiting|Isa.30.18|a
+נֶאֶנְחוּ|they have groaned|Isa.24.7|a
+כַּשִּׁכּוֹר|like drunkard|Isa.24.20|o
+שִׁכֹּרֵי|drunkards of|Isa.28.1|o
+שִׁכּוֹרֵי|drunkards of|Isa.28.3|o
+יוּדָק|it is crushed|Isa.28.28|a
+יְדֻקֶּנּוּ|he crushes it|Isa.28.28|a
+וָפֶלֶא|and a wonder|Isa.29.14|n
+כְּצִירֵי|like the pangs of|Isa.21.3|n
+נֶשֶׁף|the twilight of|Isa.21.4|n
+קְצִינַיִךְ|your rulers|Isa.22.3|n
+כַּנֹּשֶׁה|as the creditor|Isa.24.2|o
+אֲשַׁחֲרֶךָּ|I will seek you|Isa.26.9|a
+בָּרֹאֶה|in the vision|Isa.28.7|n
+וָרִיק|and vanity|Isa.30.7|n
+לָרֹאִים|to the seers|Isa.30.10|n
+אַנְחָתָה|its groaning|Isa.21.2|n
+וּלְקָרְחָה|and for baldness|Isa.22.12|n
+וַהֲדַפְתִּיךָ|and I will push you|Isa.22.19|a
+הַצֶּאֱצָאִים|the descendants|Isa.22.24|n
+לְאֶתְנַנָּה|to its hire|Isa.23.17|n
+וְאֶתְנַנָּהּ|and its hire|Isa.23.18|n
+חָנְפָה|it has been polluted|Isa.24.5|a
+כְּהִתְכַּנֵּס|when wraps oneself up|Isa.28.20|o
+מוֹסְרֵיכֶם|your fetters|Isa.28.22|n
+וַהֲצִיקוֹתִי|and I will bring distress|Isa.29.2|a
+וְהַמְּצִיקִים|and those bring distress|Isa.29.7|o
+וְלַחְשֹׂף|and to scoop|Isa.30.14|o
+תָּאִיצוּ|you insist|Isa.22.4|a
+נֶשֶׁק|the weaponry of|Isa.22.8|n
+מִמַּצָּבֶךָ|from your office|Isa.22.19|n
+חָרוּ|they have diminished|Isa.24.6|a
+גְּבֻלָתוֹ|its territory|Isa.28.25|n
+וְשָׁמֵן|and fat|Isa.30.23|o
+פְּלָגִים|streams|Isa.30.25|n
+לַחֲרָדָה|trembling|Isa.21.4|n
+וְאַבְנֵטְךָ|and your sash|Isa.22.21|n
+בּוֹקֵק|about to lay waste|Isa.24.1|o
+כַּגְּבִרְתָּהּ|as her mistress|Isa.24.2|n
+תִּבּוֹק|it will be laid waste|Isa.24.3|a
+צָהֲלוּ|they will cry aloud|Isa.24.14|a
+יֵצֶר|an inclination|Isa.26.3|n
+יָצִיץ|it will blossom|Isa.27.6|a
+הַצָּמֵא|the thirsty|Isa.29.8|o
+הִתְמַהְמְהוּ|delay|Isa.29.9|a
+וּתְמָהוּ|and be astounded|Isa.29.9|a
+הִשְׁתַּעַשְׁעוּ|blind yourselves|Isa.29.9|a
+וָשֹׁעוּ|and be blind|Isa.29.9|a
+וְיֵצֶר|and a pot|Isa.29.16|n
+הַחֵרְשִׁים|the deaf|Isa.29.18|o
+וּמֵאֹפֶל|and from gloom|Isa.29.18|n
+לֶקַח|instruction|Isa.29.24|n
+מִיָּקוּד|from a fireplace|Isa.30.14|n
+וָזֶרֶם|and a rainstorm|Isa.30.30|n
+הֶעְמִיק|someone has made deep|Isa.30.33|a
+אֱמֻנִים|faithfulness|Isa.26.2|o
+יַשְׁרֵשׁ|it will take root|Isa.27.6|a
+וְחַמָּנִים|and incense altars|Isa.27.9|n
+הֲלוּמֵי|struck down of|Isa.28.1|o
+מְצֻרֹת|fortifications|Isa.29.3|n
+וּכְמֹץ|and like chaff|Isa.29.5|n
+וְהָעֲיָרִים|and the donkeys|Isa.30.24|n
+מֵאֶתְמוּל|from yesterday|Isa.30.33|n
+הַיְשָׁנָה|old|Isa.22.11|o
+סְחַר|the traffic of|Isa.23.3|n
+הַמַּעֲטִירָה|which bestows crowns|Isa.23.8|o
+עַלִּיזִים|jubilant|Isa.24.8|o
+מַסְגֵּר|a prison|Isa.24.22|n
+מְזֻקָּקִים|refined|Isa.25.6|o
+וָחֵל|and a rampart|Isa.26.1|n
+שַׁיִת|bush|Isa.27.4|n
+וּמְצֹדָתָהּ|and its stronghold|Isa.29.7|n
+תַּרְדֵּמָה|deep sleep|Isa.29.10|n
+בְּמַחְשָׁךְ|in a dark place|Isa.29.15|n
+וְרוֹגְנִים|and murmurers|Isa.29.24|o
+וְשָׂרָף|and serpent|Isa.30.6|n
+וָנַחַת|and rest|Isa.30.15|n
+וְהָאֲלָפִים|and the cattle|Isa.30.24|n
+וְנַחַת|and the lowering of|Isa.30.30|n
+גָּפְרִית|sulfur|Isa.30.33|n
+מְקַרְקַר|a breaking down of|Isa.22.5|o
+אַשְׁפָּה|a quiver|Isa.22.6|n
+קַדְמָתָהּ|its beginning|Isa.23.7|n
+לְצִיִּים|to desert-dwellers|Isa.23.13|n
+כְּעוֹלֵלֹת|like gleanings|Isa.24.13|n
+בָּאֻרִים|in the east|Isa.24.15|n
+זְמִרֹת|songs|Isa.24.16|n
+זְמִיר|the song of|Isa.25.5|n
+תְּפַלֵּס|you make level|Isa.26.7|a
+סְעִפֶיהָ|its branches|Isa.27.10|n
+וְאַמִּץ|and a strong|Isa.28.2|o
+כְּאָבָק|like dust|Isa.29.5|n
+בְּרַעַם|with thunder|Isa.29.6|n
+שׁוֹקֵקָה|longing|Isa.29.8|o
+וְנָלוֹז|and a crooked|Isa.30.12|o
+שִׁבְעָתַיִם|sevenfold|Isa.30.26|o
+בֶּחָלִיל|with flute|Isa.30.29|n
+בְּזַעַף|with the rage of|Isa.30.30|n`,
+`הוֹי|woe to|Isa.31.1|o
+חָצִיר|grass|Isa.34.13|n
+מַעֲלוֹת|steps|Isa.38.8|n
 נָקָם|vengeance|Isa.34.8|n
-לִבְּךָ|your heart|Isa.33.18|n
-דָּגָן|grain|Isa.36.17|n
-יְדֵיכֶם|your hands|Isa.31.7|n
-אֱנוֹשׁ|humankind|Isa.33.8|n
+שְׁמוּעָה|a report|Isa.37.7|n
+תֹּהוּ|formlessness|Isa.34.11|n
 שָׁמִיר|thorn|Isa.32.13|n
-מִימֵי|from the days of|Isa.37.26|n
-בֹּקֶר|morning|Isa.38.13|n
-מִנִּי|from me|Isa.38.12|o
-רֶגֶל|the foot of|Isa.32.20|n
+מָרוֹם|height|Isa.37.23|n
+מַר|bitter|Isa.33.7|o
+קִרְיָה|a town|Isa.32.13|n
+כָּבֵד|heavy|Isa.32.2|o
 תְּאֵנִים|figs|Isa.38.21|n
-וַיֵּבְךְּ|and he wept|Isa.38.3|a
-עֵשֶׂב|the vegetation of|Isa.37.27|n
-הַמַּזְכִּיר|the recorder|Isa.36.3|o
-תּוּכַל|you will be able|Isa.36.8|a
+תַּנִּים|jackals|Isa.34.13|n
 בַּז|spoil|Isa.33.23|n
-וְתִירוֹשׁ|and new wine|Isa.36.17|n
-בְּמַחֲנֵה|in the camp of|Isa.37.36|n
-מֵחֵלֶב|from fat|Isa.34.6|n
-לְמִשְׁפָּט|for justice|Isa.32.1|n
-שׁוֹדֵד|destroyer|Isa.33.1|o
 אֹרַח|a path|Isa.33.8|n
+שׁוֹדֵד|destroyer|Isa.33.1|o
 הֶעְמִיקוּ|they have made deep|Isa.31.6|a
-יַצִּיל|he will deliver|Isa.36.20|a
-שָׂפָה|lip|Isa.33.19|n
 תִּכְבֶּה|it will be extinguished|Isa.34.10|a
-וְיָרְדוּ|and they will go down|Isa.34.7|a
-אֲבֹתֶיךָ|your ancestors|Isa.39.6|n
-דָּמִים|blood|Isa.33.15|n
-וַיַּשְׁכִּימוּ|and they rose early|Isa.37.36|a
+דֶּשֶׁא|vegetation|Isa.37.27|n
+חֵץ|an arrow|Isa.37.33|n
+קִנְאַת|the zeal of|Isa.37.32|n
 רְעוּתָהּ|its companion|Isa.34.15|n
-צְבָאָם|their host|Isa.34.4|n
-וְנָס|and it will flee|Isa.31.8|a
-יִשְׁכְּנוּ|they will dwell|Isa.34.11|a
-יֵחָשֵׁב|it will be considered|Isa.32.15|a
-שָׁבַת|he has ceased|Isa.33.8|a
-לְדוֹר|to a generation|Isa.34.17|n
-לָהֶן|for them|Isa.34.17|o
-אֻמְלְלָה|it has languished|Isa.33.9|a
+צֵל|the shadow of|Isa.38.8|n
 לְעֶזְרָה|for help|Isa.31.1|n
-שְׂפָתַיִם|lips|Isa.36.5|n
-וְשִׂמְחָה|and gladness|Isa.35.10|n
-יָעָץ|he plans|Isa.32.7|a
-הֱיֵה|be|Isa.33.2|a
-יָדָיִם|both hands|Isa.33.21|n
-אוֹכֵלָה|consuming|Isa.33.14|o
-וְנָטָה|and he will stretch out|Isa.34.11|a
-הִשְׁחִיתוּ|they destroyed|Isa.37.12|a
-נְהָרִים|rivers|Isa.33.21|n
-בּוֹטֵחַ|trusting|Isa.37.10|o
-אָבַל|it has dried up|Isa.33.9|a
-נָוֶה|a habitation|Isa.33.20|n
+אֻמְלְלָה|it has languished|Isa.33.9|a
+פִּסֵּחַ|a lame|Isa.35.6|o
+וְנִטְעוּ|and plant|Isa.37.30|a
+אֱלִילֵי|the idols of|Isa.31.7|n
+פְּקַח|open|Isa.37.17|a
+אָנָּה|I beg you|Isa.38.3|o
+מִמָּרוֹם|from a high place|Isa.32.15|n
+הַקְשִׁיבוּ|pay attention|Isa.34.1|a
+וְעַתּוּדִים|and goats|Isa.34.6|n
+עִוְרִים|blind|Isa.35.5|o
+צָמֵא|thirsty|Isa.32.6|o
 קִוִּינוּ|we have waited|Isa.33.2|a
-אַדִּיר|majestic|Isa.33.21|o
+אָבַל|it has dried up|Isa.33.9|a
+עֲדָרִים|flocks|Isa.32.14|n
+נָוֶה|a habitation|Isa.33.20|n
 חֵטְא|sin|Isa.31.7|n
 לְחַבֵּל|to ruin|Isa.32.7|o
-עַלִּיזָה|jubilant|Isa.32.13|o
+אַדִּיר|majestic|Isa.33.21|o
+וְכַרְמֶל|and Carmel|Isa.33.9|p
+רָעֵב|hungry|Isa.32.6|o
 מֵישָׁרִים|uprightness|Isa.33.15|n
-וּמִצְרַיִם|and Egypt|Isa.31.3|p
-וּלְבַב|and the heart of|Isa.32.4|n
-וְשִׂמְחַת|and the gladness of|Isa.35.10|n
+יָגֵן|he will defend|Isa.31.5|a
+עַלִּיזָה|jubilant|Isa.32.13|o
+חֹסֶן|the wealth of|Isa.33.6|n
+זִרְעוּ|sow|Isa.37.30|a
+וְחַתּוּ|and they will be dismayed|Isa.31.9|a
+כּוֹבֵס|washer|Isa.36.2|o
+הַמַּעֲלוֹת|the steps|Isa.38.8|n
+יִרְאַת|the fear of|Isa.33.6|n
+בִּינָה|understanding|Isa.33.19|n
+הַבְּצֻרוֹת|fortified|Isa.36.1|o
 בְּרִנָּה|with a shout of joy|Isa.35.10|n
+דִּמְעָתֶךָ|your tear|Isa.38.5|n
+לְמָטָּה|downwards|Isa.37.31|o
+בְּנִינְוֵה|in Nineveh|Isa.37.37|p
+קַשׁ|stubble|Isa.33.11|n
+חָרָן|Charan|Isa.37.12|p
+בָּצִיר|grape harvest|Isa.32.10|n
+צִיִּים|desert-dwellers|Isa.34.14|n
 חֶמֶד|delight|Isa.32.12|n
 עֶדֶן|Eden|Isa.37.12|p
-לְבָנִים|to children|Isa.38.19|n
-נִתָּן|given|Isa.33.16|o
-וְשִׁבְתְּךָ|and your sitting down|Isa.37.28|o
-אֲבוֹתַי|my ancestors|Isa.37.12|n
-יִקְרָאוּ|people will call|Isa.34.12|a
-יַעַבְרֶנּוּ|it will pass along it|Isa.33.21|a
-הִפִּיל|he has cast|Isa.34.17|a
-בְּרֶדֶת|when comes down|Isa.32.19|o
-יְחַזְּקוּ|they make firm|Isa.33.23|a
-יוֹשִׁיעֵנוּ|he will deliver us|Isa.33.22|a
-וְאָזְנֵי|and the ears of|Isa.32.3|n
-הַצְּדָקָה|righteousness|Isa.32.17|n
-וַיְאַבְּדוּם|and they destroyed them|Isa.37.19|a
-הִשְׁלַכְתָּ|you threw away|Isa.38.17|a
-דָּרָשׁוּ|they seek|Isa.31.1|a
-הַסּוֹפֵר|the scribe|Isa.36.22|n
-וַיִּבְטְחוּ|and they have relied|Isa.31.1|a
-יִוָּתֵר|it will remain|Isa.39.6|a
-חָלִיתִי|I am sick|Isa.33.24|a
-אֲמִתֶּךָ|your faithfulness|Isa.38.18|n
-יִשְׁכֹּן|he will dwell|Isa.33.16|a
-הִתְפַּלַּלְתָּ|you have prayed|Isa.37.21|a
-תַּשְׁלִימֵנִי|you make an end of me|Isa.38.12|a
-וּלְשׁוֹן|and the tongue of|Isa.32.4|n
-מִגֶּפֶן|from a vine|Isa.34.4|n
-וְנֶהֶפְכוּ|and they will be changed|Isa.34.9|a
-וְכָשַׁל|and he will stumble|Isa.31.3|a
 סְלָעִים|cliffs|Isa.33.16|n
-הֶחֱרִימָם|he will totally destroy them|Isa.34.2|a
-יִתְעוּ|they will wander about|Isa.35.8|a
-אָפֶס|nothing|Isa.34.12|n
-מֵהֵנָּה|of them|Isa.34.16|o
 תֶּחֱזֶינָה|they will see|Isa.33.17|a
 חֲזֵה|see|Isa.33.20|a
-בִּנְוֵה|in a habitation of|Isa.32.18|n
+מִגֶּפֶן|from a vine|Isa.34.4|n
+הֶחֱרִימָם|he will totally destroy them|Isa.34.2|a
 הֵפֵר|someone has broken|Isa.33.8|a
-לְרִיב|for the cause of|Isa.34.8|n
+יִתְעוּ|they will wander about|Isa.35.8|a
+בְּאִמְרֵי|with the words of|Isa.32.7|n
 וְתָגֵל|and let it be glad|Isa.35.1|a
-מַרְחַקִּים|distances|Isa.33.17|n
-וְנָמַסּוּ|and they will melt away|Isa.34.3|a
-כַּרְמִלּוֹ|its orchard|Isa.37.24|n
-בְּיָפְיוֹ|in his beauty|Isa.33.17|n
-שֹׁקֵל|weighed|Isa.33.18|o
+אָפֶס|nothing|Isa.34.12|n
+בִּנְוֵה|in a habitation of|Isa.32.18|n
 הֲדַר|the splendor of|Isa.35.2|n
-וְיָדוֹ|and his hand|Isa.34.17|n
-מִשְּׁמֹעַ|from hearing|Isa.33.15|o
-שְׁמַעְנָה|hear|Isa.32.9|a
-עֵינֶךָ|your eyes|Isa.37.17|n
-חַיּוֹת|living creatures|Isa.35.9|n
-הַטֵּה|incline|Isa.37.17|a
-אָזְנוֹ|his ear|Isa.33.15|n
-הַנִּשְׁאָרָה|which remains|Isa.37.31|o
-צְדָקוֹת|righteousness|Isa.33.15|n
-רִכְבִּי|my chariotry|Isa.37.24|n
-לְהַשְׁחִיתָהּ|to destroy it|Isa.36.10|o
-יִשְׁפֹּךְ|he will pour out|Isa.37.33|a
-וַיִּתְכַּס|and he covered himself|Isa.37.1|a
-בָּטָחְתָּ|you trust|Isa.36.4|a
-וַתִּבְטַח|and you have been relying|Isa.36.9|a
-פְּעָמַי|my feet|Isa.37.25|n
-בֹּעֵרָה|burning|Isa.34.9|o
-שֹׁכֵן|dwelling|Isa.33.5|o
+נְדִיבוֹת|noble deeds|Isa.32.8|n
+מִשַּׁחַת|from the pit of|Isa.38.17|n
+שֹׁקֵל|weighed|Isa.33.18|o
+וְנָמַסּוּ|and they will melt away|Isa.34.3|a
+בְּיָפְיוֹ|in his beauty|Isa.33.17|n
+מַרְחַקִּים|distances|Isa.33.17|n
+יַסִּית|he should mislead|Isa.36.18|a
+כַּרְמִלּוֹ|its orchard|Isa.37.24|n
+קוֹץ|thornbush|Isa.32.13|n
+קוֹצִים|thornbushes|Isa.33.12|n
+וְנָמַקּוּ|and they will rot away|Isa.34.4|a
+לַאֲגַם|a pool|Isa.35.7|n
+אוּר|fire|Isa.31.9|n
+הֶחָסִיל|locust|Isa.33.4|n
+אָצְרוּ|they stored up|Isa.39.6|a
+אֹסֶף|gathering|Isa.32.10|n
+לְזֶפֶת|into pitch|Isa.34.9|n
 לַיַּעַר|to forest|Isa.32.15|n
 הַיָּעַר|the forest|Isa.32.19|n
-וּלְפָרָשִׁים|and for horsemen|Isa.36.9|n
-וְאַחְרִב|so I may dry up|Isa.37.25|o
-גְּאוּלִים|redeemed|Isa.35.9|o
-יְאֹרִים|canals|Isa.33.21|n
-בָּהֶן|in them|Isa.38.16|o
-יְשׁוּעֹת|deliverance|Isa.33.6|n
-סִירִים|thorns|Isa.34.13|n
-בִּמְסִלַּת|on the highway of|Isa.36.2|n
-תְּפִלָּתֶךָ|your prayer|Isa.38.5|n
-יִבּוֹל|it will wither|Isa.34.4|a
 וּפְדוּיֵי|and ransomed of|Isa.35.10|o
-פְּלֵיטַת|the escaped remnant of|Isa.37.31|n
-וְהַכַּרְמֶל|and the orchard|Isa.32.15|n
+שָׁדוּד|destroyed|Isa.33.1|o
+וְיוֹמָם|and by day|Isa.34.10|o
+חֶרְמִי|my total destruction|Isa.34.5|n
+אִמְרָתִי|my utterance|Isa.32.9|n
+סִירִים|thorns|Isa.34.13|n
+אַרְמְנֹתֶיהָ|its fortresses|Isa.34.13|n
+יִבּוֹל|it will wither|Isa.34.4|a
 יִשָּׁעֵנוּ|they depend|Isa.31.1|a
-יַשִּׁאֲךָ|he deceive you|Isa.37.10|a
-חֲצִיר|the grass of|Isa.37.27|n`,
-`אֵלַי|to me|Isa.41.1|o
-מָה|what?|Isa.40.6|o
-וְאַל|and may not|Isa.44.8|o
-מִשְׁפָּט|justice|Isa.40.14|n
-יִהְיוּ|they will be|Isa.41.11|a
-הוֹי|woe to|Isa.45.9|o
-רֵעֵהוּ|his neighbor|Isa.41.6|n
-עַבְדִּי|my servant|Isa.41.8|n
-תִּירָא|you be afraid|Isa.41.10|a
-לְיִשְׂרָאֵל|to Yisrael|Isa.46.13|p
-שָׁמַיִם|heavens|Isa.40.22|n
-צֶדֶק|righteousness|Isa.41.2|n
-יָצְאוּ|they went out|Isa.48.3|a
-מְלָכִים|kings|Isa.45.1|n
-נִשְׁבַּעְתִּי|I swear|Isa.45.23|a
-יִכָּרֵת|it will be cut off|Isa.48.19|a
-אָחוֹר|backwards|Isa.42.17|n
-אַיִן|there not|Isa.45.21|n
-אָכֵן|truly|Isa.40.7|o
-אֹמֵר|saying|Isa.40.6|o
-מֵעוֹלָם|from long ago|Isa.46.9|n
-כֹּחוֹ|his strength|Isa.44.12|n
-מִבָּבֶל|from Bavel|Isa.48.20|p
-כַּחוֹל|like the sand|Isa.48.19|n
-מֵרֹאשׁ|from beginning|Isa.40.21|n
-בּוֹרֵא|created|Isa.40.28|o
-צִיָּה|dry|Isa.41.18|n
-בַּשְּׁבִי|in captivity|Isa.46.2|n
-לָשׁוֹן|tongue|Isa.45.23|n
-תַּנִּים|jackals|Isa.43.20|n
-וַיִּשְׁתָּחוּ|and he bowed down|Isa.44.15|a
-הָאֹמֵר|who says|Isa.41.13|o
-חָדָשׁ|new|Isa.41.15|o
-עֲלִי|go up|Isa.40.9|a
-בְּשִׁמְךָ|by your name|Isa.43.1|n
-יַעֲבֹרוּ|they will pass over|Isa.45.14|a
-הִקָּבְצוּ|gather together|Isa.45.20|a
-זַרְעֶךָ|your offspring|Isa.43.5|n
-בְּחַרְתִּיךָ|I have chosen you|Isa.41.8|a
-וּגְבָעוֹת|and hills|Isa.40.12|n
-וְיֹצֶרְךָ|and formed you|Isa.43.1|o
+נִשְׂגָּב|exalted|Isa.33.5|o
+וְהַכַּרְמֶל|and the orchard|Isa.32.15|n
+עֲיֵפָה|weary|Isa.32.2|o
+קָאַת|desert owl|Isa.34.11|n
+קִצְרֵי|short of|Isa.37.27|o
+סָפִיחַ|self-sown grain|Isa.37.30|n
+דְּבֶלֶת|a cake of|Isa.38.21|n
+וּמִתְגִּי|and my bridle|Isa.37.29|n
+הַבִּטָּחוֹן|the trust|Isa.36.4|n
+מַשְׁבֵּר|birth|Isa.37.3|n
+בְּצָיוֹן|in a dry land|Isa.32.2|n
+קִמּוֹשׂ|nettle|Isa.34.13|n
+וְשָׂעִיר|and goat|Isa.34.14|n
+וְסַלְעוֹ|and its rock|Isa.31.9|n
+תּוּשַּׁד|you will be destroyed|Isa.33.1|a
+צָעֲקוּ|they have cried out|Isa.33.7|a
+מְרוֹמִים|high places|Isa.33.16|n
+וְרַנֵּן|and shouting for joy|Isa.35.2|o
+וְתָרֹן|so it may shout for joy|Isa.35.6|o
+לַמָּרוֹם|to the height|Isa.38.14|n
+יֵחָת|it is dismayed|Isa.31.4|a
+וּבָקְעָה|and it will hatch|Isa.34.15|a
+נִבְקְעוּ|they will burst forth|Isa.35.6|a
+יַשִּׂיגוּ|they will overtake|Isa.35.10|a
+כְּצֵל|like the shadow of|Isa.32.2|n
+וּבוֹגֵד|and traitor|Isa.33.1|o
+לִבְגֹּד|to deal treacherously|Isa.33.1|o
+יִבְגְּדוּ|they will deal treacherously|Isa.33.1|a
+אֱמוּנַת|the steadiness of|Isa.33.6|n
+בְּצִלָּהּ|in its shadow|Isa.34.15|n
+הַמִּגְדָּלִים|the towers|Isa.33.18|n
+תִּקְשַׁבְנָה|they will pay attention|Isa.32.3|a
+אַשְׁרֵיכֶם|how blessed you|Isa.32.20|n
+וּבַחוּרָיו|and its young men|Isa.31.8|n
+וַחֲגוֹרָה|and gird|Isa.32.11|a
+לְנֵצַח|to the perpetuity of|Isa.34.10|n
+נְצָחִים|perpetuities|Isa.34.10|n
+וָבֶטַח|and security|Isa.32.17|n
+הַאְזֵנָּה|give ear to|Isa.32.9|a
+תִּרְגַּזְנָה|you will be agitated|Isa.32.10|a
+רְגָזָה|be agitated|Isa.32.11|a
+אַמֵּצוּ|make firm|Isa.35.3|a
+כְּצִפֳּרִים|like birds|Isa.31.5|n
+נֻטָּשׁ|it will be forsaken|Isa.32.14|a
+תֶּחֱרָב|it will be desolate|Isa.34.10|a
+חִרְדוּ|tremble|Isa.32.11|a
+מְעָרוֹת|caves|Isa.32.14|n
+מִתְּאֵנָה|from a fig tree|Isa.34.4|n
+בְּמִבְצָרֶיהָ|on its fortifications|Isa.34.13|n
+וְתִפְרַח|so it may bud|Isa.35.1|o
+תִּפְרַח|it will bud|Isa.35.2|a
+חֲטָאָי|my sins|Isa.38.17|n
+וְהַכְּפִיר|and the young lion|Isa.31.4|n
+תִּשְׁפַּל|it will become low|Isa.32.19|a
+כִּלְיוֹת|the kidneys of|Isa.34.6|n
+כַּיּוֹנָה|like dove|Isa.38.14|n
+סֹפְדִים|mourning|Isa.32.12|o
+זִמּוֹת|evil purposes|Isa.32.7|n
+נָדִיב|noble|Isa.32.5|n
+וְנָדִיב|and a noble|Isa.32.8|n
+מְסִלּוֹת|highways|Isa.33.8|n
+יִנָּתֵקוּ|they will be torn apart|Isa.33.20|a
+יְשֻׂשׂוּם|they will rejoice|Isa.35.1|a
+עֶזְרַת|the help of|Isa.31.2|n
+עָפוֹת|flying|Isa.31.5|o
+וֶאֱוִילִים|and fools|Isa.35.8|o
+יְתֵדֹתָיו|its tent pegs|Isa.33.20|n
+וּכְנֹבֶלֶת|and like withered fruit|Isa.34.4|o
+עֲשָׁנָהּ|its smoke|Isa.34.10|n
+וּבִרְכַּיִם|and knees|Isa.35.3|n
+אֶהְגֶּה|I moan|Isa.38.14|a
+מֵחָלְיוֹ|from his sickness|Isa.38.9|n
+יַחְסִיר|he deprives|Isa.32.6|a
+בַּשֹּׁחַד|on bribe|Isa.33.15|n
+טַרְפּוֹ|its prey|Isa.31.4|n
+וּבִמְנוּחֹת|and in resting places|Isa.32.18|n
+נָפְצוּ|they scatter|Isa.33.3|a
+וּפִגְרֵיהֶם|and their corpses|Isa.34.3|n
+עָרְבֵנִי|stand surety for me|Isa.38.14|a
+מִנֵּס|from a standard|Isa.31.9|n
+מִתְּמֹךְ|from taking hold|Isa.33.15|o
+רַחֲבֵי|broad of|Isa.33.21|o
+בַּקָּו|by the measuring-line|Isa.34.17|n
+וֶאֱלִילֵי|and the idols of|Isa.31.7|n
+תִּפָּקַחְנָה|they will be opened|Isa.35.5|a
+לְהָרִיק|by keeping empty|Isa.32.6|o
+וּמַשְׁקֶה|and drink|Isa.32.6|n
+מְחֹקְקֵנוּ|our commander|Isa.33.22|o
+לְנָבָל|to a fool|Isa.32.5|o
+נִלְעַג|stammering of|Isa.33.19|o
+וְנָגֹלּוּ|and they will be rolled up|Isa.34.4|a
+עָלֶה|leafage|Isa.34.4|n
+הֶחְפִּיר|it has displayed shame|Isa.33.9|a
+מִשְׂגַּבּוֹ|his refuge|Isa.33.16|n
+אֵימָה|terror|Isa.33.18|n
+אַבִּירִים|mighty|Isa.34.7|o
+וְצִיָּה|and dry region|Isa.35.1|n
+יַשִּׁא|he deceive|Isa.36.14|a
+יְבַצְּעֵנִי|he cuts me off|Isa.38.12|a
+שָׁעוּ|they look|Isa.31.1|a
+וְתַנּוּר|and an oven|Isa.31.9|n
+תִּשְׁעֶינָה|they will gaze|Isa.32.3|a
+יֵעָרֶה|it will be poured out|Isa.32.15|a
+מִבְטַחִים|security|Isa.32.18|n
+נְנַגֵּן|we will play|Isa.38.20|a
+לִצְבֹּא|to wage war|Isa.31.4|o
+פִּסְחִים|lame|Isa.33.23|o
+רִוְּתָה|it has drunk its fill|Isa.34.5|a
+וְרִוְּתָה|and it will drink its fill|Isa.34.7|a
+וּפָגְשׁוּ|and they will meet|Isa.34.14|a
+כָּאֹרֵג|like weaver|Isa.38.12|o
+וּנְגִנוֹתַי|and my songs|Isa.38.20|n
+מִרְעֵה|a pasture of|Isa.32.14|n
+חֲנֵפִים|godless|Isa.33.14|o
+חֹרֶיהָ|its nobles|Isa.34.12|n
+הִרְגִּיעָה|it will rest|Isa.34.14|a
+וְטֶבַח|and a slaughter|Isa.34.6|n
+וָחוֹחַ|and thornbush|Isa.34.13|n
+וְנֹעֵר|and shaking off|Isa.33.9|o
+נֹעֵר|shakes out|Isa.33.15|o
+מְצָדוֹת|the strongholds of|Isa.33.16|n
+צֶאֱצָאֶיהָ|its produce|Isa.34.1|n
+הֻדַּשְׁנָה|it has fattened itself|Isa.34.6|a
+יְדֻשָּׁן|it will be fattened|Isa.34.7|a
+נֶעְדָּרָה|it will be missing|Isa.34.16|a
+כָּאַיָּל|like deer|Isa.35.6|n
+חָשַׁקְתָּ|you loved|Isa.38.17|a
+כְּפַלְגֵי|like the streams of|Isa.32.2|n
+פְּרָאִים|wild donkeys|Isa.32.14|n
+שַׁאֲנָן|undisturbed|Isa.33.20|o
+וְעֹרֵב|and raven|Isa.34.11|n
+זָרֶם|a rainstorm|Isa.32.2|n
+רְאֵמִים|wild oxen|Isa.34.7|n
+חֵרְשִׁים|deaf|Isa.35.5|o
+מִכְתָּב|a writing|Isa.38.9|n
+דַּלּוּ|they are cast down|Isa.38.14|a
+מִמָּגוֹר|from terror|Isa.31.9|n
+מִדַּלָּה|from loom|Isa.38.12|n
+יְשַׂבְּרוּ|they hope|Isa.38.18|a
+לְגָפְרִית|into sulfur|Isa.34.9|n
+גֵּוְךָ|your back|Isa.38.17|n
+שׁוֹקֵק|rushing|Isa.33.4|o
+רְעָדָה|trembling|Isa.33.14|n
+אִלֵּם|a dumb|Isa.35.6|o
+וּפְרִיץ|and a violent one of|Isa.35.9|n
+לְהַשְׁאוֹת|to make desolate|Isa.37.26|o
+וּשְׁדֵמָה|and a field|Isa.37.27|n`,
+`בּוֹרֵא|created|Isa.40.28|o
 אוֹבִישׁ|I will dry up|Isa.42.15|a
-נָבֵל|it withers|Isa.40.7|a
 אַחֲרוֹן|last|Isa.44.6|o
+נָבֵל|it withers|Isa.40.7|a
 מִבַּלְעָדַי|except me|Isa.43.11|o
 צִיץ|a flower|Isa.40.7|n
 בְּחִירִי|my chosen one|Isa.42.1|o
-וּבְיִשְׂרָאֵל|and by Yisrael|Isa.44.23|p
-עֲשִׂיתִיו|I made him|Isa.43.7|a
-עָשָׂהוּ|he makes it|Isa.44.15|a
-וְהוֹלַכְתִּי|and I will lead|Isa.42.16|a
-וְאֶתֶּנְךָ|and I may make you|Isa.42.6|o
-וְאֶתֵּן|and I may give|Isa.43.4|o
-תִּשְׁמָעוּ|do you hear|Isa.40.21|a
-וְהִשְׁמַעְתִּי|and I have proclaimed|Isa.43.12|a
-הָשַׁב|bring back|Isa.42.22|a
-הָשִׁיבוּ|bring back|Isa.46.8|a
-וּתְדַבֵּר|so you may declare?|Isa.40.27|o
-יוֹצִיא|he will bring forth|Isa.42.1|a
-לָקְחָה|it has received|Isa.40.2|a
-יוֹדִיעֶנּוּ|will he inform? him|Isa.40.13|a
-קְרָאתִיךָ|I called you|Isa.41.9|a
-קֹרָא|it has been called|Isa.48.8|a
-קְרָאתִיו|I have summoned him|Isa.48.15|a
-צְבָאָהּ|its service|Isa.40.2|n
-וְיָשִׂימוּ|so they may set|Isa.41.20|o
-תַּעֲבֹר|you will pass|Isa.43.2|a
-לְאָדָם|to anyone|Isa.44.15|n
-יַגִּידוּ|let them declare|Isa.42.12|a
-תִּבָּנֶה|let it be rebuilt|Isa.44.28|a
-צִוָּם|it commanded them|Isa.48.5|a
-לִכְרָת|to cut down|Isa.44.14|o
-וְכֶסֶף|and silver|Isa.46.6|n
-יוֹשִׁיעַ|it will save|Isa.45.20|a
-יִשְׁכְּבוּ|they lay down|Isa.43.17|a
-תִּזְכְּרוּ|you remember|Isa.43.18|a
-יִשְׁתַּחֲוּוּ|they will bow down|Isa.45.14|a
-וּכְבוֹדִי|and my glory|Isa.42.8|n
-בּוֹשׁוּ|they will be ashamed|Isa.45.16|a
-אֲהֵבוֹ|he loves him|Isa.48.14|a
-לְאַחֵר|to another|Isa.42.8|o
-רִאשֹׁנוֹת|former|Isa.43.18|o
-הָרִימִי|lift up|Isa.40.9|a
-נַחֲמוּ|comfort|Isa.40.1|a
-מַלֵּט|to rescue|Isa.46.2|o
-וְלַבְּהֵמָה|and to the cattle|Isa.46.1|n
-תֵּיטִיבוּ|you will do good|Isa.41.23|a
-חַסְדּוֹ|its loyalty|Isa.40.6|n
-יָצַרְתִּי|I formed|Isa.43.21|a
-יָצַר|has he formed|Isa.44.10|a
-יֹצְרוֹ|formed him|Isa.45.9|o
-עֲצָתִי|my purpose|Isa.46.10|n
 יָעַר|forest|Isa.44.14|n
-הֵעִיר|has he stirred up|Isa.41.2|a
-פְּשָׁעֶיךָ|your transgressions|Isa.43.25|n
-אַחֲרִיב|I will lay waste|Isa.42.15|a
-יִכָּשֵׁלוּ|they stumble|Isa.40.30|a
-בָּחֳרָבוֹת|in waste places|Isa.48.21|n
-גְּאַלְתִּיךָ|I have redeemed you|Isa.43.1|a
-לָאִיִּים|islands|Isa.42.15|n
-אֹתוֹת|the signs of|Isa.44.25|n
-וְהִצְלִיחַ|and he will make successful|Isa.48.15|a
-קָנִיתָ|you have bought|Isa.43.24|a
-וַיְלַמְּדֵהוּ|and did he teach? him|Isa.40.14|a
-אַחֲרִישׁ|I have kept silent|Isa.42.14|a
-מִצּוּר|from a rock|Isa.48.21|n
-עֲזַרְתִּיךָ|I have helped you|Isa.41.10|a
+וּתְהִלָּתִי|and my praise|Isa.42.8|n
 יִצְעַק|he will cry out|Isa.42.2|a
-עֵדַי|my witnesses|Isa.43.10|n
+מֵרֵאשִׁית|from beginning|Isa.46.10|n
+בָּחֳרָבוֹת|in waste places|Isa.48.21|n
+לְאָחוֹר|to afterwards|Isa.41.23|n
+אַחֲרִיב|I will lay waste|Isa.42.15|a
 דֵּי|the sufficiency of|Isa.40.16|n
 וְיִכָּלְמוּ|and they may be put to shame|Isa.41.11|o
-חָרַשׁ|a craftsman of|Isa.44.12|n
 נִכְלְמוּ|they will be put to shame|Isa.45.16|a
-הַפֶּסֶל|the idol|Isa.40.19|n
-וּפֶסֶל|and an idol|Isa.44.10|n
-וּתְהִלָּתִי|and my praise|Isa.42.8|n
-יָגַעְתָּ|you have grown weary|Isa.43.22|a
-לְאָחוֹר|to afterwards|Isa.41.23|n
-לְהַשְׁקוֹת|to give drink to|Isa.43.20|o
-וְקֹסְמִים|and diviners|Isa.44.25|o
-מֵרֵאשִׁית|from beginning|Isa.46.10|n
+חָרַשׁ|a craftsman of|Isa.44.12|n
+לָאִיִּים|islands|Isa.42.15|n
+רִנָּתָם|their shout of joy|Isa.43.14|n
 תִּצְמָח|it is springing up|Isa.43.19|a
 תַּצְמִיחַ|let it cause to sprout|Isa.45.8|a
-לְמִישׁוֹר|level ground|Isa.40.4|n
-וְאֶצָּרְךָ|and I may watch you over|Isa.42.6|o
-רִנָּתָם|their shout of joy|Isa.43.14|n
-וָתֹהוּ|and emptiness|Isa.40.17|n
-אֲיַשֵּׁר|I will make smooth|Isa.45.2|a
-תִּכֵּן|has he marked off?|Isa.40.12|a
-תָּדוּשׁ|you will thresh|Isa.41.15|a
-הָאֹתִיּוֹת|the coming|Isa.41.23|o
+הַפֶּסֶל|the idol|Isa.40.19|n
+וּפֶסֶל|and an idol|Isa.44.10|n
 כָּעָב|like dark cloud|Isa.44.22|n
-וַיָּחָם|and he became warm|Isa.44.15|a
 יַחֲלִיפוּ|they will renew|Isa.40.31|a
-וְשָׁקַל|and has he weighed?|Isa.40.12|a`,
-`הַיּוֹם|the day|Isa.51.13|n
-תִּהְיֶה|it will be|Isa.51.6|a
-הַשָּׁמַיִם|the heavens|Isa.55.10|n
-צִיּוֹן|Tziyon|Isa.49.14|p
-יָם|sea|Isa.50.2|n
-צַדִּיק|righteous|Isa.49.24|o
-פֹּה|here|Isa.52.5|o
-עֲצֵי|the trees of|Isa.55.12|n
-לְעוֹלָם|for ever|Isa.51.6|n
-קָדְשִׁי|my holiness|Isa.56.7|n
-חַיִּים|living|Isa.53.8|o
-וְקוֹל|and the sound of|Isa.51.3|n
-לְהָשִׁיב|to bring back|Isa.49.6|o
-יִקָּרֵא|it will be called|Isa.56.7|a
-בֵּיתִי|my house|Isa.56.7|n
-לְאוֹר|a light of|Isa.49.6|n
-חָצִיר|grass|Isa.51.12|n
-כִּימֵי|like the days of|Isa.51.9|n
-רְשָׁעִים|wicked|Isa.53.9|n
-קוּמִי|arise|Isa.51.17|a
-רֹאשָׁם|their head|Isa.51.11|n
-כָּתֵף|a shoulder|Isa.49.22|n
-מִרְמָה|deceit|Isa.53.9|n
-יִרְעוּ|they will graze|Isa.49.9|a
-נְהָרוֹת|rivers|Isa.50.2|n
-וְהָרָעָב|and the famine|Isa.51.19|n
-תְּהוֹם|deep|Isa.51.10|n
-בְּצֵל|in the shadow of|Isa.49.2|n
-תְּפִלָּה|prayer|Isa.56.7|n
-לַחְמוֹ|his food|Isa.51.14|n
-לְצִיּוֹן|to Tziyon|Isa.51.16|p
-כְּגַן|like the garden of|Isa.51.3|n
-עֲזוּבָה|abandoned|Isa.54.6|o
-יֹאכְלֵם|it will eat them|Isa.50.9|a
-לְהָקִים|to raise up|Isa.49.6|o
-צְאוּ|go out|Isa.52.11|a
-יִפּוֹל|he will fall|Isa.54.15|a
-וְגֹאֲלֵךְ|and your redeemer|Isa.49.26|o
-הָרַי|my mountains|Isa.49.11|n
-עִוְרִים|blind|Isa.56.10|o
-בְּלוֹא|for not|Isa.55.2|o
-בָּנָיִךְ|your children|Isa.49.17|n
-סוּרוּ|depart|Isa.52.11|a
-וְצִדְקָתִי|and my righteousness|Isa.51.6|n
-כַּבֶּגֶד|like garment|Isa.50.9|n
-לִבְשִׁי|put on|Isa.51.9|a
-יָעִיר|he awakens|Isa.50.4|a
-הִסְתַּרְתִּי|I hid|Isa.50.6|a
+יָגַעְתָּ|you have grown weary|Isa.43.22|a
+אֲיַשֵּׁר|I will make smooth|Isa.45.2|a
+לְמִישׁוֹר|level ground|Isa.40.4|n
+וְשָׁקַל|and he has weighed|Isa.40.12|a
+הָאֹתִיּוֹת|the coming|Isa.41.23|o
+וַיָּחָם|and he became warm|Isa.44.15|a
+וָתֹהוּ|and emptiness|Isa.40.17|n
+וְקֹסְמִים|and diviners|Isa.44.25|o
+תִּכֵּן|he has marked off|Isa.40.12|a
+תָּדוּשׁ|you will thresh|Isa.41.15|a
+יִזְּלוּ|let them flow|Isa.45.8|a
+יְגִיעַ|the produce of|Isa.45.14|n
+בְּמֹאזְנָיִם|with scales|Isa.40.12|n
+נָסֹגוּ|they will be turned back|Isa.42.17|a
+טִיט|clay|Isa.41.25|n
+רֹקַע|spread out|Isa.42.5|o
+אֶסְבֹּל|I will carry|Isa.46.4|a
+כֵּהָה|dim|Isa.42.3|o
+וְאַמִּיץ|and a strong of|Isa.40.26|o
+פַּטִּישׁ|a hammer|Isa.41.7|n
+וּתְאַשּׁוּר|and box tree|Isa.41.19|n
+וַיִּבָשׁוּ|and they have dried up|Isa.40.24|a
+נִטָּעוּ|they have been planted|Isa.40.24|a
+נָטַע|he plants|Isa.44.14|a
+פָּעַל|he has done|Isa.41.4|a
+תְּהִלָּתוֹ|his praise|Isa.42.10|n
+אֶפְעַל|I act|Isa.43.13|a
+וּפָעַל|and he works|Isa.44.12|a
+וַיִּפְעָלֵהוּ|and he worked it|Isa.44.12|a
+יִפְעַל|he makes|Isa.44.15|a
+תִּרְחָק|it is far away|Isa.46.13|a
+נִרְצָה|it has been accepted|Isa.40.2|a
+בְּחָזָק|a strong|Isa.40.10|o
+זֹרָעוּ|they have been sown|Isa.40.24|a
+רָצְתָה|it is pleased with|Isa.42.1|a
+בֹּרַאֲךָ|created you|Isa.43.1|o
+בְּרָאתִיו|I created him|Isa.43.7|a
+בְּרָאָהּ|he created it|Isa.45.18|a
+נִבְרְאוּ|they have been created|Isa.48.7|a
+כְּתִפְאֶרֶת|like the beauty of|Isa.44.13|n
+אֶצָּק|I will pour out|Isa.44.3|a
+אֶצֹּק|I will pour out|Isa.44.3|a
+וְקוֹיֵ|and wait for|Isa.40.31|o
+אִמְרֵיכֶם|your words|Isa.41.26|n
+תִּבְגּוֹד|you will act treacherously|Isa.48.8|a
+נִסְמָכוּ|they have supported themselves|Isa.48.2|a
+יַקְשִׁב|he will pay attention|Isa.42.23|a
+הִקְשַׁבְתָּ|you had paid attention|Isa.48.18|a
+תָּגִיל|you will be glad|Isa.41.16|a
+מֵאֶפֶס|from nothingness|Isa.40.17|n
+וּבַחוּרִים|and young men|Isa.40.30|n
+וּכְאֶפֶס|and as nothing|Isa.41.12|n
+יָרִיעַ|he will raise a war-cry|Isa.42.13|a
+בָּזוּז|despoiled|Isa.42.22|o
+לְבֹזְזִים|to despoilers|Isa.42.24|o
+יָסְדָה|it founded|Isa.48.13|a
+תְּבוּנוֹת|understanding|Isa.40.14|n
+לִתְבוּנָתוֹ|to his understanding|Isa.40.28|n
+וְחָרְבוֹתֶיהָ|and its ruins|Isa.44.26|n
+וַיָּזֻבוּ|and they flowed out|Isa.48.21|a
+אִמַּצְתִּיךָ|I have strengthened you|Isa.41.10|a
+יַאֲזִין|he will give ear to|Isa.42.23|a
+וְיִצְדָּקוּ|so they may be justified|Isa.43.9|o
+תִּצְדָּק|you may be justified|Isa.43.26|a
+וַיְאַמֶּץ|and he strengthened|Isa.44.14|a
+יִצְדְּקוּ|they will be justified|Isa.45.25|a
+חֳרָבִי|be dried up|Isa.44.27|a
+וּבְרִיחֵי|and the bars of|Isa.45.2|n
+יִמּוֹט|it will be shaken|Isa.40.20|a
+וּמְלֹאוֹ|and what fills it|Isa.42.10|n
+לַחֵרֶם|to total destruction|Isa.43.28|n
+תִּכָּלְמוּ|you will be put to shame|Isa.45.17|a
+וּפָעָלְכֶם|and your work|Isa.41.24|n
+וְחָרָשִׁים|and craftsmen|Isa.44.11|n
+וּפָעָלְךָ|and your work|Isa.45.9|n
+מֹחֶה|wiping out|Isa.43.25|o
+מָחִיתִי|I have wiped out|Isa.44.22|a
+תִּכְרַע|it will bow down|Isa.45.23|a
+עֹנִי|affliction|Isa.48.10|n
+תְּשׁוּעַת|a salvation of|Isa.45.17|n
+וּתְשׁוּעָתִי|and my salvation|Isa.46.13|n
+אַאֲרִיךְ|I will make long|Isa.48.9|a
+כְּגַלֵּי|like the waves of|Isa.48.18|n
+תִּצְמַחְנָה|they will spring up|Isa.42.9|a
+עֶשְׂבָּם|their vegetation|Isa.42.15|n
+הָחְבָּאוּ|they are hidden|Isa.42.22|a
+וְצָמְחוּ|and they will spring up|Isa.44.4|a
+עָרְפֶּךָ|your neck|Isa.48.4|n
+צְרַפְתִּיךָ|I have refined you|Isa.48.10|a
+בַּפָּסֶל|in idol|Isa.42.17|n
+יִשְׁטְפוּךָ|they will overflow you|Isa.43.2|a
+לְפִסְלוֹ|his idol|Isa.44.17|n
+פִּסְלָם|their idol|Isa.45.20|n
+וּפִסְלִי|and my carved image|Isa.48.5|n
+תְּדַמְּיוּן|you will liken|Isa.40.18|a
+תְּדַמְּיוּנִי|you will liken me|Isa.40.25|a
+בַּכְּלִמָּה|in ignominy|Isa.45.16|n
+תְּדַמְיוּנִי|you will liken me|Isa.46.5|a
+וְנִדְמֶה|and we may be alike|Isa.46.5|o
+וְיִפְרוּ|so they may bear fruit|Isa.45.8|o
+שִׁטָּה|acacia tree|Isa.41.19|n
+לְמַסֵּכָה|to a molten image|Isa.42.17|n
+וּמְלִיצֶיךָ|and your spokesmen|Isa.43.27|o
+לְמוֹצָאֵי|the springs of|Isa.41.18|n
+תִּקְרֶינָה|they will happen|Isa.41.22|a
+יִיגָע|he becomes weary|Isa.40.28|a
+וְיִגָעוּ|so they may become weary|Isa.40.30|o
+כַּנְּשָׁרִים|like eagles|Isa.40.31|n
+יִיגָעוּ|they will become weary|Isa.40.31|a
+יַרְדְּ|he subdues|Isa.41.2|a
+עִוְרוֹת|blind|Isa.42.7|o
+בִּנְתִיבוֹת|by paths|Isa.42.16|n
+וְעִוֵּר|and blind|Isa.42.19|o
+נְתִיבָה|a path|Isa.43.16|n
+הוֹגַעְתִּיךָ|I have made weary you|Isa.43.23|a
+הוֹגַעְתַּנִי|you have made weary me|Isa.43.24|a
+יַשְּׁרוּ|make straight|Isa.40.3|a
+תִּפְחֲדוּ|you be in dread|Isa.44.8|a
+וַחֲמוּדֵיהֶם|and their desired|Isa.44.9|o
+נָסָךְ|he has cast|Isa.44.10|a
+יִפְחֲדוּ|let them be in dread|Isa.44.11|a
+וְאָפָה|and he bakes|Isa.44.15|a
+אָפִיתִי|I baked|Isa.44.19|a
+בֶּרֶךְ|knee|Isa.45.23|n
+יְכַבֶּנָּה|he will extinguish it|Isa.42.3|a
+כָּבוּ|they were quenched|Isa.43.17|a
+מַעְיָנוֹת|springs|Isa.41.18|n
+לַפְּסִילִים|to images|Isa.42.8|n
+וּלְתֵימָן|and to south|Isa.43.6|n
+אֲגַדֵּעַ|I will cut through|Isa.45.2|a
+יִשְׁקֹלוּ|they weigh out|Isa.46.6|a
+וּכְשַׁחַק|and like the dust of|Isa.40.15|n
+וְאֶשְׁוֶה|and I may be equal|Isa.40.25|o
+וַיֶּאֱתָיוּן|and they have come|Isa.41.5|a
+תְּמַכְתִּיךָ|I have supported you|Isa.41.10|a
+וַיַּאת|and he has come|Isa.41.25|a
+אֶתְמָךְ|I support|Isa.42.1|a
+בִּלְבוֹנָה|with frankincense|Isa.43.23|n
+וְאֹתִיּוֹת|and coming|Isa.44.7|o
+יָחֹם|he is warm|Isa.44.16|a
+חַמּוֹתִי|I am warm|Isa.44.16|a
+וּשְׁחָקִים|and clouds|Isa.45.8|n
+וְתַשְׁווּ|and you may make equal|Isa.46.5|o
+יִשְׂכְּרוּ|they hire|Isa.46.6|a
+לְבִקְעָה|a plain|Isa.40.4|n
+בַּשָּׁלִשׁ|in third of a measure|Isa.40.12|n
+כַּתֹּהוּ|like nothingness|Isa.40.23|n
+בְּקָעוֹת|valleys|Isa.41.18|n
+לִפְקֹחַ|to open|Isa.42.7|o
+כְּתַבְנִית|like the form of|Isa.44.13|n
+יִרְמָס|he tramples|Isa.41.25|a
+רָצוּץ|crushed|Isa.42.3|o
+שֵיבָה|gray hair|Isa.46.4|n
+גֶּחָלָיו|its coals|Isa.44.19|n
+סְגָנִים|officials|Isa.41.25|n
+כָּפְרְךָ|your ransom|Isa.43.3|n
+תִּכְלָאִי|you withhold|Isa.43.6|a
+וּמִבַּלְעָדַי|and except me|Isa.44.6|o
+בִּלְעָדָי|apart from me|Isa.45.6|o
+חַרְשֵׂי|the potsherds of|Isa.45.9|n
+לַעֲיֵפָה|for a weary|Isa.46.1|o
+תְּאַחֵר|it will delay|Isa.46.13|a
+כַּקַּשׁ|like chaff|Isa.40.24|n
+הֶחֱשֵׁיתִי|I have been silent|Isa.42.14|a
+אֲאַזֶּרְךָ|I will gird you|Isa.45.5|a
+וְתַמְשִׁלוּנִי|and you will compare me|Isa.46.5|o
+הִזִּיל|he caused to flow|Isa.48.21|a
+כְּצִיץ|like the flower of|Isa.40.6|n
+מֹאזְנַיִם|scales|Isa.40.15|n
+תִּשְׁתָּע|you fear|Isa.41.10|a
+וְנִשְׁתָּעָה|and let us fear|Isa.41.23|o
+וְגָלוּתִי|and my exile|Isa.45.13|n
+כַּדַּק|like fine|Isa.40.15|o
+וְאֶשְׁאַף|and I may pant|Isa.42.14|o
+וּמִמַּעֲרָב|and from west|Isa.43.5|n
+הִרְוִיתָנִי|you have satisfied me|Isa.43.24|a
+יַבָּשָׁה|dry ground|Isa.44.3|n
+וּמִמַּעֲרָבָה|and from its setting place|Isa.45.6|n
+וְתָדֹק|so you may crush|Isa.41.15|o
+בִּישִׁמוֹן|in a desolate place|Isa.43.19|n
+בִּישִׁימֹן|in a desolate place|Isa.43.20|n
+וּמִצְחֲךָ|and your forehead|Isa.48.4|n
+חֵקֶר|inquiry|Isa.40.28|n
+טַח|it is besmeared|Isa.44.18|a
+יְרַקְּעֶנּוּ|he will overlay it|Isa.40.19|a
+וְצֶאֱצָאֶיהָ|and its produce|Isa.42.5|n
+וְשָׁסוּי|and plundered|Isa.42.22|o
+וַתְּלַהֲטֵהוּ|and it set ablaze it|Isa.42.25|a
+יָקַרְתָּ|you are precious|Isa.43.4|a
+צֶאֱצָאֶיךָ|your descendants|Isa.44.3|n
+וְצֶאֱצָאֵי|and the descendants of|Isa.48.19|n
+יִכְהֶה|he will grow dim|Isa.42.4|a
+כְּלָאִים|imprisonment|Isa.42.22|n
+וְקַדְמֹנִיּוֹת|and ancient|Isa.43.18|o
+הוּתַל|it is deceived|Isa.44.20|a
+מִסְתָּרִים|secret places|Isa.45.3|n
+צָמְאוּ|they were thirsty|Isa.48.21|a
+יִיעַף|he grows weary|Isa.40.28|a
+וְיִעֲפוּ|and they may grow weary|Isa.40.30|o
+נִדָּף|driven about|Isa.41.2|o
+וַאֲגַמִּים|and pools|Isa.42.15|n
+וְחֵרֵשׁ|and deaf|Isa.42.19|o
+וְחֵרְשִׁים|and deaf|Isa.43.8|o
+דָּעֲכוּ|they were extinguished|Isa.43.17|a
+וַיִּיעָף|and he grew weary|Isa.44.12|a
+עֲמוּסוֹת|carried|Isa.46.1|o
+הַעֲמֻסִים|who have been carried|Isa.46.3|o
+יִסְבְּלֻהוּ|they carry it|Isa.46.7|a
+בְּכוּר|in a furnace of|Isa.48.10|n
+שֹׁרֵשׁ|it has taken root|Isa.40.24|a
+הוֹלֶם|a striker of|Isa.41.7|o
+כַּמֹּץ|like chaff|Isa.41.15|n
+יְתָאֲרֵהוּ|he outlines it|Isa.44.13|a
+יְתָאֳרֵהוּ|he outlines it|Isa.44.13|a
+וְאַלּוֹן|and an oak|Isa.44.14|n
+יְשַׂכֵּל|he makes foolish|Isa.44.25|a
+עַיִט|a bird of prey|Isa.46.11|n
+בַּזֶּרֶת|with span|Isa.40.12|n
+מִמַּסְגֵּר|from prison|Isa.42.7|n
+אֶתְאַפָּק|I have restrained myself|Isa.42.14|a
+מַחְשָׁךְ|dark place|Isa.42.16|n
+וַהֲדוּרִים|and mountainous land|Isa.45.2|n
+וּסְחַר|and the traffic of|Isa.45.14|n
+בַּזִּקִּים|in fetters|Isa.45.14|n
+וְגִיד|and a sinew of|Isa.48.4|n
+רוֹזְנִים|rulers|Isa.40.23|o
+וַהֲדַס|and myrtle tree|Isa.41.19|n
+מְשִׁסָּה|plunder|Isa.42.22|n
+תִּנָּשֵׁנִי|you will be forgotten by me|Isa.44.21|a
+זִקְנָה|old age|Isa.46.4|n`,
+`לְאֻמִּים|peoples|Isa.55.4|n
 גָּבְהוּ|they are high|Isa.55.9|a
-מְקַבֵּץ|gathers|Isa.56.8|o
 בָּרָאתִי|I created|Isa.54.16|a
-גָּאַל|he has redeemed|Isa.52.9|a
-הַבִּיטוּ|look|Isa.51.1|a
-יְשׁוּעָתִי|my salvation|Isa.49.6|n
 רָנּוּ|shout for joy|Isa.49.13|a
-שְׁפָיִים|bare heights|Isa.49.9|n
-אֲבִיר|mighty one of|Isa.49.26|o
-בִּהְיוֹתוֹ|when he is|Isa.55.6|o
-מִבָּנִים|more than sons|Isa.56.5|n
-וְהֵבִיאוּ|and they will bring|Isa.49.22|a
-מֵאָרֶץ|more than earth|Isa.55.9|n
-יִנָּתֵן|he is made|Isa.51.12|a
-בְּיָדָהּ|on her hand|Isa.51.18|n
-לְשׁוֹבֵב|to bring back|Isa.49.5|o
-תֵּצֵאוּ|you will go out|Isa.52.12|a
-שְׁלַחְתִּיו|I sent it|Isa.55.11|a
-לֻקָּח|he was taken away|Isa.53.8|a
-כְּאִשָּׁה|like a wife|Isa.54.6|n
-וְאֵשֶׁת|and a wife of|Isa.54.6|n
-נָשְׂאוּ|they will lift up|Isa.52.8|a
-כְּחֶרֶב|like a sword|Isa.49.2|n
-בִּבְרִיתִי|on my covenant|Isa.56.4|n
-וּתְחִי|so may it live|Isa.55.3|a
-בַּעֲוֹנֹתֵיכֶם|for your iniquities|Isa.50.1|n
-שָׁתִית|you have drunk|Isa.51.17|a
-נוֹטֶה|stretched out|Isa.51.13|o
-שֹׁכְבִים|lie down|Isa.56.10|o
-יַעֲזֹב|let him forsake|Isa.55.7|a
-תֵּבוֹשִׁי|you will be put to shame|Isa.54.4|a
-כַּפַּיִם|palms of hands|Isa.49.16|n
-חֲמָתוֹ|his anger|Isa.51.17|n
-מֵחַלְּלוֹ|from profaning it|Isa.56.2|o
-יִפְתַּח|he opened|Isa.53.7|a
-מִקָּצֵהוּ|from his end|Isa.56.11|n
-חֲשַׁבְנֻהוּ|we valued him|Isa.53.3|a
-וְשִׂמַּחְתִּים|and I will make rejoice them|Isa.56.7|a
-הִתְעוֹרְרִי|rouse yourself|Isa.51.17|a
 רִחַמְתִּיךְ|I will have compassion on you|Isa.54.8|a
-אָרִיב|I will oppose|Isa.49.25|a
-מִהַר|he will hasten|Isa.51.14|a
-יִצְלָח|it will prosper|Isa.53.10|a
-נַעֲנֶה|afflicted|Isa.53.7|o
-יִשְׂבָּע|he will be satisfied|Isa.53.11|a
-נִמְכַּרְתֶּם|you were sold|Isa.50.1|a
-יַעֲזָר|he helps|Isa.50.7|a
-יְחַלֵּק|he will apportion|Isa.53.12|a
-וִישׁוּעָתִי|and my salvation|Isa.51.6|n
-קָצְרָה|was it short|Isa.50.2|a
 יָגַעְתִּי|I have labored|Isa.49.4|a
-הַסָּרִיס|the eunuch|Isa.56.3|n
+שִׁבְרוּ|buy grain|Isa.55.1|a
+אֵתָיוּ|come|Isa.56.9|a
 יָמוּשׁוּ|they will be removed|Isa.54.10|a
 יָמוּשׁ|it will be removed|Isa.54.10|a
-אֵתָיוּ|come|Isa.56.9|a
-בְּעוּלָה|a married|Isa.54.1|o
-וְלֵאמֹר|and to say|Isa.51.16|o
-עֹשֶׂךָ|made you|Isa.51.13|o
-יֵצֵאוּ|they will go out|Isa.49.17|a
-וּבְנֹתַיִךְ|and your daughters|Isa.49.22|n
-וּשְׁעָרַיִךְ|and your gates|Isa.54.12|n
-לִבְרִית|a covenant of|Isa.49.8|n
-מוֹשִׁיעֵךְ|your deliverer|Isa.49.26|o
-תּוֹסִיפִי|you will repeat|Isa.51.22|a
-יָרוּצוּ|they will run|Isa.55.5|a
-חַסְדֵי|the covenant loyalti of|Isa.55.3|n
-זְרֹעִי|my arm|Isa.51.5|n
-צִדְקִי|my righteousness|Isa.51.5|n`,
-`וְכָל|and all|Isa.58.3|n
-שָׁנָה|year|Isa.65.20|n
-דָּבָר|a word|Isa.58.13|n
-לָמָּה|why?|Isa.58.3|o
-מִכָּל|from all|Isa.66.20|n
-יְמֵי|the days of|Isa.60.20|n
-פִּי|the mouth of|Isa.58.14|n
-מִדְיָן|Midyan|Isa.60.6|p
-זֶרַע|the offspring of|Isa.59.21|n
-נַחֲלַת|the inheritance of|Isa.58.14|n
-יוֹמָם|by day|Isa.60.11|o
-וּצְדָקָה|and righteousness|Isa.59.14|n
-הַשֶּׁמֶשׁ|the sun|Isa.60.19|n
-בֶּאֱמֶת|in faithfulness|Isa.61.8|n
-שָׁוְא|worthlessness|Isa.59.4|n
-בְּאַפִּי|in my anger|Isa.63.3|n
-אֹיְבָיו|his enemies|Isa.66.14|o
-מְדַבֵּר|speaking|Isa.63.1|o
-לְהִשְׁתַּחֲוֹת|to bow down|Isa.66.23|o
-אִיִּים|islands|Isa.60.9|n
-בְּעֵינָיו|in his view|Isa.59.15|n
-עָפָר|dust|Isa.65.25|n
-שָׁמֵעוּ|they listened|Isa.66.4|a
-אוֹת|a sign|Isa.66.19|n
-עֲשׂוֹת|to do|Isa.58.13|o
-תִּרְאֶה|you will see|Isa.58.7|a
-יַעֲנֶה|he will answer|Isa.58.9|a
-יָדַי|my hands|Isa.60.21|n
-וּבִירוּשָׁלִַם|and in Yerushalayim|Isa.66.13|p
-יְדֵיהֶם|their hands|Isa.65.22|n
-כֻּלָּנוּ|all of us|Isa.59.11|n
-חָפַצְתִּי|I desired|Isa.65.12|a
-וְאָכְלוּ|and they will eat|Isa.65.21|a
-בִּצְדָקָה|in righteousness|Isa.63.1|n
-מֵעֲשׂוֹת|from doing|Isa.58.13|o
-שַׂמְתִּי|I have put|Isa.59.21|a
-כְּבוֹדוֹ|his glory|Isa.59.19|n
-כְּבוֹדִי|my glory|Isa.66.18|n
-הָרִאשֹׁנוֹת|the former|Isa.65.17|o
-רָצוֹן|favor|Isa.61.2|n
-לְאֻמִּים|peoples|Isa.60.2|n
-עָצוּם|mighty|Isa.60.22|o
-כַּסְפָּם|their silver|Isa.60.9|n
-רַבּוּ|they are many|Isa.59.12|a
-וָלַיְלָה|and night|Isa.60.11|n
-וְיוֹם|and a day of|Isa.58.5|n
-וְיָצְאוּ|and they will go out|Isa.66.24|a
-יֹאכֵל|he will eat|Isa.65.22|a
-מֵימָיו|its waters|Isa.58.11|n
-בְּצֶדֶק|in righteousness|Isa.59.4|n
+מְחִיר|price|Isa.55.1|n
+עָשׁ|moth|Isa.50.9|n
+הַמֵּצִיק|the oppressor|Isa.51.13|o
+הַתַּרְעֵלָה|staggering|Isa.51.17|n
+קֻבַּעַת|the bowl of|Isa.51.17|n
+לַטֶּבַח|to the slaughter|Isa.53.7|n
+פִּצְחוּ|break forth|Isa.52.9|a
+לְהַנְחִיל|to give as inheritance|Isa.49.8|o
+לִנְטֹעַ|to plant|Isa.51.16|o
+וְרָחֲקוּ|and they will be far away|Isa.49.19|a
+רַחֲקִי|be distant|Isa.54.14|a
+מַחְשְׁבֹתָיו|his thoughts|Isa.55.7|n
+מַחְשְׁבוֹתַי|my thoughts|Isa.55.8|n
+מַחְשְׁבוֹתֵיכֶם|your thoughts|Isa.55.8|n
+וּמַחְשְׁבֹתַי|and my thoughts|Isa.55.9|n
+מִמַּחְשְׁבֹתֵיכֶם|more than your thoughts|Isa.55.9|n
+לַזֹּרֵעַ|to the sower|Isa.55.10|o
+מֵעֲמַל|from the labor of|Isa.53.11|n
+יְרַנֵּנוּ|they will shout for joy|Isa.52.8|a
+רַנְּנוּ|shout for joy|Isa.52.9|a
+וִירִיעוֹת|and the tent curtains of|Isa.54.2|n
+לְחֵץ|an arrow|Isa.49.2|n
+יַשִּׂיגוּן|they will overtake|Isa.51.11|a
+תָּעִינוּ|we have gone astray|Isa.53.6|a
+מְבַלְּעָיִךְ|swallowed you up|Isa.49.19|o
+וּבְצֵל|and with the shadow of|Isa.51.16|n
+תִּפְרֹצִי|you will spread out|Isa.54.3|a
+מֵרַחֵם|from having compassion on|Isa.49.15|o
+נְעוּרִים|youth|Isa.54.6|n
+הִפְגִּיעַ|he has caused to touch|Isa.53.6|a
+לִסְלוֹחַ|to forgive|Isa.55.7|o
+וְגִילִי|and be glad|Isa.49.13|a
+מָרִיתִי|I have been rebellious|Isa.50.5|a
+וְהַשֶּׁבֶר|and the destruction|Isa.51.19|n
+וּבְרַחֲמִים|and in compassion|Isa.54.7|n
+לִבְזֹה|to despise|Isa.49.7|o
+וּתְקַשְּׁרִים|and you will tie on them|Isa.49.18|o
+בְּאֶפֶס|for nothing|Isa.52.4|n
+וְחָלָב|and milk|Isa.55.1|n
+מְהָרְסַיִךְ|tear you down|Isa.49.17|o
+וְלִיסֹד|and to found|Isa.51.16|o
+וִיסַדְתִּיךְ|and I will refound you|Isa.54.11|a
+חָרְבֹתַיִךְ|your waste places|Isa.49.19|n
+חָרְבֹתֶיהָ|its waste places|Isa.51.3|n
+צַוָּארֵךְ|your neck|Isa.52.2|n
+יַבְדִּילַנִי|he will separate me|Isa.56.3|a
+מַצְדִּיקִי|justifies me|Isa.50.8|o
+יְיַחֵלוּן|they will hope|Isa.51.5|a
+יַצְדִּיק|he will justify|Isa.53.11|a
+פֹּשְׁעִים|transgressors|Isa.53.12|o
+וְלַפֹּשְׁעִים|and for the transgressors|Isa.53.12|o
+הַמַּחֲרֶבֶת|who dried up|Isa.51.10|o
+וְחֵפֶץ|and the pleasure of|Isa.53.10|n
+נִכְלָמְתִּי|I have been humiliated|Isa.50.7|a
+תִּכָּלְמִי|you be ashamed|Isa.54.4|a
+תְּמוּטֶנָה|they will shake|Isa.54.10|a
+תָּמוּט|it will shake|Isa.54.10|a
+עֲשָׁקוֹ|it oppressed it|Isa.52.4|a
+צֹפַיִךְ|your watchmen|Isa.52.8|o
+צֹפָיו|its watchmen|Isa.56.10|o
+לְאוּמִּים|peoples|Isa.55.4|n
+כַּכַּלָּה|like bride|Isa.49.18|n
+יַרְשִׁיעֵנִי|he will condemn as guilty me|Isa.50.9|a
+וְגָבַהּ|and he will be exalted|Isa.52.13|a
+יַאֲרִיךְ|he will prolong|Isa.53.10|a
+הַאֲרִיכִי|make long|Isa.54.2|a
+מִקְּצֹף|from being angry|Isa.54.9|o
+תַּרְשִׁיעִי|you will condemn as guilty|Isa.54.17|a
+הֶחְבִּיאָנִי|he hid me|Isa.49.2|a
+מֵינִיקֹתַיִךְ|your suckling-nurses|Isa.49.23|n
+וְכַשֹּׁרֶשׁ|and like root|Isa.53.2|n
+וְהִצְמִיחָהּ|and it has made sprout it|Isa.55.10|a
+כְּלָבִים|dogs|Isa.56.10|n
+וְהַכְּלָבִים|and the dogs|Isa.56.11|n
+יְנַהֲגֵם|he will guide them|Isa.49.10|a
+מִכְּלִמּוֹת|from insults|Isa.50.6|n
+יְהֵילִילוּ|they wail|Isa.52.5|a
+הָדָר|splendor|Isa.53.2|n
+מַרְבִּיץ|about to set|Isa.54.11|o
+תַּנִּין|sea monster|Isa.51.9|n
+נִמְנָה|he was numbered|Isa.53.12|a
+תַּחְשֹׂכִי|you refrain|Isa.54.2|a
+וּמְסִלֹּתַי|and my highways|Isa.49.11|n
+הַנִּלְוָה|who has joined himself|Isa.56.3|a
+הַנִּלְוִים|who join themselves|Isa.56.6|o
+חֻצַּבְתֶּם|you were dug|Isa.51.1|a
+כֶּעָשָׁן|like smoke|Isa.51.6|n
+הַמַּחְצֶבֶת|who cut in pieces|Isa.51.9|o
+וַתְּפַחֵד|and you have been in dread|Isa.51.13|a
+הַשֹּׁד|the devastation|Isa.51.19|n
+מִנֹּאָץ|reviled|Isa.52.5|o
+וְנֶחְמְדֵהוּ|and we will desire him|Isa.53.2|o
+הַרְחִיבִי|enlarge|Isa.54.2|a
+וִיתֵדֹתַיִךְ|and your tent pegs|Isa.54.2|n
+יַזֶּה|he will startle|Isa.52.15|a
+חֹלִי|sickness|Isa.53.3|n
+חֳלָיֵנוּ|our sicknesses|Isa.53.4|n
+עַזֵּי|mighty of|Isa.56.11|o
+יֶחְסַר|he will lack|Isa.51.14|a
+לִמְתָעֵב|to abhors|Isa.49.7|o
+וְיִשָּׁעֵן|and let him depend|Isa.50.10|o
+בְּרֶגַע|for a moment|Isa.54.7|n
+תִּשְׁקְלוּ|you do weigh out|Isa.55.2|a
+נִסִּי|my standard|Isa.49.22|n
+וּלְחָיַי|and my cheeks|Isa.50.6|n
+לְתֹהוּ|to nothingness|Isa.49.4|n
+יְשׂוֹחֵחַ|he will consider|Isa.53.8|a
+וְהַשֶּׁלֶג|and the snow|Isa.55.10|n
+חַקֹּתִיךְ|I have inscribed you|Isa.49.16|a
+יִשְׁכָּרוּן|they will become drunk|Isa.49.26|a
+בָּרוּר|polished|Isa.49.2|o
+הִבָּרוּ|purify yourselves|Isa.52.11|a
+מְדֻכָּא|crushed|Isa.53.5|o
+דַּכְּאוֹ|to crush him|Isa.53.10|o
+תּוּבָלוּן|you will be led|Isa.55.12|a
+תִּבְאַשׁ|it will stink|Isa.50.2|a
+תַּחְפִּירִי|you will display shame|Isa.54.4|a
+וַעֲצוּבַת|and grieved of|Isa.54.6|o
+כְּעֵדֶן|like Eden|Isa.51.3|p
+וְכַצֶּמֶר|and like wool|Isa.51.8|n
+מַכְאֹבוֹת|pains|Isa.53.3|n
+וּמַכְאֹבֵינוּ|and our pains|Isa.53.4|n
+וִיגִיעֲכֶם|and your toil|Isa.55.2|n
+בְּגַעֲרָתִי|by my rebuke|Isa.50.2|n
+יִבְלוּ|they will wear out|Isa.50.9|a
+תִּבְלֶה|it will wear out|Isa.51.6|a
+וְתֹאֲרוֹ|and his form|Isa.52.14|n
+גֹּזְזֶיהָ|its shearers|Isa.53.7|o
+הֶעֱרָה|he poured out|Isa.53.12|a
+מֵעֹשֶׁק|from oppression|Isa.54.14|n
+בַּדֶּשֶׁן|in fatness|Isa.55.2|n
+אֶתְפָּאָר|I will get glory for myself|Isa.49.3|a
+וּפְעֻלָּתִי|and my recompense|Isa.49.4|n
+כָּעֲדִי|like ornament|Isa.49.18|n
+נְסוּגֹתִי|I have turned back|Isa.50.5|a
+וּמִגְּעָר|and from rebuking|Isa.54.9|o
+הִרְוָה|it has given water to|Isa.55.10|a
+יִרְעָבוּ|they will be hungry|Isa.49.10|a
+אַרְגִּיעַ|I will make suddenly|Isa.51.4|a
+נִגְזַר|he was cut off|Isa.53.8|a
+לְרִיק|to emptiness|Isa.49.4|n
+מִנּוֹשַׁי|of my creditors|Isa.50.1|o
+הִתְנַעֲרִי|shake yourself free|Isa.52.2|a
+מוֹסְרֵי|the fetters of|Isa.52.2|n
+בַּסַּפִּירִים|with sapphires|Isa.54.11|n
+וּמִמְּחִתָּה|and from terror|Isa.54.14|n
+יִצְמָאוּ|they will be thirsty|Isa.49.10|a
+יְנַהֲלֵם|he will lead them|Isa.49.10|a
+תֵּצְרִי|you will be cramped|Isa.49.19|a
+וְתִתְעַנַּג|so it may take delight|Isa.55.2|o
+סְבָלָם|he carried them|Isa.53.4|a
+נֶאֱלָמָה|it is dumb|Isa.53.7|a
+יִסְבֹּל|he will bear|Isa.53.11|a
+וְצַהֲלִי|and cry aloud|Isa.54.1|a
+מֵיתָרַיִךְ|your tent cords|Isa.54.2|n
+וּפִצְחוּ|and break forth|Isa.49.13|a
+מַלְקוֹחַ|booty|Isa.49.24|n
+וּמַלְקוֹחַ|and the booty of|Isa.49.25|n
+פִּצְחִי|break forth|Isa.54.1|a
+יִפְצְחוּ|they will break forth|Isa.55.12|a
+שְׁכוּלָה|bereaved|Isa.49.21|o
+גֵּוִי|my back|Isa.50.6|n
+זִיקוֹת|firebrands|Isa.50.11|n
+וּבְזִיקוֹת|and with firebrands|Isa.50.11|n
+מָצִית|you have drained|Isa.51.17|a
+גֵּוֵךְ|your back|Isa.51.23|n
+יִקְפְּצוּ|they will shut|Isa.52.15|a
+וּבַחֲבֻרָתוֹ|and by his wound|Isa.53.5|n
+סֹעֲרָה|it is storm tossed|Isa.54.11|a
+בְּאַשְׁפָּתוֹ|in his quiver|Isa.49.2|n
+יְלַחֵכוּ|they will lick up|Isa.49.23|a
+לִמּוּדִים|disciples|Isa.50.4|n
+כַּלִּמּוּדִים|like disciples|Isa.50.4|n
+בְּאוּר|by the light of|Isa.50.11|n
+נֻקַּרְתֶּם|you were dug out|Isa.51.1|a
+לִמּוּדֵי|the taught of|Isa.54.13|n
+הֲדַס|a myrtle tree|Isa.55.13|n
+אִלְּמִים|dumb|Isa.56.10|o
+לָנוּם|to slumber|Isa.56.10|o
+שָׂבְעָה|satiety|Isa.56.11|n`,
+`רָצוֹן|favor|Isa.61.2|n
 קִנְאָה|zeal|Isa.59.17|n
-יָרֹנּוּ|they will shout for joy|Isa.61.7|a
-וַיֵּרַע|and it was displeasing|Isa.59.15|a
-וְנָטְעוּ|and they will plant|Isa.65.21|a
-גְּמַלִּים|camels|Isa.60.6|n
-כְּעַל|as on|Isa.59.18|n
-וְקֹרָא|and it will be called|Isa.58.12|a
-יָרַדְתָּ|you came down|Isa.63.19|a
-וּמִפִּי|and from the mouth of|Isa.59.21|n
-וַיִּלְבַּשׁ|and he put on|Isa.59.17|a
-נְקַוֶּה|we wait eagerly|Isa.59.9|a
 תְּהִלָּה|praise|Isa.60.18|n
+נְקַוֶּה|we wait eagerly|Isa.59.9|a
 מוֹטָה|yoke-bar|Isa.58.6|n
-תִּקְרָא|you will call|Isa.58.9|a
-שְׂאִי|lift up|Isa.60.4|a
-עָנְתָה|it has testified|Isa.59.12|a
-חוֹמֹתַיִךְ|your walls|Isa.60.18|n
-יָרֵעוּ|they will do harm|Isa.65.25|a
-צָר|distress|Isa.63.9|o
-בַּמָּרוֹם|in the height|Isa.58.4|n
 בְּרוֹשׁ|cypress|Isa.60.13|n
-צִמְחָהּ|its growth|Isa.61.11|n
-זְרוֹעַ|the arm of|Isa.63.12|n
-וּשְׂבַעְתֶּם|and you will be satisfied|Isa.66.11|a
-וּלְבוֹנָה|and frankincense|Isa.60.6|n
-עֲנָוִים|humble|Isa.61.1|o
-וּבַאֲשֶׁר|and which|Isa.65.12|o
-וּלְאַרְצֵךְ|and of your land|Isa.62.4|n
-לְהוֹדִיעַ|to make known|Isa.64.1|o
-הִכִּיתִיךְ|I struck you|Isa.60.10|a
-נַפְשֵׁנוּ|our self|Isa.58.3|n
-מִתּוֹכְךָ|from among you|Isa.58.9|n
-וְהִגִּידוּ|and they will declare|Isa.66.19|a
-תִּבְנוּ|you will build|Isa.66.1|a
-תִּמְצְאוּ|you find|Isa.58.3|a
-בַּדָּם|with blood|Isa.59.3|n
-לְהַחֲזִיק|to take hold|Isa.64.6|o
-קָדְשְׁךָ|your holiness|Isa.63.15|n
-וַתּוֹשַׁע|and it gave victory|Isa.59.16|a
-יְמַלֵּא|he will complete|Isa.65.20|a
-כַּסּוּס|like horse|Isa.63.13|n
-יִירְשׁוּ|they will possess|Isa.60.21|a
-יִשָּׁבַע|he will swear an oath|Isa.65.16|a
-תַּשְׁחִיתֵהוּ|you destroy it|Isa.65.8|a
-וְאַחֵר|and another|Isa.65.22|o
-בְּכַפֵּיהֶם|in their hands|Isa.59.6|n
-אֶבְחָרֵהוּ|I choose it|Isa.58.5|a
-וְהִנַּחְתֶּם|and you will leave|Isa.65.15|a
-כָּבְדָה|it is heavy|Isa.59.1|a
-אֲכַבֵּד|I will glorify|Isa.60.13|a
-אוֹרֶךָ|your light|Isa.58.8|n
-הָאֱמֶת|truth|Isa.59.15|n
-קָרַעְתָּ|you tore|Isa.63.19|a
-מְשַׁלֵּם|repaying|Isa.66.6|o
-יְשָׁרְתוּנֶךְ|they will serve you|Isa.60.7|a
-יֵהָפֵךְ|it will be turned over|Isa.60.5|a
-יֶחֱרָבוּ|they will become desolate|Isa.60.12|a
-דָּרַכְתִּי|I have trodden|Isa.63.3|a
-חָרְבוֹת|the ruins of|Isa.58.12|n
-נִסְתְּרוּ|they will be hidden|Isa.65.16|a
-יֶחְפָּצוּן|they desire|Isa.58.2|a
-פֵּרַשְׂתִּי|I spread out|Isa.65.2|a
-יָלִינוּ|they spend night|Isa.65.4|a
-יִרְגָּזוּ|they will quake|Isa.64.1|a
-לִנְוֵה|a pasture of|Isa.65.10|n
-חֶפְצְךָ|your pleasure|Isa.58.13|n
-צַד|a hip|Isa.60.4|n
-וְגִילוּ|and be glad|Isa.65.18|a
-לְנֹגַהּ|to the brightness of|Isa.60.3|n
-תָּצוּמוּ|you fast|Isa.58.4|a
-יַצְמִיחַ|he will make grow|Isa.61.11|a
 בֶּאֱמוּנָה|in truth|Isa.59.4|n
-בַּבִּקְעָה|in the valley|Isa.63.14|n
-שִׂישׂוּ|rejoice|Isa.65.18|a
+וְגִילוּ|and be glad|Isa.65.18|a
+חָרְבוֹת|the ruins of|Isa.58.12|n
+יִרְגָּזוּ|they will quake|Isa.64.1|a
+יֶחֱרָבוּ|they will become desolate|Isa.60.12|a
+חֶפְצְךָ|your pleasure|Isa.58.13|n
+לִנְוֵה|a pasture of|Isa.65.10|n
+צַד|a hip|Isa.60.4|n
+וְכַיּוֹנִים|and like doves|Isa.59.11|n
 מְעִיל|a robe of|Isa.61.10|n
+שִׂישׂוּ|rejoice|Isa.65.18|a
+תָּצוּמוּ|you fast|Isa.58.4|a
 לָרָעֵב|for the hungry|Isa.58.7|o
+בַּבִּקְעָה|in the valley|Isa.63.14|n
+לְנֹגַהּ|to the brightness of|Isa.60.3|n
+יִזְרַח|he will dawn|Isa.60.2|a
+וַיַּעַט|and he wrapped himself|Isa.59.17|a
 לְהִתְפָּאֵר|to glorify myself|Isa.60.21|o
-כָּאָרֶץ|like the ground|Isa.61.11|n
-בָּיִת|a house|Isa.58.7|n
-עֲדֵי|until|Isa.65.18|o
-עַיִן|eye|Isa.64.3|n
-לִבֵּנוּ|our heart|Isa.63.17|n
-עוֹנֶה|answered|Isa.66.4|o
-מִשָּׁמַיִם|from heaven|Isa.63.15|n
-תֵּבֹשׁוּ|you will be ashamed|Isa.65.13|a
-יַשְׁחִיתוּ|they will destroy|Isa.65.25|a
-פַּנּוּ|make clear|Isa.62.10|a
-כַּנָּהָר|like river|Isa.59.19|n
-וְלִקְדוֹשׁ|and to holy of|Isa.60.9|o
-יִסָּגֵרוּ|they will be shut|Isa.60.11|a
+פְּעֻלָּתָם|their recompense|Isa.61.8|n
+סֹלּוּ|build up|Isa.62.10|a
+וְצֶאֱצָאֵיהֶם|and their descendants|Isa.61.9|n
+אָדֹם|redness|Isa.63.2|o
+נָזֹלּוּ|they shook|Isa.63.19|a
+פְּאֵר|a turban|Isa.61.3|n
+הַחֲזִיר|the pig|Isa.65.4|n
+וְחָרֵד|and a trembling|Isa.66.2|o
+דֳּמִי|rest|Isa.62.6|n
+גְּמֻלוֹת|deeds|Isa.59.18|n
+פּוּרָה|winepress|Isa.63.3|n
 וְשַׂק|and sackcloth|Isa.58.5|n
 יְקַוּוּ|they will wait|Isa.60.9|a
-מֵעֶיךָ|your inward parts|Isa.63.15|n
-יִשְׁעֵךְ|your salvation|Isa.62.11|n
 יֶשַׁע|salvation|Isa.61.10|n
+מֵעֶיךָ|your inward parts|Isa.63.15|n
 שְׂכָרוֹ|his reward|Isa.62.11|n
-לוּא|if|Isa.63.19|o`,
-`בַּיּוֹם|on the day|Jer.4.9|n
-לְמַעַן|so that|Jer.4.14|o
-יִרְמְיָהוּ|Yirmiyahu|Jer.1.1|p
-עַתָּה|now|Jer.4.12|o
-זָהָב|gold|Jer.4.30|n
-הָאָדָם|humankind|Jer.4.25|n
-הַטּוֹב|the good|Jer.6.16|o
-מֵבִיא|about to bring|Jer.4.6|o
-לִפְנֵיהֶם|before them|Jer.1.17|n
-וּרְאוּ|and see|Jer.5.1|a
-אֲדַבֵּר|I will speak|Jer.4.12|a
-פְּנֵיהֶם|their faces|Jer.5.3|n
-תָּשׁוּב|you will return|Jer.4.1|a
-עָבְרוּ|they have transgressed|Jer.5.28|a
-אִתְּךָ|with you|Jer.1.8|o
-דַּרְכָּם|their conduct|Jer.6.27|n
-שָׁקֶר|falsehood|Jer.6.13|n
-קַדְּשׁוּ|consecrate|Jer.6.4|a
-דַּלִּים|poor|Jer.5.4|o
-סוּסָיו|his horses|Jer.4.13|n
-אָזְנָם|their ear|Jer.6.10|n
-תֹּם|was finished|Jer.1.3|o
+לוּא|if|Isa.63.19|o
+וּפְעֻלָּתוֹ|and his recompense|Isa.62.11|n
+תִּדְהָר|elm|Isa.60.13|n
+יִטְּעוּ|they will plant|Isa.65.22|a
+רָחַק|it is far|Isa.59.9|a
+רָחֲקָה|it is far|Isa.59.11|a
+וּתְהִלֹּת|and the praises of|Isa.60.6|n
+וּתְהִלָּה|and praise|Isa.61.11|n
+תְּהִלֹּת|the praises of|Isa.63.7|n
+מַחְשְׁבוֹתֵיהֶם|their thoughts|Isa.59.7|n
+וּבִרְצוֹנִי|and in my favor|Isa.60.10|n
+וּמַחְשְׁבֹתֵיהֶם|and their thoughts|Isa.66.18|n
+תִּצְעֲקוּ|you will cry out|Isa.65.14|a
+בְּעוֹלָה|with injustice|Isa.61.8|n
+הַמַּכְעִיסִים|who provoke to anger|Isa.65.3|o
+יִבָּקַע|it will break forth|Isa.58.8|a
+בִּקֵּעוּ|they have hatched|Isa.59.5|a
+תִּבָּקַע|it is hatched|Isa.59.5|a
+תִּפְאַרְתִּי|my splendor|Isa.60.7|n
+לְתִפְאַרְתֵּךְ|your splendor|Isa.60.19|n
+בּוֹקֵעַ|split open|Isa.63.12|o
+תִּפְאָרֶת|splendor|Isa.63.14|n
+וְתִפְאַרְתֶּךָ|and your splendor|Isa.63.15|n
+וְתִפְאַרְתֵּנוּ|and our splendor|Isa.64.10|n
+וּמַדֹּתִי|and I will measure|Isa.65.7|a
+תַּשִּׂיגֵנוּ|it reaches us|Isa.59.9|a
+תַּתְעֵנוּ|you do make us wander|Isa.63.17|a
+קָצְרָה|it is short|Isa.59.1|a
+לִגְאוֹן|an exaltation of|Isa.60.15|n
+יַכִּירוּם|they will recognize them|Isa.61.9|a
+יַכִּירָנוּ|he acknowledges us|Isa.63.16|a
+סְמָכָתְהוּ|it sustained him|Isa.59.16|a
+סוֹמֵךְ|a sustainer|Isa.63.5|o
+סְמָכָתְנִי|it sustained me|Isa.63.5|a
+וְעָצַרְתִּי|and I do restrain|Isa.66.9|a
+מַפְגִּיעַ|interposed|Isa.59.16|o
+פָּגַעְתָּ|you meet|Isa.64.4|a
+תָּגֵל|it may be glad|Isa.61.10|a
+כְּרַחֲמָיו|according to his compassion|Isa.63.7|n
+מָרוּ|they rebelled|Isa.63.10|a
+וְרַחֲמֶיךָ|and your compassion|Isa.63.15|n
+מִיִּרְאָתֶךָ|from fear of you|Isa.63.17|n
+וּמִשֵּׁבֶר|and from the brokenness of|Isa.65.14|n
+וְגַלְתִּי|and I will be glad|Isa.65.19|a
+יַחֲלִיץ|he will strengthen|Isa.58.11|a
+חֲלֵב|the milk of|Isa.60.16|n
+מַרְכְּבֹתָיו|his chariots|Isa.66.15|n
+בָּרְחוֹב|in the open place|Isa.59.14|n
+אוֹרִי|shine|Isa.60.1|a
+קִנְאָתְךָ|your zeal|Isa.63.15|n
+תּוֹלַעְתָּם|their worm|Isa.66.24|n
+מַבְדִּלִים|separating|Isa.59.2|o
+אֶשְׁקוֹט|I will remain quiet|Isa.62.1|a
+הֶאֱזִינוּ|they have given ear|Isa.64.3|a
+חֵרְפוּנִי|they taunted me|Isa.65.7|a
+הַפֹּשְׁעִים|who rebelled|Isa.66.24|o
+דְּגָנֵךְ|your grain|Isa.62.8|n
+וְנָחֲךָ|and he will lead you|Isa.58.11|a
+חֲפָצֶיךָ|your pleasures|Isa.58.13|n
+תִּירוֹשֵׁךְ|your new wine|Isa.62.8|n
+וּמִדֵּי|and as often as|Isa.66.23|n
+גְּמָלָנוּ|he has dealt out to us|Isa.63.7|a
+גְּמָלָם|he has dealt out to them|Isa.63.7|a
+בַּתְּהֹמוֹת|in the deeps|Isa.63.13|n
+תִּכְרָעוּ|you will bow down|Isa.65.12|a
+תִּפְרַחְנָה|they will sprout|Isa.66.14|a
+נֶהֱמֶה|we growl|Isa.59.11|a
+וְכַכַּלָּה|and like bride|Isa.61.10|n
+קָצַפְתָּ|you were angry|Isa.64.4|a
+תִּקְצֹף|you be angry|Isa.64.8|a
+וְיָנַקְתְּ|and you will suck|Isa.60.16|a
+תִּינָקִי|you will suck|Isa.60.16|a
+לַחֲבֹשׁ|to bind up|Isa.61.1|o
+בִּלְבוּשׁוֹ|in his clothing|Isa.63.1|n
+לִלְבוּשֶׁךָ|to your clothing|Isa.63.2|n
+תִּינְקוּ|you may suck|Isa.66.11|a
+וִינַקְתֶּם|and you will suck|Isa.66.12|a
+פְּקֻדָּתֵךְ|your overseer|Isa.60.17|n
+מִטּוּב|from the goodness of|Isa.65.14|n
+אֶצְבַּע|a finger|Isa.58.9|n
+וְאֶצְבְּעוֹתֵיכֶם|and your fingers|Isa.59.3|n
+וָאֳנִיּוֹת|and the ships of|Isa.60.9|n
+נְהוּגִים|led|Isa.60.11|o
+נִהַגְתָּ|you led|Isa.63.14|a
+וְנָחָשׁ|and a snake|Isa.65.25|n
+בָּשְׁתְּכֶם|your shame|Isa.61.7|n
+וּכְלִמָּה|and ignominy|Isa.61.7|n
+תְּיֵלִילוּ|you will wail|Isa.65.14|a
+לִשְׁבוּעָה|to a curse|Isa.65.15|n
+בְּקִצְפִּי|in my wrath|Isa.60.10|n
+תַּחְשֹׂךְ|you refrain|Isa.58.1|a
+תִּתְעַלָּם|you will hide yourself|Isa.58.7|a
+כַּמְעִיל|like robe|Isa.59.17|n
+וּמָנִיתִי|and I will appoint|Isa.65.12|a
+תְּנַתֵּקוּ|you will tear apart|Isa.58.6|a
+וּכְמוֹצָא|and like a spring of|Isa.58.11|n
+בִּמְסִלּוֹתָם|on their highways|Isa.59.7|n
+אָשִׂישׂ|I will rejoice|Isa.61.10|a
+וְשָׂשׂ|and it will exult|Isa.66.14|a
+צֹמְכֶם|your fasting|Isa.58.3|n
+נְתִיבוֹתֵיהֶם|their paths|Isa.59.8|n
+תְּעוּפֶינָה|they fly|Isa.60.8|a
+יָגַעַתְּ|you have labored|Isa.62.8|a
+יִיגְעוּ|they will labor|Isa.65.23|a
+תֶּהְגֶּה|it mutters|Isa.59.3|a
+נֶהְגֶּה|we moan|Isa.59.11|a
+וְרָחַב|and it will be enlarged|Isa.60.5|a
+מְנַאֲצָיִךְ|despised you|Isa.60.14|o
+וַנָּבֶל|and we have withered|Isa.64.5|a
+כַּשַּׁחַר|like the dawn|Isa.58.8|n
+כַּצָּהֳרָיִם|like the noon|Isa.58.10|n
+יְבַשֵּׂרוּ|they will bear news|Isa.60.6|a
+אֶבְלֵךְ|your mourning|Isa.60.20|n
+וְיֵז|and it spattered|Isa.63.3|a
+פְּלֵיטִים|survivors|Isa.66.19|n
+תִּנְגֹּשׂוּ|you drive hard|Isa.58.3|a
+וְנֹגְשַׂיִךְ|and your taskmasters|Isa.60.17|o
+וְהַצָּעִיר|and the little|Isa.60.22|o
+יְכַהֵן|he acts like a kohen|Isa.61.10|a
+וָאֵפֶר|and ash|Isa.58.5|n
+וְכַחֵשׁ|and we have denied|Isa.59.13|o
+סַקְּלוּ|clear|Isa.62.10|a
+מְנוּחָתִי|my rest|Isa.66.1|n
+בְּפִגְרֵי|on the corpses of|Isa.66.24|n
+צַמְנוּ|we have fasted|Isa.58.3|a
+תְּשַׁוַּע|you will cry for help|Isa.58.9|a
+שְׁחוֹחַ|by bowing down|Isa.60.14|o
+לְבֹנָה|frankincense|Isa.66.3|n
+וְרַבּוּ|and they will be many|Isa.66.16|a
+כֶּחָתָן|like bridegroom|Isa.61.10|n
+רְצוּצִים|crushed|Isa.58.6|o
+וּלְנֹגַהּ|and for brightness|Isa.60.19|n
+כַּנֹּגַהּ|like brightness|Isa.62.1|n
+יִקֳּבֶנּוּ|it will designate it|Isa.62.2|a
+וְאֶרְמְסֵם|and I trampled them|Isa.63.3|o
+וַאֲשַׁכְּרֵם|and I made them drunk|Isa.63.6|o
+וְזָרַח|and it will rise|Isa.58.10|a
+זָרָח|it has dawned|Isa.60.1|a
+כֶּעָלֶה|like leafage|Isa.64.5|n
+וְעִצְּבוּ|and they grieved|Isa.63.10|a
+וַתְּמוּגֵנוּ|and you have melted us|Isa.64.6|a
+יְכַזְּבוּ|they will fail|Isa.58.11|a
+בְּמַעְגְּלוֹתָם|on their tracks|Isa.59.8|n
+מִשְׁתּוֹלֵל|plundered|Isa.59.15|o
+אֶחֱשֶׁה|I will be silent|Isa.62.1|a
+יֶחֱשׁוּ|they will be silent|Isa.62.6|a
+זוּלָתְךָ|besides you|Isa.64.3|n
+תֶּחֱשֶׁה|you will be silent|Isa.64.11|a
+אֶחֱשֶׂה|I will be silent|Isa.65.6|a
+יְבַלּוּ|they will use to full|Isa.65.22|a
+וְגַעֲרָתוֹ|and his rebuke|Isa.66.15|n
+וּבַפְּרָדִים|and on mules|Isa.66.20|n
+יֶאֱרֹגוּ|they weave|Isa.59.5|a
+מִמַּעֲרָב|from setting place|Isa.59.19|n
+אֲפָאֵר|I will beautify|Isa.60.7|a
+פֵּאֲרָךְ|he has glorified you|Isa.60.9|a
+לְפָאֵר|to beautify|Isa.60.13|o
+לִמְחַכֵּה|for waits|Isa.64.3|o
+כַּדֶּשֶׁא|like grass|Isa.66.14|n
+כְּלַפִּיד|like a torch|Isa.62.1|n
+לִשְׂרֵפַת|a burning of|Isa.64.10|n
+מַחֲמַדֵּינוּ|our pleasant things|Isa.64.10|n
+בְּחִירַי|my chosen ones|Isa.65.9|o
+תִּרְעָבוּ|you will be hungry|Isa.65.13|a
+לִבְחִירַי|to my chosen ones|Isa.65.15|o
+בְּחִירָי|my chosen ones|Isa.65.22|o
+כַּנֶּשֶׁף|like the twilight|Isa.59.10|n
+כַּדֻּבִּים|like bears|Isa.59.11|n
+וְאָבוּס|and I may tread down|Isa.63.6|o
+בּוֹסְסוּ|they have trodden down|Isa.63.18|a
+בַּגַּנּוֹת|in gardens|Isa.65.3|n
+הַלְּבֵנִים|the bricks|Isa.65.3|n
+לָרִיק|to emptiness|Isa.65.23|n
+וְזָעַם|and he will be indignant|Isa.66.14|a
+בְּלַהֲבֵי|with the flames of|Isa.66.15|n
+הַגַּנּוֹת|the gardens|Isa.66.17|n
+נְגֹאֲלוּ|they are defiled|Isa.59.3|a
+נֶעְדֶּרֶת|lacking|Isa.59.15|o
+אֶגְאָלְתִּי|I have defiled|Isa.63.3|a
+וְהַשֶּׁקֶץ|and the detestable thing|Isa.66.17|n
+וַאֲפֵלָתְךָ|and your gloom|Isa.58.10|n
+תִּתְעַנַּג|you will take delight|Isa.58.14|a
+בָּאֲפֵלוֹת|in gloom|Isa.59.9|n
+וְחִדְּשׁוּ|and they will renew|Isa.61.4|a
+תַּעְדֶּה|she adorns herself|Isa.61.10|a
+תִּצְמָאוּ|you will be thirsty|Isa.65.13|a
+וְהִתְעַנַּגְתֶּם|and you will take delight|Isa.66.11|a
+וְהֻסַּג|and it has been driven back|Isa.59.14|a
+כַּשִּׁרְיָן|like body armor|Isa.59.17|n
+אֲרֻבֹּתֵיהֶם|their openings|Isa.60.8|n
+בָּאֶשְׁכּוֹל|in the cluster of grapes|Isa.65.8|n
+תְּשָׁעֳשָׁעוּ|you will be fondled|Isa.66.12|a
+בְּגָרוֹן|with a throat|Isa.58.1|n
+אֲבֵלִים|mourners|Isa.61.2|o
+לַאֲבֵלֵי|to mourners of|Isa.61.3|o
+חֲמוּץ|red of|Isa.63.1|o
+מַלְבּוּשַׁי|my clothes|Isa.63.3|n
+וְתָפֵק|and you will offer|Isa.58.10|a
+אִכָּרֵיכֶם|your farmers|Isa.61.5|n
+הָדוּר|adorned|Isa.63.1|o
+תִּתְאַפַּק|you will restrain yourself|Isa.64.11|a
+חֲזִיר|a pig|Isa.66.3|n
+יָסֻפוּ|they will come to an end|Isa.66.17|a
+וַאֲרֻכָתְךָ|and your healing|Isa.58.8|n
+בֵּיצֵי|the eggs of|Isa.59.5|n
+מִבֵּיצֵיהֶם|any of their eggs|Isa.59.5|n
+וְנָהַרְתְּ|and you will be radiant|Isa.60.5|a
+מַטָּעַי|my planting|Isa.60.21|n
+מַטַּע|the planting of|Isa.61.3|n
+יְשַׁקֵּרוּ|they will deal falsely|Isa.63.8|a
+מִכְּאֵב|from the pain of|Isa.65.14|n
+הֲדֹם|the footstool of|Isa.66.1|n
+וְהָעַכְבָּר|and the mouse|Isa.66.17|n`,
+`דַּלִּים|poor|Jer.5.4|o
 מִיַּרְכְּתֵי|from the remotest parts of|Jer.6.22|n
-וְאַתְּ|and you|Jer.4.30|o
 וְשֶׁבֶר|and destruction|Jer.4.6|n
-נֵלֵךְ|we will walk|Jer.6.16|a
-תִּקְעוּ|blow|Jer.4.5|a
-הָסִירוּ|remove|Jer.5.10|a
 שָׂק|sackcloth|Jer.6.26|n
-בְּעַמִּי|among my people|Jer.5.26|n
-קִירוֹת|the walls of|Jer.4.19|n
-וְנָשַׁמּוּ|and they will be appalled|Jer.4.9|a
-בַּחוּץ|in the street|Jer.6.11|n
-לְחֶרְפָּה|a reproach|Jer.6.10|n
-וְלִירוּשָׁלִַם|and to Yerushalayim|Jer.4.3|p
-וְרָעָב|and famine|Jer.5.12|n
-תֵּלֵכוּ|you walk|Jer.6.25|a
-בּוֹשׁ|at all|Jer.6.15|o
-לַשֶּׁקֶר|to falsehood|Jer.5.2|n
+וָשֹׁד|and havoc|Jer.6.7|n
+מַחְשְׁבוֹת|the thoughts of|Jer.4.14|n
 סִיר|a pot|Jer.1.13|n
 יֶהֱמֶה|it roars|Jer.6.23|a
-כָּזֶה|like this|Jer.5.9|o
 עֹשֶׁק|oppression|Jer.6.6|n
-הֵאָסְפוּ|gather yourselves|Jer.4.5|a
-הַקְשִׁיבוּ|pay attention|Jer.6.17|a
-חִיל|anguish|Jer.6.24|n
+תַּמְרוּרִים|bitterness|Jer.6.26|n
+רֶגַע|a moment|Jer.4.20|n
+עַשְׁתֵּי|one|Jer.1.3|o
+בָּגְדוּ|they have dealt treacherously|Jer.5.11|a
+תִּתְנַקֵּם|it will avenge itself|Jer.5.9|a
 נִלְאֵיתִי|I am weary|Jer.6.11|a
 רָכִיל|slander|Jer.6.28|n
-עֵינַיִךְ|your eyes|Jer.4.30|n
-דְּרָכִים|roads|Jer.6.16|n
-לִבֵּךְ|your heart|Jer.4.14|n
-בִּלְבָבָם|in their heart|Jer.5.24|n
-אָזְנַיִם|ears|Jer.5.21|n
-לִנְתוֹשׁ|to pluck up|Jer.1.10|o
+בַּפּוּךְ|with eye-paint|Jer.4.30|n
+שֻׁדְּדָה|it has been devastated|Jer.4.20|a
+לְהַקְשִׁיב|to pay attention|Jer.6.10|o
+הַמִּבְצָר|fortification|Jer.4.5|n
+בָּצַע|unjust gain|Jer.6.13|n
 מֶרְחָק|distance|Jer.6.20|n
-אֵלֲכָה|I will go|Jer.5.5|o
-וּבוֹ|and in him|Jer.4.2|o
-יִשְׁמָעוּ|they hear|Jer.5.21|a
-וְדִבַּרְתִּי|and I will speak|Jer.1.16|a
-אֲדַבְּרָה|will I speak|Jer.6.10|o
-תֵּצְאוּ|you go out|Jer.6.25|a
-דַּרְכֵּךְ|your conduct|Jer.4.18|n
-מֵימֶיהָ|its water|Jer.6.7|n
-עִמְדוּ|stand|Jer.6.16|a
-לְרוּחַ|wind|Jer.5.13|n
-וַתַּעַבְדוּ|and you served|Jer.5.19|a
-יְבַקֵּשׁוּ|they seek|Jer.4.30|a
-נִבְּאוּ|they have prophesied|Jer.5.31|a
-וַיִּשָּׁבְעוּ|and they have sworn|Jer.5.7|a
-וְנָסַבּוּ|and they will be turned over|Jer.6.12|a
-בַּשֶּׁקֶר|with falsehood|Jer.5.31|n
-יִרְכָּבוּ|they ride|Jer.6.23|a
 שֻׁדָּדְנוּ|we are devastated|Jer.4.13|a
-מִמָּעַל|above|Jer.4.28|o
-וַיִּמְאֲסוּ|and they have rejected|Jer.6.19|a
-קַלּוּ|they are swift|Jer.4.13|a
-לְשֹׁנוֹ|its language|Jer.5.15|n
-וְהֵילִילוּ|and wail|Jer.4.8|a
-נִתְּצוּ|they had been pulled down|Jer.4.26|a
-תֶּאֱבַל|it will mourn|Jer.4.28|a
 הִקְשִׁיבוּ|they have paid attention|Jer.6.19|a
+נִתְּצוּ|they had been pulled down|Jer.4.26|a
+אוֹחִילָה|I am waiting|Jer.4.19|o
+תֶּאֱבַל|it will mourn|Jer.4.28|a
+תְּרוּעַת|the shout of|Jer.4.19|n
+וְהָמוּ|and they roar|Jer.5.22|a
+וְהֵילִילוּ|and wail|Jer.4.8|a
+וּבָחַנְתָּ|and you will test|Jer.6.27|a
 נִתְּקוּ|they had torn off|Jer.5.5|a
 נִתָּקוּ|they have been separated|Jer.6.29|a
-וְהָמוּ|and they roar|Jer.5.22|a
-נֹצְרִים|besiegers|Jer.4.16|o
-הַמֶּרְחָק|distance|Jer.4.16|n
-תְּרוּעַת|the shout of|Jer.4.19|n
-חוֹל|sand|Jer.5.22|n
-מִסְפַּד|the wailing of|Jer.6.26|n
 חֳלִי|sickness|Jer.6.7|n
-אוֹחִילָה|I am waiting|Jer.4.19|o
-וּבָחַנְתָּ|and you will test|Jer.6.27|a
+חוֹל|sand|Jer.5.22|n
 כִּחֲשׁוּ|they have denied|Jer.5.12|a
-אַרְצֵךְ|your land|Jer.4.7|n
-יָדֵינוּ|our hands|Jer.6.24|n
-דַּבֶּרְכֶם|have spoken you|Jer.5.14|o
-יְדַעְתִּיךָ|I knew you|Jer.1.5|a
-כַּיָּם|like the sea|Jer.6.23|n
-תָּסִיר|you will remove|Jer.4.1|a
-עֲוֹנוֹתֵיכֶם|your iniquities|Jer.5.25|n
-בְּעִתּוֹ|at its appropriate time|Jer.5.24|n
-וְחַטֹּאותֵיכֶם|and your sins|Jer.5.25|n
-אָהֲבוּ|they have loved|Jer.5.31|a
-לַאֲחֵרִים|to others|Jer.6.12|o
-אוֹרָם|their light|Jer.4.23|n
-מִיַּעַר|from a forest|Jer.5.6|n
+עוֹלֵל|thoroughly|Jer.6.9|o
+מַקֵּל|a branch of|Jer.1.11|n
+הַמֶּרְחָק|distance|Jer.4.16|n
+מִסְפַּד|the wailing of|Jer.6.26|n
+מַשְׂאֵת|a signal|Jer.6.1|n
+תַּעְדִּי|you ornament yourself|Jer.4.30|a
+וְכִידוֹן|and javelin|Jer.6.23|n
+לְרָצוֹן|for acceptance|Jer.6.20|n
 כַּגֶּפֶן|like vine|Jer.6.9|n
-וּמַכָּה|and wound|Jer.6.7|n
-יַחְפְּצוּ|they delight|Jer.6.10|a
 אֱמוּנָה|faithfulness|Jer.5.1|n
 לֶאֱמוּנָה|to faithfulness|Jer.5.3|n
-עוֹלָל|child|Jer.6.11|n`,
-`לֹא|not|Jer.7.6|o
-צְבָאוֹת|of hosts|Jer.7.3|n
-אוֹתָם|them|Jer.7.22|o
-עֲלֵיהֶם|on them|Jer.11.8|o
-הַיַּרְדֵּן|the Yarden|Jer.12.5|p
-עַמּוֹן|Ammon|Jer.9.25|p
-לַמֶּלֶךְ|to the king|Jer.13.18|n
-לְכוּ|go|Jer.7.12|a
-שֵׁבֶט|the tribe of|Jer.10.16|n
-אָחִיו|his brother|Jer.13.14|n
-אָמַרְתִּי|I said|Jer.10.19|a
-יִרְאֶה|he will see|Jer.12.4|a
-צָפוֹן|north|Jer.10.22|n
-בְּעֵת|at the time of|Jer.8.12|n
-בַּבַּיִת|in the house|Jer.7.10|n
-יֹשְׁבִים|sitting|Jer.8.14|o
-קְצֵה|the end of|Jer.12.12|n
-מִדְבָּר|wilderness|Jer.9.9|n
-לָשׁוּב|to return|Jer.8.5|o
-תִּירְאוּ|you be afraid|Jer.10.5|a
-בָּמוֹת|the high places of|Jer.7.31|n
-שֵׁנִית|a second|Jer.13.3|o
-שֹׁמֵעַ|hearing|Jer.7.16|o
-נֵכָר|foreignness|Jer.8.19|n
-שְׂאוּ|lift up|Jer.13.20|a
-לַבַּיִת|to the house|Jer.7.14|n
-גֵּיא|the valley of|Jer.7.32|n
-הַנֶּגֶב|the Negev|Jer.13.19|p
-הַסּוּסִים|the horses|Jer.12.5|n
-הָרָע|evil|Jer.7.24|o
+וּמַכָּה|and wound|Jer.6.7|n
+מַרְכְּבוֹתָיו|his chariots|Jer.4.13|n
+אֱוִיל|a fool|Jer.4.22|o
+בָּאֵפֶר|in ash|Jer.6.26|n
+עוֹלָל|child|Jer.6.11|n
+וְכַסּוּפָה|and like the storm-wind|Jer.4.13|n
+יָחִיד|an only|Jer.6.26|o
+וַיִּתְגָּעֲשׁוּ|and they shook back and forth|Jer.5.22|a
+וּמַלְקוֹשׁ|and spring rain|Jer.5.24|n
+נִירוּ|plow|Jer.4.3|a
+חָלוּ|they writhed|Jer.5.3|a
+מִסֶּלַע|more than rock|Jer.5.3|n
+תָּחִילוּ|you do tremble|Jer.5.22|a
+שֻׁדְּדוּ|they have been devastated|Jer.4.20|a
+פָּרָשׁ|a horseman|Jer.4.29|n
+יְשָׁדְדֵם|it will devastate them|Jer.5.6|a
+הַשֹּׁדֵד|the destroyer|Jer.6.26|o
+תִּזְרְעוּ|you sow|Jer.4.3|a
+גַּפְנְךָ|your vine|Jer.5.17|n
+יְרִיעֹתָי|my tent curtains|Jer.4.20|n
+קְצִירְךָ|your harvest|Jer.5.17|n
+אֲחִתְּךָ|I should make dismayed you|Jer.1.17|a
+כַּבְּסִי|wash|Jer.4.14|a
+וְאֶסְלַח|so I may forgive|Jer.5.1|o
+נַקְשִׁיב|we will pay attention|Jer.6.17|a
+רָפוּ|they hung limp|Jer.6.24|a
+מָרָתָה|it has been rebellious against|Jer.4.17|a
+חִגְרִי|gird yourself|Jer.6.26|a
+וְלַהֲרוֹס|and to tear down|Jer.1.10|o
+בִּרְחוֹבוֹתֶיהָ|in its open places|Jer.5.1|n
+הִוָּסְרִי|let yourself be instructed|Jer.6.8|a
+וּמַעֲלָלַיִךְ|and your deeds|Jer.4.18|n
+לִזְרוֹת|to winnow|Jer.4.11|o
+וּתְאֵנָתֶךָ|and your fig tree|Jer.5.17|n
+וְעֶדְרֵיהֶם|and their flocks|Jer.6.3|n
+בַּיִר|a well|Jer.6.7|n
+הָכִיל|to hold in|Jer.6.11|o
+הַכְלִים|to exhibit shame|Jer.6.15|o
+כְּבוֹצֵר|like a grape gatherer|Jer.6.9|o
+צֹפִים|watchmen|Jer.6.17|o
+צָרַף|someone has refined|Jer.6.29|a
+בֶּעָבִים|in the thickets|Jer.4.29|n
+סִפְדוּ|mourn|Jer.4.8|a
+רֹעֲשִׁים|quaking|Jer.4.24|o
+דָּמִיתִי|I resemble|Jer.6.2|a
+מָנְעוּ|they have withheld|Jer.5.25|a
+שִׁקּוּצֶיךָ|your detestable things|Jer.4.1|n
+יִרְדּוּ|they are ruling|Jer.5.31|a
+לִנְתִבוֹת|of the paths of|Jer.6.16|n
+יִטָּרֵף|he will be torn in pieces|Jer.5.6|a
+תָּנוּד|you will waver|Jer.4.1|a
+דָּנוּ|they have pleaded|Jer.5.28|a
+סוֹד|the gathering of|Jer.6.11|n
+לְבוֹנָה|frankincense|Jer.6.20|n
+יְעוֹלְלוּ|they will glean|Jer.6.9|a
+לְהָבַר|to cleanse|Jer.4.11|o
+וְקָדְרוּ|and they will be dark|Jer.4.28|a
+וַיַּעֲשִׁירוּ|and they have gained riches|Jer.5.27|a
+תֶּאְזֹר|you will gird|Jer.1.17|a
+הִשֵּׁאתָ|you have deceived|Jer.4.10|a
+בּוֹצֵעַ|gaining|Jer.6.13|o
+יָשׁוּר|he watches|Jer.5.26|a
+מִכְשֹׁלִים|stumbling blocks|Jer.6.21|n
+זַמֹּתִי|I have resolved|Jer.4.28|a
+שׁוֹטְטוּ|rove about|Jer.5.1|a
+נָפוּחַ|blown upon|Jer.1.13|o
+וְרֹמֵה|and a shooter of|Jer.4.29|o
+מְשׁוּבוֹתֵיהֶם|their apostasies|Jer.5.6|n
+תִּצֶּינָה|they will fall in ruins|Jer.4.7|a
+הַנָּוָה|the beautiful|Jer.6.2|o
+נָחַר|it puffs|Jer.6.29|a
+יִצְהָלוּ|they neigh|Jer.5.8|a
+עֹפָרֶת|lead|Jer.6.29|n
+תִּתְיַפִּי|you beautify yourself|Jer.4.30|a
+יִתְגֹּדָדוּ|they cut themselves|Jer.5.7|a
+תֵּקַע|it should be alienated|Jer.6.8|a
+עָרְבוּ|they are pleasing|Jer.6.20|a
+סְכָלִים|fools|Jer.4.22|o
+סָכָל|fool|Jer.5.21|o
+נָמֵר|a leopard|Jer.5.6|n
+אַשְׁפָּתוֹ|its quiver|Jer.5.16|n
+כְּהָקִיר|as keeps cool|Jer.6.7|o
+הֵקֵרָה|it has kept cool|Jer.6.7|a`,
+`מָתַי|when|Jer.12.4|o
 מַעַלְלֵיכֶם|your deeds|Jer.7.5|n
-הַבַּרְזֶל|iron|Jer.11.4|n
-מִבְּלִי|because not|Jer.9.9|n
-חִטִּים|wheat|Jer.12.13|n
-אֲחֵיכֶם|your relatives|Jer.7.15|n
-הָלָכוּ|they have gone|Jer.9.9|a
-דַּרְכּוֹ|his way|Jer.10.23|n
+קֶשֶׁר|a conspiracy|Jer.11.9|n
+יָתוֹם|fatherless|Jer.7.6|n
 הָאֵזוֹר|the loincloth|Jer.13.2|n
+יְפֵה|beautiful of|Jer.11.16|o
 פִּשְׁתִּים|linen|Jer.13.1|n
-אֲצַוֶּה|I will command|Jer.7.23|a
+דָּלִיּוֹתָיו|its branches|Jer.11.16|n
 דִּמְעָה|tear|Jer.8.23|n
-הֶבֶל|futility|Jer.10.3|n
+בְּכִי|weeping|Jer.9.9|n
 נֵבֶל|wineskin|Jer.13.12|n
 אֶחְמוֹל|I will show pity|Jer.13.14|a
-מִזְבְּחוֹת|altars|Jer.11.13|n
-נַחֲלָתִי|my inheritance|Jer.12.7|n
 זַיִת|an olive tree|Jer.11.16|n
-חֵץ|an arrow|Jer.9.7|n
-הַמְּקֹמוֹת|the places|Jer.8.3|n
-הַבָּנִים|the children|Jer.7.18|n
-לָצֵאת|to go out|Jer.11.11|o
-וָאֶקְרָא|and I called|Jer.7.13|a
-כַּמִּדְבָּר|like wilderness|Jer.9.11|n
-וְקָבְרוּ|and people will bury|Jer.7.32|a
-מָאַס|he has rejected|Jer.7.29|a
-הִדַּחְתִּים|I have banished them|Jer.8.3|a
+עֲטֶרֶת|the crown of|Jer.13.18|n
+תֹּאַר|form|Jer.11.16|n
+וְאַלְמָנָה|and widow|Jer.7.6|n
+בַּחוּרִים|young men|Jer.9.20|n
 מְעוֹן|a habitation of|Jer.9.10|n
-וָאֲדַבֵּר|and I spoke|Jer.7.13|a
-בְּגוֹי|on a nation|Jer.9.8|n
-יִקָּבֵרוּ|they will be buried|Jer.8.2|a
-פֶּרִי|fruit|Jer.12.2|n
+נִבְלַת|the corpse of|Jer.7.33|n
 נָדְדוּ|they have fled|Jer.9.9|a
-עָרֶיךָ|your cities|Jer.11.13|n
-בְּנוֹתֵיכֶם|your daughters|Jer.9.19|n
-שָׁמָיִם|heavens|Jer.10.12|n
-מִצִּיּוֹן|from Tziyon|Jer.9.18|p
-הַשְּׁאֵרִית|the remnant|Jer.8.3|n
-וּמַעַלְלֵיכֶם|and your deeds|Jer.7.3|n
+עֲנָבִים|grapes|Jer.8.13|n
 יָגוֹן|sorrow|Jer.8.18|n
-הוֹצִיאִי|I brought out|Jer.7.22|o
-בַּעֲדָם|for them|Jer.7.16|o
-בָּנַי|my children|Jer.10.20|n
-וִידֵי|and the hands of|Jer.10.9|n
-שִׁבְתְּךָ|dwelling you|Jer.9.5|o
-יְדַעְתָּנִי|you know me|Jer.12.3|a
-לַאֲבוֹתֵיכֶם|to your ancestors|Jer.7.7|n
-הָרֵעַ|to do evil|Jer.13.23|o
-בָּגְדוּ|they have dealt treacherously|Jer.12.6|a
 הֵפֵרוּ|they have broken|Jer.11.10|a
-תִּתְנַקֵּם|will it avenge itself|Jer.9.8|a
-מוּסַר|the correction of|Jer.10.8|n
-מִקְנֶה|livestock|Jer.9.9|n
-כְּקַשׁ|like chaff|Jer.13.24|n
+כְּלָיוֹת|kidneys|Jer.11.20|n
+חֶלְקַת|the portion of|Jer.12.10|n
 עָשִׁיר|a rich|Jer.9.22|o
+אַבִּירָיו|his mighty|Jer.8.16|o
+כְּקַשׁ|like chaff|Jer.13.24|n
+שְׁרִרוּת|the stubbornness of|Jer.9.13|n
 לִידִידִי|to my beloved|Jer.11.15|o
-עֵינֵינוּ|our eyes|Jer.9.17|n
-יֹאבֵדוּ|they will perish|Jer.10.15|a
-פֵּאָה|corner|Jer.9.25|n
-בְּגֵיא|in the valley of|Jer.7.31|n
-שָׁכַחַתְּ|you have forgotten|Jer.13.25|a
-יִלְמְדוּ|they will learn|Jer.12.16|a
-וַיַּקְשׁוּ|and they stiffened|Jer.7.26|a
-תֹּאמְרִי|will you say|Jer.13.21|a
-וַיָּבוֹאוּ|and they have come|Jer.8.16|a
-וְנִרְאָה|and it will be visible|Jer.13.26|a
-יָדְעָה|it knows|Jer.8.7|a
-וְהָאָבוֹת|and the fathers|Jer.7.18|n
-מֵאֲבוֹתָם|more than their ancestors|Jer.7.26|n
-קָרְאָם|they call out|Jer.11.14|o
-אֹכְלָה|devouring|Jer.12.12|o
-שַׂמְתֶּם|you have made|Jer.11.13|a
-וָאָשִׂם|and I put|Jer.13.2|a
-יַעַבְרוּ|they will pass away|Jer.11.15|a
-בְּאֵלֶּה|in these things|Jer.9.23|o
-לָאָדָם|to person|Jer.10.23|n
-וְנִבְנוּ|and they will be built|Jer.12.16|a
-וְנִכְרְתָה|and it has been cut off|Jer.7.28|a
-יוֹשִׁיעוּ|they will deliver|Jer.11.12|a
-לְמִדְבַּר|into a wilderness of|Jer.12.10|n
-הָגְלָת|it has been taken into exile|Jer.13.19|a
-וּבְקִרְבּוֹ|and in his inner being|Jer.9.7|n
-לְהִשָּׁבֵעַ|to swear|Jer.12.16|o
-בֹּשְׁנוּ|we have been put to shame|Jer.9.18|a
-שִׁחֲתוּ|they have ruined|Jer.12.10|a
-אַשְׁחִית|I will ruin|Jer.13.9|a
-אָהֳלִי|my tent|Jer.10.20|n
-מֵרֵעֵהוּ|from his neighbor|Jer.9.3|n
-רֵעַ|neighbor|Jer.9.3|n
-וְאֶבְכֶּה|so I may bewail|Jer.8.23|o
-הַשָּׁקֶר|deception|Jer.7.8|n
-וְהָכִין|to direct|Jer.10.23|o
-בֹּטְחִים|relying|Jer.7.8|o
-וְקַטֵּר|and will you make smoke?|Jer.7.9|o
-נֶחְלוּ|they have wearied themselves|Jer.12.13|a
-וְיָבֵן|and he may understand|Jer.9.11|a
-לִמְּדוּ|they have taught|Jer.9.4|a
-נִצְּתָה|has it become desolate?|Jer.9.11|a
-רָעֲשָׁה|it has shaken|Jer.8.16|a
-תִּטְהֲרִי|you are clean|Jer.13.27|a
+תֵּחָתּוּ|you be dismayed|Jer.10.2|a
+וְהַאֲזִינוּ|and give ear|Jer.13.15|a
 יִדְבַּק|it clings|Jer.13.11|a
-וּתְפִלָּה|and a prayer|Jer.7.16|n
+שְׁמַיָּא|the heavens|Jer.10.11|n
+מְלַקְּטִים|gathering|Jer.7.18|o
+תַּעֲשֹׁקוּ|you must oppress|Jer.7.6|a
 עֶבְרָתוֹ|his fury|Jer.7.29|n
 לְגַלִּים|into heaps of stones|Jer.9.10|n
-הִשְׂכִּילוּ|they have prospered|Jer.10.21|a
+רָעֲשָׁה|it has shaken|Jer.8.16|a
 לַבֹּשֶׁת|to the shameful thing|Jer.11.13|n
+נִצְּתָה|it has become desolate|Jer.9.11|a
 וְנִפַּצְתִּים|and I will smash them|Jer.13.14|a
-תַּעֲשֹׁקוּ|you must oppress|Jer.7.6|a
-בְּהַבְלֵי|by the vanities of|Jer.8.19|n
-חָשַׂפְתִּי|I will strip off|Jer.13.26|a
-וְהַבָּנִים|and the children|Jer.13.14|n
-יִתְּנֵנִי|will he give me|Jer.9.1|a
-תִּתּוֹ|he giving forth|Jer.10.13|o
-יְדָעוּךָ|they have known you|Jer.10.25|a
-וַאֲבוֹתָם|and their ancestors|Jer.9.15|n
-קָרָאוּ|they have called|Jer.10.25|a
-גְּדֹלָה|great|Jer.11.16|o
-וּבְנוֹתֵיהֶם|and their daughters|Jer.11.22|n
-עֲנִיתֶם|you answered|Jer.7.13|a
-גִּלִּיתִי|I have made known|Jer.11.20|a
-בִּלְבָבֵךְ|in your heart|Jer.13.22|n
-סְפוּ|add|Jer.7.21|a
-עֹלוֹתֵיכֶם|your burnt offerings|Jer.7.21|n
-לִשְׂרֹף|to burn|Jer.7.31|o
-שְׁפֹךְ|pour out|Jer.10.25|a
-גְּבָעוֹת|hills|Jer.13.27|n
-נְקַלָּה|a trifling|Jer.8.11|o
-וְגֵיא|and the valley of|Jer.7.32|n
-חַכְמֵי|wise of|Jer.10.7|o
-תִּפְאַרְתֵּךְ|your beauty|Jer.13.20|n
-וּבְטֶרֶם|and before|Jer.13.16|o
-מִפָּסֶל|from idol|Jer.10.14|n
-מִדַּעַת|from knowledge|Jer.10.14|n
+מְקוֹר|a fountain of|Jer.8.23|n
+מְלוֹן|a lodging place of|Jer.9.1|n
+מִיַּעַר|from a forest|Jer.10.3|n
+בַּיָּעַר|in the forest|Jer.12.8|n
+הַסָּלַע|the rock|Jer.13.4|n
+שֹׁדְדִים|destroyers|Jer.12.12|o
 וְלִתְהִלָּה|and praise|Jer.13.11|n
-נִקְמָתְךָ|your vengeance|Jer.11.20|n
-וְנָתַשְׁתִּי|and I will pluck up|Jer.12.17|a
-הֵתָיוּ|bring|Jer.12.9|a
+תִּפְאַרְתֵּךְ|your beauty|Jer.13.20|n
+הַבַּחוּרִים|the young men|Jer.11.22|n
 וּבִתְבוּנָתוֹ|and by his understanding|Jer.10.12|n
-בְּרָקִים|lightning|Jer.10.13|n`,
-`אַל|may not|Jer.14.9|o
-וְאַתָּה|and you|Jer.14.9|o
-עָלֶיהָ|on it|Jer.19.15|o
-מַלְכֵי|the kings of|Jer.17.19|n
-שַׁעַר|the gate of|Jer.19.2|n
-מְנַשֶּׁה|Menashe|Jer.15.4|p
-מֶה|what?|Jer.16.10|o
-שָׁמְעוּ|they listened|Jer.17.23|a
-אֲבוֹתֵיכֶם|your ancestors|Jer.16.11|n
-אוּלַי|perhaps|Jer.20.10|o
-אָתָּה|you|Jer.17.14|o
-קָדִים|east|Jer.18.17|n
-הַטּוֹבָה|the good|Jer.18.10|n
-אוֹי|woe|Jer.15.10|o
-וְשַׂמְתִּי|and I will make|Jer.19.8|a
-לִרְאוֹת|to see|Jer.20.18|o
-חָמָס|violence|Jer.20.8|n
-כָּבוֹד|glory|Jer.17.12|n
-בְּשַׂר|the flesh of|Jer.19.9|n
-שִׂמְחָה|gladness|Jer.16.9|n
-יֵאָמֵר|it will be said|Jer.16.14|a
-לְבָנוֹן|Levanon|Jer.18.14|p
-פִּתְאֹם|suddenly|Jer.15.8|o
-גִּבְעָה|hill|Jer.16.16|n
-הָרָעָב|the famine|Jer.14.16|n
-נִבְּאִים|prophesying|Jer.14.14|o
-אַחֲרֶיךָ|after you|Jer.17.16|o
-תֵּלְכוּ|you will go|Jer.20.6|a
+וְאַרְגָּמָן|and purple|Jer.10.9|n
+לַמָּטָר|for the rain|Jer.10.13|n
+מִפָּסֶל|from idol|Jer.10.14|n
+הַשְּׁבוּעָה|the oath|Jer.11.5|n
+וּבְחַנְתִּים|and I will test them|Jer.9.6|a
+הֵתָיוּ|bring|Jer.12.9|a
+בְּרָקִים|lightning|Jer.10.13|n
+וְנָתַשְׁתִּי|and I will pluck up|Jer.12.17|a
+קְלוֹנֵךְ|your shame|Jer.13.26|n
+שַׁוְעַת|the cry for help of|Jer.8.19|n
+בָּצֵק|dough|Jer.7.18|n
+דַּוָּי|faint|Jer.8.18|o
+כַּוָּנִים|cakes|Jer.7.18|n
+תַּעְתֻּעִים|mockery|Jer.10.15|n
+יִיבָשׁ|it will be dried up|Jer.12.4|a
+הִנְחַלְתִּי|I gave as an inheritance|Jer.12.14|a
+כִּדְנָה|like this|Jer.10.11|o
+הַנּוֹטֵעַ|who planted|Jer.11.17|o
+נְטַעְתָּם|you have planted them|Jer.12.2|a
+שֻׁדָּד|it has been devastated|Jer.10.20|a
+שְׁמֵמָה|desolate|Jer.12.11|o
+זָרְעוּ|they have sown|Jer.12.13|a
+בַּגֶּפֶן|on the vine|Jer.8.13|n
+הִכְעִסוּנִי|they have provoked to anger me|Jer.8.19|a
+וַהֲצֵרוֹתִי|and I will cause distress|Jer.10.18|a
+יְרִיעוֹתָי|my tent curtains|Jer.10.20|n
+הִדְבַּקְתִּי|I have made cling|Jer.13.11|a
+וּלְתִפְאָרֶת|and honor|Jer.13.11|n
+תִּפְאַרְתְּכֶם|your splendor|Jer.13.18|n
+הָאֱמוּנָה|faithfulness|Jer.7.28|n
+קַוֵּה|we waited eagerly|Jer.8.15|a
+הַקֹּצֵר|the reaper|Jer.9.21|o
+קָצָרוּ|they have reaped|Jer.12.13|a
+יִתְנַגְּפוּ|they will stumble|Jer.13.16|a
+וְקִוִּיתֶם|and you will wait|Jer.13.16|a
+מַכָּתִי|my wound|Jer.10.19|n
+נִשְׁבָּה|it has been taken captive|Jer.13.17|a
+תִּפְגַּע|you entreat|Jer.7.16|a
+הִקְשַׁבְתִּי|I have paid attention|Jer.8.6|a
+שִׁבְרִי|my fracture|Jer.10.19|n
+הַעִדֹתִי|I warned|Jer.11.7|a
+מֵרְחֹבוֹת|from open places|Jer.9.20|n
+יַסְּרֵנִי|correct me|Jer.10.24|a
+מִתְּבוּאֹתֵיכֶם|from your produce|Jer.12.13|n
+נָטַשְׁתִּי|I have abandoned|Jer.12.7|a
+בַּתְּאֵנָה|on the fig tree|Jer.8.13|n
+בְּמִרְמָה|on deceit|Jer.9.5|n
+וְהִכָּלֵם|and to be ashamed|Jer.8.12|o
+יָכִלוּ|they will endure|Jer.10.10|a
+עֵדֶר|the flock of|Jer.13.17|n
+הָעֵדֶר|the flock|Jer.13.20|n
+בְּעָשְׁרוֹ|in his rich|Jer.9.22|n
+תִּגְבָּהוּ|you be haughty|Jer.13.15|a
+צוֹרְפָם|about to refine them|Jer.9.6|o
+לְבוּשָׁם|their clothing|Jer.10.9|n
+וְעֵשֶׂב|and the vegetation of|Jer.12.4|n
+בְּאַרְמְנוֹתֵינוּ|in our fortresses|Jer.9.20|n
+נְחָשִׁים|snakes|Jer.8.17|n
+בְּחַלּוֹנֵינוּ|in our windows|Jer.9.20|n
+מִכִּלְיוֹתֵיהֶם|from their kidneys|Jer.12.2|n
+וְטָמְנֵהוּ|and hide it|Jer.13.4|a
+וָאֶטְמְנֵהוּ|and I hid it|Jer.13.5|a
+לְטָמְנוֹ|to hide it|Jer.13.6|o
+טְמַנְתִּיו|I had hidden it|Jer.13.7|a
+הַשְׁפִּילוּ|make low|Jer.13.18|a
+וְנִדְּמָה|so we may perish|Jer.8.14|o
+הֲדִמָּנוּ|he has silenced us|Jer.8.14|a
+תִּרְעַשׁ|it shakes|Jer.10.10|a
+נִצְּתוּ|they are left desolate|Jer.9.9|a
+מִקִּצְפּוֹ|from his wrath|Jer.10.10|n
+הִצִּית|he has kindled|Jer.11.16|a
+חֶלְקָתִי|my portion|Jer.12.10|n
+זִמַּת|the wickedness of|Jer.13.27|n
+עֲבַדוּ|they made|Jer.10.11|a
+שִׁקּוּצָיִךְ|your detestable things|Jer.13.27|n
+הַתִּקֵם|drag them away|Jer.12.3|a
+נִזְרֵךְ|your hair|Jer.7.29|n
+גָּבְרוּ|they are strong|Jer.9.2|a
+בִּפְסִלֵיהֶם|by their idols|Jer.8.19|n
+יוֹעִלוּ|they have profited|Jer.12.13|a
+תַּמְעִטֵנִי|you should diminish me|Jer.10.24|a
+וָאֶחְפֹּר|and I dug|Jer.13.7|a
+נִתֶּכֶת|about to be poured out|Jer.7.20|o
+מֵאַרְעָא|from the earth|Jer.10.11|n
+חֶמְדָּתִי|my desire|Jer.12.10|n
+נֹתְשָׁם|about to pluck them up|Jer.12.14|o
+נָתְשִׁי|I have plucked up|Jer.12.15|o
+שְׁכֵנַי|my neighbors|Jer.12.14|n
+נִלְאוּ|they are weary|Jer.9.4|a
+הַמְזִמָּתָה|plan|Jer.11.15|n
+סָפְתָה|it has dwindled away|Jer.12.4|a
+וַיַּלְאוּךָ|and they have made weary you|Jer.12.5|a
+וְהֶעָלֶה|and the leafage|Jer.8.13|n
+לְצַלְמָוֶת|into deep darkness|Jer.13.16|n
+קָדַרְתִּי|I am in mourning|Jer.8.21|a
+וְרַעַשׁ|and a din|Jer.10.22|n
+יַחְשִׁךְ|he will bring darkness|Jer.13.16|a
+בֹּצֵעַ|gaining|Jer.8.10|o
+מַרְפֵּה|healing|Jer.8.15|n
+וְנִשְּׁכוּ|and they will bite|Jer.8.17|a
+תַּעֲלֹזִי|you will rejoice|Jer.11.15|a
+גָּזִּי|cut off|Jer.7.29|a
+לַעֲרָפֶל|into thick darkness|Jer.13.16|n
+וְתֹר|and a turtle dove|Jer.8.7|n
+צַעֲדוֹ|his step|Jer.10.23|n
+כָּאֵזוֹר|like the loincloth|Jer.13.10|n
+עֲקֵבָיִךְ|your heels|Jer.13.22|n
+מְשֻׁבָה|apostasy|Jer.8.5|n
+רַגְלִים|foot soldiers|Jer.12.5|o
+בֹּסְסוּ|they have trodden down|Jer.12.10|a
+וְקֹצִים|and thorns|Jer.12.13|n
+נָשֶׁף|twilight|Jer.13.16|n
+עֲצֶרֶת|an assembly of|Jer.9.1|n
+מְרֻקָּע|beaten|Jer.10.9|o
+מִדַּיִךְ|your measure|Jer.13.25|n
+יְהָתֵלּוּ|they deceive|Jer.9.4|a
+וְעַפְעַפֵּינוּ|and our eyelids|Jer.9.17|n
+בִּשְׁרִירוּת|in the stubbornness of|Jer.11.8|n
+בְּמִסְתָּרִים|in secret places|Jer.13.17|n
+מֵיתָרַי|my tent cords|Jer.10.20|n
+מִכּוּר|from the furnace of|Jer.11.4|n
+לַמְקוֹנְנוֹת|the wailing|Jer.9.16|o
+יְיַפֵּהוּ|he beautifies it|Jer.10.4|a
+יִצְעָדוּ|they walk|Jer.10.5|a
+שֹׁרָשׁוּ|they have taken root|Jer.12.2|a
+הַעַיִט|that bird of prey|Jer.12.9|n
+נֶחְמְסוּ|they have suffered violence|Jer.13.22|a
+מְנָת|the portion of|Jer.13.25|n
+בְּמֹעֵצוֹת|in counsels|Jer.7.24|n
+אֲסִיפֵם|I will make an end of them|Jer.8.13|a
+וָנֶהִי|and wailing|Jer.9.9|n
+קוֹלֵעַ|about to hurl forth|Jer.10.18|o
+פָּרִצִים|robbers|Jer.7.11|n
+וּשְׁטָחוּם|and they will spread them out|Jer.8.2|a
+בַּתַּרְמִית|on deceitfulness|Jer.8.5|n
+חֲסִידָה|a stork|Jer.8.7|n
+אֲרֻכַת|the healing of|Jer.8.22|n
+אֹרְחִים|travelers|Jer.9.1|o
+וְלַגְּבִירָה|and to the queen-mother|Jer.13.18|n`,
+`שָׂשׂוֹן|joy|Jer.16.9|n
 אַרְמְנוֹת|the fortresses of|Jer.17.27|n
-אָרוּר|cursed|Jer.17.5|o
-וַיֹּצֵא|and he brought out|Jer.20.3|a
-שֹׁדֵד|a destroyer|Jer.15.8|o
-בְּמִשְׁפָּט|with justice|Jer.17.11|n
-וּנְתַתִּיךָ|and I will make you|Jer.15.20|a
-לְטוֹבָה|for good|Jer.14.11|n
-יִכָּשְׁלוּ|they will stumble|Jer.20.11|a
-מַמְלָכָה|a kingdom|Jer.18.7|n
-וַהֲשִׁבֹתִים|and I will bring them back|Jer.16.15|a
-אֲבוֹתֵינוּ|our ancestors|Jer.14.20|n
-צִוִּיתִים|I appointed them|Jer.14.14|a
-וָשֹׁד|and havoc|Jer.20.8|n
-מְשַׂחֲקִים|merry makers|Jer.15.17|o
-שְׁלַחְתִּים|I sent them|Jer.14.14|a
+חָתָן|a bridegroom|Jer.16.9|n
 זְעָקָה|a cry of distress|Jer.18.22|n
-בְּרִיתְךָ|your covenant|Jer.14.21|n
-אוֹצְרוֹת|the treasures of|Jer.20.5|n
 בְּצוּרָה|fortified|Jer.15.20|o
-כִּדְרָכָיו|according to his ways|Jer.17.10|n
-יָשַׁבְתִּי|I sat|Jer.15.17|a
-בֹּשׁוּ|they are ashamed|Jer.14.3|a
-שְׁמוֹעַ|to listen|Jer.17.23|o
-שְׁמֹעַ|to listen|Jer.16.12|o
-יְדַעְתֶּם|you have known|Jer.16.13|a
-כְּאֵשׁ|like a fire|Jer.20.9|n
-מִזְבְּחוֹתֵיכֶם|your altars|Jer.17.1|n
-מִזְבְּחוֹתָם|their altars|Jer.17.2|n
-קִטְּרוּ|people made smoke|Jer.19.13|a
+רַבּוּ|they are many|Jer.14.7|a
 הַסְּלָעִים|the rocks|Jer.16.16|n
-יִסְפְּדוּ|people will mourn|Jer.16.6|a
 עָמָל|trouble|Jer.20.18|n
-בָּעֲרָבָה|in the desert plain|Jer.17.6|n
+וּבַדֶּבֶר|and by pestilence|Jer.14.12|n
+נִבְלָתָם|their corpse|Jer.16.4|n
+יִסְפְּדוּ|they will mourn|Jer.16.6|a
 בַּצָּהֳרָיִם|at noon|Jer.15.8|n
-עָרְפָּם|their neck|Jer.17.23|n
-לְבָבִי|my heart|Jer.15.16|n
-בְּקִרְבֵּנוּ|in our midst|Jer.14.9|n
-הָעֶלְיוֹן|upper|Jer.20.2|o
-רֶגַע|a moment|Jer.18.7|n
-וְנִחַמְתִּי|and I will relent|Jer.18.8|a
-יִבְטַח|he trusts|Jer.17.5|a
-מְבִאִים|bring|Jer.17.26|o
-עֵינָי|my eyes|Jer.16.17|n
-מִכֹּהֵן|from kohen|Jer.18.18|n
-מִנָּבִיא|from prophet|Jer.18.18|n
-שְׁלוֹמִי|my peace|Jer.16.5|n
-שְׁלוֹם|the peace of|Jer.14.13|n
-שָׂדַי|field|Jer.18.14|n
-כְּלֵיהֶם|their vessels|Jer.14.3|n
-וְחַטָּאתָם|and their sin|Jer.16.18|n
-יִזְכֹּר|he will remember|Jer.14.10|a
-תִּתְפַּלֵּל|you pray|Jer.14.11|a
-וְיִשְׁרֹק|and he may hiss|Jer.19.8|o
-שְׁפָיִם|bare heights|Jer.14.6|n
-שְׁרִרוּת|the stubbornness of|Jer.16.12|n
-אָנוּשׁ|incurable|Jer.17.16|o
-וְקֶסֶם|and divination|Jer.14.14|n
-כְּלָיוֹת|kidneys|Jer.17.10|n
+הַהֲרֵגָה|slaughter|Jer.19.6|n
+וּמַעַלְלֵיכֶם|and your deeds|Jer.18.11|n
+לְזַעֲוָה|into a terror|Jer.15.4|n
+כַּתַּנִּים|like jackals|Jer.14.6|n
 פָּקִיד|an officer|Jer.20.1|n
-חֹסֶן|the wealth of|Jer.20.5|n
-וּבָתֵּי|and the houses of|Jer.19.13|n
-כָּאֵלֶּה|like these|Jer.18.13|o
-שַׁאֲלוּ|ask|Jer.18.13|a
-לְהִנָּבֵא|to prophesy|Jer.19.14|o
-יִכְלוּ|they will come to an end|Jer.16.4|a
-יְחִזְקִיָּהוּ|Chizkiyahu|Jer.15.4|p
+וְיִשְׁרֹק|and he may hiss|Jer.19.8|o
+וְקֶסֶם|and divination|Jer.14.14|n
+מַחֲשָׁבוֹת|plans|Jer.18.18|n
+וְלִנְתוֹץ|and to pull down|Jer.18.7|o
+נְתִיבוֹת|paths|Jer.18.15|n
 זַעַם|indignation|Jer.15.17|n
 בָּדָד|alone|Jer.15.17|n
-וְלָתֵת|to give|Jer.17.10|o
-כֶּעָרִים|like the cities|Jer.20.16|n
-עָלָתָה|it has gone up|Jer.14.2|a
-יָצָאתִי|I went out|Jer.14.18|a
-וְנִקְחָה|and we will take|Jer.20.10|o
-וְהַעֲבַרְתִּי|and I will make to pass|Jer.15.14|a
-גְּבוּלֶיךָ|your territories|Jer.15.13|n
-שָׁמָרוּ|they kept|Jer.16.11|a
-חֵילְךָ|your wealth|Jer.15.13|n
-אָסַפְתִּי|I have withdrawn|Jer.16.5|a
-נִבֵּאתָ|you prophesied|Jer.20.6|a
-אֶזְכְּרֶנּוּ|I will remember him|Jer.20.9|a
-וּמִזִּקְנֵי|and some of elders of|Jer.19.1|o
-כָּלוּ|they have failed|Jer.14.6|a
-רֹדְפַי|my pursuers|Jer.17.18|o
-וּנְחֹשֶׁת|and bronze|Jer.15.12|n
-לְקַדֵּשׁ|to set apart as holy|Jer.17.27|o
-אֶזְעָק|I cry out|Jer.20.8|a
-מָאַסְתָּ|have you rejected|Jer.14.19|a
+רָצָם|he has accepted them|Jer.14.10|a
 מַחֲשָׁבָה|a plan|Jer.18.11|n
 מֵאֲנָה|it has refused|Jer.15.18|a
-יִנָּתְשׁוּ|are they plucked up|Jer.18.14|a
-רָצָם|he has accepted them|Jer.14.10|a
-מִשְׁנֵה|the double of|Jer.16.18|n
 יָקָר|precious|Jer.15.19|o
-יָשַׁר|it was pleasing|Jer.18.4|a
 וּתְרוּעָה|and a shout of alarm|Jer.20.16|n
+מִשְׁנֵה|the double of|Jer.16.18|n
 מוֹצָא|the utterance of|Jer.17.16|n
-לֵאמוֹר|saying|Jer.18.5|o
-וְאָמַרְתִּי|and I will say|Jer.20.9|a
-וֶהֱבִיאוּם|and they will bring them|Jer.20.5|a
-וּלְקָחוּם|and they will take them|Jer.20.5|a
-קַחַת|to accept|Jer.17.23|o
-וְהַחֶרֶב|and the sword|Jer.14.16|n
-בְּנֹתֵיהֶם|their daughters|Jer.19.9|n
-בְּלִבִּי|in my heart|Jer.20.9|n
-וָלֵב|and heart|Jer.20.12|n
-וְיִפְקֹד|so he may punish|Jer.14.10|o
-עֲוֹנֵנוּ|our iniquity|Jer.16.10|n
-חַטֹּאותֶיךָ|your sins|Jer.15.13|n
-יִכָּתֵבוּ|they will be written down|Jer.17.13|a
-עָזָבוּ|they forsook|Jer.16.11|a
-תֹּאבַד|it will be lost|Jer.18.18|a
-בֶּהֱמַת|the animal of|Jer.15.3|n
-וְעֵצָה|and counsel|Jer.18.18|n
-שְׂפָתַי|my lips|Jer.17.16|n
-וְקָנִיתָ|and you will buy|Jer.19.1|a
-אַלְמְנֹתָיו|its widows|Jer.15.8|n
-עֻזִּי|my strength|Jer.16.19|n
-הַגְּבֹהוֹת|high|Jer.17.2|o
-בַּשֶּׁבִי|in captivity|Jer.20.6|n
-וְיוֹמָם|and by day|Jer.14.17|o
+יָשַׁר|it was pleasing|Jer.18.4|a
+יִנָּתְשׁוּ|they are plucked up|Jer.18.14|a
+מַרְפֵּא|healing|Jer.14.19|n
+כָּרוּ|they have dug|Jer.18.20|a
+חָפוּ|they have covered|Jer.14.4|a
+שׁוּחָה|a pit|Jer.18.20|n
+מְמוֹתֵי|the deaths of|Jer.16.4|n
 תְּהִלָּתִי|my praise|Jer.17.14|n
+אַלְמְנֹתָיו|its widows|Jer.15.8|n
+בַּשֶּׁבִי|in captivity|Jer.20.6|n
+נֶצַח|perpetuity|Jer.15.18|n
+הַגְּבֹהוֹת|high|Jer.17.2|o
 שָׁרָשָׁיו|its roots|Jer.17.8|n
-צָהֳרָיִם|noon|Jer.20.16|n
 יְפֻתֶּה|he will be deceived|Jer.20.10|a
-שִׁירוּ|sing|Jer.20.13|a`,
-`כִּי|for|Jer.21.2|o
-מִי|who?|Jer.21.13|o
-יַעַן|because|Jer.23.38|o
-הֵם|they|Jer.22.27|o
-חִזְקִיָּהוּ|Chizkiyahu|Jer.26.18|p
-עֲלֵיכֶם|on you|Jer.21.4|o
-שָׁמָּה|to there|Jer.22.27|o
-צִדְקִיָּהוּ|Tzidkiyahu|Jer.21.1|p
-מִבֵּית|from the house of|Jer.26.10|n
-קַח|take|Jer.25.15|a
-מַלְאָכִים|messengers|Jer.27.3|n
-הַכֵּלִים|the articles|Jer.27.18|n
-הַגּוֹי|the nation|Jer.25.12|n
-וּמַה|and what?|Jer.23.35|o
-כִּסְאוֹ|his throne|Jer.22.4|n
-יֵשׁ|there|Jer.27.18|o
-אִתָּם|with them|Jer.27.18|o
-צֹאנִי|my flock|Jer.23.2|n
-תִּשְׁמְעוּ|you listen|Jer.23.16|a
-וְדִבַּרְתָּ|and you will speak|Jer.22.1|a
-הָאֵשׁ|the fire|Jer.22.7|n
-לִבִּי|my heart|Jer.23.9|n
-מְהֵרָה|quickly|Jer.27.16|o
-נְבִיאֵי|the prophets of|Jer.23.15|n
-יִשְׁמְעוּ|they will listen|Jer.26.3|a
-בָּרָעָב|by famine|Jer.27.13|n
-צִידוֹן|Tzidon|Jer.25.22|p
-לְרָעָה|for harm|Jer.21.10|n
-יִרְמְיָה|Yirmiyahu|Jer.27.1|p
-כּוֹס|the cup of|Jer.25.15|n
-לְחָרְבָּה|a desolation|Jer.25.11|n
+נִקְמָתְךָ|your vengeance|Jer.20.12|n
+צָהֳרָיִם|noon|Jer.20.16|n
+עָלֵהוּ|its leafage|Jer.17.8|n
+חֹם|heat|Jer.17.8|n
+וּמְנוּסִי|and my place of escape|Jer.16.19|n
+בְּעָתָה|terror|Jer.14.19|n
+וּפְדִתִיךָ|and I will ransom you|Jer.15.21|a
+וְלִנְטֹעַ|and to plant|Jer.18.9|o
+רֹצָם|accepting them|Jer.14.12|o
+וְאַלְמָנוֹת|and widows|Jer.18.21|n
+הִדִּיחָם|he had banished them|Jer.16.15|a
+אֵחַתָּה|I be dismayed|Jer.17.18|o
+תָּפֵר|you break|Jer.14.21|a
+וּנְקַוֶּה|so we may wait eagerly|Jer.14.22|o
+וּמַכָּתִי|and my wound|Jer.15.18|n
+בְּנִבְלַת|with the corpse of|Jer.16.18|n
+מַכֹּתֶהָ|its wounds|Jer.19.8|n
+עָצֻר|shut up|Jer.20.9|o
+הִפְגַּעְתִּי|I will cause to plead|Jer.15.11|a
+נַקְשִׁיבָה|we pay attention|Jer.18.18|o
+הַקְשִׁיבָה|be attentive|Jer.18.19|a
+הָרַחֲמִים|compassion|Jer.16.5|n
+מֵאַפְסֵי|from the ends of|Jer.16.19|n
+בַּחוּרֵיהֶם|their young men|Jer.18.21|n
+וּבְזָזוּם|and they will plunder them|Jer.20.5|a
+נָטַשְׁתְּ|you abandoned|Jer.15.6|a
+וָאֶזְרֵם|and I have winnowed them|Jer.15.7|a
+וְהָכְלְמוּ|and they are humiliated|Jer.14.3|a
+כַּלְכֵל|to hold in|Jer.20.9|o
+וּמָעֻזִּי|and my stronghold|Jer.16.19|n
+תֶּמְחִי|you wipe out|Jer.18.23|a
+וְהִנָּקֶם|and avenge yourself|Jer.15.15|a
+וּמִשְׁנֶה|and double|Jer.17.18|n
+נִצְפַּן|it has been concealed|Jer.16.17|a
+בַּחֹמֶר|with the clay|Jer.18.4|n
+כַּחֹמֶר|like the clay|Jer.18.6|n
+טָמְנוּ|they have hidden|Jer.18.22|a
+רִשְׁעֵנוּ|our wickedness|Jer.14.20|n
+לִסְפּוֹד|to lament|Jer.16.5|o
+גַּגֹּתֵיהֶם|their roofs|Jer.19.13|n
+בְּבֹשֶׁת|in shame|Jer.20.18|n
+חָשָׂכוּ|they have restrained|Jer.14.10|a
+הִקְשׁוּ|they have stiffened|Jer.19.15|a
+פִּתִּיתַנִי|you deceived me|Jer.20.7|a
+וָאֶפָּת|and I was deceived|Jer.20.7|a
+וְאַדִּרֵיהֶם|and their noble|Jer.14.3|o
+חֹקֵר|searching|Jer.17.10|o
+וּפַחִים|and snares|Jer.18.22|n
+נִקְמָתֵנוּ|our vengeance|Jer.20.10|n
+הִתְאַוֵּיתִי|I have desired|Jer.17.16|a
+תִּנְאַץ|you spurn|Jer.14.21|a
+תְּנַבֵּל|you treat with contempt|Jer.14.21|a
+בְּמָצוֹר|in siege|Jer.19.9|n
+תָּנֹד|you show sympathy|Jer.16.5|a
+וְיָנִיד|and he may wag|Jer.18.16|o
+בִּשַּׂר|he bore news|Jer.20.15|a
+צְעִירֵיהֶם|their servants|Jer.14.3|o
+שִׁכַּלְתִּי|I have made childless|Jer.15.7|a
+מֵחוֹל|more than the sand of|Jer.15.8|n
+וְרֶגַע|and a moment|Jer.18.9|n
+יָצֻמוּ|they will fast|Jer.14.12|a
+סָחֲרוּ|they have gone about|Jer.14.18|a
+וֶאֱלִיל|and an idol|Jer.14.14|n
+מַחֲסִי|my refuge|Jer.17.17|n
+שֶׁלֶג|the snow of|Jer.18.14|n
+וְנִלְאֵיתִי|and I will be weary|Jer.20.9|a
+וְצָדוּם|and they will hunt them|Jer.16.16|a
+לֹעֵג|mocking|Jer.20.7|o
+קָדְרוּ|they are in mourning|Jer.14.2|a
+וְחָפֵרָה|and she is abashed|Jer.15.9|a
+יְקָרָהּ|its precious thing|Jer.20.5|n
+אֻמְלְלוּ|they are languishing|Jer.14.2|a
+וָאֶעְלֹז|and I rejoiced|Jer.15.17|a
+נוֹזְלִים|flowing|Jer.18.14|o
+יְגִיעָהּ|its property|Jer.20.5|n
+הֲרַת|pregnant of|Jer.20.17|o
+תִּדְמֶינָה|they cease|Jer.14.17|a
+לְאֶרֶךְ|to length of|Jer.15.15|o
+מִבְטַחוֹ|his trust|Jer.17.7|n
+לִשְׂחוֹק|a laughing stock|Jer.20.7|n
+שָׁאֲפוּ|they have panted for|Jer.14.6|a
+יִפְרְסוּ|they will break|Jer.16.7|a
+וְיָגוֹן|and sorrow|Jer.20.18|n
+וְחָפוּ|and they have covered|Jer.14.3|a
+מְשׁוּבֹתֵינוּ|our apostasies|Jer.14.7|n
+נָפְחָה|it has panted|Jer.15.9|a
+נָשִׁיתִי|I have lent|Jer.15.10|a
+נָשׁוּ|they have lent|Jer.15.10|a
+הֲרָרִי|my mountain|Jer.17.3|n
+אַיֶּלֶת|a doe|Jer.14.5|n
+לִמְחִתָּה|an object of terror|Jer.17.17|n
+יָצִיקוּ|they will press|Jer.19.9|a
+וּפְרָאִים|and wild donkeys|Jer.14.6|n
+גָּעֲלָה|it does abhor|Jer.14.19|a
+שָׁתוּל|planted|Jer.17.8|o
+אַצְתִּי|I have hastened|Jer.17.16|a
+וְהַגִּרֵם|and pour them|Jer.18.21|a
+וְשָׁמַטְתָּה|and you will let fall|Jer.17.4|a
+וְאָנֻשׁ|and incurable|Jer.17.9|o
+וּבַקֹּתִי|and I will make void|Jer.19.7|a
+דִּבַּת|the whispering of|Jer.20.10|n
+יִתְגֹּדַד|anyone will cut himself|Jer.16.6|a
+לְמָגוֹר|into a terror|Jer.20.4|n
+יִדְאָג|it will be anxious|Jer.17.8|a
+שַׁכֻּלוֹת|childless|Jer.18.21|o
+וּכְאֹרֵחַ|and like a traveler|Jer.14.8|o
+וְתַרְמִית|and the deceitfulness of|Jer.14.14|n
+רְבִבִים|copious showers|Jer.14.22|n
+כְּאֵבִי|my pain|Jer.15.18|n
+נוֹאָשׁ|despairing|Jer.18.12|o
+וּבְמָצוֹק|and in distress|Jer.19.9|n`,
+`כּוֹס|the cup of|Jer.25.15|n
 חֵפֶץ|pleasure|Jer.22.28|n
-נָקִי|innocent|Jer.22.3|o
-לָדַעַת|to know|Jer.24.7|o
-חֵמָה|rage|Jer.23.19|n
-בְּיָד|by a hand|Jer.21.5|n
-וַהֲשִׁבֹתִי|and I will bring back|Jer.23.3|a
-בְּשַׁעֲרֵי|in the gates of|Jer.22.4|n
-וָאֶקַּח|and I took|Jer.25.17|a
-הִרְאַנִי|he showed me|Jer.24.1|a
+רֹעַ|the wickedness of|Jer.21.12|n
 חֲזָקָה|strong|Jer.21.5|o
-נְאוֹת|the pastures of|Jer.23.10|n
-רֵד|go down|Jer.22.1|a
-קָדְשׁוֹ|his holiness|Jer.23.9|n
-לְשׁוֹנָם|their tongue|Jer.23.31|n
-חָתָן|a bridegroom|Jer.25.10|n
-בְּבֵיתִי|in my house|Jer.23.11|n
-שָׂרָיו|his officials|Jer.24.8|n
-וּנְתַתִּים|and I will make them|Jer.24.9|a
-תִּשְׁתּוּ|you will drink|Jer.25.28|a
-פְּקֻדָּתָם|their punishment|Jer.23.12|n
+מַעַלְלֵיהֶם|their deeds|Jer.26.3|n
 מִבְחַר|the choicest of|Jer.22.7|n
-מִשְׁפְּחוֹת|the clans of|Jer.25.9|n
-יִצְלַח|he will prosper|Jer.22.30|a
-חֲבָלִים|labor-pains|Jer.22.23|n
 אָבְלָה|it has dried up|Jer.23.10|a
 אָלָה|a curse|Jer.23.10|n
-יָשֻׁבוּ|they will return|Jer.24.7|a
-וְרָאָה|and he will see|Jer.22.10|a
-וְדָם|and blood|Jer.22.3|n
-וּבְחֵמָה|and in rage|Jer.21.5|n
-לִנְבוּכַדְרֶאצַּר|of Nevuchadnetzar|Jer.25.1|p
-וְאֶבְיוֹן|and needy|Jer.22.16|o
+נִבְלָתוֹ|his corpse|Jer.26.23|n
 שָׁאוֹן|an uproar|Jer.25.31|n
-וְאַלְמָנָה|and widow|Jer.22.3|n
-כְּכַלּוֹת|when had finished|Jer.26.8|o
-אָמַרְתְּ|you said|Jer.22.21|a
-בְּלֹא|with not|Jer.22.13|o
-וּנְתַתָּם|and you will put them|Jer.27.2|a
-תֵּאָכַלְנָה|they will be eaten|Jer.24.2|a
-תַּעַבְדוּ|you will serve|Jer.27.9|a
-מַמְלֶכֶת|the reign of|Jer.27.1|n
-וְאוֹר|and the light of|Jer.25.10|n
 בְּרֵאשִׁית|in the beginning of|Jer.26.1|n
-וְעַמּוֹ|and his people|Jer.22.4|n
-דְּבָרָי|my words|Jer.25.8|n
-מִיָּדְךָ|from your hand|Jer.25.28|n
-מִזִּקְנֵי|from elders of|Jer.26.17|o
+חֶמְדָּה|desire|Jer.25.34|n
 חָרְבָּה|a ruin|Jer.27.17|n
+נָוֵהוּ|his habitation|Jer.25.30|n
 הַיּוֹנָה|the oppressor|Jer.25.38|o
-בַּשְּׁעָרִים|in the gates|Jer.22.2|n
-אָזְנְכֶם|your ear|Jer.25.4|n
-וּבָעֲרָה|and it will burn|Jer.21.12|a
+יִשְׁאָג|he will roar|Jer.25.30|a
 בְּעֹל|in the yoke of|Jer.27.8|n
 הַצָּרִים|who are laying siege|Jer.21.4|o
-גָּזוּל|has been robbed|Jer.21.12|o
-וּשְׁבוּ|and dwell|Jer.25.5|a
-וְלַאֲבוֹתֵיכֶם|and to your ancestors|Jer.23.39|n
-פָּקְדִי|I give attention to|Jer.27.22|o
-בְּקִרְבִּי|in my inner being|Jer.23.9|n
-נִשְׁבַּר|it is broken|Jer.23.9|a
-וְרָבוּ|and they will increase|Jer.23.3|a
-וַאֲבַדְתֶּם|and you will perish|Jer.27.10|a
-הֵיטִיבוּ|make good|Jer.26.13|a
-וְהוֹי|and alas|Jer.22.18|o
-יֵעוֹר|it will be roused|Jer.25.32|a
 נִבְזֶה|despised|Jer.22.28|o
 הַכּוֹס|the cup|Jer.25.17|n
-יִשְׁאַג|he will roar|Jer.25.30|a
-בִּשְׁרִרוּת|in the stubbornness of|Jer.23.17|n
-מַרְעִיתָם|their pasture|Jer.25.36|n
 בְּסוֹד|in the council of|Jer.23.18|n
+יִשְׁאַג|he will roar|Jer.25.30|a
 דִּין|the cause of|Jer.22.16|n
-וְהִכָּם|and he will strike them down|Jer.21.7|a
-וְאָסַפְתִּי|and I will gather|Jer.21.4|a
-מְרֵעִים|evil-doers|Jer.23.14|o
-קְצוּצֵי|are cut off of|Jer.25.23|o
-בִּינָה|understanding|Jer.23.20|n
-יִתֶּן|he gives|Jer.22.13|a
-וְיֵרֶא|so he may see|Jer.23.18|a
-וְיַעֲלֶה|and he may go up|Jer.21.2|o
-יֹצֵאת|about to go forth|Jer.25.32|o
-וְשָׁלַח|and he sent|Jer.25.4|a
-מִגּוֹי|from nation|Jer.25.32|n
-מְנַשְּׂאִים|lifting|Jer.22.27|o
-וְעָבְרוּ|and they will pass by|Jer.22.8|a
-הַנְּבִיאִם|the prophets|Jer.23.31|n
-הַטֹּבוֹת|good|Jer.24.3|o
-יַעֲבֹד|he works|Jer.22.13|a
-יַעַבְדוּ|they will serve|Jer.27.8|a
-יִירְאוּ|they will be afraid|Jer.23.4|a
-וְחִזְּקוּ|and they have strengthened|Jer.23.14|a
-יִשְׁתֶּה|he will drink|Jer.25.26|a
-תִּרְעֶה|it will shepherd|Jer.22.22|a
-וְהַצִּילוּ|and deliver|Jer.21.12|a
-יְסַפְּרוּ|they recount|Jer.23.27|a
-וַיְסַפְּרוּם|and they have recounted them|Jer.23.32|a
-וְקִדַּשְׁתִּי|and I will consecrate|Jer.22.7|a
-בָּאָרֶז|with cedar|Jer.22.14|n
-בָּאֲרָזִים|among the cedars|Jer.22.23|n
+מַרְעִיתָם|their pasture|Jer.25.36|n
+בִּשְׁרִרוּת|in the stubbornness of|Jer.23.17|n
+וּנְטַעְתִּים|and I will plant them|Jer.24.6|a
+צַוָּארֶךָ|your neck|Jer.27.2|n
+אֶתּוֹשׁ|I will pluck up|Jer.24.6|a
+לִטְבוֹחַ|to slaughter|Jer.25.34|o
 הִדַּחְתִּי|I have banished|Jer.23.3|a
+וַיַּתְעוּ|and they caused to err|Jer.23.13|a
 בְּדֶבֶר|by a pestilence|Jer.21.6|n
 הַדֶּבֶר|the pestilence|Jer.21.7|n
-שָׁכְחוּ|they forgot|Jer.23.27|a
 הַדָּבֶר|the pestilence|Jer.24.10|n
-יִסָּתֵר|will he hide himself|Jer.23.24|a
-כַּתְּאֵנִים|like the figs|Jer.24.5|n
-וַיַּתְעוּ|and they caused to err|Jer.23.13|a
-הֶחָרָשׁ|the craftsman|Jer.24.1|n
 צַוָּארוֹ|its neck|Jer.27.8|n
-וְסַעַר|and a storm|Jer.23.19|n
-חֲלֹמוֹת|the dreams of|Jer.23.32|n
+כַּתְּאֵנִים|like the figs|Jer.24.5|n
+הֶחָרָשׁ|the craftsman|Jer.24.1|n
 לִקְלָלָה|into a curse|Jer.26.6|n
+וְסַעַר|and a storm|Jer.23.19|n
+צַעֲקַת|the cry of distress of|Jer.25.36|n
 וּמֵרֹעַ|and from the wickedness of|Jer.23.22|n
-עֲשֹׂתוֹ|he has brought about|Jer.23.20|o
-יְמֵיכֶם|your days|Jer.25.34|n
-נוֹשָׁבוּ|they are inhabited|Jer.22.6|a
-רָעָתֵךְ|your wickedness|Jer.22.22|n
-לְרַע|for harm|Jer.25.7|o
-הֲקִימוֹ|he has carried out|Jer.23.20|o
-וְשַׂמְתִּים|and I will make them|Jer.25.9|a
-וְהַנָּבִיא|and the prophet|Jer.23.34|n
-לְעָבְדוֹ|to serve him|Jer.27.6|o
-תִּוָּשַׁע|it will be saved|Jer.23.6|a
-יֵאָסְפוּ|they will be gathered|Jer.25.33|a
-וּבַסּוּסִים|and on horses|Jer.22.4|n
-בָּרֶכֶב|in chariot|Jer.22.4|n
-מִזַּרְעוֹ|any of his offspring|Jer.22.30|n
-וּשְׂרָפָהּ|and he will burn it|Jer.21.10|a
-תִּשְׁפְּכוּ|you shed|Jer.22.3|a
-הָרְשָׁעִים|the wicked|Jer.25.31|n
-הַחֹשְׁבִים|who plan|Jer.23.27|o
-כִּפְרִי|according to the fruit of|Jer.21.14|n
-אַדִּיחֵם|I will banish them|Jer.24.9|a
-הַקְּרֹבִים|near|Jer.25.26|o
+לִשְׁרֵקָה|into a hissing|Jer.25.18|n
 יָחוּל|it will whirl about|Jer.23.19|a
-תֵּחָרֵשׁ|it will be plowed|Jer.26.18|a
+אַדִּיחֵם|I will banish them|Jer.24.9|a
+אֶהֱרֹס|I will tear down|Jer.24.6|a
 יִסָּפְדוּ|they will be mourned|Jer.25.33|a
-הַדַּעַת|the knowledge|Jer.22.16|n
-סַעֲרַת|the storm of|Jer.23.19|n
-חֲלֹמֹתֵיכֶם|your dreams|Jer.27.9|n
 וּבְקֶצֶף|and in wrath|Jer.21.5|n
+וּפָרוּ|and they will be fruitful|Jer.23.3|a
+חָלַמְתִּי|I have dreamed|Jer.23.25|a
+סַעֲרַת|the storm of|Jer.23.19|n
+מְזִמּוֹת|the purposes of|Jer.23.20|n
 מֵרֹעַ|from badness|Jer.24.8|n
+מֵהָלְאָה|from beyond|Jer.22.19|o
 וְהֵטַלְתִּי|and I will throw out|Jer.22.26|a
-מֵהָלְאָה|from beyond|Jer.22.19|o`,
-`יִשְׂרָאֵל|Yisrael|Jer.28.2|p
-יִהְיֶה|it will be|Jer.33.12|a
-דִּבֶּר|he spoke|Jer.30.4|a
-יָמִים|days|Jer.28.3|n
-בָּאוּ|they have come|Jer.32.24|a
-שְׁמִי|my name|Jer.32.34|n
-וְהֵמָּה|and they|Jer.31.1|o
-אַחֲרֵיהֶם|after them|Jer.29.18|o
-נְבוּכַדְרֶאצַּר|Nevuchadnetzar|Jer.29.21|p
-אֶפְרָיִם|Efrayim|Jer.31.6|p
-דִּבַּרְתָּ|you have spoken|Jer.28.16|a
-שְׁמַע|listen|Jer.28.15|a
-בַּחֹדֶשׁ|in the month|Jer.28.1|n
-לִבָּם|their heart|Jer.31.33|n
-צְבָא|the host of|Jer.33.22|n
-זָרִים|strangers|Jer.30.8|o
-מִירוּשָׁלִַם|from Yerushalayim|Jer.29.1|p
-נַפְשָׁם|their life|Jer.31.12|n
-עֲוֹנָם|their iniquity|Jer.33.8|n
-כַּיּוֹם|as the day|Jer.32.20|n
-בְּרִיתִי|my covenant|Jer.31.32|n
-וְיָשְׁבוּ|and they will dwell|Jer.31.24|a
-שְׁבוּת|the captivity of|Jer.30.3|n
-צְדָקָה|righteousness|Jer.33.15|n
-בָּתִּים|houses|Jer.29.5|n
-שָׂשׂוֹן|joy|Jer.33.9|n
+חֹרֵי|the nobles of|Jer.27.20|n
+מוֹסֵרוֹת|fetters|Jer.27.2|n
+מַרְעִיתִי|my pasture|Jer.23.1|n
+לַעֲנָה|wormwood|Jer.23.15|n
+מָנוֹס|a place of escape|Jer.25.35|n
+וְסָפוּן|and paneled|Jer.22.14|o
+יָגוֹר|fearful|Jer.22.25|o
+בְּיַעְרָהּ|in its forest|Jer.21.14|n
+מִתְחוֹלֵל|whirling|Jer.23.19|o
+לְשִׁמְמוֹת|into the desolations of|Jer.25.12|n
+הַרְחִיק|to remove far away|Jer.27.10|o
+וּצְעָקִי|and cry out|Jer.22.20|a
+וְצַעֲקִי|and cry out|Jer.22.20|a
+וַתַּדִּחוּם|and you have driven them away|Jer.23.2|a
+וְהִדַּחְתִּי|and I will drive out|Jer.27.10|a
+הַדִּיחִי|I to drive out|Jer.27.15|o
+תַּכְעִיסוּ|you must provoke to anger|Jer.25.6|a
+אַכִּיר|I will regard|Jer.24.5|a
+מִנְּעוּרַיִךְ|since your youth|Jer.22.21|n
+הִקְשִׁיב|he has paid attention to|Jer.23.18|a
+וּלְחָרְבוֹת|and into the ruins of|Jer.25.9|n
+צַוְּארֵיכֶם|your necks|Jer.27.12|n
+יְמָאֲנוּ|they will refuse|Jer.25.28|a
+תֶּחֱרַב|it will be desolate|Jer.26.9|a
+כִּתְאֵנֵי|like the figs of|Jer.24.2|n
+הַתְּאֵנִים|the figs|Jer.24.3|n
+וְכַתְּאֵנִים|and like the figs|Jer.24.8|n
+וּלְמָשָׁל|and into a byword|Jer.24.9|n
+וַיִּקָּהֵל|and it assembled|Jer.26.9|a
+וְנִכְלַמְתְּ|and you will be humiliated|Jer.22.22|a
+כְּפָעֳלָם|according to their deed|Jer.25.14|n
+עוֹשֵׁק|an oppressor|Jer.21.12|o
+נְוֵהֶן|their pasture|Jer.23.3|n
+כַּכְּפִיר|like young lion|Jer.25.38|n
+חַלּוֹנָי|my windows|Jer.22.14|n
+וְנָדַמּוּ|and they will be devastated|Jer.25.37|a
+חָלָמְתִּי|I have dreamed|Jer.23.25|a
+אֶתְּקֶנְךָּ|I will pull you off|Jer.22.24|a
+מֵאַדִּירֵי|from noble of|Jer.25.35|o
+אַדִּירֵי|noble of|Jer.25.36|o
+יָחוּס|he will have mercy|Jer.21.7|a
+דִּינוּ|judge|Jer.21.12|a
+תָּנֻדוּ|you show sympathy|Jer.22.10|a
+הֹדוֹ|his splendor|Jer.22.18|n
+בִּצְעֶךָ|your unjust gain|Jer.22.17|n
+נָפוּץ|smashed|Jer.22.28|o
+תִּגְרַע|you hold back|Jer.26.2|a
+בְּסוֹדִי|in my council|Jer.23.22|n
+וַעֲלִיּוֹתָיו|and his upper rooms|Jer.22.13|n
+וַעֲלִיּוֹת|and upper rooms|Jer.22.14|n
+קֹסְמֵיכֶם|your diviners|Jer.27.9|o
+תֹּנוּ|you maltreat|Jer.22.3|a
+וְשִׁכְרוּ|and become drunk|Jer.25.27|a
+וּמִמְּעוֹן|and from the dwelling of|Jer.25.30|n
+לַתֶּבֶן|to the straw|Jer.23.28|n
+הָעֹשֶׁק|oppression|Jer.22.17|n
+קְבוּרַת|the burial of|Jer.22.19|n
+חוֹתָם|a signet ring|Jer.22.24|n
+הוּטֲלוּ|they have been thrown out|Jer.22.28|a
+הַבָּר|the grain|Jer.23.28|n
+נֵחַנְתְּ|you will groan|Jer.22.23|a
+וּמֹטוֹת|and yoke-bars|Jer.27.2|n
+חָנֵפוּ|they are polluted|Jer.23.11|a
+עֹנְנֵיכֶם|your soothsayers|Jer.27.9|o
+בָּאֲפֵלָה|in the darkness|Jer.23.12|n
+בַּמִּסְתָּרִים|in hiding places|Jer.23.24|n
+בִּמְעוֹנוֹתֵינוּ|in our hiding places|Jer.21.13|n
+תַּחְמֹסוּ|you treat violently|Jer.22.3|a
+בְּשַׁלְוֹתַיִךְ|in your prosperity|Jer.22.21|n
+יִדַּחוּ|they will be pushed down|Jer.23.12|a
+דּוּדָאֵי|the baskets of|Jer.24.1|n
+הַדּוּד|the basket|Jer.24.2|n
+וְהַדּוּד|and the basket|Jer.24.2|n
+הַמַּסְגֵּר|the smith|Jer.24.1|n
+תַּרְמִת|the deceitfulness of|Jer.23.26|n
+וְנָשִׁיתִי|and I will surely|Jer.23.39|a`,
+`לָבֶטַח|to security|Jer.32.37|n
+הַגּוֹלָה|the exile|Jer.28.6|n
 עֹל|the yoke of|Jer.28.2|n
-נִתְּנָה|it has been given|Jer.32.24|a
-וּבָרָעָב|and by famine|Jer.32.36|n
 הַמִּדָּה|measurement|Jer.31.39|n
 עִוֵּר|blind|Jer.31.8|o
-וְשָׁבוּ|and they will return|Jer.31.16|a
-הָיִיתִי|I have become|Jer.31.9|a
-עֹד|again|Jer.33.13|o
-יִמָּלֵט|he will escape|Jer.32.4|a
-תִּרְאֶינָה|they will see|Jer.32.4|a
-כַּיּוֹלֵדָה|like giving birth|Jer.30.6|o
-בְּאַחֲרִית|at the end of|Jer.30.24|n
-הַנִּבְּאִים|who are prophesying|Jer.29.21|o
-כָּמֹהוּ|like it|Jer.30.7|o
-סָרָה|rebellion|Jer.28.16|n
-וּבַדָּבֶר|and by pestilence|Jer.32.36|n
-וּבְעָרֵי|and in the cities of|Jer.32.44|n
-הֵבֵאתִי|I have brought|Jer.32.42|a
-יָצְאָה|it has gone out|Jer.30.23|a
-אָכְלוּ|they have eaten|Jer.31.29|a
-וְעָבְדוּ|and they will serve|Jer.30.9|a
-קָהָל|a company|Jer.31.8|n
-וְאֶפְרַיִם|and Efrayim|Jer.31.9|p
-זָכָר|a male|Jer.30.6|o
-מִירוּשָׁלִָם|from Yerushalayim|Jer.29.1|p
-סְפָרִים|letters|Jer.29.25|n
-מַחֲרִיד|terrifies|Jer.30.10|o
+בַּשְּׁבִי|in captivity|Jer.30.16|n
 כַּלָּה|a bride|Jer.33.11|n
-קְנֵה|buy|Jer.32.7|a
 הַמִּקְנָה|the purchase|Jer.32.11|n
-הִכֵּיתִי|I struck down|Jer.33.5|a
-בְּשׁוּבִי|when I turn back|Jer.31.23|o
-אֶשְׁבֹּר|I will break|Jer.28.4|a
-וּלְכָדָהּ|and he will capture it|Jer.32.3|a
-צִדְקִיָּה|Tzidkiyahu|Jer.28.1|p
-צָרִים|laying siege|Jer.32.2|o
+מְשַׂחֲקִים|merry makers|Jer.30.19|o
+טוּב|the good thing of|Jer.31.12|n
 עָצְמוּ|they are numerous|Jer.30.14|a
-פֹּקֵד|about to visit|Jer.29.32|o
-מֵשִׁיב|bring back|Jer.28.3|o
+מִמֶּרְחָק|from a distance|Jer.31.10|n
 צַוַּאר|the neck of|Jer.28.10|n
-וְהִנְּךָ|and there you|Jer.32.24|o
-וְכָרַתִּי|and I will make|Jer.31.31|a
-וְיִרְמְיָהוּ|and Yirmiyahu|Jer.32.2|p
-בְּקִרְבָּם|in their inner being|Jer.31.33|n
-אַרְבֶּה|I will increase|Jer.33.22|a
-רֹב|the greatness of|Jer.30.14|n
+הִדַּחְתִּים|I have banished them|Jer.29.18|a
 אַכְזָרִי|a cruel|Jer.30.14|o
 יִשְׂחָק|Yitzchak|Jer.33.26|p
-וּמִכָּל|and from all|Jer.29.14|n
-וּבַחֲמָתִי|and in my rage|Jer.32.37|n
-בִּבְכִי|with weeping|Jer.31.9|n
+לְהַכְעִסֵנִי|to provoke to anger me|Jer.32.32|o
+תֵּחַת|you be dismayed|Jer.30.10|a
 מֵעַי|my inward parts|Jer.31.20|n
 עֶדְרוֹ|his flock|Jer.31.10|n
-וּמֵאֵין|and from not|Jer.33.10|n
-הִגְלֵיתִי|I sent into exile|Jer.29.4|a
+גַּלָּיו|its waves|Jer.31.35|n
 שְׁבוּתָם|their captivity|Jer.31.23|n
-דֹּדִי|my uncle|Jer.32.8|n
 הֶחָתוּם|the sealed|Jer.32.11|o
 תִּקְהֶינָה|they will be blunt|Jer.31.29|a
-עָרָיו|its cities|Jer.31.24|n
-לְהוֹצִיאָם|to bring them out|Jer.31.32|o
-וָאֵדַע|and I knew|Jer.32.8|a
-עֲוֹנֵךְ|your iniquity|Jer.30.14|n
-הַנִּלְחָמִים|who are fighting|Jer.32.24|o
-וְזֶרַע|and the seed of|Jer.31.27|n
-יִשְׂבָּעוּ|they will be satisfied|Jer.31.14|a
-אֶסְלַח|I will forgive|Jer.31.34|a
-פִּנַּת|the corner of|Jer.31.40|n
+מוּסַר|the correction of|Jer.30.14|n
 וְכוֹכָבִים|and stars|Jer.31.35|n
+פִּנַּת|the corner of|Jer.31.40|n
 מֹטוֹת|the yoke-bars of|Jer.28.13|n
 גַּנּוֹת|gardens|Jer.29.5|n
+חָרֵב|desolate|Jer.33.10|o
+אָנוּשׁ|incurable|Jer.30.12|o
 לִמְשִׁסָּה|plunder|Jer.30.16|n
-לְטוֹב|for good|Jer.32.39|o
-וּלְהַאֲבִיד|and to destroy|Jer.31.28|o
-אָהֳלֵי|the tents of|Jer.30.18|n
-וְלִנְתוֹץ|and to pull down|Jer.31.28|o
-צַוָּארֶךָ|your neck|Jer.30.8|n
-יִצְהָר|fresh oil|Jer.31.12|n
+אֶסְלַח|I will forgive|Jer.31.34|a
+פִּגְרֵי|the corpses of|Jer.33.5|n
+לִנְתוֹשׁ|to pluck up|Jer.31.28|o
+מוֹסְדֵי|the foundations of|Jer.31.37|n
 וְלִשְׁרֵקָה|and into a hissing|Jer.29.18|n
-מֵעָלָי|from with me|Jer.32.40|o
-לִבְנֵיכֶם|for your sons|Jer.29.6|n
-תִּתִּי|I gave|Jer.32.16|o
-וְשֵׁבוּ|and dwell|Jer.29.5|a
-הֲשִׁיבֵנִי|restore me|Jer.31.18|a
-שׁוּבִי|I turned away|Jer.31.19|o
-דַּבְּרִי|I speak|Jer.31.20|o
-צֵאת|went out|Jer.29.2|o
-שְׁלָחֲךָ|he sent you|Jer.28.15|a
-וּקְחוּ|and take|Jer.29.6|a
-וּלְעֵינֵי|and to the eyes of|Jer.28.5|n
-וּקְרָאתֶם|and you will call on|Jer.29.12|a
-בְּהָרֵי|on the hills of|Jer.31.5|n
-וְלַכֹּהֲנִים|and to the kohanim|Jer.33.18|n
-וְהַגִּידוּ|and declare|Jer.31.10|a
-וְאַגִּידָה|and I will tell|Jer.33.3|o
-וּבִסְבִיבֵי|and in the surroundings of|Jer.32.44|n
-לְמִלְחָמָה|of war|Jer.28.8|n
-בְּנוּ|build|Jer.29.5|a
-וְנִבְנְתָה|and it will be rebuilt|Jer.30.18|a
-וּמְצָאתֶם|and you will find|Jer.29.13|a
-שָׂדִי|my field|Jer.32.7|n
-תִּלָּחֲמוּ|you will fight|Jer.32.5|a
-וְעֵת|and a time of|Jer.30.7|n
-הַגָּלוּי|the uncovered|Jer.32.11|o
-וַיִּשְׁבְּרֵהוּ|and he broke it|Jer.28.10|a
-אֲהַבְתִּיךְ|I have loved you|Jer.31.3|a
-וְנִגַּשׁ|and he will draw near|Jer.30.21|a
-יְבָרֶכְךָ|may he bless you|Jer.31.23|a
-לְהִנָּחֵם|to be comforted|Jer.31.15|o
-תִּכּוֹן|it will be established|Jer.30.20|a
-בַּעֲדָהּ|for it|Jer.29.7|o
-תִּשְׁכּוֹן|it will dwell|Jer.33.16|a
-אֶמְאַס|I will reject|Jer.31.37|a
-בְּכֹחֲךָ|by your strength|Jer.32.17|n
 רַחֵם|surely|Jer.31.20|o
-וְלַמֵּד|and I taught|Jer.32.33|o
-הַחֻקִּים|the fixed order|Jer.31.36|n
 הָמוּ|they are in a tumult|Jer.31.20|a
 אַצְמִיחַ|I will cause to sprout|Jer.33.15|a
-וְאַהֲבַת|and a love of|Jer.31.3|n
 שָׂכָר|a reward|Jer.31.16|n
-הַמּוֹטָה|the yoke-bar|Jer.28.10|n
 וּפִסֵּחַ|and lame|Jer.31.8|o
+הַגְּאֻלָּה|redemption|Jer.32.7|n
+הַמּוֹטָה|the yoke-bar|Jer.28.10|n
 הַסֹּלְלוֹת|the mounds|Jer.32.24|n
-עָרַיִךְ|your cities|Jer.31.21|n
-מְשַׁלֵּחַ|about to send|Jer.29.17|o
-גְּדוֹלָם|their great|Jer.31.34|o
-וּלְךָ|and to you|Jer.32.8|o
-הָעוֹלָם|antiquity|Jer.28.8|n
-לְיִרְאָה|to fear|Jer.32.39|o
-כְּתָב|write|Jer.30.2|a
-וָלָיְלָה|and night|Jer.33.25|n
-וּזְקֵנִים|and old|Jer.31.13|o
-וְקִבַּצְתִּים|and I will gather them|Jer.31.8|a
-לְטַמְּאוֹ|to make impure it|Jer.32.34|o
-תִּתְבּוֹנְנוּ|you will understand|Jer.30.24|a
+חֲרָדָה|fear|Jer.30.5|n
+אֲרֻכָה|healing|Jer.30.17|n
+אֲרֻכָּה|a long|Jer.29.28|o
+לִתְהִלָּה|praise|Jer.33.9|n
+וְשִׁנֵּי|and the teeth of|Jer.31.29|n
 הַכְעִסֵנִי|to provoke to anger me|Jer.32.29|o
+וּלְתִפְאֶרֶת|and honor|Jer.33.9|n
 אֲרַחֵם|I will have compassion|Jer.30.18|a
 מַעֲלָלָיו|his deeds|Jer.32.19|n
-וּלְתִפְאֶרֶת|and honor|Jer.33.9|n
 בָּאִיִּים|in the islands|Jer.31.10|n
-וָאֶקְנֶה|and I bought|Jer.32.9|a
-הַלְלוּ|praise|Jer.31.7|a
-שִׁבְיָם|their captivity|Jer.30.10|n
-אֲנַתֵּק|I will tear apart|Jer.30.8|a
-לִתְהִלָּה|praise|Jer.33.9|n
-וְרִנְּנוּ|and they will cry out for joy|Jer.31.12|a
 וַיֶּהֱמוּ|and they roared|Jer.31.35|a
-וְשִׁנֵּי|and the teeth of|Jer.31.29|n
-יָרֵחַ|moon|Jer.31.35|n
 וְשַׂשְׂתִּי|and I will rejoice|Jer.32.41|a
-עֲיֵפָה|weary|Jer.31.25|o`,
-`מִן|from|Jer.37.21|o
-הִנְנִי|here I am|Jer.34.2|o
-עוֹלָם|perpetuity|Jer.35.6|n
-הָאִישׁ|the man|Jer.38.4|n
-וַיְדַבֵּר|and he spoke|Jer.34.6|a
-אֶתֵּן|I will give|Jer.34.21|a
-בָּרוּךְ|Baruch|Jer.36.4|p
-לְכֹל|to all|Jer.34.17|n
-כִּסֵּא|the throne of|Jer.36.30|n
-וְהָעָם|and the people|Jer.35.16|n
-שָׁמַע|he listened|Jer.36.25|a
-יְהוֹיָקִים|Yehoyakim|Jer.35.1|p
-גְּדַלְיָהוּ|Gedalyahu|Jer.39.14|p
-נַפְשְׁךָ|your life|Jer.39.18|n
-כְּכָל|according to all|Jer.38.27|n
-הַשָּׂרִים|the officials|Jer.34.10|n
-חֵיל|the army of|Jer.34.21|n
-נֹתֵן|about to give|Jer.34.2|o
-וְאָמְרוּ|and they will say|Jer.38.25|a
-הַסֵּפֶר|the scroll|Jer.36.11|n
-בְּשָׁלוֹם|in peace|Jer.34.5|n
-הַנְּבִאִים|the prophets|Jer.35.15|n
-בְּיָדָם|in their hand|Jer.38.19|n
-וְהֵבֵאתִי|and I will bring|Jer.36.31|a
-בְּיָדְךָ|in your hand|Jer.36.14|n
-הַמְּגִלָּה|the scroll|Jer.36.14|n
-וַיִּשָּׁבַע|and he swore an oath|Jer.40.9|a
-בַּחֲצַר|in the courtyard of|Jer.37.21|n
-חֵילוֹ|his army|Jer.34.1|n
+אֲנַתֵּק|I will tear apart|Jer.30.8|a
+סַעַר|a storm|Jer.30.23|n
+חָרֶשׂ|earthenware|Jer.32.14|n
+וּמַרְפֵּא|and healing|Jer.33.6|n
+אִכָּרִים|farmers|Jer.31.24|n
+וְשַׁאֲנַן|and he will be at ease|Jer.30.10|a
+הַמַּהְפֶּכֶת|the stock|Jer.29.26|n
+בֹּסֶר|sour grape|Jer.31.29|n
+רָוֶה|watered|Jer.31.12|o
+הַשּׁוֹבֵבָה|apostate|Jer.31.22|o
+נָטְעוּ|they will plant|Jer.31.5|a
+נֹטְעִים|planters|Jer.31.5|o
+וְלִנְטוֹעַ|and to plant|Jer.31.28|o
+הַמַּחֲשָׁבֹת|the plans|Jer.29.11|n
+וְזָרַעְתִּי|and I will sow|Jer.31.27|a
+נִדָּחָה|an outcast|Jer.30.17|o
+בִּמְרוֹם|on the height of|Jer.31.12|n
+יִמַּדּוּ|they will be measured|Jer.31.37|a
+יִמַּד|it will be measured|Jer.33.22|a
+תָּפֵרוּ|you will break|Jer.33.20|a
+תֻּפַר|it will be broken|Jer.33.21|a
+וּלְדָבֶר|and of pestilence|Jer.28.8|n
+וְהַדָּבֶר|and the pestilence|Jer.32.24|n
+מַכָּתֵךְ|your wound|Jer.30.12|n
+וּמִמַּכּוֹתַיִךְ|and from your wounds|Jer.30.17|n
+נְעוּרָי|my youth|Jer.31.19|n
+אֲרַחֲמֶנּוּ|I will have compassion on him|Jer.31.20|a
+מִנְּעֻרֹתֵיהֶם|since their youth|Jer.32.30|n
+שִׁבְרֵךְ|your fracture|Jer.30.15|n
+יִרְאָתִי|my fear|Jer.32.40|n
+וּבַחֻרִים|and young men|Jer.31.13|n
+וָאָעֵד|and I caused to witness|Jer.32.10|a
+יִסַּרְתַּנִי|you have disciplined me|Jer.31.18|a
+וָאִוָּסֵר|and I was disciplined|Jer.31.18|a
+וְלַהֲרֹס|and to tear down|Jer.31.28|o
+יֵהָרֵס|it will be torn down|Jer.31.40|a
+וְהַסָּרִיסִים|and the court-officials|Jer.29.2|n
+הַנְּתֻצִים|which have been pulled down|Jer.33.4|o
+וְרָגְזוּ|and they will tremble|Jer.33.9|a
+מְזָרֵה|scattered of|Jer.31.10|o
+תִּירֹשׁ|new wine|Jer.31.12|n
+נִכְלַמְתִּי|I was humiliated|Jer.31.19|a
+בַּעֵדֶר|with flock|Jer.31.24|n
+וּבְצֻרוֹת|and incomprehensible|Jer.33.3|o
+מְשַׁכְתִּיךְ|I have prolonged to you|Jer.31.3|a
+וּמֹפְתִים|and wonders|Jer.32.20|n
+וּבְמוֹפְתִים|and by wonders|Jer.32.21|n
+כְּעֵגֶל|like a calf|Jer.31.18|n
+וְתִקְוָה|and a hope|Jer.29.11|n
+תִּקְוָה|hope|Jer.31.17|n
+שְׁבוּתְכֶם|your captivity|Jer.29.14|n
+וְאַרְמוֹן|and a fortress|Jer.30.18|n
+טוּבִי|my good thing|Jer.31.14|n
+מִבֶּכִי|from weeping|Jer.31.16|n
+גַּגּוֹתֵיהֶם|their roofs|Jer.32.29|n
+מַחְלְמִים|dreaming|Jer.29.8|o
+מִנְעִי|restrain|Jer.31.16|a
+וְהִצִּיתוּ|and they will set on fire|Jer.32.29|a
+שְׂרִידֵי|the survivors of|Jer.31.2|n
+אַדִּירוֹ|its noble|Jer.30.21|o
+לַמְסִלָּה|to the highway|Jer.31.21|n
+וְיֵחָקְרוּ|so they may be explored|Jer.31.37|o
+וָאֶחְתֹּם|and I sealed|Jer.32.10|a
+וְהִסִּכוּ|and they poured out|Jer.32.29|a
+וּפָחֲדוּ|and they will be in awe|Jer.33.9|a
+יִנְאָצוּן|they spurn|Jer.33.24|a
+אֶבְלָם|their mourning|Jer.31.13|n
+מִתְנוֹדֵד|bemoaning itself|Jer.31.18|o
+מִדִּמְעָה|from tear|Jer.31.16|n
+וּשְׁנָתִי|and my sleep|Jer.31.26|n
+תִּמְעָטוּ|you diminish|Jer.29.6|a
+עָרַב|he has pledged|Jer.30.21|a
+נְקֵבָה|a female|Jer.31.22|o
+הֱקִיצֹתִי|I awoke|Jer.31.26|a
+הַפְּגָרִים|the corpses|Jer.31.40|n
+וָאֶשְׁקֲלָה|and I weighed out|Jer.32.9|a
+וָאֶשְׁקֹל|and I weighed out|Jer.32.10|a
+יִנָּתֵשׁ|it will be plucked up|Jer.31.40|a
+וְקֹסְמֵיכֶם|and your diviners|Jer.29.8|o
+דִּינֵךְ|your cause|Jer.30.13|n
+יָמֻשׁוּ|they will depart|Jer.31.36|a
+פְּקֻחוֹת|opened|Jer.32.19|o
+וּבְתַחֲנוּנִים|and with supplications|Jer.31.9|n
+אוֹבִילֵם|I will bring them|Jer.31.9|a
+תֻּפַּיִךְ|your tambourines|Jer.31.4|n
+כָּלוּא|shut up|Jer.32.2|o
+כְּלָאוֹ|he had shut him up|Jer.32.3|a
+יַשִּׁיאוּ|they deceive|Jer.29.8|a
+מַכְאֹבֵךְ|your pain|Jer.30.15|n
+דָּשֶׁן|fatness|Jer.31.14|n
+וְהַדֶּשֶׁן|and the fatty ash|Jer.31.40|n
+גָּעַרְתָּ|you have rebuked|Jer.29.27|a
+מִיגוֹנָם|from their sorrow|Jer.31.13|n
+וְרִוֵּיתִי|and I will satisfy|Jer.31.14|a
+לִפְעֻלָּתֵךְ|for your work|Jer.31.16|n
+הִרְוֵיתִי|I give water to|Jer.31.25|a
+הַיְרֻשָּׁה|possession|Jer.32.8|n
+פְּקִדִים|overseers|Jer.29.26|n
+לְהַרְגִּיעוֹ|to give rest it|Jer.31.2|o
+מוֹטֹת|the yoke-bars of|Jer.28.13|n
+שָׁקַדְתִּי|I kept watch|Jer.31.28|a
+אֶשְׁקֹד|I will keep watch|Jer.31.28|a
+וּבְמוֹרָא|and with terror|Jer.32.21|n
+וּמוֹסְרוֹתֶיךָ|and your fetters|Jer.30.8|n
+סָפַקְתִּי|I slapped|Jer.31.19|a
+הֶחָרֵב|desolate|Jer.33.12|o
+וְצַהֲלוּ|and shout for joy|Jer.31.7|a
+שַׁעֲשֻׁעִים|delight|Jer.31.20|n
+וְהַגְּבִירָה|and the queen-mother|Jer.29.2|n
+לְיֵרָקוֹן|into paleness|Jer.30.6|n
+שֹׁאסַיִךְ|plunder you|Jer.30.16|o
+בִּמְחוֹל|in the dancing of|Jer.31.4|n
+בְּמָחוֹל|with dancing|Jer.31.13|n
+הַשְּׁדֵמוֹת|the terraced fields|Jer.31.40|n`,
+`הַמְּגִלָּה|the scroll|Jer.36.14|n
 הַמַּטָּרָה|the guard|Jer.37.21|n
-אוּכַל|I am able|Jer.36.5|a
-כְּרָמִים|vineyards|Jer.39.10|n
+אָחוֹר|backwards|Jer.38.22|n
 הַלְּשָׁכוֹת|the rooms|Jer.35.2|n
-הִפְקִיד|he had appointed|Jer.40.7|a
-לַיּוֹם|to the day|Jer.37.21|n
-תִּנָּתֵן|it will be given|Jer.38.3|a
-סָרִיס|a court-official|Jer.38.7|n
-נִלְחָמִים|fighting|Jer.34.1|o
-בַּסֵּפֶר|in the scroll|Jer.36.8|n
-הֶגְלָה|he took into exile|Jer.39.9|a
-לְשָׁלָל|to plunder|Jer.38.2|n
 גָּלוּת|the exile of|Jer.40.1|n
-הַסַּף|the threshold|Jer.35.4|n
 בַּסֵּתֶר|in secrecy|Jer.37.17|n
-לְעוֹף|for the bird of|Jer.34.20|n
-וּלְבֵית|and to the house of|Jer.35.18|n
-אֵינֶנִּי|I not|Jer.37.14|n
-עָנוּ|they answered|Jer.35.17|a
-לְרֵעֵהוּ|to his neighbor|Jer.34.15|n
 חָפְשִׁים|free|Jer.34.9|o
 דְּרוֹר|liberty|Jer.34.8|n
-אִסְפוּ|gather|Jer.40.10|a
-וַיַּאַסְרֵהוּ|and he bound him|Jer.39.7|a
-לִיהוֹיָקִים|of Yehoyakim|Jer.36.1|p
-גְּדַלְיָה|Gedalyahu|Jer.40.5|p
+תְּכַחֵד|you hide|Jer.38.14|a
 לְמַאֲכָל|food|Jer.34.20|n
-עָצוּר|shut up|Jer.36.5|o
-יָדֶיךָ|your hands|Jer.38.12|n
-הֵקִימוּ|they have carried out|Jer.34.18|a
-תִּמָּלֵט|you will escape|Jer.34.3|a
-בַּחֲבָלִים|with ropes|Jer.38.6|n
-וּבְנֵיכֶם|and your children|Jer.35.6|n
-יוֹשְׁבִים|sitting|Jer.36.12|o
-וַיִּשְׁאֲלוּ|and they asked|Jer.38.27|a
-וְאַנְשֵׁיהֶם|and their men|Jer.40.7|n
-נְבִיאֵיכֶם|your prophets|Jer.37.19|n
-חֹמוֹת|the walls of|Jer.39.8|n
-לְצִדְקִיָּהוּ|of Tzidkiyahu|Jer.39.1|p
-בַּעֲדֵנוּ|for us|Jer.37.3|o
-נִבְלָתָם|their corpse|Jer.34.20|n
-מֵעָרֵי|from the cities of|Jer.36.9|n
-בַּנְחֻשְׁתַּיִם|with bronze fetters|Jer.39.7|n
-לְזַעֲוָה|into a terror|Jer.34.17|n
-וַנֵּשֶׁב|and we have dwelt|Jer.35.10|a
-לְשַׁלַּח|to let go|Jer.34.9|o
-כָּתַבְתָּ|did you write|Jer.36.17|a
-שִׁפְחָתוֹ|his female slave|Jer.34.9|n
-הָאָח|the fire-pot|Jer.36.22|n
-וַתַּעֲשׂוּ|and you did|Jer.34.15|a
-וְלָעָם|and to the people|Jer.37.18|n
-וּמִפְּנֵי|and from before|Jer.35.11|n
-מְלֵאִים|full|Jer.35.5|o
-מְגִלַּת|a scroll of|Jer.36.2|n
+מְגִלָּה|a scroll|Jer.36.28|n
+הָעֶלְיוֹן|upper|Jer.36.10|o
+גַּן|the garden of|Jer.39.4|n
+הָאָח|the fire pot|Jer.36.22|n
+וְהוֹי|and alas|Jer.34.5|o
 תְּחִנָּתָם|their supplication|Jer.36.7|n
-אֲבִיכֶם|your ancestor|Jer.35.18|n
-לְעֵינָיו|to his eyes|Jer.39.6|n
-וּבַחֶרֶב|and by the sword|Jer.39.18|n
-וּבָבֶל|and Bavel|Jer.34.3|p
-וְחָיָה|and he will live|Jer.38.2|a
-בִּגְדֵיהֶם|their clothes|Jer.36.24|n
-יְרֵחוֹ|Yericho|Jer.39.5|p
-בָּנֵינוּ|our sons|Jer.35.8|n
-וּבִבְנֵי|and among the people of|Jer.40.11|n
-תַּעֲשֵׂה|you do|Jer.40.16|a
-אֵלְכָה|let me go|Jer.40.15|o
-וַתָּשֻׁבוּ|and you turned back|Jer.34.15|a
-וְהַעֲלִיתָ|and you will bring up|Jer.38.10|a
-שִׁלְּחוּ|they had let go|Jer.34.11|a
-תְּשַׁלְּחוּ|you will let go|Jer.34.14|a
-וַיְשַׁלְּחֵהוּ|and he let him go|Jer.40.5|a
-קָחֶנּוּ|take him|Jer.39.12|a
-יֵדָע|he will know|Jer.40.15|a
-הָעֲבָדִים|the slaves|Jer.34.11|n
-תְּמִיתֵנִי|will you put to death me|Jer.38.15|a
-נְמִיתֶךָ|we will put to death you|Jer.38.25|a
-וַיִּקְרָאֶהָ|and he read it aloud|Jer.36.21|a
-תִּפֹּל|it will fall|Jer.36.7|a
-וּפִיהוּ|and his mouth|Jer.34.3|n
-צִוָּנוּ|he commanded us|Jer.35.8|a
-כְּרֹת|made|Jer.34.8|o
-עֲבָד|to work|Jer.34.9|o
-תִּחְיוּ|you may live|Jer.35.7|a
-וְחֵיל|and the army of|Jer.34.7|n
-שְׁתוֹת|to drink|Jer.35.8|o
-בֶּחָצֵר|in the court|Jer.36.10|n
-חֲטָאתֶם|you sinned|Jer.40.3|a
-וַיִּשְׁאָלֵהוּ|and he asked him|Jer.37.17|a
-וּשְׂרָפֻהָ|and they will burn it|Jer.34.22|a
-שְׂרֹף|to burn|Jer.36.25|o
-תִּשְׂרֹף|it will burn|Jer.38.23|a
-וְיִיטַב|so it may go well|Jer.38.20|o
-וּבֶאֱדוֹם|and in Edom|Jer.40.11|p
-תִּתָּפֵשׂ|you will be captured|Jer.34.3|a
-וְכֶרֶם|and a vineyard|Jer.35.7|n
-רַע|displeasing|Jer.40.4|a
-וְהִשְׁבִּית|and he will cause to cease|Jer.36.29|a
-הָאוֹצָר|the storehouse|Jer.38.11|n
+מְגִלַּת|a scroll of|Jer.36.2|n
+הַכֶּלֶא|imprisonment|Jer.37.15|n
+וְהֵנָּה|and they|Jer.38.22|o
 בְּלִשְׁכַּת|in the room of|Jer.36.10|n
-הַשְּׁפָחוֹת|the female slaves|Jer.34.11|n
 הָעֵגֶל|the calf|Jer.34.18|n
 תְּחִנָּתִי|my supplication|Jer.37.20|n
-וְנָבוֹא|so we may go|Jer.35.11|o
-וּבַיִת|and a house|Jer.35.7|n
-וְהִכּוּ|and they struck|Jer.37.15|a
-אָחִיהוּ|his brother|Jer.34.9|n
-שְׁתוּ|drink|Jer.35.5|a
-וְהִצַּלְתִּיךָ|and I will deliver you|Jer.39.17|a
-הִטִּיתֶם|you inclined|Jer.35.15|a
-בַּלָּיְלָה|in the night|Jer.36.30|n
-וּבְאָזְנֵי|and in the ears of|Jer.36.21|n
-וּשְׂרָפוּהָ|and they will burn it|Jer.38.18|a
-וְצִדְקִיָּהוּ|and Tzidkiyahu|Jer.36.12|p
-וְהֵיטִיבוּ|and make good|Jer.35.15|a
-וַיִּשְׁחַט|and he slaughtered|Jer.39.6|a
-שָׁחַט|he slaughtered|Jer.39.6|a
+חָפְשִׁי|a free|Jer.34.14|o
+מָג|mag|Jer.39.3|n
 וְסָלַחְתִּי|and I will forgive|Jer.36.3|a
+וַיִּקְצְפוּ|and they were angry|Jer.37.15|a
+בְּעַשְׁתֵּי|in one|Jer.39.2|o
 הַתְּשִׁעִי|ninth|Jer.36.9|o
-הַתְּשִׁעִית|ninth|Jer.39.1|o`,
-`נָא|please|Jer.42.2|o
-וַיֹּאמְרוּ|and they said|Jer.41.8|a
-בַּת|the daughter of|Jer.46.11|n
-שִׁמְעוּ|hear|Jer.42.15|a
-בַּחֶרֶב|by the sword|Jer.42.17|n
-שְׁאֵרִית|the remnant of|Jer.43.5|n
-בַּשָּׁנָה|in the year|Jer.45.1|n
-טַבָּחִים|bodyguards|Jer.41.10|n
-וּבְיַד|and in the hand of|Jer.44.30|n
-פָּנַי|my face|Jer.44.11|n
-כָּלָה|complete destruction|Jer.46.28|n
-בַּמָּקוֹם|in the place|Jer.42.22|n
-אֱמֶת|truth|Jer.42.5|n
-בָּתֵּי|the houses of|Jer.43.13|n
-מִקּוֹל|from the sound of|Jer.47.3|n
-עֲלוּ|go up|Jer.46.9|a
-הַחֲיָלִים|the armies|Jer.41.11|n
-רָעָתָם|their wickedness|Jer.44.3|n
-הִטּוּ|they inclined|Jer.44.5|a
-וּלְכֹל|and to all|Jer.42.21|n
-הָאוֹת|the sign|Jer.44.29|n
-בְּקִרְבָּהּ|in its midst|Jer.46.21|n
-בָּנִיתִי|I have built|Jer.45.4|a
-לְקַטֵּר|to make smoke|Jer.44.3|o
-הַבּוֹר|the cistern|Jer.41.7|n
-מִזֶּרַע|one of the offspring of|Jer.41.1|n
-וּבְחֻצוֹת|and in the streets of|Jer.44.6|n
-נְסָכִים|drink offerings|Jer.44.17|n
-לְהַכְרִית|to cut off|Jer.44.7|o
-זַרְעֲךָ|your offspring|Jer.46.27|n
-לְהָבִיא|to bring|Jer.41.5|o
-וַעֲשָׂרָה|and ten|Jer.41.1|n
-קָרְחָה|baldness|Jer.47.5|n
-רָעוֹת|the wicked deeds of|Jer.44.9|n
-נָסוּ|they will flee|Jer.46.5|a
-מִקָּטֹן|from small|Jer.42.1|o
-וְהִצַּתִּי|and I will kindle|Jer.43.12|a
-וּלְחֶרְפָּה|and a reproach|Jer.42.18|n
+שִׁמְעָם|their report|Jer.37.5|n
+הַתְּשִׁעִית|ninth|Jer.39.1|o
+הַחֹרֶף|the winter|Jer.36.22|n
+הַכְּלוּא|imprisonment|Jer.37.4|n
+תִּטָּעוּ|you must plant|Jer.35.7|a
+חֲדָל|refrain|Jer.40.4|a
+תִּזְרָעוּ|you must sow|Jer.35.7|a
+הָבְקְעָה|it was broken into|Jer.39.2|a
+וְנִבְלָתוֹ|and his corpse|Jer.36.30|n
+מִלִּשְׁכַּת|from the room of|Jer.36.21|n
+הַדַּלִּים|poor|Jer.39.10|o
+הִפְגִּעוּ|they had made entreaty|Jer.36.25|a
+מְרַפֵּא|making drop|Jer.38.4|o
+הַסָּרִסִים|the court-officials|Jer.34.19|n
+נָתָצוּ|they broke down|Jer.39.8|a
+וָטָף|and little one|Jer.40.7|n
+וַיִּמְשְׁכוּ|and they drew out|Jer.38.13|a
+וְכֹסוֹת|and cups|Jer.35.5|n
+הָאֹפִים|the bakers|Jer.37.21|n
+מָבוֹא|an entrance|Jer.38.14|n
+בַּמְּגִלָּה|in the scroll|Jer.36.6|n
+וְקַיִץ|and summer fruit|Jer.40.10|n
+וָקַיִץ|and summer fruit|Jer.40.12|n
+הַתְּשִׁיעִי|ninth|Jer.36.22|o
+הִסִּיתוּךָ|they misled you|Jer.38.22|a
+מֶמְשֶׁלֶת|the rule of|Jer.34.1|n
+לַחֹרֶב|to the heat|Jer.36.30|n
+תַּשִּׁאוּ|you deceive|Jer.37.9|a
+וּמַשְׂאֵת|and a present|Jer.40.5|n
+וַיִּכְבְּשׁוּם|and they subjugated them|Jer.34.11|a
+וַתִּכְבְּשׁוּ|and you subjugated|Jer.34.16|a
+גְּבִעִים|bowls|Jer.35.5|n
+מְדֻקָּרִים|pierced through|Jer.37.10|o
+וַיִּטְבַּע|and he sank|Jer.38.6|a
+הָטְבְּעוּ|they are sunk|Jer.38.22|a
+וְלַקֶּרַח|and to the frost|Jer.36.30|n
+אֲרֻחָה|a food allowance|Jer.40.5|n`,
+`לְחָרְבָּה|a desolation|Jer.44.22|n
+שׁוֹטֵף|overflowing|Jer.47.2|o
+וּבַדָּבֶר|and by pestilence|Jer.42.17|n
 לִמְלֶכֶת|to the queen of|Jer.44.17|n
-וַתִּהְיֶינָה|and they became|Jer.44.6|a
-שָׂנֵאתִי|I hate|Jer.44.4|a
-לָמָה|why?|Jer.44.7|o
 וְהַסֵּךְ|and to pour out|Jer.44.18|o
-עָשִׂינוּ|we have done|Jer.44.17|a
-וְעַם|and the people of|Jer.44.21|n
-נִשְׁמָע|we will listen|Jer.42.6|a
-תָּמוּתוּ|you will die|Jer.42.22|a
-פָּקַדְתִּי|I visited|Jer.44.13|a
-בְּחַיִל|with an army|Jer.46.22|n
-יַחְדָּיו|together|Jer.46.12|o
 לַשָּׁוְא|for vanity|Jer.46.11|n
-נְשֵׁיהֶם|their wives|Jer.44.15|n
-יַעֲקוֹב|Yaakov|Jer.46.27|p
-תֵּחַת|you be dismayed|Jer.46.27|a
-לְהַכְעִסֵנִי|to provoke to anger me|Jer.44.3|o
-וּבַדֶּבֶר|and by pestilence|Jer.42.22|n
-הָרְבִיעִית|fourth|Jer.46.2|o
-מְלָכֶיהָ|its kings|Jer.46.25|n
-גּוֹיֵי|the nations of|Jer.44.8|n
 אֵידָם|their disaster|Jer.46.21|n
+מַרְבֵּק|stall|Jer.46.21|n
 לְאָלָה|an curse|Jer.42.18|n
-וּבְאֶרֶץ|and in the land of|Jer.44.1|n
-לְאֶרֶץ|to the land of|Jer.44.28|n
-וְהַשְׁמִיעוּ|and make a proclamation|Jer.46.14|a
-נִרְאֶה|we will see|Jer.42.14|a
-אַדְמַתְכֶם|your land|Jer.42.12|n
-הַגִּבּוֹרִים|the warriors|Jer.46.9|n
-הֹבִישָׁה|it will be put to shame|Jer.46.24|a
-וְזָעֲקוּ|and they will cry out|Jer.47.2|a
-יִיטַב|it may go well|Jer.42.6|a
-תְּעָלָה|healing|Jer.46.11|n
 שֹׁקֵד|watching|Jer.44.27|o
-וַחֲמָתִי|and my rage|Jer.42.18|n
-בְּפֶתַח|at the entrance of|Jer.43.9|n
-מְקַטְּרִים|making smoke|Jer.44.19|o
-אֶתּוֹשׁ|I will pluck up|Jer.42.10|a
-פִּגְרֵי|the corpses of|Jer.41.9|n
-זָקָן|beard|Jer.41.5|n
-נָבוֹא|we will go|Jer.42.14|a
-נֵשֵׁב|we will remain|Jer.42.13|a
-וְלָשׁוּב|and to return|Jer.44.14|o
-וּמֵהֶם|and from them|Jer.44.28|o
-שְׁלַחְתֶּם|you sent|Jer.42.9|a
-אַחֲרֵיכֶם|behind you|Jer.42.16|o
-וְיַגֶּד|so he may declare|Jer.42.3|a
-הָעֹמְדוֹת|who were standing by|Jer.44.15|o
-קַטֵּר|to make smoke|Jer.44.5|o
-קִטַּרְתֶּם|you made smoke|Jer.44.21|a
-מִתְפַּלֵּל|about to pray|Jer.42.4|o
-וְתַמּוּ|and they will meet their end|Jer.44.12|a
-עִרְכוּ|set in order|Jer.46.3|a
-וְנִצְּתָה|and it will be made desolate|Jer.46.19|a
-תִּשְׁקֹטִי|you will be inactive|Jer.47.6|a
-לְעֵד|a witness of|Jer.42.5|n
-וּפָלִיט|and an escapee|Jer.42.17|n
-הַגְּבָרִים|the men|Jer.43.6|n
+תְּעָלָה|healing|Jer.46.11|n
+הַטַּף|the little one|Jer.43.6|n
+וּשְׂעֹרִים|and barley|Jer.41.8|n
+וּלְבוֹנָה|and frankincense|Jer.41.5|n
 הִתְיַצֵּב|take your stand|Jer.46.14|a
+תִּשְׁקֹטִי|you will be inactive|Jer.47.6|a
+וְנִצְּתָה|and it will be made desolate|Jer.46.19|a
 וּלְהַסֵּךְ|and to pour out|Jer.44.19|o
-לָבֹא|to go|Jer.42.15|o
-בְּבָתֵּי|in the houses of|Jer.43.12|n
-יְשֻׁבוּן|they will return|Jer.44.28|a
-שֹׁלְחִים|sending|Jer.42.6|o
-וַאֲבוֹתֵיכֶם|and your ancestors|Jer.44.21|n
-קוֹלָהּ|its sound|Jer.46.22|n
-תִּפָּל|may it fall|Jer.42.2|a
-בְּפִיכֶם|with your mouth|Jer.44.25|n
-וּלְהַכְרִית|and to cut off|Jer.44.11|o
-מִדָּמָם|from their blood|Jer.46.10|n
-וְאַפִּי|and my anger|Jer.44.6|n
-בְּתוֹרָתִי|in my law|Jer.44.10|n
-וְהָכֵן|and prepare|Jer.46.14|a
-וַתִּבְעַר|and it burned|Jer.44.6|a
-תִּשְׁכֹּן|it will settle|Jer.46.26|a
-לְצֹר|to Tzor|Jer.47.4|p
-נִדְּחוּ|they had been driven away|Jer.43.5|a
-יִתַּמּוּ|they will meet their end|Jer.44.12|a
+וּפָלִיט|and an escapee|Jer.42.17|n
+חַתִּים|terrified|Jer.46.5|o
+בַּמַּלְבֵּן|in the brick-terrace|Jer.43.9|n
 נָטַעְתִּי|I have planted|Jer.45.4|a
-אֶהֱרֹס|I will tear down|Jer.42.10|a
-מִגִּבְעוֹן|from Givon|Jer.41.16|p
-וְשָׁקַט|and he will be undisturbed|Jer.46.27|a
+נִדְּחוּ|they had been driven away|Jer.43.5|a
 לַשְּׁבִי|for captivity|Jer.43.11|n
 לַשֶּׁבִי|to captivity|Jer.43.11|n
-וּמְלוֹאָהּ|and what fills it|Jer.47.2|n
-נְקָמָה|vengeance|Jer.46.10|n
+שִׁבְיָם|their captivity|Jer.46.27|n
 וְיִסַּרְתִּיךָ|and I will discipline you|Jer.46.28|a
+וְטַף|and little one|Jer.41.16|n
+וְשָׁקַט|and he will be undisturbed|Jer.46.27|a
+וּמְלוֹאָהּ|and what fills it|Jer.47.2|n
+לְהִנָּקֵם|to avenge himself|Jer.46.10|o
+כְּעֶגְלֵי|like the calves of|Jer.46.21|n
+מַצְּבוֹת|the sacred pillars of|Jer.43.13|n
+כַּנָּחָשׁ|like snake|Jer.46.22|n
+נְקָמָה|vengeance|Jer.46.10|n
+מְתֵי|the men of|Jer.44.28|n
 וְצִנָּה|and body shield|Jer.46.3|n
-כַּנָּחָשׁ|like snake|Jer.46.22|n`,
-`הָאֵלֶּה|these|Jer.49.36|o
-דֶּרֶךְ|the way of|Jer.52.7|n
-עַמִּי|my people|Jer.50.6|n
-בְּאֶרֶץ|in the land of|Jer.50.25|n
-מָלַךְ|he reigned|Jer.52.1|a
-הָרָעָה|the calamity|Jer.51.60|n
-אֲנָשִׁים|men|Jer.52.25|n
-עָלַיִךְ|on you|Jer.49.5|o
-שַׂר|the commander of|Jer.52.25|n
-נַפְשׁוֹ|his life|Jer.51.6|n
-אוֹתוֹ|him|Jer.52.31|o
-שֶׁבַע|seven|Jer.52.28|o
-שָׁלֹשׁ|three|Jer.52.30|o
-בְּתוֹכָהּ|in midst of it|Jer.50.37|n
-בָּבֶלָה|to Bavel|Jer.52.11|p
-מִקְצֵה|from the end of|Jer.51.16|n
-לָקַח|he took|Jer.52.25|a
-הַשֵּׁנִי|second|Jer.52.22|o
-וְשִׁלַּחְתִּי|and I will send|Jer.48.12|a
-הָעַמּוּדִים|the pillars|Jer.52.20|n
-קֶדֶם|east|Jer.49.28|n
-כֻּלֹּה|all of it|Jer.48.31|n
-אָשִׁיב|I will turn back|Jer.49.6|a
-וַחֲמִשָּׁה|and five|Jer.52.30|o
-מָלְאָה|it is full|Jer.51.5|a
-הַמְּכֹנוֹת|the stands|Jer.52.17|n
-מִדֵּי|as often as|Jer.48.27|n
+פַּרְסוֹת|the hooves of|Jer.47.3|n
+יֻכַּתּוּ|they will be crushed|Jer.46.5|a
+עֶגְלָה|a heifer|Jer.46.20|n
+יַעְרָהּ|its forest|Jer.46.23|n
+וְנָטַעְתִּי|and I will plant|Jer.42.10|a
+חָדַלְנוּ|we ceased|Jer.44.18|a
+לִשְׁדוֹד|to devastate|Jer.47.4|o
+הִדַּחְתִּיךָ|I have driven you away|Jer.46.28|a
+הִתְעֵיתֶם|you caused to err|Jer.42.20|a
+וְהִתְיַצְּבוּ|and take your stand|Jer.46.4|a
+וַיִּשְׁבְּ|and he took captive|Jer.41.10|a
+וַיִּשְׁבֵּם|and he took them captive|Jer.41.10|a
+שָׁבָה|he had taken captive|Jer.41.14|a
+וְרִחַם|and he will have compassion on|Jer.42.12|a
+וְשָׁבָם|and he will take them captive|Jer.43.12|a
+רַחֲמִים|compassion|Jer.42.12|n
+הַעִידֹתִי|I have warned|Jer.42.19|a
+הֹרֵס|about to tear down|Jer.45.4|o
+וְסָרִסִים|and court-officials|Jer.41.16|n
+וְיוֹנֵק|and small child|Jer.44.7|n
+וּטְמַנְתָּם|and you will hide them|Jer.43.9|a
+טָמָנְתִּי|I have hidden|Jer.43.10|a
+נָדַרְנוּ|we have vowed|Jer.44.25|a
+וְיִשְׁטְפוּ|and they may overflow|Jer.47.2|o
+וְהֵילִל|and he will wail|Jer.47.2|a
+וָדֹמִּי|and be still|Jer.47.6|a
+אֶמְנַע|I will withhold|Jer.42.4|a
+וְשָׂרִיד|and a survivor|Jer.44.14|n
+יֵחָקֵר|it will be searched|Jer.46.23|a
+תְּחִנָּתֵנוּ|our supplication|Jer.42.2|n
+תְּחִנַּתְכֶם|your supplication|Jer.42.9|n
+וְהַסֵּיךְ|and to pour out|Jer.44.17|o
+וּפְלִיטֵי|and the escapees of|Jer.44.28|n
+מֵאַרְבֶּה|more than locust|Jer.46.23|n
+מְגֻלְּחֵי|shaven of|Jer.41.5|o
+חָסַרְנוּ|we have lacked|Jer.44.18|a
+וּמְנוּחָה|and rest|Jer.45.3|n
+מוֹלַדְתֵּנוּ|our kindred|Jer.46.16|n
+וּכְכַרְמֶל|and like Carmel|Jer.46.18|p
+וּלְצִידוֹן|and to Tzidon|Jer.47.4|p
+תִּתַּךְ|it will pour out|Jer.42.18|a
+וַתִּתַּךְ|and it poured forth|Jer.44.6|a
+נֹתֵשׁ|about to pluck up|Jer.45.4|o
+מַסִּית|inciting|Jer.43.3|o
+דֻּכְּאוּ|they have been made contrite|Jer.44.10|a
+וְעָטָה|and he will delouse|Jer.43.12|a
+יַעְטֶה|he delouses|Jer.43.12|a
+לְהַעֲצִבָה|to form image her|Jer.44.19|o
+אַבִּירֶיךָ|your mighty|Jer.46.15|o
+שְׂכִרֶיהָ|its hired soldiers|Jer.46.21|o
+מֵרַעַשׁ|from rattling|Jer.47.3|n
+מַכְאֹבִי|my pain|Jer.45.3|n
+הָרְמָחִים|the spears|Jer.46.4|n
+נִדְמְתָה|it will be silent|Jer.47.5|a
+נְסֹגִים|turned back|Jer.46.5|o
+וְרָוְתָה|and it will take its fill|Jer.46.10|a
+נִרְעָב|we will be hungry|Jer.42.14|a
+הַזֵּדִים|arrogant|Jer.43.2|o
+הַקַּל|the swift|Jer.46.6|o
+תַּעְרֵךְ|your sheath|Jer.47.6|n
+הֵרָגְעִי|rest|Jer.47.6|a
+בְּאַנְחָתִי|with my groaning|Jer.45.3|n
+הֲדָפוֹ|he will push him|Jer.46.15|a
+גַּלְגִּלָּיו|its wheels|Jer.47.3|n
+יִתְגָּעֲשׁוּ|they surge|Jer.46.7|a
+יִתְגֹּעֲשׁוּ|they surge|Jer.46.8|a
+כְּחֹטְבֵי|like cutters of|Jer.46.22|o
+וּמִתְגֹּדְדִים|and having cut themselves|Jer.41.5|o
+וּמָנוֹס|and flight|Jer.46.5|n
+בְּכוֹבָעִים|with helmets|Jer.46.4|n`,
+`תֵּבֵל|world|Jer.51.15|n
+הֵילִילוּ|wail|Jer.48.20|a
 שֻׁדַּד|it has been devastated|Jer.48.20|a
-הַגִּידוּ|declare|Jer.48.20|a
-בָּחוּר|chosen|Jer.49.19|o
-כִּסְאִי|my throne|Jer.49.38|n
-חַרְבּוֹ|his sword|Jer.48.10|n
-מְרוֹם|the height of|Jer.49.16|n
 וְנִפַּצְתִּי|and I smash|Jer.51.20|a
-מַמְלָכוֹת|kingdoms|Jer.51.20|n
-יָגוּר|he will sojourn|Jer.49.18|a
-לְמוֹאָב|for Moav|Jer.48.36|p
-וָדוֹר|and a generation|Jer.50.39|n
-הָהֵמָּה|those|Jer.50.4|o
-וְנָפְלוּ|and they will fall|Jer.51.4|a
-וְנָפַל|and it will fall|Jer.50.32|a
-חָטְאוּ|they have sinned|Jer.50.7|a
-עָרֶיהָ|its cities|Jer.49.13|n
-וִירוּשָׁלִַם|and Yerushalayim|Jer.51.50|p
-וְהַאֲבַדְתִּי|and I will destroy|Jer.49.38|a
-בֶּעָשׂוֹר|on the ten|Jer.52.4|n
-אֲנָחְנוּ|we|Jer.48.14|o
-עָשְׂתָה|it has done|Jer.50.15|a
+שֹׁדֵד|a destroyer|Jer.48.8|o
+מֵאֲנוּ|they have refused|Jer.50.33|a
 גְּמוּל|recompense|Jer.51.6|n
 הֵידָד|shouting|Jer.48.33|n
-אַרְצָהּ|its land|Jer.50.3|n
-יְשַׁלֵּם|he will repay|Jer.51.56|a
-חוֹמַת|the wall of|Jer.51.44|n
-קֶרֶן|the horn of|Jer.48.25|n
-לָנוּס|to flee|Jer.49.24|o
+בְּצֵל|in the shadow of|Jer.48.45|n
+פְּקֻדָּתָם|their punishment|Jer.48.44|n
+כַּנֶּשֶׁר|like eagle|Jer.48.40|n
+וְהִצַּתִּי|and I will kindle|Jer.49.27|a
 נִקְמַת|the vengeance of|Jer.50.15|n
-מַעֲלֶה|offers up|Jer.48.35|o
-לְבָבֶל|to Bavel|Jer.51.2|p
-פָּתַח|he has opened|Jer.50.25|a
-מֵחֶרֶב|from sword|Jer.51.50|n
-נָגַע|it has reached|Jer.51.9|a
-וּמְלָכִים|and kings|Jer.50.41|n
-וָאָרֶץ|and earth|Jer.51.48|n
-סְדֹם|Sedom|Jer.49.18|p
-מִשְׁפָּטִים|judgments|Jer.52.9|n
-בְּעָרָיו|in its cities|Jer.49.1|n
-לְנָשִׁים|women|Jer.50.37|n
-נֻסוּ|flee|Jer.48.6|a
-חָשַׁב|he has purposed|Jer.49.20|a
+בְּדֵי|for the sufficiency of|Jer.51.58|n
+קְצוֹת|the ends of|Jer.49.36|n
+מִסְפֵּד|wailing|Jer.48.38|n
+הַפַּחַת|the pit|Jer.48.44|n
+כְּמַהְפֵּכַת|like the overthrow of|Jer.49.18|n
+יַעֲנָה|an ostrich|Jer.50.39|n
 אֵיתָן|an ever-flowing|Jer.49.19|o
-וְיָבֹא|so he may come|Jer.48.8|o
-רוּחוֹת|winds|Jer.49.36|n
-כֶּלִי|vessel|Jer.48.11|n
-הֹבִישׁוּ|they will be put to shame|Jer.50.2|a
-אֵיכָה|how|Jer.48.17|o
-יְשָׁרְתוּ|they served|Jer.52.18|a
-וַחֲבָלִים|and pains|Jer.49.24|n
-הִשְׁבַּתִּי|I have made to cease|Jer.48.33|a
-בָּהֵן|in them|Jer.48.9|o
 שֹׁבֵיהֶם|their captors|Jer.50.33|o
-שְׁאוֹן|the uproar of|Jer.51.55|n
 וּלְאֻמִּים|and peoples|Jer.51.58|n
-מִתּוֹכָהּ|from midst of it|Jer.51.45|n
-כְּגִבּוֹר|like a warrior|Jer.50.9|n
-מַשְׁחִית|a destroyer|Jer.51.1|o
-הָכִינוּ|prepare|Jer.51.12|a
-גַּלָּיו|its waves|Jer.51.42|n
+שְׁאוֹן|the uproar of|Jer.51.55|n
+בִּבְכִי|with weeping|Jer.48.5|n
+הַיָּעִים|the shovels|Jer.52.18|n
+עֲמֹרָה|Amorah|Jer.50.40|p
 מָגוֹר|terror|Jer.49.29|n
-יוּכָל|it will be able|Jer.49.10|a
+חִיל|anguish|Jer.50.43|n
 חַתָּה|it has been shattered|Jer.48.20|a
 נֻדוּ|take flight|Jer.49.30|a
 לַטָּבַח|to the slaughter|Jer.48.15|n
 רִיק|emptiness|Jer.51.34|n
-תֵּלֶךְ|it will go|Jer.48.2|a
-צֵאוּ|go forth|Jer.50.8|a
-וְאֵינֶנּוּ|and there not it|Jer.49.10|n
-תַּעֲמֹדוּ|you stand still|Jer.51.50|a
-שֹׁמְרִים|watchmen|Jer.51.12|o
-כִּכְלִי|like a vessel|Jer.48.38|n
-שָׁתוּ|they have drunk|Jer.51.7|a
-אִמְּכֶם|your mother|Jer.50.12|n
-יִפְנוּ|they will turn|Jer.50.16|a
 שִׁמְמוֹת|the desolations of|Jer.51.62|n
-נְשִׂאִים|clouds|Jer.51.16|n
-וְנִשְׁמַד|and it will be destroyed|Jer.48.8|a
-בְּחָכְמָתוֹ|by his wisdom|Jer.51.15|n
-מְלֶאכֶת|the work of|Jer.48.10|n
+גְּמַלֵּיהֶם|their camels|Jer.49.32|n
 וָשֶׁבֶר|and destruction|Jer.48.3|n
-נִסְכּוֹ|his molten image|Jer.51.17|n
-פְּסִילֵי|the images of|Jer.51.47|n
-וְלֶהָבָה|and a flame|Jer.48.45|n
 הָרִמֹּנִים|the pomegranates|Jer.52.23|n
+הַשְּׁמוּעָה|the report|Jer.51.46|n
+פְּסִילֵי|the images of|Jer.51.47|n
+צְעָקָה|a cry of distress|Jer.48.3|n
 וְיָשְׁנוּ|and they will sleep|Jer.51.39|a
+וְלֶהָבָה|and a flame|Jer.48.45|n
 רְמִיָּה|slackness|Jer.48.10|n
-וְגוֹי|and a nation|Jer.50.41|n
-מִדָּם|from blood|Jer.48.10|n
-מֵאַרְבַּע|from four|Jer.49.36|o
-שֻׁדְּדָה|it has been devastated|Jer.49.3|a
-עָרוּךְ|arranged|Jer.50.42|o
 הַסִּירוֹת|the pots|Jer.52.19|n
 זַעְמוֹ|his indignation|Jer.50.25|n
-וַיִּמְרֹד|and he rebelled|Jer.52.3|a
-מִשְׁקָל|weight|Jer.52.20|n
-לִטְבוֹחַ|to slaughter|Jer.51.40|o
+תִּשְׁעִים|ninety|Jer.52.23|o
+זָקָן|beard|Jer.48.37|n
+גַּנָּבִים|thieves|Jer.49.9|n
+לְגָלוּת|of the exile of|Jer.52.31|n
 וָגִיל|and rejoicing|Jer.48.33|n
-מֵעָלֶיהָ|from on it|Jer.49.19|o
-יָדָהּ|its hand|Jer.50.15|n
-יָשָׁב|has it dwelt?|Jer.49.1|a
-כְּמַיִם|like waters|Jer.51.55|n
-יֵרְדוּ|let them go down|Jer.50.27|a
-וְשֵׁבֶט|and the tribe of|Jer.51.19|n
-עָזְבָה|leave|Jer.49.11|a
-אַשְׁאִיר|I will leave as a remnant|Jer.50.20|a
-גִּבּוֹרֶיהָ|its warriors|Jer.50.36|n
-מִכָּבוֹד|from honor|Jer.48.18|n
-וּמַלְּטוּ|and save|Jer.51.6|a
-עֲבָרָיו|its sides|Jer.49.32|n
-יַשִּׁים|he will devastate|Jer.49.20|a
-וְשָׁדְדוּ|and devastate|Jer.49.28|a
-וְחָשַׁב|and he has purposed|Jer.49.30|a
 וְיָבֵשׁוּ|and they will dry up|Jer.50.38|a
-מִגְּאוֹן|from the thicket of|Jer.49.19|n
-וַעֲרָבָה|and a desert plain|Jer.50.12|n
-בַּחוּרֶיהָ|its young men|Jer.49.26|n
-תַּחְמְלוּ|you spare|Jer.50.14|a
-וְזֵרִתִים|and I will scatter them|Jer.49.32|a
-נֶהֶרְסוּ|they will be torn down|Jer.50.15|a
-הִצִּיתוּ|they will be set on fire|Jer.51.30|a
+תְּהִלַּת|the praise of|Jer.48.2|n
+וְשָׁדְדוּ|and devastate|Jer.49.28|a
 וּמַחְשְׁבוֹתָיו|and his purposes|Jer.49.20|n
+מִגְּאוֹן|from the thicket of|Jer.49.19|n
 רָפְתָה|it will be disheartened|Jer.49.24|a
 וְרָפוּ|and they hung limp|Jer.50.43|a
-תְּהִלַּת|the praise of|Jer.48.2|n
+בַּחוּרֶיהָ|its young men|Jer.49.26|n
 בִּרְחֹבֹתֶיהָ|in its open places|Jer.49.26|n
-יִדַּמּוּ|they will be silenced|Jer.49.26|a
-פְּלֵטָה|escape|Jer.50.29|n
-בִּצְעֵךְ|your cutting off|Jer.51.13|o
-פַּחוֹתֶיהָ|its governors|Jer.51.28|n
+נֶהֶרְסוּ|they will be torn down|Jer.50.15|a
+זָב|flowing|Jer.49.4|a
+תַּחְמְלוּ|you spare|Jer.50.14|a
+בְּרִיחַ|a bar|Jer.49.31|n
+וְזֵרִתִים|and I will scatter them|Jer.49.32|a
 וְרִמּוֹנִים|and pomegranates|Jer.52.22|n
-עֲצַבֶּיהָ|its images|Jer.50.2|n
-יָקִיצוּ|they will awake|Jer.51.39|a
+יִדַּמּוּ|they will be silenced|Jer.49.26|a
+הִצִּיתוּ|they will be set on fire|Jer.51.30|a
+פְּלֵטָה|escape|Jer.50.29|n
+פַּחוֹתֶיהָ|its governors|Jer.51.28|n
 אֵיד|the disaster of|Jer.48.16|n
 צְעִירֵי|young of|Jer.49.20|o
-בְּרִיחַ|a bar|Jer.49.31|n
-מֵעָם|from a people|Jer.48.42|n
-כְּאֵלֶּה|like these|Jer.51.19|o
-בְּנַפְשׁוֹ|by his self|Jer.51.14|n
-וּשְׁעָרֶיהָ|and its gates|Jer.51.58|n
-הֶחֱזִיקוּ|they have kept hold|Jer.50.33|a
-יִלָּכֵד|he will be caught|Jer.48.44|a
-צִדְקֹתֵינוּ|our righteousness|Jer.51.10|n
-שָׁבַרְתִּי|I will break|Jer.48.38|a
-שֹׁבֵר|about to break|Jer.49.35|o
-בְּחוּצוֹתֶיהָ|in its streets|Jer.51.4|n
-מֵכִין|established|Jer.51.15|o
-נִבְעַר|he is stupid|Jer.51.17|a
-שֹׁדְדִים|destroyers|Jer.51.53|o
-נָגָעוּ|they reached|Jer.48.32|a
-בְּכֹחוֹ|by his power|Jer.51.15|n
-וּגְאוֹנוֹ|and its pride|Jer.48.29|n
-מֵאֹצְרֹתָיו|from his storehouses|Jer.51.16|n
-לְחָרְבוֹת|the ruins of|Jer.49.13|n
-וַחֲכָמֶיהָ|and its wise|Jer.51.57|o
-תִּפְאָרָה|splendor|Jer.48.17|n
-בַּחוּרָיו|its young men|Jer.48.15|n
-הֵילִילִי|wail|Jer.49.3|a
-וְחָמָס|and violence|Jer.51.46|n
+בִּצְעֵךְ|your cutting off|Jer.51.13|o
+יָקִיצוּ|they will awake|Jer.51.39|a
+עֲצַבֶּיהָ|its images|Jer.50.2|n
+לִשְׂחֹק|a laughing stock|Jer.48.26|n
+טַעְמוֹ|its taste|Jer.48.11|n
+זָמַם|he has purposed|Jer.51.12|a
+זְדוֹן|the arrogance of|Jer.49.16|n
+וּמִדַּלּוֹת|and some of the poor people of|Jer.52.15|n
+בְּמוֹרַד|on the descent of|Jer.48.5|n
+יִסְחָבוּם|they will drag them away|Jer.49.20|a
+מַגָּל|a sickle|Jer.50.16|n
+וְרִנְּנוּ|and they will cry out for joy|Jer.51.48|a
 חִצָּיו|its arrows|Jer.50.9|n
-נְוֵהֶם|their pastureland|Jer.49.20|n
-וּבִרְחֹבֹתֶיהָ|and in its open places|Jer.48.38|n
-לַמָּטָר|for the rain|Jer.51.16|n
-פְּסִילֶיהָ|its images|Jer.51.52|n
-קֵיצֵךְ|your summer fruit|Jer.48.32|n
+תִּפְאָרָה|splendor|Jer.48.17|n
+וּגְאוֹנוֹ|and its pride|Jer.48.29|n
+מַכּוֹתֶיהָ|its wounds|Jer.50.13|n
 מִשְׁתֵּיהֶם|their feast|Jer.51.39|n
+בַּחוּרָיו|its young men|Jer.48.15|n
+בָּזוּי|despised|Jer.49.15|o
+וּבִרְחֹבֹתֶיהָ|and in its open places|Jer.48.38|n
+לְחָרְבוֹת|the ruins of|Jer.49.13|n
+הַמְּנֹרוֹת|the lampstands|Jer.52.19|n
+דַּיָּם|their sufficiency|Jer.49.9|n
+בֹּצְרִים|grape gatherers|Jer.49.9|o
+נְוֵהֶם|their pastureland|Jer.49.20|n
+כְּיוֹנָה|like a dove|Jer.48.28|n
+הֵילִילִי|wail|Jer.49.3|a
+וַתִּרְעַשׁ|and it quaked|Jer.51.29|a
+פַּחוֹת|governors|Jer.51.23|n
 וָפָח|and snare|Jer.48.43|n
 בַּפָּח|in snare|Jer.48.44|n
-וָפַחַת|and pit|Jer.48.43|n`,
-`אֶחָד|one|Ezk.1.15|o
-אָדָם|humankind|Ezk.2.1|n
-לָכֵן|therefore|Ezk.5.7|o
-יָדִי|my hand|Ezk.6.14|n
-מֵהֶם|from them|Ezk.2.6|o
-יָמוּת|he will die|Ezk.3.18|a
-אַרְבַּע|four|Ezk.1.5|o
-לְפָנַי|before me|Ezk.2.10|n
-רָשָׁע|wicked|Ezk.3.18|n
-חֲמָתִי|my rage|Ezk.5.13|n
-עֲוֹן|the iniquity of|Ezk.4.4|n
-יֵלֵכוּ|they moved|Ezk.1.9|a
-שִׂים|set|Ezk.6.2|a
-נָבִיא|a prophet|Ezk.2.5|n
-לָחֶם|bread|Ezk.5.16|n
-אָבִיא|I will bring|Ezk.5.17|a
-רָעָב|famine|Ezk.5.17|n
-מִדַּרְכּוֹ|from his way|Ezk.3.18|n
-חָלָל|slain|Ezk.6.7|o
-יָד|a hand|Ezk.2.9|n
-וּפְנֵי|and the face of|Ezk.1.10|n
-מִסְפַּר|the number of|Ezk.4.4|n
-הַגּוֹלָה|the exile|Ezk.1.1|n
-לַגּוֹיִם|to the nations|Ezk.5.15|n
-וְעוֹד|and still|Ezk.7.13|o
-כַּנְפֵיהֶם|their wings|Ezk.1.8|n
-בָּאֲרָצוֹת|among the lands|Ezk.6.8|n
-תִּשְׁתֶּה|you will drink|Ezk.4.11|a
+וְנִלְווּ|and they will join themselves|Jer.50.5|a
+פְּסִילֶיהָ|its images|Jer.51.52|n
+מְנוּחָה|a resting place|Jer.51.59|n
+שְׁחָקִים|clouds|Jer.51.9|n
+קֵיצֵךְ|your summer fruit|Jer.48.32|n
+קִנֶּךָ|your nest|Jer.49.16|n
+וְצִיר|and an envoy|Jer.49.14|n
+וָפַחַת|and pit|Jer.48.43|n
+גֵּאֶה|proud|Jer.48.29|o
+אִכָּר|a farmer|Jer.51.23|n
+וְחוּט|and a line of|Jer.52.21|n
+צֳרִי|balm|Jer.51.8|n
+וְעָבְיוֹ|and its thickness|Jer.52.21|n
+בְּחַגְוֵי|in the clefts of|Jer.49.16|n
+וְהֹבַשְׁתִּי|and I will make dry|Jer.51.36|a
+וְרֵיחוֹ|and its aroma|Jer.48.11|n
+וַתָּחֹל|and it writhed|Jer.51.29|a
+שֻׁדָּדָה|it will be devastated|Jer.48.1|a
+תְּהִלָּת|praise|Jer.49.25|n
+הַשּׁוֹדְדִים|the destroyers|Jer.51.48|o
+וְאַלְמְנֹתֶיךָ|and your widows|Jer.49.11|n
+זוֹרֵעַ|sower|Jer.50.16|o
+צְעַקְנָה|cry out|Jer.49.3|a
+וְנִדַּחְתֶּם|and you will be driven away|Jer.49.5|a
+הִדִּיחוּ|they have driven away|Jer.50.17|a
+יְרִיעוֹתֵיהֶם|their tent curtains|Jer.49.29|n
+וּגְמַלֵּיהֶם|and their camels|Jer.49.29|n
+הַקָּצִיר|the harvest|Jer.51.33|n
+וָחָתָּה|and it will be shattered|Jer.48.1|a
+וְהַחְתַּתִּי|and I will shatter|Jer.49.37|a
+חַת|it will be shattered|Jer.50.2|a
+וְהַחֲרִימוּהָ|and totally destroy it|Jer.50.26|a
+וָחָתּוּ|and they will be shattered|Jer.50.36|a
+הַחֲרִימוּ|totally destroy|Jer.51.3|a
+חִתְּתָה|it will be shattered|Jer.51.56|a
+וּבְתוּלָה|and young woman|Jer.51.22|n
+וַיַּשִּׂיגוּ|and they overtook|Jer.52.8|a
+בְּלָעַנִי|he swallowed me|Jer.51.34|a
+מַכּוֹתֶהָ|its wounds|Jer.49.17|n
+גִּלּוּלֶיהָ|its idols|Jer.50.2|n
+מִנְּעוּרָיו|since its youth|Jer.48.11|n
+חֲגֹרְנָה|gird yourselves|Jer.49.3|a
+בַּחֻרֶיהָ|its young men|Jer.51.3|n
+תִּקְשֹׁר|you will tie|Jer.51.63|a
+וּבַגּוֹלָה|and in exile|Jer.48.11|n
+וּבֻזָּזוּ|and they will be plundered|Jer.50.37|a
+יְתֹמֶיךָ|your fatherless|Jer.49.11|n
+וְשֹׁקֵט|and undisturbed|Jer.48.11|o
+וְהִרְגִּיז|and to cause disquiet|Jer.50.34|a
+הָאֹרְבִים|the ambushers|Jer.51.12|o
+הַגְּבֹהִים|high|Jer.51.58|o
+חֲרֹב|kill|Jer.50.21|o
+חִרְבוּ|kill|Jer.50.27|a
+בְּרִיחֶיהָ|its bars|Jer.51.30|n
+וְהַחֲרַבְתִּי|and I will dry up|Jer.51.36|a
+וְזֵרוּהָ|and they will winnow it|Jer.51.2|a
+וְנִבְלֵיהֶם|and their jars|Jer.48.12|n
+וְעֶדְרוֹ|and his flock|Jer.51.23|n
+מִבְצָרָיִךְ|your strongholds|Jer.48.18|n
+כְּפָעֳלָהּ|according to its deed|Jer.50.29|n
+תְּבַצֵּר|it will fortify|Jer.51.53|a
+וְצַפִּי|and watch|Jer.48.19|a
+עֲשׁוּקִים|oppressed|Jer.50.33|o
+כְּגֹרֶן|like a threshing floor|Jer.51.33|n
+נֶאְשָׁם|we are guilty|Jer.50.7|a
+הִנָּקְמוּ|avenge yourself|Jer.50.15|a
+תַּגְבִּיהַ|you will make high|Jer.49.16|a
+גַּלֵּיהֶם|their waves|Jer.51.55|n
+הַסִּרוֹת|the pots|Jer.52.18|n
+תְּכַחֵדוּ|you hide|Jer.50.2|a
+כַּכְּפִרִים|like young lions|Jer.51.38|n
+הַפְּקֻדֹּת|punishment|Jer.52.11|n
+הַמִּזְרָקֹת|the bowls|Jer.52.18|n
+הָרִמּוֹנִים|the pomegranates|Jer.52.23|n
+אַצְבָּעוֹת|fingers|Jer.52.21|n
+תִּדֹּמִּי|you will be silent|Jer.48.2|a
+בֶּכִי|weeping|Jer.48.5|n
+אֲיֵלִיל|I will wail|Jer.48.31|a
+מִבְּכִי|more than the weeping of|Jer.48.32|n
+סְפֹדְנָה|mourn|Jer.49.3|a
+נִרְעֲשָׁה|it will quake|Jer.50.46|a
+תִּדַּמּוּ|you be destroyed|Jer.51.6|a
+כְּלִמָּה|ignominy|Jer.51.51|n
+תִּצַּתְנָה|they will be kindled|Jer.49.2|a
+יֹעִידֶנִּי|he will summon me|Jer.49.19|a
+כְּעַתּוּדִים|like male goats|Jer.50.8|n
+מִקֶּצֶף|from the wrath of|Jer.50.13|n
+יוֹעִדֶנִּי|he will summon me|Jer.50.44|a
+לְפִנָּה|for a corner|Jer.51.26|n
+עַתּוּדִים|goats|Jer.51.40|n
+יִצַּתּוּ|they will be kindled|Jer.51.58|a
+כַּתַּנִּין|like sea monster|Jer.51.34|n
+שְׁמֻעָה|new|Jer.49.23|n
+נִקְמָתֵךְ|your vengeance|Jer.51.36|n
+בַּשְּׁמוּעָה|at the report|Jer.51.46|n
+וְיִגְעוּ|and they may labor|Jer.51.58|o
+תִּתְנוֹדָד|you shook yourself|Jer.48.27|a
+נָדוּ|they will take flight|Jer.50.3|a
+וּפְלֵטִים|and escapees|Jer.50.28|n
+הַכּוֹתֶרֶת|the capital|Jer.52.22|n
+צְעִירֶיהָ|its servants|Jer.48.4|o
+פְּסִלִים|idols|Jer.50.38|n
+יְנַפֵּצוּ|they will smash|Jer.48.12|a
+נִגְדְּעָה|it will be cut off|Jer.48.25|a
+גְּרֻעָה|clipped|Jer.48.37|o
+נִגְדַּע|it has been cut off|Jer.50.23|a
+הַמִּשְׁמָר|the watch|Jer.51.12|n
+וְשִׁנָּה|and he changed|Jer.52.33|a
+בְּחֻמָּם|when they getting heated|Jer.51.39|o
+הָרְחָבָה|broad|Jer.51.58|o
+וּשְׁכֵנָיו|and its neighbors|Jer.49.10|n
+וּשְׁכֵנֶיהָ|and its neighbors|Jer.49.18|n
+עִצְּמוֹ|its he gnawed bones|Jer.50.17|a
+שְׁכֵנֶיהָ|its neighbors|Jer.50.40|n
+יִשְׁאָגוּ|they roar|Jer.51.38|a
+הוּרַק|it has been poured|Jer.48.11|a
+יָרִיקוּ|they will empty out|Jer.48.12|a
+הַשְׁכִּירֻהוּ|make it drunk|Jer.48.26|a
+וְגַאֲוָתוֹ|and its boastfulness|Jer.48.29|n
+וַעֲמֹרָה|and Amorah|Jer.49.18|p
+מְשַׁכֶּרֶת|making drunk|Jer.51.7|o
+מְזִמָּתוֹ|his purpose|Jer.51.11|n
+וְהִשְׁכַּרְתִּים|and I will make them drunk|Jer.51.39|a
+וְהִשְׁכַּרְתִּי|and I will make drunk|Jer.51.57|a
+מִזַּעֲקַת|from the cry of distress of|Jer.48.34|n
+לִמְעוֹן|a habitation of|Jer.49.33|n
+וּזְעָקָה|and a cry of distress|Jer.50.46|n
+הָבֵרוּ|sharpen|Jer.51.11|a
+וְגִלְגַּלְתִּיךָ|and I will roll you|Jer.51.25|a
+מְקוֹרָהּ|its spring|Jer.51.36|n
+הַמִּשְׂגָּב|the stronghold|Jer.48.1|n
+בְּגַנָּבִים|among thieves|Jer.48.27|n
+מִכַּרְמֶל|from garden-land|Jer.48.33|n
+מְשׂוֹשִׂי|my joy|Jer.49.25|n
+כָּאֲבִּרִים|like mighty|Jer.50.11|o
+חָפְרָה|she will be abashed|Jer.50.12|a
+וּבָאֵימִים|and in terrors|Jer.50.38|n
+וּסְגָנִים|and officials|Jer.51.23|n
+סְגָנֶיהָ|its officials|Jer.51.28|n
+וּסְגָנֶיהָ|and its officials|Jer.51.57|n
+מִיקָבִים|from wine presses|Jer.48.33|n
+לְחֹרֶב|a desolation|Jer.49.13|n
+הִשִּׁיא|it has deceived|Jer.49.16|a
+שֹׁלְלֶיהָ|plunder it|Jer.50.10|o
+תַּעֲלְזוּ|you are gloating|Jer.50.11|a
+דָּשָׁה|threshing|Jer.50.11|o
+לְמַכְאוֹבָהּ|for its pain|Jer.51.8|n
+הִצִּיגַנִי|he set me down|Jer.51.34|a
+וּשְׁאֵרִי|and my flesh|Jer.51.35|n
+יַעֲלֹזוּ|they may celebrate|Jer.51.39|a
+כְּכָרִים|like lambs|Jer.51.40|n
+מִבְטֶחָם|their trust|Jer.48.13|n
+הַשְּׂחֹק|the laughing stock|Jer.48.27|n
+וְצִמְדּוֹ|and his team|Jer.51.23|n
+כְּעֶגְלָה|like a heifer|Jer.50.11|n
+הִתְגָּרִית|you engaged in strife|Jer.50.24|a
+הֲמָמַנִי|he confused me|Jer.51.34|a
+וְהִתְשׁוֹטַטְנָה|and run to and fro|Jer.49.3|a
+אַרְגִּיעָה|I will act in a moment|Jer.49.19|o
+הִרְגִּיעַ|to give rest to|Jer.50.34|a
+אַרְגִּעָה|I will act in a moment|Jer.50.44|o
+שְׂרֵפָה|burning|Jer.51.25|n
+וּמִבְחַר|and the choicest of|Jer.48.15|n
+וּמִקְוֵה|and the hope of|Jer.50.7|n
+סָלּוּהָ|pile it up|Jer.50.26|a
+וְלִמְחִתָּה|and an object of terror|Jer.48.39|n
+וְהַמְּצָדוֹת|and the strongholds|Jer.48.41|n
+וְקָדְקֹד|and the scalp of|Jer.48.45|n
+עֲרֵמִים|heaps|Jer.50.26|n
+זָדוֹן|arrogance|Jer.50.32|n
+וּמְדֻקָּרִים|and pierced through|Jer.51.4|o
+וְהַמַּעְבָּרוֹת|and the fords|Jer.51.32|n
+וְסָפַק|and it will splash|Jer.48.26|a
+פָּחַת|a ravine|Jer.48.28|n
+מִסְתָּרָיו|its hiding places|Jer.49.10|n
+פְּזוּרָה|scattered|Jer.50.17|o
+זָדָה|it has defied proudly|Jer.50.29|a
+בַּשִּׁבְיָה|in captivity|Jer.48.46|n
+בַּגְּדֵרוֹת|among the walls|Jer.49.3|n
+וְתִצְהֲלוּ|so you may neigh|Jer.50.11|o
+וְכִידֹן|and javelin|Jer.50.42|n
+וִיבֹקְקוּ|and they may lay waste|Jer.51.2|o
+כַּיֶּלֶק|like locust|Jer.51.14|n
+כְּיֶלֶק|like a locust|Jer.51.27|n
+הָאֲגַמִּים|the reed-marshes|Jer.51.32|n
+וְיָעֵפוּ|and they will grow weary|Jer.51.64|a
+בְּצִירֵךְ|your grape harvest|Jer.48.32|n
+שְׁלֵיו|at ease|Jer.49.31|o
+יָקֹשְׁתִּי|I set a trap|Jer.50.24|a
+לִמְשַׁמּוֹת|wastes|Jer.48.34|n
+נִסְרְחָה|it has been corrupted|Jer.49.7|a
+וּשְׁרֵקָה|and a hissing|Jer.51.37|n
+וְרֻם|and the loftiness of|Jer.48.29|n
+כַּחֲלִלִים|like flutes|Jer.48.36|n
+כַּחֲלִילִים|like flutes|Jer.48.36|n
+עוֹלֵלוֹת|gleanings|Jer.49.9|n
+דְּאָגָה|anxiety|Jer.49.23|n
+יִנְהֲרוּ|they will stream|Jer.51.44|a
+תִּשְׁקַע|it will sink|Jer.51.64|a`,
+`הָאוֹפַנִּים|the wheels|Ezk.1.16|n
+שַׂקִּים|sackcloth|Ezk.7.18|n
+מְרִי|rebellion|Ezk.2.5|n
+שְׁפָטִים|judgments|Ezk.5.10|n
 גִּלּוּלֵיהֶם|their idols|Ezk.6.5|n
-מַר|bitter|Ezk.3.14|o
-כְּקוֹל|like the sound of|Ezk.1.24|n
-הַחַיּוֹת|the living creatures|Ezk.1.13|n
-הַחַיָּה|the living creature|Ezk.1.20|n
-אָח|alas|Ezk.6.11|o
-טָמֵא|impure|Ezk.4.13|o
-יִסַּבּוּ|they turned|Ezk.1.9|a
-בְּחֻקּוֹתַי|in my statutes|Ezk.5.7|n
+רֶשַׁע|wickedness|Ezk.7.11|n
 עָוֶל|injustice|Ezk.3.20|n
-לְאַרְבַּעְתָּם|to four of them|Ezk.1.8|o
-דָּיֵק|a siege-wall|Ezk.4.2|n
-רַגְלֵיהֶם|their feet|Ezk.1.7|n
+גִּלּוּלֵיכֶם|your idols|Ezk.6.4|n
 רַעַשׁ|rumbling|Ezk.3.12|n
-קֵץ|an end|Ezk.7.2|n
-וְזֵרִיתִי|and I will disperse|Ezk.5.10|a
-בַּמָּצוֹר|in state of siege|Ezk.4.3|n
-אֲרָצוֹת|lands|Ezk.5.5|n
-וָאֶפֹּל|and I fell|Ezk.1.28|a
-רַגְלָי|my feet|Ezk.2.2|n
-כַּנְפֵי|the wings of|Ezk.3.13|n
-תֹּאכֲלֶנּוּ|you will eat it|Ezk.4.9|a
-לְאַרְבַּעְתָּן|to four of them|Ezk.1.10|o
+וְנֹגַהּ|and brightness|Ezk.1.4|n
+וּמְשַׁמָּה|and a waste|Ezk.6.14|n
 הַבִּקְעָה|the plain|Ezk.3.22|n
-תִּהְיֶיןָ|they will be|Ezk.7.4|a
-בַּעֲשׂוֹתִי|when I bring about|Ezk.5.15|o
-הֲלַכְתֶּם|you have walked|Ezk.5.7|a
-וּבְשׁוּב|and when turns away|Ezk.3.20|o
-יַעֲמֹדוּ|they stood still|Ezk.1.21|a
-בִּכְלִי|in a vessel|Ezk.4.9|n
-וְהָאוֹפַנִּים|and the wheels|Ezk.1.20|n
-לָהֵנָּה|to them|Ezk.1.5|o
-שֶׁקֶל|shekel|Ezk.4.10|n
+נִשְׁבּוּ|they have been taken captive|Ezk.6.9|a
 עֵגֶל|a calf|Ezk.1.7|n
-בְּלֶכְתָּן|when they moved|Ezk.1.9|o
-וָאֵשֵׁב|and I sat|Ezk.3.15|a
-יִנָּשְׂאוּ|they were lifted up|Ezk.1.19|a
-סְבִיבוֹתָיִךְ|around you|Ezk.5.12|n
-וְנִשְׁבְּרוּ|and they will be shattered|Ezk.6.4|a
-מְכַסּוֹת|covering|Ezk.1.11|o
-מַרְאֵה|the appearance of|Ezk.1.16|n
-אֲחוֹתָהּ|its sister|Ezk.1.9|n
+מֹאזְנֵי|the scales of|Ezk.5.1|n
 יֶחְדָּלוּ|they will refrain|Ezk.2.5|a
 צִדְּךָ|your side|Ezk.4.4|n
-הִזְהַרְתּוֹ|you have warned him|Ezk.3.18|a
 עֲבוֹתִים|ropes|Ezk.3.25|n
+הִזְהַרְתּוֹ|you have warned him|Ezk.3.18|a
 עִמְקֵי|deep of|Ezk.3.5|o
-וְשִׂים|and set|Ezk.4.2|a
-מֵעֵת|from time|Ezk.4.10|n
-וְכִלֵּיתִי|and I will complete|Ezk.6.12|a
-חַלְלֵיכֶם|your slain|Ezk.6.4|o
-וְלַגֵּאָיוֹת|and to the valleys|Ezk.6.3|n
 בַּדֶּבֶר|by pestilence|Ezk.5.12|n
-אוֹפַן|a wheel|Ezk.1.15|n
-הָאוֹפָן|the wheel|Ezk.1.16|n
-שִׁשִּׁית|sixth of|Ezk.4.11|o
-לְגָלוּת|of the exile of|Ezk.1.2|n
-סַפִּיר|sapphire|Ezk.1.26|n
-וָאָבוֹא|and I came|Ezk.3.15|a
-שׁוֹלֵחַ|sending|Ezk.2.3|o
-שְׁלַחְתִּיךָ|I had sent you|Ezk.3.6|a
-וּמִדַּרְכּוֹ|and from his way|Ezk.3.19|n
-כִּדְרָכָיִךְ|according to your ways|Ezk.7.3|n
-לַשָּׁנָה|for the year|Ezk.4.6|n
-וּמִתּוֹכָהּ|and from middle of it|Ezk.1.4|n
-וַתַּעֲמִדֵנִי|and it made stand me up|Ezk.2.2|a
-סְבִיבוֹתֶיהָ|around it|Ezk.5.2|n
-הָעֵת|the time|Ezk.7.7|n
-כִּמְלֹאת|when are completed|Ezk.5.2|o
-וּשְׁפַטְתִּיךְ|and I will judge you|Ezk.7.3|a
-שְׁכַב|lie down|Ezk.4.4|a
-וּמַעֲשֵׂיהֶם|and their construction|Ezk.1.16|n
-כְּכַף|like the sole of|Ezk.1.7|n
-יַשְׁלִיכוּ|they will throw|Ezk.7.19|a
-כַּנְפֵיהֶן|their wings|Ezk.1.24|n
-הָרְשָׁעָה|wicked|Ezk.3.18|n
-וְנָשִׂיא|and prince|Ezk.7.27|n
-בָּאוֹפַנִּים|in the wheels|Ezk.1.20|n
-הֶחָמָס|violence|Ezk.7.11|n
+בְּקִנְאָתִי|in my jealousy|Ezk.5.13|n
+לָאֲפִיקִים|to the ravines|Ezk.6.3|n
+רֵיחַ|an odor of|Ezk.6.13|n
 חֲזָקִים|hard|Ezk.3.8|o
+תְּרַפֶּינָה|they let drop|Ezk.1.24|a
+וְכִבְדֵי|and heavy of|Ezk.3.5|o
 יִתְאַבָּל|he mourn|Ezk.7.12|a
 וְצַרְתָּ|and you will lay siege|Ezk.4.3|a
-תְּרַפֶּינָה|they let drop|Ezk.1.24|a
-בֶּעָנָן|in the cloud|Ezk.1.28|n
+בָּאוֹפַנִּים|in the wheels|Ezk.1.20|n
 וּצְבִי|and the beauty of|Ezk.7.20|n
-וְכִבְדֵי|and heavy of|Ezk.3.5|o
+פְּרֻדוֹת|spread out|Ezk.1.11|o
 וְנִגְדְּעוּ|and they will be cut down|Ezk.6.6|a
 הֵקִיץ|it has awakened|Ezk.7.6|a
-וּבְלֶכֶת|and when moved|Ezk.1.19|o
-וַתִּשָּׂאֵנִי|and it lifted me up|Ezk.3.12|a
-וְחַיָּה|and animal|Ezk.5.17|n
-רַגְלֶיךָ|your feet|Ezk.2.1|n
-תִּשְׁכַּב|you will lie|Ezk.4.4|a
-וְחִלְּלוּ|and they will profane|Ezk.7.22|a
-כַּנְפוֹת|the corners of|Ezk.7.2|n
-מַרְאֵיהֶם|their appearance|Ezk.1.13|n
-וּמַרְאֵיהֶם|and their appearance|Ezk.1.16|n
-וְחֻקּוֹתַי|and my statutes|Ezk.5.6|n
-אֶצְלָם|beside them|Ezk.1.19|n
-וָדֶבֶר|and pestilence|Ezk.7.15|n
+וְתִשְׁעִים|and ninety|Ezk.4.5|o
+לָרָקִיעַ|the expanse|Ezk.1.25|n
+הַשְּׂמָאלִי|left|Ezk.4.4|o
+וּטְרֵפָה|and a torn animal|Ezk.4.14|n
+חַמָּנֵיכֶם|your incense altars|Ezk.6.4|n
+בִּמְשׂוּרָה|by measure|Ezk.4.11|n
+הֹוָה|disaster|Ezk.7.26|n
 תִּרְפֶּינָה|they will drop|Ezk.7.17|a
-לְהַזְהִיר|to warn|Ezk.3.18|o
+וְחָגְרוּ|and they will gird themselves|Ezk.7.18|a
+נִיחֹחַ|soothing|Ezk.6.13|n
+אֱזָרֶה|I will disperse|Ezk.5.12|a
+עֶבְרַת|the fury of|Ezk.7.19|n
 מֵרִשְׁעוֹ|from his wickedness|Ezk.3.19|n
-עַזִּים|mighty|Ezk.7.24|o`,
-`לָהֶם|to them|Ezk.10.13|o
-בָּהּ|in it|Ezk.12.19|o
-בְּיוֹם|on day|Ezk.13.5|n
-יְרוּשָׁלִָם|Yerushalayim|Ezk.9.4|p
-בְּיִשְׂרָאֵל|in Yisrael|Ezk.12.23|p
-עָשִׂיתִי|I have done|Ezk.9.11|a
-אֲלֵיכֶם|to you|Ezk.13.12|o
-שְׁמָמָה|a desolation|Ezk.12.20|n
-אֱמֹר|say|Ezk.11.5|a
-עַמְּךָ|your people|Ezk.13.17|n
-כְּבוֹד|the glory of|Ezk.8.4|n
-אֵצֶל|beside|Ezk.9.2|n
-אֹמְרִים|saying|Ezk.8.12|o
-לְעֵינֵיהֶם|to their eyes|Ezk.12.3|n
-מִזְבַּח|the altar of|Ezk.9.2|n
-אַחֵר|another|Ezk.12.3|o
-כְּמַרְאֵה|like the appearance of|Ezk.8.2|n
-נְהַר|the river of|Ezk.10.22|n
-אַרְיֵה|a lion|Ezk.10.14|n
-דְּמוּת|the likeness of|Ezk.10.1|n
-יִשְׁתּוּ|they will drink|Ezk.12.19|a
-יֵעָשֶׂה|it will be done|Ezk.12.11|a
-אֹתָנוּ|us|Ezk.8.12|o
-הַנָּשִׂיא|the prince|Ezk.12.10|n
-נָשָׂאתִי|I lifted up|Ezk.12.7|a
-וְחֶרֶב|and a sword|Ezk.11.8|n
-וְהָעִיר|and the city|Ezk.9.9|n
-הַבָּשָׂר|the meat|Ezk.11.3|n
-וְהִנָּבֵא|and prophesy|Ezk.13.17|a
-הַבַּדִּים|the linen|Ezk.9.3|n
-שְׁפָטִים|judgments|Ezk.11.9|n
-נִבָּא|prophesying|Ezk.12.27|o
-כְּעֵין|like the appearance of|Ezk.8.2|n
-בַּעֲצֵי|among the trees of|Ezk.15.2|n
-הָאֹמְרִים|who say|Ezk.11.3|o
-בַּחֹשֶׁךְ|in the darkness|Ezk.8.12|n
-בְּלֶכְתָּם|when they moved|Ezk.10.11|o
-וְנָשְׂאוּ|and they will bear|Ezk.14.10|a
+נֶשֶׁר|an eagle|Ezk.1.10|n
+עַזִּים|mighty|Ezk.7.24|o
+וְהִזְהַרְתָּ|and you will warn|Ezk.3.17|a
+לְהַזְהִיר|to warn|Ezk.3.18|o
+הִזְהַרְתָּ|you have warned|Ezk.3.19|a
+הַהִין|hin|Ezk.4.11|n
+וְגֹבַהּ|and height|Ezk.1.18|n
+וּבִדְאָגָה|and in anxiety|Ezk.4.16|n
+פַּלָּצוּת|shuddering|Ezk.7.18|n
+חַדָּה|sharp|Ezk.5.1|o
+יְחֶזְקֵאל|Yechezkel|Ezk.1.3|p
+יֶחְדָּל|let him refrain|Ezk.3.27|a
+וְחִזְקֵי|and hard of|Ezk.2.4|o
+חִזְקֵי|hard of|Ezk.3.7|o
+כִּדְבַשׁ|like honey|Ezk.3.3|n
+יֹאבוּ|they will be willing|Ezk.3.7|a
+אֹבִים|willing|Ezk.3.7|o
+אַדְבִּיק|I will make stick|Ezk.3.26|a
+חִצֵּי|the arrows of|Ezk.5.16|n
+בְּמִשְׁקָל|by weight|Ezk.4.16|n
+וְדֶבֶר|and pestilence|Ezk.5.17|n
+וְהַדֶּבֶר|and pestilence|Ezk.7.15|n
+וּנְבֵלָה|and a carcass|Ezk.4.14|n
+מִנְּעוּרַי|since my youth|Ezk.4.14|n
+וְיִרְאָה|and fear|Ezk.1.18|n
+וַתֶּמֶר|and it has rebelled against|Ezk.5.6|a
+מוֹשְׁבוֹתֵיכֶם|your dwelling places|Ezk.6.6|n
+מוֹשְׁבוֹתֵיהֶם|their dwelling places|Ezk.6.14|n
+וְאָחוֹר|and back|Ezk.2.10|n
+חָרוֹן|anger|Ezk.7.12|n
+חֲרוֹנִי|my anger|Ezk.7.14|n
+יֶחֶרְבוּ|they may be waste|Ezk.6.6|a
+תִּזְרֶה|you will disperse|Ezk.5.2|a
+בְּהִזָּרוֹתֵיכֶם|when you are dispersed|Ezk.6.8|o
+תִּבָּהַלְנָה|they will be terrified|Ezk.7.27|a
+קְשֵׁי|stern of|Ezk.2.4|o
+וּקְשֵׁי|and stern of|Ezk.3.7|o
+וְנִמְחוּ|and they will be wiped out|Ezk.6.6|a
+פָּרַח|it has budded|Ezk.7.10|a
+מַשִּׁיקוֹת|touching closely|Ezk.3.13|o
+וְיֶאְשְׁמוּ|and they may be held guilty|Ezk.6.6|o
+הֹמוֹת|moaning|Ezk.7.16|o
+מִצִּדְּךָ|from your side|Ezk.4.8|n
+צִדֶּךָ|your side|Ezk.4.8|n
+וּמֵעֶיךָ|and your inward parts|Ezk.3.3|n
+וּמֵעֵיהֶם|and their inward parts|Ezk.7.19|n
+צְפוּנִי|my treasured|Ezk.7.22|o
+כְּיוֹנֵי|like the doves of|Ezk.7.16|n
+חִטִּין|wheat|Ezk.4.9|n
+וּמַאֲכָלְךָ|and your food|Ezk.4.10|n
+חֹבְרֹת|touching|Ezk.1.9|o
+חֹבְרוֹת|touching|Ezk.1.11|o
+שִׁקּוּצַיִךְ|your detestable things|Ezk.5.11|n
+וּבְתֹכְחוֹת|and with the rebukes of|Ezk.5.15|n
+וּשְׁמֻעָה|and report|Ezk.7.26|n
+וּפָלְטוּ|and they will escape|Ezk.7.16|a
+מָרְדוּ|they have rebelled|Ezk.2.3|a
+מְצוֹר|the siege of|Ezk.4.7|n
+מְצוּרֶךָ|your siege|Ezk.4.8|n
+הַמָּצוֹר|the siege|Ezk.5.2|n
+סְעָרָה|storm|Ezk.1.4|n
+פְּלִיטֵיכֶם|your escapees|Ezk.6.9|n
+פְּלִיטֵיהֶם|their escapees|Ezk.7.16|n
+יַחְסְרוּ|they may lack|Ezk.4.17|a
+אֶגְרַע|I will shave|Ezk.5.11|a
+הַנֹּגַהּ|the brightness|Ezk.1.28|n
+וְחַקּוֹתָ|and you will inscribe|Ezk.4.1|a
+זְקָנֶךָ|your beard|Ezk.5.1|n
+כְּגַחֲלֵי|like the coals of|Ezk.1.13|n
+קִנִים|lamentations|Ezk.2.10|n
+חִכֶּךָ|your palate|Ezk.3.26|n
+רָקִיעַ|an expanse|Ezk.1.22|n
+פְּצֵה|open|Ezk.2.8|a
+לְרִשְׁעָה|to wickedness|Ezk.5.6|n
+עֶדְיוֹ|its ornament|Ezk.7.20|n
+גְּוִיֹתֵיהֶנָה|their bodies|Ezk.1.11|n
+הַלַּפִּדִים|torches|Ezk.1.13|n
+וְגַבֵּיהֶן|and their rims|Ezk.1.18|n
+וְגַבֹּתָם|and their rims|Ezk.1.18|n
+גְּוִיֹּתֵיהֶם|their bodies|Ezk.1.23|n
+מֵצַח|forehead|Ezk.3.7|n
+מִצְחֲךָ|your forehead|Ezk.3.8|n
+מִצְחָם|their forehead|Ezk.3.8|n
+מִצְחֶךָ|your forehead|Ezk.3.9|n
+תַּעַר|the razor of|Ezk.5.1|n
+מַרְאוֹת|the visions of|Ezk.1.1|n
+לְבֵנָה|a brick|Ezk.4.1|n
+כְּשָׁמִיר|like diamond|Ezk.3.9|n
+וּרְקַע|and stamp|Ezk.6.11|a
+הַזָּדוֹן|arrogance|Ezk.7.10|n
+הַמִּמְכָּר|the thing sold|Ezk.7.13|n
+וְנֶאֱלַמְתָּ|and you will be dumb|Ezk.3.26|a
+צָץ|it has blossomed|Ezk.7.10|a
+רִבְעֵיהֶן|their sides|Ezk.1.17|n
+הַקֶּרַח|frost|Ezk.1.22|n
+וְעֻגַת|and a bread cake of|Ezk.4.12|n
+בָּאוּר|in the fire|Ezk.5.2|n
+וְנָקֹטּוּ|and they will loathe|Ezk.6.9|a
+פָּרִיצִים|robbers|Ezk.7.22|n`,
+`הַפְּנִימִית|inner|Ezk.8.16|o
+חָזוֹן|vision|Ezk.12.22|n
 וּדְמוּת|and the likeness of|Ezk.10.21|n
-בַּחֲמִשָּׁה|on five|Ezk.8.1|o
-וּכְבוֹד|and the glory of|Ezk.9.3|n
-וְנָשִׁים|and women|Ezk.9.6|n
-וְנָפְלָה|and it will fall|Ezk.13.14|a
-הַיַּעַר|the forest|Ezk.15.6|n
-נְפָשׁוֹת|persons|Ezk.13.18|n
-יַצִּילוּ|they will deliver|Ezk.14.16|a
-וַתִּמָּלֵא|and it has been filled|Ezk.9.9|a
-בְּחֵמָה|in rage|Ezk.8.18|n
-קָרְבוּ|they have drawn near|Ezk.9.1|a
+שִׁקּוּצֵיהֶם|their detestable things|Ezk.11.21|n
 גִּלּוּלֵי|the idols of|Ezk.8.10|n
 הַמָּשָׁל|the proverb|Ezk.12.22|n
 תָּחוֹס|it will look with compassion|Ezk.8.18|a
 תָּפֵל|whitewash|Ezk.13.10|n
-וְשָׁבַרְתִּי|and I will break|Ezk.14.13|a
-וְהֶעָרִים|and the cities|Ezk.12.20|n
-בָּעֶרֶב|in the evening|Ezk.12.4|n
-מִבֵּינוֹת|from between|Ezk.10.2|o
-עָזַב|he has forsaken|Ezk.8.12|a
-לְבֻשׁ|clothed of|Ezk.9.11|o
+וְזֵרִיתִי|and I will disperse|Ezk.12.15|a
 תַּבְנִית|the form of|Ezk.8.3|n
-וָאַעַשׂ|and I did|Ezk.12.7|a
-לָאֵשׁ|to the fire|Ezk.15.4|n
-כַּמַּרְאֶה|like the appearance|Ezk.8.4|n
 גִּלּוּלָיו|his idols|Ezk.14.4|n
 קוֹמָה|stature|Ezk.13.18|n
-וּפְנֵיהֶם|and their faces|Ezk.8.16|n
-סְבִיבוֹתֵיכֶם|around you|Ezk.11.12|n
-הָאוּלָם|the porch|Ezk.8.16|n
-אֲגַפָּיו|his troops|Ezk.12.14|n
-שִׁשָּׁה|six|Ezk.9.2|o
-פִּשְׁעֵיהֶם|their transgressions|Ezk.14.11|n
-רִשְׁתִּי|my net|Ezk.12.13|n
-הַנְּפָשׁוֹת|the persons|Ezk.13.20|n
-וָאֶזְעַק|and I cried out|Ezk.9.8|a
-לִמְלָאכָה|into a product|Ezk.15.3|n
+וְהָאוֹפַנִּים|and the wheels|Ezk.10.12|n
+מָתְנָיו|his hips|Ezk.8.2|n
+הַקַּדְמוֹנִי|eastern|Ezk.10.19|o
 וּמִכְשׁוֹל|and the stumbling block of|Ezk.14.3|n
 בָּעֲלָטָה|in the darkness|Ezk.12.6|n
-וְהָשִׁיבוּ|and turn away|Ezk.14.6|a
-בְּעָמְדָם|when they stood still|Ezk.10.17|o
-רוּחֲכֶם|your spirit|Ezk.11.5|n
-אֶשְׁפֹּט|I will judge|Ezk.11.11|a
-בַּחֲמָתִי|in my rage|Ezk.13.13|n
-הַפּוֹנֶה|which faces|Ezk.8.3|o
-הַמַּרְאֶה|the vision|Ezk.11.24|n
+לְהַכְעִיסֵנִי|to provoke to anger me|Ezk.8.17|o
+מוֹפֵת|a sign|Ezk.12.6|n
+אוֹפַן|a wheel|Ezk.10.9|n
+הָאוֹפָן|the wheel|Ezk.10.6|n
+יָתֵד|a peg|Ezk.15.3|n
+עֲלִילוֹתָם|their practices|Ezk.14.22|n
 אָרִיק|I will draw|Ezk.12.14|a
-נֹחַ|Noach|Ezk.14.14|p
+לְמַשְׁחִית|to destruction|Ezk.9.6|n
 אֶלְגָּבִישׁ|hail|Ezk.13.11|n
-וּפָרַשְׂתִּי|and I will spread|Ezk.12.13|a
-וַתָּבֵא|and it brought|Ezk.8.3|a
-וְיֵעָשֶׂה|so it may be done|Ezk.12.25|o
-בָּאִישׁ|on the person|Ezk.14.8|n
-מִיֶּדְכֶן|from your hand|Ezk.13.21|n
-יֹשְׁבוֹת|sitting|Ezk.8.14|o
-נַעֲלָה|it was taken up|Ezk.9.3|a
-וְהוֹצֵאתָ|and you will bring out|Ezk.12.4|a
-וְיֵצֵא|so he may go out|Ezk.12.12|o
-הַמּוּצָאִים|about to be led out|Ezk.14.22|o
-וִידַעְתֶּן|and you will know|Ezk.13.21|a
-תֹּאכְלֵם|it will consume them|Ezk.15.7|a
-וּבִשְׂאֵת|and when lifted up|Ezk.10.16|o
-אַעֲבִיר|I will cause to pass|Ezk.14.15|a
-וְיִפֹּל|so it may fall|Ezk.13.11|o
-תִּפֹּלְנָה|you will fall|Ezk.13.11|a
-לִנְבִיאֵי|to prophets|Ezk.13.2|n
-לְשַׁעַר|of the gate of|Ezk.8.5|n
-בֵּינוֹת|between|Ezk.10.2|o
-כִּכְלֵי|like the baggage of|Ezk.12.4|n
-כֵּלַי|my baggage|Ezk.12.7|n
-עֲוֹנוֹ|his iniquity|Ezk.14.4|n
-כַּעֲוֹן|as the iniquity of|Ezk.14.10|n
-הַצָּפוֹנָה|to the north|Ezk.8.14|n
-יִנָּצֵלוּ|they will be delivered|Ezk.14.16|a
-הַחֲצֵרוֹת|the courts|Ezk.9.7|n
-תֶּחֱטָא|it will sin|Ezk.14.13|a
-בְּצִדְקָתָם|by their righteousness|Ezk.14.14|n
-וַיָּחֵלּוּ|and they began|Ezk.9.6|a
-בִּנְהַר|at the river of|Ezk.10.15|n
-וַיָּרָם|and it rose|Ezk.10.4|a
-נוֹתְרָה|it will be left|Ezk.14.22|a
-לַכְּרוּב|the cherub|Ezk.10.2|n
-לַכְּרֻבִים|the cherubim|Ezk.10.2|n
-לַכְּרוּבִים|the cherubim|Ezk.10.6|n
-וְקָרַעְתִּי|and I will tear away|Ezk.13.20|a
-בְּמָתְנָיו|at his hips|Ezk.9.2|n
-תְּבַקֵּעַ|it will break through|Ezk.13.11|a
-אֶחְמֹל|I will show pity|Ezk.8.18|a
+וְגֶשֶׁם|and rain|Ezk.13.13|n
+הָאוֹפַן|the wheel|Ezk.10.10|n
+סַפִּיר|sapphire|Ezk.10.1|n
 חָזוּ|they have seen|Ezk.13.6|a
+תְּבַקֵּעַ|it will break through|Ezk.13.11|a
+בְּמָתְנָיו|at his hips|Ezk.9.2|n
 הַקִּנְאָה|jealousy|Ezk.8.3|n
-תִּמָּשֵׁךְ|it will be postponed|Ezk.12.25|a
 אֲחֹרֵיהֶם|their backs|Ezk.8.16|n
+אֶחְמֹל|I will show pity|Ezk.8.18|a
+תִּמָּשֵׁךְ|it will be postponed|Ezk.12.25|a
 לְעֻמָּתָם|close by them|Ezk.10.19|n
 סְעָרוֹת|tempests|Ezk.13.11|n
-וְאוֹתָם|and them|Ezk.10.22|o
-וַתְּבִיאֵנִי|and it brought me|Ezk.11.24|a
-נְשָׂאַתְנִי|it lifted me up|Ezk.11.24|a
-וּלְאֵלֶּה|and to these|Ezk.9.5|o
-מִמְּקוֹמְךָ|from your place|Ezk.12.3|n
-אֶשְׁפּוֹט|I will judge|Ezk.11.10|a
-כְּהִנָּבְאִי|when I prophesied|Ezk.11.13|o
-וְהוֹתַרְתִּי|and I will leave over|Ezk.12.16|a
-וְהַנָּשִׂיא|and the prince|Ezk.12.12|n
-וְנִתְפַּשׂ|and he will be caught|Ezk.12.13|a
-מִמַּרְאֵה|from the appearance of|Ezk.8.2|n
-וּלְמַעְלָה|and upwards|Ezk.8.2|o
+מְצֹדְדוֹת|hunting|Ezk.13.20|o
+לַגַּלְגַּל|the wheel|Ezk.10.2|n
+חֲתָר|dig|Ezk.8.8|a
+סֵמֶל|the idol of|Ezk.8.3|n
+הַזְּמוֹרָה|the branch|Ezk.8.17|n
+וּמִקְסַם|and the divination of|Ezk.12.24|n
+וָדֶבֶר|and pestilence|Ezk.14.21|n
+בְּגִלּוּלֵיהֶם|by their idols|Ezk.14.5|n
+וְהָרַסְתִּי|and I will tear down|Ezk.13.14|a
 תֶּחֱרַבְנָה|they will be waste|Ezk.12.20|a
-אֱזָרֶה|I will disperse|Ezk.12.14|a
-בִּמְצוּדָתִי|in my hunting net|Ezk.12.13|n`,
-`נְאֻם|the utterance of|Ezk.17.16|n
-אַתָּה|you|Ezk.21.12|o
-מַיִם|water|Ezk.19.10|n
-יַעֲקֹב|Yaakov|Ezk.20.5|p
-פַּרְעֹה|Pharaoh|Ezk.17.17|n
-וְאַתֶּם|and you|Ezk.20.39|o
-בְּעַד|for|Ezk.22.30|o
-בָּשָׂר|flesh|Ezk.21.4|n
-פָּנִים|face|Ezk.20.35|n
-וְהִכְרַתִּי|and I will cut off|Ezk.21.8|a
-בַּמִּלְחָמָה|in battle|Ezk.17.17|n
-לִשְׁמֹעַ|to listen|Ezk.20.8|o
-הַבְּרִית|the covenant|Ezk.20.37|n
-דָּם|blood|Ezk.18.10|n
-וְאָכְלָה|and it will consume|Ezk.21.3|a
-יִחְיֶה|he will live|Ezk.18.9|a
-וַיִּכְרֹת|and he made|Ezk.17.13|a
-קִינָה|a lamentation|Ezk.19.1|n
-מִנֶּגֶב|from south|Ezk.21.3|n
-מִשְׁפָּטַי|my judgments|Ezk.18.17|n
-וְלָקַחְתִּי|and I will take|Ezk.17.22|a
-שָׂא|take up|Ezk.19.1|a
-כָּזָב|falsehood|Ezk.21.34|n
-מוֹת|the death of|Ezk.18.23|n
-וְעֵינָיו|and his eyes|Ezk.18.6|n
-חָלָב|milk|Ezk.20.6|n
-נְטוּיָה|outstretched|Ezk.20.33|o
-לִדְרֹשׁ|to consult|Ezk.20.1|o
-הַבָּמָה|the high place|Ezk.20.29|n
-עֹז|strength|Ezk.19.11|n
-שַׁבְּתוֹתַי|my Shabbatot|Ezk.20.12|n
-כְּפִיר|a young lion|Ezk.19.3|n
-תֵּלַכְנָה|they will go|Ezk.21.12|a
-חֻקּוֹתַי|my statutes|Ezk.18.19|n
-מֹשְׁלִים|rulers|Ezk.19.11|o
-הֵחֵל|to be profaned|Ezk.20.9|o
-יִחְיוּ|they will live|Ezk.20.25|a
-בַּעֲוֹן|in the iniquity of|Ezk.18.19|n
-דָּלִיּוֹתָיו|its branches|Ezk.17.6|n
-גִּלּוּלֵיכֶם|your idols|Ezk.20.31|n
-הַמֶּרִי|rebellion|Ezk.17.12|n
-שִׁקּוּצֵיהֶם|their detestable things|Ezk.20.30|n
-טִמֵּא|he has defiled|Ezk.18.6|a
-יְחַיֶּה|he will preserve alive|Ezk.18.27|a
-לְאוֹת|a sign|Ezk.20.12|n
-וְהוֹצֵאתִי|and I will bring out|Ezk.20.34|a
+מִמְּלֹאָהּ|from its fullness|Ezk.12.19|n
+הַחִיצֹנָה|outer|Ezk.10.5|o
+בִּמְצוּדָתִי|in my hunting net|Ezk.12.13|n
+וּלְמַטָּה|and downwards|Ezk.8.2|o
+גַּחֲלֵי|the coals of|Ezk.10.2|n
+הָרָקִיעַ|the expanse|Ezk.10.1|n
+בְּמַרְאוֹת|in the visions of|Ezk.8.3|n
+גָּדֵר|a wall|Ezk.13.5|n
+רִבְעֵיהֶם|their sides|Ezk.10.11|n
+לְרָחֳקָה|to be far|Ezk.8.6|o
+רַחֲקוּ|be distant|Ezk.11.15|a
+הִרְחַקְתִּים|I have removed far them away|Ezk.11.16|a
+חֲזִיתֶם|you have seen|Ezk.13.7|a
+וַחֲזִיתֶם|and you have seen|Ezk.13.8|a
+וְהַחֹזִים|and who saw|Ezk.13.16|o
+וּבִקַּעְתִּי|and I will make break out|Ezk.13.13|a
+וּמִדָּבֶר|and from pestilence|Ezk.12.16|n
+וּמִמָּתְנָיו|and from his hips|Ezk.8.2|n
+תַּחְמֹלוּ|you show pity|Ezk.9.5|a
+וְיִחֲלוּ|and they have waited|Ezk.13.6|a
+וְלִמְשָׁלִים|and into bywords|Ezk.14.8|n
+בְּחַדְרֵי|in the rooms of|Ezk.8.12|n
+מוֹפֶתְכֶם|your sign|Ezk.12.11|n
+לְפֹרְחוֹת|for birds|Ezk.13.20|o
+לְפֹרְחֹת|for birds|Ezk.13.20|o
+לִמְעָל|by acting unfaithfully|Ezk.14.13|o
+וּזְרֹק|and sprinkle|Ezk.10.2|a
+אוֹפַנִּים|wheels|Ezk.10.9|n
+אוֹפַנֵּיהֶם|their wheels|Ezk.10.12|n
+לָאוֹפַנִּים|to the wheels|Ezk.10.13|n
+הֶחָזוֹן|the vision|Ezk.12.27|n
+קְצוֹתָיו|its ends|Ezk.15.4|n
+הַמַּקְנֶה|which provokes to jealousy|Ezk.8.3|o
+לְסִיר|a pot|Ezk.11.11|n
+יַאַרְכוּ|they are long|Ezk.12.22|a
+שֹׁטֵף|overflowing|Ezk.13.13|o
+שִׁקּוּצֶיהָ|its detestable things|Ezk.11.18|n
+פִּתֵּיתִי|I have deceived|Ezk.14.9|a
+כְּמוֹצָאֵי|like the goings out of|Ezk.12.4|n
+לִתְלוֹת|to hang|Ezk.15.3|o
+נָשֶׁר|an eagle|Ezk.10.14|n
+תָּחֹס|let it look with compassion|Ezk.9.5|a
+וְשִׁכְּלָתָּה|and it will make it childless|Ezk.14.15|a
+עֶזְרוֹ|his help|Ezk.12.14|n
+לְכָלָה|for complete destruction|Ezk.13.13|n
+לִמְצוּדָה|prey|Ezk.13.21|n
+וְהַקֹּסְמִים|and who divine|Ezk.13.9|o
+תִּקְסַמְנָה|you will divine|Ezk.13.23|a
+בַּפְּרָצוֹת|in the breaches|Ezk.13.5|n
+יְסֹדוֹ|its foundation|Ezk.13.14|n
+לְצוֹדֵד|to hunt|Ezk.13.18|o
+תְּצוֹדֵדְנָה|you will hunt|Ezk.13.18|a
+רֶמֶשׂ|creeping thing|Ezk.8.10|n
+וּבִכְתָב|and in the register of|Ezk.13.9|n
+בְּכַזֶּבְכֶם|when you speak falsehood|Ezk.13.19|o
+שְׁפָטַי|my judgments|Ezk.14.21|n
+וּבִפְתוֹתֵי|and for the fragments of|Ezk.13.19|n
+גְּאֻלָּתֶךָ|your redemption|Ezk.11.15|n
+מִצְחוֹת|the foreheads of|Ezk.9.4|n
+הַנֶּאֱנָחִים|who sigh|Ezk.9.4|o
+וְגַבֵּהֶם|and their backs|Ezk.10.12|n
+טָחִים|plastering|Ezk.13.10|o
+טָחֵי|plasterers of|Ezk.13.11|o
+טַחְתֶּם|you plastered|Ezk.13.14|a
+וּבַטָּחִים|and on plastered|Ezk.13.15|o
+הַטָּחִים|those plastered|Ezk.13.15|o
+שֶׁקֶץ|detestable thing|Ezk.8.10|n
+הַגַּלְגַּל|the wheel|Ezk.10.13|n
+וַתִּגְדְּרוּ|and you have walled up|Ezk.13.5|a
+וְיִנָּזֵר|so he may separate himself|Ezk.14.7|o
+נָחָר|it is charred|Ezk.15.4|a
+וַיֵּחָר|and it has been charred|Ezk.15.5|a
+וָאֶחְתֹּר|and I dug|Ezk.8.8|a
+חָתַרְתִּי|I dug|Ezk.12.7|a
+הִכְאַבְתִּיו|I caused pain him|Ezk.13.22|a
+כְּשֻׁעָלִים|like foxes|Ezk.13.4|n
+מַשְׂכִּיתוֹ|his carved image|Ezk.8.12|n
+חָפְנֶיךָ|your cupped hands|Ezk.10.2|n
+חָפְנֵי|the cupped hands of|Ezk.10.7|n
+וַיֵּרֹמּוּ|and they rose|Ezk.10.15|a
+יֵרוֹמּוּ|they rose|Ezk.10.17|a
+וַיֵּרוֹמּוּ|and they rose|Ezk.10.19|a
+בִּדְאָגָה|in anxiety|Ezk.12.19|n`,
+`קִינָה|a lamentation|Ezk.19.1|n
+סֹלְלָה|a mound|Ezk.17.17|n
+שְׁתוּלָה|planted|Ezk.17.8|o
+טֶרֶף|prey|Ezk.19.3|n
 גָּבֹהַ|high|Ezk.17.22|o
-וְאֹתִי|and me|Ezk.22.12|o
-וּמְלֹאָהּ|and what fills it|Ezk.19.7|n
-הַבֵּן|the child|Ezk.18.4|n
-אָכָל|he has eaten|Ezk.18.6|a
-שְׁפָךְ|to shed|Ezk.22.6|o
-אִדָּרֵשׁ|I will let myself be consulted|Ezk.20.3|a
 מָעַל|he has acted unfaithfully|Ezk.17.20|a
 כּוּר|a furnace|Ezk.22.18|n
 וְתַרְבִּית|and interest|Ezk.18.8|n
-נְשִׂיא|the prince of|Ezk.21.30|n
-תֵּימָנָה|south -ward|Ezk.21.2|n
-וְנִשְׁפַּטְתִּי|and I will enter into judgment|Ezk.17.20|a
-תִּזָּכַרְנָה|they will be remembered|Ezk.18.24|a
-וְנִקְדַּשְׁתִּי|and I will show myself holy|Ezk.20.41|a
-הָאָב|the parent|Ezk.18.4|n
-וָחָי|and will he live?|Ezk.18.13|a
-וָחַי|and he will live|Ezk.20.11|a
-לְכַלּוֹת|to complete|Ezk.20.8|o
-בָּגֶד|clothing|Ezk.18.7|n
-כַּפִּי|my palm|Ezk.21.22|n
-חִלֵּלוּ|they had profaned|Ezk.20.16|a
+תֵּימָנָה|to the south|Ezk.21.2|n
+זַעְמִי|my indignation|Ezk.21.36|n
+אֲגַפָּיו|his troops|Ezk.17.21|n
 לְגֶפֶן|a vine|Ezk.17.6|n
 וַיַּמְרוּ|and they rebelled|Ezk.20.8|a
-מְרוּטָה|polished|Ezk.21.14|o
 הוּחַדָּה|it has been sharpened|Ezk.21.14|a
 עַוָּה|a ruin|Ezk.21.32|n
-קָדָשַׁי|my holy things|Ezk.22.8|n
-כִּסָּה|he has covered|Ezk.18.16|a
-זָעַם|indignation|Ezk.22.24|n
+תִּיבָשׁ|it will wither|Ezk.17.9|a
 צִפּוֹר|bird|Ezk.17.23|n
-בָּצַע|unjust gain|Ezk.22.27|n
-וְנִהְיָתָה|and it will happen|Ezk.21.12|a
-עָשִׂית|you have made|Ezk.22.4|a
-וַיִּתְּנֻהוּ|and they put it|Ezk.19.9|a
-וּנְתַתִּיךְ|and I will give you|Ezk.21.36|a
-הוֹדַעְתִּי|I made known to|Ezk.20.11|a
-מֵאַחַד|any one|Ezk.18.10|o
-רָעוֹתֵיכֶם|your wicked deeds|Ezk.20.43|n
-שָׂמוֹ|it placed it|Ezk.17.4|a
-שָׂמָתְהוּ|she made it|Ezk.19.5|a
-בְּהַעֲבִיר|when made pass through|Ezk.20.26|o
-גְּדוֹל|great of|Ezk.17.3|o
-כְּנֶפֶשׁ|as the life of|Ezk.18.4|n
-דָּמָיו|his blood|Ezk.18.13|n
-דָּמֵךְ|your blood|Ezk.21.37|n
-יַעַבְדֻנִי|they will serve me|Ezk.20.40|a
-הַחֹטֵאת|which sins|Ezk.18.4|o
-בְּצִדְקָתוֹ|for his righteousness|Ezk.18.22|n
-זָרַע|seed|Ezk.17.5|n
-הַשְׁלִיכוּ|throw away|Ezk.18.31|a
-חִלְּלוּ|they profaned|Ezk.20.13|a
-וַיְחַלְּלוּ|and they have profaned|Ezk.22.26|a
-שְׁפוּכָה|poured out|Ezk.20.33|o
-פְּתוּחָה|drawn|Ezk.21.33|o
-וְרָשָׁע|and wicked|Ezk.21.8|n
-נִתְפָּשׂ|it was caught|Ezk.19.4|a
-לִתְפֹּשׂ|to grasp|Ezk.21.16|o
-מֹאֶסֶת|rejecting|Ezk.21.15|o
-תִּטַּמָּאוּ|you make yourselves impure|Ezk.20.7|a
-נִטְמְאִים|making yourselves impure|Ezk.20.30|o
-פְּשָׁעָיו|his transgressions|Ezk.18.22|n
-שַׁבְּתֹתַי|my Shabbatot|Ezk.20.13|n
-הֶחֱרִיב|it laid waste|Ezk.19.7|a
+זִמָּה|licentiousness|Ezk.22.9|n
+זָעַם|indignation|Ezk.22.24|n
+צִמְחָהּ|its growth|Ezk.17.9|n
+לְחֹל|and a profane thing|Ezk.22.26|o
 בָּרֵא|make|Ezk.21.24|a
-וַיִּלְמַד|and it learned|Ezk.19.3|a
+הֶחֱרִיב|it laid waste|Ezk.19.7|a
 לְהָכִיל|to contain|Ezk.21.33|o
-שִׁקּוּצֵי|the detestable things of|Ezk.20.7|n
-וְשָׁרָשָׁיו|and its roots|Ezk.17.6|n
 עָשְׁקוּ|they have oppressed|Ezk.22.29|a
+וְשָׁרָשָׁיו|and its roots|Ezk.17.6|n
 גָּזָל|he has robbed|Ezk.18.12|a
+שִׁקּוּצֵי|the detestable things of|Ezk.20.7|n
+לִטְרָף|to tear|Ezk.19.3|o
+כַּעַס|the provocation of|Ezk.20.28|n
+עֲלִילוֹתֵיכֶם|your practices|Ezk.20.43|n
+בְּשַׁחְתָּם|in their pit|Ezk.19.4|n
+טָרֶף|prey|Ezk.22.25|n
+לְרָעֵב|to hungry|Ezk.18.7|o
 הוֹנָה|he has oppressed|Ezk.18.12|a
 הוֹנוּ|they have maltreated|Ezk.22.7|a
-לְמִכְשׁוֹל|a stumbling block|Ezk.18.30|n
-עֲלִילוֹתֵיכֶם|your practices|Ezk.20.43|n
 וְהַטֵּף|and prophesy|Ezk.21.2|a
-טָרֶף|prey|Ezk.22.25|n
 שָׁפָל|low|Ezk.17.24|o
-מְשֹׁל|to speak a proverb|Ezk.18.3|o
-לְרָעֵב|to hungry|Ezk.18.7|o
-לִטְרָף|to tear|Ezk.19.3|o
 בְּגָבְהוֹ|by its height|Ezk.19.11|n
+בַּעֹשֶׁק|with oppression|Ezk.22.7|n
+לְמִכְשׁוֹל|a stumbling block|Ezk.18.30|n
+מְרוּטָה|polished|Ezk.21.14|o
 מֹרָטָּה|it has been polished|Ezk.21.15|a
-שַׁעֲרֵיהֶם|their gates|Ezk.21.20|n
-וּבֵינֵיהֶם|and between them|Ezk.20.12|o
-מַלְאָכָיו|his messengers|Ezk.17.15|n
-עִתָּהּ|its time|Ezk.22.3|n
-לְאַדְמַת|to the land of|Ezk.21.8|n
-צִדְקַת|the righteousness of|Ezk.18.20|n
-לְזֶרַע|to the offspring of|Ezk.20.5|n
-בַּכַּף|by the hand|Ezk.21.29|n
-לִפְתֹּחַ|to open|Ezk.21.27|o
-שָׁפַכְתִּי|I have poured out|Ezk.22.22|a
+בַּנֶּשֶׁךְ|for interest|Ezk.18.8|n
+נֶשֶׁךְ|interest|Ezk.18.17|n
+וְנָפַחְתִּי|and I will blow|Ezk.22.21|a
+חָמְסוּ|they have done violence to|Ezk.22.26|a
+מִגֻּרֶיהָ|of her cubs|Ezk.19.3|n
+בַּחַחִים|with hooks|Ezk.19.4|n
+מַטָּעָהּ|its planting|Ezk.17.7|n
+וּבְדִיל|and tin|Ezk.22.18|n
 וּבְגִלּוּלֵיהֶם|and by their idols|Ezk.20.18|n
-לְטָמְאָה|to become impure|Ezk.22.3|o
 חָרָשֵׁי|the craftsmen of|Ezk.21.36|n
-נֶשֶׁר|an eagle|Ezk.17.7|n
+טֹרֵף|tearing|Ezk.22.25|o
+חִידָה|a riddle|Ezk.17.2|n
 וּמְשֹׁל|and speak a parable|Ezk.17.2|a
-וְרִשְׁעַת|and the wickedness of|Ezk.18.20|n`,
-`וְאֵת|and|Ezk.29.4|o
-מוֹאָב|Moav|Ezk.25.8|p
-אֵלֶּה|these|Ezk.24.19|o
-דִּבַּרְתִּי|I have spoken|Ezk.24.14|a
-אַרְבָּעִים|forty|Ezk.29.11|o
-הָעַמִּים|the peoples|Ezk.25.7|n
-בָּאָה|coming|Ezk.24.14|o
-לָתֵת|to give|Ezk.30.21|o
-מִצָּפוֹן|from north|Ezk.26.7|n
-צֹר|Tzor|Ezk.26.2|p
-דַּבֵּר|speak|Ezk.29.3|a
-אַתְּ|you|Ezk.27.3|o
-עֵינֶיךָ|your eyes|Ezk.24.16|n
-בּוֹר|pit|Ezk.26.20|n
-תַּעֲשׂוּ|you will do|Ezk.24.24|a
-הַקָּדִים|the east|Ezk.27.26|n
-וְעָשִׂיתִי|and I will bring about|Ezk.30.14|a
-נִמְצָא|it was found|Ezk.28.15|a
-מִמֵּךְ|from you|Ezk.29.8|o
-אַבְנֵי|the stones of|Ezk.28.14|n
-נְשִׂיאֵי|the princes of|Ezk.26.16|n
-בְּהֵמָה|animal|Ezk.29.11|n
-לְקוֹל|to the sound of|Ezk.27.28|n
-חָכָם|wise|Ezk.28.3|o
-פִּיךָ|your mouth|Ezk.24.27|n
-עֵינֵיהֶם|their eyes|Ezk.24.25|n
-וְהִשְׁבַּתִּי|and I will put an end to|Ezk.26.13|a
-סֹלְלָה|a mound|Ezk.26.8|n
+וְרִשְׁעַת|and the wickedness of|Ezk.18.20|n
+גָּזֵל|robbery|Ezk.22.29|n
+גְּזֵלָה|robbery|Ezk.18.7|n
+וּנְקֹטֹתֶם|and you will loathe|Ezk.20.43|a
+תִּיבַשׁ|it will wither|Ezk.17.10|a
+הוֹבַשְׁתִּי|I make dry|Ezk.17.24|a
+לְיַעַר|to the forest of|Ezk.21.3|n
+אַלְמְנוֹתָיו|its widows|Ezk.19.7|n
+אֶרְצֵם|I will accept them|Ezk.20.40|a
+אַלְמְנוֹתֶיהָ|its widows|Ezk.22.25|n
+נִבְרֵאת|you were created|Ezk.21.35|a
+חֹזִים|seeing|Ezk.22.28|o
+מֵעָוֶל|from injustice|Ezk.18.8|n
+בְּעַוְלוֹ|for his injustice|Ezk.18.26|n
+מִמְּדִינוֹת|from provinces|Ezk.19.8|n
+וְהֵפֵר|and he will break|Ezk.17.15|a
+הַגִּלּוּלִים|the idols|Ezk.18.12|n
+וּבְגִלּוּלֵי|and by the idols of|Ezk.20.7|n
+וּבְגִלּוּלֵיכֶם|and by your idols|Ezk.20.39|n
+וּבְגִלּוּלַיִךְ|and by your idols|Ezk.22.4|n
+וּבָזָה|and he despised|Ezk.17.18|a
+בָּזִית|you have despised|Ezk.22.8|a
+נִיחוֹחֵיהֶם|their soothing|Ezk.20.28|n
+הִבְדִּילוּ|they have made a distinction|Ezk.22.26|a
+פְּשַׁעְתֶּם|you have transgressed|Ezk.18.31|a
+נוֹחֲלָה|she waited|Ezk.19.5|a
+וְהַגָּבֹהַ|and the exalted|Ezk.21.31|o
+וּלְזָרוֹת|and to disperse|Ezk.20.23|o
+מְשָׁלִים|parables|Ezk.21.5|n
+וְזֵרִיתִיךְ|and I will disperse you|Ezk.22.15|a
+וְהִפְרַחְתִּי|and I make sprout|Ezk.17.24|a
+עָשַׁק|he has extorted|Ezk.18.18|a
+בְּמַעֲלָם|when they acted unfaithfully|Ezk.20.27|o
+טֻמְאָתֵךְ|your uncleanness|Ezk.22.15|n
+בְּאָלָה|in an oath|Ezk.17.13|n
+אָלָתוֹ|his oath|Ezk.17.16|n
+אָלָתִי|my oath|Ezk.17.19|n
+אָשַׁמְתְּ|you have become guilty|Ezk.22.4|a
+הִגְבַּהְתִּי|I raise up|Ezk.17.24|a
+תִּקְוָתָהּ|her hope|Ezk.19.5|n
+וַתִּגְבַּהּ|and it was lofty|Ezk.19.11|a
+כַּלָּתוֹ|his daughter-in-law|Ezk.22.11|n
+וַיִּצְמַח|and it sprouted|Ezk.17.6|a
+שָׁרֳשֶׁיהָ|its roots|Ezk.17.7|n
+שָׁרָשֶׁיהָ|its roots|Ezk.17.9|n
+מִשָּׁרָשֶׁיהָ|from its roots|Ezk.17.9|n
+כְּפִרִים|young lions|Ezk.19.2|n
+הִשְׁפַּלְתִּי|I bring low|Ezk.17.24|a
+הַשְׁפִּיל|to bring low|Ezk.21.31|o
+יִגְזֹל|he robbed|Ezk.18.7|a
+גָּזַל|he has robbed|Ezk.18.18|a
+רָבָצָה|she lay down|Ezk.19.2|a
+וְהֵילֵל|and wail|Ezk.21.17|a
+וְגָזְלוּ|and they have robbed|Ezk.22.29|a
+מַצִּית|about to kindle|Ezk.21.3|o
+בְּזִמָּה|in wickedness|Ezk.22.11|n
+מַעֲלוֹ|his unfaithfulness|Ezk.17.20|n
+בְּמַעֲלוֹ|for his unfaithfulness|Ezk.18.24|n
+הֶעְלִימוּ|they have hidden|Ezk.22.26|a
+יְנַתֵּק|it will pull up|Ezk.17.9|a
+חָבָל|he has taken as pledge|Ezk.18.16|a
+נָשִׂישׂ|we will rejoice|Ezk.21.15|a
+הַנֶּשֶׁר|the eagle|Ezk.17.3|n
+וַיַּסִּיכוּ|and they poured out|Ezk.20.28|a
+טֹרְפֵי|tearing|Ezk.22.27|o
+תַּרְתִּי|I had selected|Ezk.20.6|a
+הָעֲטָרָה|the crown|Ezk.21.31|n
+רִשְׁתָּם|their net|Ezk.19.8|n
+וַתֻּתַּשׁ|and it was plucked up|Ezk.19.12|a
+וְנָמֵס|and it will melt|Ezk.21.12|a
+לְבָרָק|for lightning|Ezk.21.20|n
+לְהַנְתִּיךְ|to melt|Ezk.22.20|o
+וְהִתַּכְתִּי|and I will melt|Ezk.22.20|a
+וְנִתַּכְתֶּם|and you will be melted|Ezk.22.21|a
+תֻּתְּכוּ|you will be melted|Ezk.22.22|a
+לִקְסָם|to divine|Ezk.21.26|o
+שׁוֹאֵג|roaring|Ezk.22.25|o
+יוֹנֶה|he oppressed|Ezk.18.7|a
+לַהֶבֶת|the flame of|Ezk.21.3|n
+בַּפֶּרֶץ|in the breach|Ezk.22.30|n
+יִתָּכֵנוּ|they are correct|Ezk.18.25|a
+יִתָּכְנּוּ|they are correct|Ezk.18.29|a
+וּבָרוֹתִי|and I will purge|Ezk.20.38|a
+רֹכְלִים|traders|Ezk.17.4|o
+שִׁפְלַת|low of|Ezk.17.6|o
+וְצָמָא|and thirst|Ezk.19.13|n
+בְּמַתְּנוֹתָם|by their gifts|Ezk.20.26|n
+מַתְּנֹתֵיכֶם|your gifts|Ezk.20.31|n
+בְּמַתְּנוֹתֵיכֶם|by your gifts|Ezk.20.39|n
+דָּרוֹם|south|Ezk.21.2|n
+לָמוּג|to melt|Ezk.21.20|o
+הַשָּׁפָלָה|the lowly|Ezk.21.31|o
+וִיקָר|and precious thing|Ezk.22.25|n
+מְמַשֵּׁל|making a parable|Ezk.21.5|o
+וַתְּבַצְּעִי|and you have made unjust gain|Ezk.22.12|a
+בְּצֹעַ|to make unjust gain|Ezk.22.27|o
+מַשְׂאוֹתֵיכֶם|your gifts|Ezk.20.40|n
+בַּתְּרָפִים|by the teraphim|Ezk.21.26|o
+לְבִיָּא|a lioness|Ezk.19.2|n
+לְמָרְטָה|to polish|Ezk.21.16|o
+הַמִּכְשֹׁלִים|the stumblings|Ezk.21.20|n
+בַּכָּבֵד|at the liver|Ezk.21.26|n
+אָפִיחַ|I will blow|Ezk.21.36|a
+הֵאָנַח|groan|Ezk.21.11|a
+תֵּאָנַח|you will groan|Ezk.21.11|a
+נֶאֱנָח|groaning|Ezk.21.12|o
+תַּעְרָהּ|its sheath|Ezk.21.35|n
+הָרִקְמָה|variegated plumage|Ezk.17.3|n
+פֶּטֶר|the firstborn of|Ezk.20.26|n
+טֶבַח|a slaughter|Ezk.21.15|n
+לְטָבַח|for slaughtering|Ezk.21.20|n
+הַמִּצְנֶפֶת|the turban|Ezk.21.31|n
+לְטֶבַח|for slaughter|Ezk.21.33|n
+הַמְּהוּמָה|turmoil|Ezk.22.5|n
+לָפַחַת|to blow|Ezk.22.20|o
+טָחוּ|they have plastered|Ezk.22.28|a
+מְגוּרֵיהֶם|their sojournings|Ezk.20.38|n
+טְבֹחַ|to slaughter|Ezk.21.15|o
+קָסֶם|divination|Ezk.21.26|n
+הַקֶּסֶם|the divination|Ezk.21.27|n
+וְכִנַּסְתִּי|and I will gather|Ezk.22.21|a
+וְשָׁתַלְתִּי|and I will plant|Ezk.17.22|a
+אֶשְׁתֳּלֶנּוּ|I will plant it|Ezk.17.23|a
+הִתְפָּרְקוּ|they were torn off|Ezk.19.12|a
+וְכִהֲתָה|and it will grow faint|Ezk.21.12|a
+סְפֹק|slap|Ezk.21.17|a
+וְדָלִיּוֹתָיו|and its branches|Ezk.17.7|n
+דָּלִיֹּתָיו|its branches|Ezk.19.11|n
+לְסִיג|dross|Ezk.22.18|n
+סִגִים|dross|Ezk.22.18|n
+לְסִגִים|dross|Ezk.22.19|n
+סֹרַחַת|spreading|Ezk.17.6|o
+פֹּארוֹת|boughs|Ezk.17.6|n
+גּוּרֶיהָ|her cubs|Ezk.19.2|n
+שַׁאֲגָתוֹ|its roaring|Ezk.19.7|n
+בַּמְּצֹדוֹת|in strongholds|Ezk.19.9|n
+כִּזְאֵבִים|like wolves|Ezk.22.27|n
+לָח|moist|Ezk.17.24|o
+פָּרִיץ|violent|Ezk.18.10|n
+גְּזֵלוֹת|robberies|Ezk.18.12|n
+וּגְזֵלָה|and robbery|Ezk.18.16|n
+גֵּזֶל|the robbery of|Ezk.18.18|n
+לַח|moist|Ezk.21.3|o`,
+`צְבִי|the beauty of|Ezk.25.9|n
+אִיִּים|islands|Ezk.27.3|n
+לִשְׁמָמָה|a desolation|Ezk.29.9|n
 מַעֲרָבֵךְ|your merchandise|Ezk.27.9|n
-עָנָן|cloud|Ezk.30.3|n
-יִשָּׁמַע|it will be heard|Ezk.26.13|a
-וָשֶׁבַע|and seven|Ezk.29.17|o
-נָפֹצוּ|they were scattered|Ezk.29.13|a
-לְבָבְךָ|your heart|Ezk.28.5|n
-יְאֹרֶיךָ|your canals|Ezk.29.4|n
+תְּהוֹם|deep|Ezk.26.19|n
+הַמֶּרִי|rebellion|Ezk.24.3|n
+דָּיֵק|a siege-wall|Ezk.26.8|n
 מַחְמַד|the desire of|Ezk.24.16|n
-מָעוֹז|the stronghold of|Ezk.30.15|n
 מָשָׁל|a parable|Ezk.24.3|n
-בְּאֶחָד|on one|Ezk.26.1|o
-מִסְפֵּד|wailing|Ezk.27.31|n
-חוֹמוֹתַיִךְ|your walls|Ezk.26.10|n
+מָעוֹז|the stronghold of|Ezk.30.15|n
+הָאִיִּים|the islands|Ezk.26.15|n
 לְמוֹרָשָׁה|to a possession|Ezk.25.4|n
-בְּצֵאת|when went out|Ezk.27.33|o
-תִּפּוֹל|you will fall|Ezk.29.5|a
-הַפָּלִיט|the escapee|Ezk.24.26|n
-עָרִיצֵי|ruthless of|Ezk.28.7|o
-חִתִּיתָם|their terror|Ezk.26.17|n
-לְבַז|spoil|Ezk.26.5|n
 הֶאָח|aha|Ezk.25.3|o
-וָכֶסֶף|and silver|Ezk.28.4|n
-וְעַתּוּדִים|and goats|Ezk.27.21|n
-מִיַּמִּים|from seas|Ezk.26.17|n
-יַהֲרֹג|he will kill|Ezk.26.8|a
-זְרֹעוֹת|the arms of|Ezk.30.24|n
+תְּכֵלֶת|blue|Ezk.27.7|n
 נִקְמָתִי|my vengeance|Ezk.25.14|n
-רֹכְלָיִךְ|your traders|Ezk.27.13|o
 סֹחַרְתֵּךְ|your trader|Ezk.27.12|o
+רֹכְלָיִךְ|your traders|Ezk.27.13|o
 דְּגַת|the fish of|Ezk.29.4|n
+בַּלָּהוֹת|terrors|Ezk.26.21|n
 מַפַּלְתֵּךְ|your downfall|Ezk.26.15|n
 עִזְבוֹנָיִךְ|your wares|Ezk.27.12|n
 חֶלְאָתָהּ|its rust|Ezk.24.11|n
-תְּכֵלֶת|blue|Ezk.27.7|n
-בַּלָּהוֹת|terrors|Ezk.26.21|n
-פֹּתֵחַ|about to open|Ezk.25.9|o
-שָׁמְמוּ|they were appalled|Ezk.28.19|a
-הַחֲזָקָה|the strong|Ezk.30.22|o
-זִמָּה|licentiousness|Ezk.24.13|n
 יֹפִי|beauty|Ezk.27.3|n
 שְׁפָלָה|lowly|Ezk.29.14|o
-תַּחְתִּיּוֹת|lowest parts|Ezk.26.20|o
-לְמַשְׁחִית|to destruction|Ezk.25.15|n
 וְעוֹפֶרֶת|and lead|Ezk.27.12|n
+שָׂפָם|a moustache|Ezk.24.17|n
 חַלְחָלָה|anguish|Ezk.30.4|n
-הַתְּשִׁיעִית|ninth|Ezk.24.1|o
-הָיִית|you have become|Ezk.27.36|a
-הֱיוֹתָם|they have been|Ezk.29.6|o
-יָדֵךְ|your hand|Ezk.27.15|n
-מֵהֶעָרִים|from the cities|Ezk.25.9|n
-יֵשֵׁבוּ|they will sit|Ezk.26.16|a
-הֵשִׁיבוּ|they brought|Ezk.27.15|a
-בְּהַעֲלוֹת|when bring up|Ezk.26.19|o
-וְאֵינֵךְ|and there not you|Ezk.26.21|n
-וְאֵינְךָ|and there not you|Ezk.28.19|n
-תַּעֲבָר|it will pass|Ezk.29.11|a
-מִלְחַמְתֵּךְ|your war|Ezk.27.10|n
-דָּמָהּ|its blood|Ezk.24.7|n
-מַחֲזִיקֵי|repairers of|Ezk.27.9|o
-חֵילֶךָ|your wealth|Ezk.28.5|n
-בְּרַגְלֶיךָ|on your feet|Ezk.24.17|n
-וְשָׁמְמוּ|and they will be appalled|Ezk.26.16|a
-וַהֲשִׁמֹּתִי|and I will devastate|Ezk.30.12|a
-וַהֲפִצוֹתִי|and I will scatter|Ezk.30.23|a
-שְׁלָלָהּ|its plunder|Ezk.29.19|n
-חָכְמָתְךָ|your skill|Ezk.28.5|n
+לִרְגָעִים|to moments|Ezk.26.16|n
 סָלַע|rock|Ezk.24.8|n
-קְהָלֵךְ|your company|Ezk.27.27|n
-מֵאִיֵּי|from the islands of|Ezk.27.6|n
-לְהַחֲרִיד|to make tremble|Ezk.30.9|o
-חֲרָמִים|nets|Ezk.26.5|n
+עַוְלָתָה|unrighteousness|Ezk.28.15|n
 וְהָרְסוּ|and they will tear down|Ezk.26.4|a
 וְנֶהֶרְסוּ|and they will be torn down|Ezk.30.4|a
-יִרְעֲשׁוּ|will they quake|Ezk.26.15|a
-עַוְלָתָה|unrighteousness|Ezk.28.15|n
+לְהַחֲרִיד|to make tremble|Ezk.30.9|o
+חֲרָמִים|nets|Ezk.26.5|n
+לְמוֹפֵת|a sign|Ezk.24.24|n
+מֵאִיֵּי|from the islands of|Ezk.27.6|n
 גָּבַהּ|it has been haughty|Ezk.28.2|a
 וַיִּגְבַּהּ|and it has been haughty|Ezk.28.5|a
-לְמוֹפֵת|a sign|Ezk.24.24|n
+יִרְעֲשׁוּ|they will quake|Ezk.26.15|a
+תִּלּוּ|they hung up|Ezk.27.10|a
+הוֹן|wealth|Ezk.27.12|n
+הַסֹּכֵךְ|covers|Ezk.28.16|o
 יָפְיֵךְ|your beauty|Ezk.27.4|n
+וְהֵרִיקוּ|and they will draw|Ezk.28.7|a
 רֹכְלַיִךְ|your traders|Ezk.27.15|o
 רֹכַלְתֵּךְ|your trader|Ezk.27.20|o
 רֹכְלֵי|traders of|Ezk.27.22|o
-וְהֵרִיקוּ|and they will draw|Ezk.28.7|a
+לִנְתָחֶיהָ|to its piece of meat|Ezk.24.6|n
 וְרִקְמָה|and multicolored cloth|Ezk.27.16|n
-וְהַעֲלִיתִיךָ|and I will bring you up|Ezk.29.4|a
-כִּדְרָכַיִךְ|according to your ways|Ezk.24.14|n
-וְהִפַּלְתִּי|and I will make fall|Ezk.30.22|a
-רָאשֵׁיכֶם|your heads|Ezk.24.23|n
-וְהֵסִירוּ|and they will remove|Ezk.26.16|a
-בְּשִׁבְרִי|when I break|Ezk.30.18|o
+בְּקַשְׂקְשֹׂתֶיךָ|to your scales|Ezk.29.4|n
+חֹבְלָיִךְ|your sailors|Ezk.27.8|n
+רְכֻלָּתְךָ|your trading|Ezk.28.16|n
+בִּשְׁאָט|with scorn|Ezk.25.15|n
+מִשְׁטַח|a spreading place of|Ezk.26.5|n
+כָּלְלוּ|they perfected|Ezk.27.4|a
+יִפְעָתֶךָ|your splendor|Ezk.28.7|n
+תָּכְנִית|an example|Ezk.28.12|n
 גִּלּוּלִים|idols|Ezk.30.13|n
-יִלְבָּשׁוּ|they will be clothed|Ezk.26.16|a
-וְקָרוֹב|and near|Ezk.30.3|o
-וְחָגְרוּ|and they will gird themselves|Ezk.27.31|a
-וּנְטַשְׁתִּיךָ|and I will abandon you|Ezk.29.5|a
 וּבָזְזוּ|and they will take as spoil|Ezk.26.12|a
+וּנְטַשְׁתִּיךָ|and I will abandon you|Ezk.29.5|a
+לַשַּׁחַת|to the pit|Ezk.28.8|n
+בִּלְחָיֶיךָ|in your jaws|Ezk.29.4|n
 וְשָׁלְלוּ|and they will plunder|Ezk.26.12|a
-בָּעֲשִׂרִי|in the tenth|Ezk.29.1|o
-הָעֲבֹדָה|the labor|Ezk.29.18|n`,
-`וַיֹּאמֶר|and he said|Ezk.37.3|a
-אֶרֶץ|the land of|Ezk.32.15|n
-חֶרֶב|a sword|Ezk.31.18|n
-שָׁלוֹם|peace|Ezk.34.25|n
-כֻּלָּם|all of them|Ezk.31.14|n
-הָיְתָה|it was|Ezk.31.3|a
-אֶעֱשֶׂה|I will do|Ezk.35.15|a
-עַמִּים|peoples|Ezk.32.3|n
-אֵשֶׁת|the wife of|Ezk.33.26|n
-אֲלֵהֶם|to them|Ezk.33.27|o
-הֲמוֹן|the multitude of|Ezk.32.18|n
-מִתּוֹךְ|from the midst of|Ezk.32.21|n
-הִנָּבֵא|prophesy|Ezk.34.2|a
-וְתַחַת|and under|Ezk.31.6|n
-אוֹר|light|Ezk.32.8|n
-חֹשֶׁךְ|darkness|Ezk.32.8|n
-פְּרִי|the fruit of|Ezk.36.30|n
-חַיַּת|the animal of|Ezk.31.6|n
-וּבְהֵמָה|and animal|Ezk.36.11|n
-בַּשָּׁמַיִם|in the heavens|Ezk.32.8|n
-דַּרְכֵיכֶם|your ways|Ezk.36.31|n
-לְפָנָי|before me|Ezk.36.17|n
-וַאֲנַחְנוּ|and we|Ezk.33.24|o
-חָטָא|he has sinned|Ezk.33.16|a
-מִקְדָּשִׁי|my sanctuary|Ezk.37.26|n
-הֲמוֹנָהּ|its multitude|Ezk.32.12|n
-תִּהְיֶינָה|they will be|Ezk.36.38|a
-חַרְבִּי|my sword|Ezk.32.10|n
-כֻּלָּהּ|all of it|Ezk.35.15|n
-אָמַרְתָּ|you have said|Ezk.35.12|a
-בַּעֲוֹנוֹ|in his iniquity|Ezk.33.6|n
-יִתָּכֵן|it is correct|Ezk.33.17|a
-לַמָּוֶת|to death|Ezk.31.14|n
-בַּלְּבָנוֹן|in Levanon|Ezk.31.3|p
-מִיָּדָם|from their hand|Ezk.34.10|n
-בְּתִתִּי|when I make|Ezk.32.15|o
-אֲבַקֵּשׁ|I will require|Ezk.33.8|a
-נָשִׂיא|prince|Ezk.34.24|n
-וְעָשׂוּ|and they will do|Ezk.37.24|a
-אַרְצִי|my land|Ezk.36.5|n
-וְיָדַעְתָּ|and you will know|Ezk.35.4|a
-רָאשֵׁיהֶם|their heads|Ezk.32.27|n
-חֶרְפַּת|the reproach of|Ezk.36.30|n
-וְהִרְבֵּיתִי|and I will increase|Ezk.36.29|a
+חַחִים|hooks|Ezk.29.4|n
+אֵיבַת|the enmity of|Ezk.25.15|n
+חוּל|surely|Ezk.30.16|o
+תָּחוּל|it will writhe in agony|Ezk.30.16|a
+פָּרַשׁ|a horseman|Ezk.26.10|n
+בְּעֶוֶל|by the unrighteousness of|Ezk.28.18|n
+וְהִדְבַּקְתִּי|and I will make cling|Ezk.29.4|a
+תִּדְבָּק|it will cling|Ezk.29.4|a
+מְבֻקָּעָה|broken into|Ezk.26.10|o
+קַרְשֵׁךְ|your boards|Ezk.27.6|n
+וּבָקַעְתָּ|and you broke|Ezk.29.7|a
+לְהִבָּקֵעַ|to be broken into|Ezk.30.16|o
+יְצֹק|pour|Ezk.24.3|a
+סָמַךְ|he has leaned|Ezk.24.2|a
+מִגְדָּלֶיהָ|its towers|Ezk.26.4|n
+וּמִגְדְּלֹתַיִךְ|and your towers|Ezk.26.9|n
+בְּמִגְדְּלוֹתַיִךְ|in your towers|Ezk.27.11|n
+סֹמְכֵי|supporters of|Ezk.30.6|o
+לִנְגִיד|to the ruler of|Ezk.28.2|n
+חֲלָבֵךְ|your milk|Ezk.25.4|n
+בַּחוּרֵי|the young men of|Ezk.30.17|n
+לֻחֹתָיִם|planks|Ezk.27.5|n
+וּבָזַז|and he will take as spoil|Ezk.29.19|a
+יִתֹּץ|he will break down|Ezk.26.9|a
+יִתֹּצוּ|they will pull down|Ezk.26.12|a
+כִּנּוֹרַיִךְ|your harps|Ezk.26.13|n
+כָּחֳרָבוֹת|like waste places|Ezk.26.20|n
+וּבִתְבוּנָתְךָ|and by your understanding|Ezk.28.4|n
+וְחָרְבָּה|and a ruin|Ezk.29.9|n
+הָחֳרָבָה|it has been laid waste|Ezk.26.2|a
+מָחֳרָבוֹת|laid waste|Ezk.29.12|o
+נַחֲרָבוֹת|made waste|Ezk.30.7|o
+יֶחְרְדוּ|they will tremble|Ezk.26.18|a
+וְנִבְהֲלוּ|and they will be terrified|Ezk.26.18|a
+וְזֵרִיתִים|and I will disperse them|Ezk.29.12|a
+וְזֵרִיתִם|and I will disperse them|Ezk.30.23|a
+אַרְגָּמָן|purple|Ezk.27.16|n
+בְּמַר|with bitterness of|Ezk.27.31|o
+טֻמְאָתָהּ|its uncleanness|Ezk.24.11|n
+בְּטֻמְאָתֵךְ|in your uncleanness|Ezk.24.13|n
+מִטֻּמְאָתֵךְ|from your uncleanness|Ezk.24.13|n
+מָעוּזָּם|their stronghold|Ezk.24.25|n
+הָאִיִּן|the islands|Ezk.26.18|n
+לִנְקֹם|to avenge|Ezk.24.8|o
+בִּנְקֹם|by avenging itself|Ezk.25.12|o
+וַיִּנָּקְמוּ|and they avenged themselves|Ezk.25.15|a
+חֲבוֹשׁ|bind|Ezk.24.17|a
+חֻבְּשָׁה|it has been bound up|Ezk.30.21|a
+לְחָבְשָׁהּ|to bind it up|Ezk.30.21|o
+וּמַצְּבוֹת|and the pillars of|Ezk.26.11|n
+מֵאָנִיּוֹתֵיהֶם|from their ships|Ezk.27.29|n
+תִּסְפֹּד|you must lament|Ezk.24.16|a
+דֹּם|be silent|Ezk.24.17|a
+תִּסְפְּדוּ|you must lament|Ezk.24.23|a
+תִּרְעַשְׁנָה|they will shake|Ezk.26.10|a
+הֲדָרֵךְ|your splendor|Ezk.27.10|n
+בְּחִטֵּי|for the wheat of|Ezk.27.17|n
+הָרֹבֵץ|which lies|Ezk.29.3|o
+בָּשְׁלוּ|they have cooked|Ezk.24.5|a
+בְּתוֹכְחוֹת|with the rebukes of|Ezk.25.17|n
+מְעִילֵיהֶם|their robes|Ezk.26.16|n
+הַתַּנִּים|the sea monster|Ezk.29.3|n
+וְשָׂכָר|and wage|Ezk.29.18|n
+בִּנְקָמָה|in vengeance|Ezk.25.15|n
+בְּמַגֵּפָה|with a blow|Ezk.24.16|n
+הוֹנֵךְ|your wealth|Ezk.27.27|n
+הוֹנַיִךְ|your wealth|Ezk.27.33|n
+רְדוֹת|to rule|Ezk.29.15|o
+בִּזָּהּ|its spoil|Ezk.29.19|n
+הַסּוֹכֵךְ|covers|Ezk.28.14|o
+וּנְעָלֶיךָ|and your sandals|Ezk.24.17|n
+וְנַעֲלֵיכֶם|and your sandals|Ezk.24.23|n
+כִּמְבוֹאֵי|like the entering of|Ezk.26.10|n
+לַעֲרֹב|to trade|Ezk.27.9|o
+וְעֹרְבֵי|and traders of|Ezk.27.27|o
+לְאֵפֶר|into ash|Ezk.28.18|n
+וּבְהִשָּׁעֲנָם|and when they leaned|Ezk.29.7|o
+וְהִמְעַטְתִּים|and I will make them small|Ezk.29.15|a
+תֵּחַם|it may grow warm|Ezk.24.11|a
+וְנִתְּכָה|and it will be melted|Ezk.24.11|a
+בְּפַרְסוֹת|with the hooves of|Ezk.26.11|n
+חֶמְדָּתֵךְ|your desire|Ezk.26.12|n
+סֹחֲרָיִךְ|your traders|Ezk.27.21|o
+סֹחֲרִים|traders|Ezk.27.36|o
+הֶלְאָת|it has made weary|Ezk.24.12|a
+יִרְמֹס|he will trample|Ezk.26.11|a
+יְפִי|the beauty of|Ezk.28.7|n
+בְּיָפְיֶךָ|in your beauty|Ezk.28.17|n
+תֵּרוֹץ|you were crushed|Ezk.29.7|a
+יְסוֹדֹתֶיהָ|its foundations|Ezk.30.4|n
+גֶּחָלֶיהָ|its burning coals|Ezk.24.11|n
+תַּעְטֶה|you must cover|Ezk.24.17|a
+תַּעְטוּ|you must cover|Ezk.24.22|a
+רֹכֶלֶת|trader|Ezk.27.3|o
+הֶעֱשַׁרְתְּ|you made rich|Ezk.27.33|a
+תֻּפֶּיךָ|your tambourines|Ezk.28.13|n
+אֶפְרַע|I will refrain|Ezk.24.14|a
+וְצֶמֶר|and the wool of|Ezk.27.18|n
+בְּכָרִים|for lambs|Ezk.27.21|n
+בְּעֵדֶן|in Eden|Ezk.28.13|p
+וְשָׁלַל|and he will plunder|Ezk.29.19|a
+כְּלִילַת|perfect of|Ezk.27.3|o
+וּכְלִיל|and perfect of|Ezk.28.12|o
+לְמִבְטָח|a confidence|Ezk.29.16|n
+רֵקָה|empty|Ezk.24.11|o
+פְּעֻלָּתוֹ|his recompense|Ezk.29.20|n
+נְתָחֶיהָ|its pieces of meat|Ezk.24.4|n
+נֵתַח|piece of meat|Ezk.24.4|n
+שָׁטִים|rowers|Ezk.27.8|o
+הַשָּׁטִים|the rowers|Ezk.27.26|o
+רָעֲמוּ|they have been disconcerted|Ezk.27.35|a
+רִקְמָתָם|their multicolored cloth|Ezk.26.16|n
+בְּרִקְמָה|with colorful weaving|Ezk.27.7|n
+שָׁרְקוּ|they have hissed|Ezk.27.36|a
+וְקוֹץ|and a thorn|Ezk.28.24|n
+וְרַקְעֲךָ|and stamping you|Ezk.25.6|o
+וְגַלְגַּל|and wheel|Ezk.26.10|n
+שֹׁהַם|onyx|Ezk.28.13|n
+יֵחָרוּ|let them be charred|Ezk.24.10|a
+וּנְמַקֹּתֶם|and you will waste away|Ezk.24.23|a
+בִּדְקֵךְ|your leaks|Ezk.27.9|n
+בִּדְקֵך|your leaks|Ezk.27.27|n
+הַדְלֵק|kindle|Ezk.24.10|a
+תֵּאָלֵם|you will be dumb|Ezk.24.27|a
+חֲרָדוֹת|trembling|Ezk.26.16|n
+בְּמַעֲרָבֵךְ|for your merchandise|Ezk.27.19|n
+וּמַעֲרָבַיִךְ|and your merchandise|Ezk.27.33|n
+וְהַרְקַח|and mix|Ezk.24.10|a
+אַלּוֹנִים|oaks|Ezk.27.6|n
+וּבוּץ|and fine linen|Ezk.27.16|n
+וְקוֹנְנוּ|and they will lament|Ezk.27.32|a
+שָׂעֲרוּ|they have shuddered|Ezk.27.35|a
+חָרָבָה|dry ground|Ezk.30.12|n
+פְּאֵרְךָ|your turban|Ezk.24.17|n
+וּפְאֵרֵכֶם|and your turbans|Ezk.24.23|n
+טִירוֹתֵיהֶם|their encampments|Ezk.25.4|n
+שִׁלְטֵיהֶם|their shields|Ezk.27.11|n
+בְּעִזְבוֹנָיִךְ|for your wares|Ezk.27.16|n
+בְּעִזְבוֹנַיִךְ|for your wares|Ezk.27.19|n
+וְעִזְבוֹנַיִךְ|and your wares|Ezk.27.27|n
+עִזְבוֹנַיִךְ|your wares|Ezk.27.33|n
+מִשִּׁפְעַת|from the abundance of|Ezk.26.10|n
+אֲבָקָם|their dust|Ezk.26.10|n
+בְּדִיל|tin|Ezk.27.12|n
+וָצֹרִי|and balm|Ezk.27.17|n`,
+`גְּאוֹן|the pride of|Ezk.32.12|n
+מְרוֹם|the height of|Ezk.34.14|n
+כְּלִמָּתָם|their disgrace|Ezk.32.24|n
+מַחֲרִיד|terrifies|Ezk.34.28|o
 נִזְהָר|he took warning|Ezk.33.4|a
-וְהִצַּלְתִּי|and I will deliver|Ezk.34.10|a
 עֲבֹתִים|branches|Ezk.31.3|n
-וּמְשַׁמָּה|and a waste|Ezk.33.28|n
-פִּרְיוֹ|its fruit|Ezk.34.27|n
-רַגְלֵיכֶם|your feet|Ezk.34.19|n
-עֻזָּהּ|its strength|Ezk.33.28|n
-וְיָרֵחַ|and moon|Ezk.32.7|n
-וַעֲרָפֶל|and thick darkness|Ezk.34.12|n
-נִתְּנוּ|they have been given|Ezk.31.14|a
+יִתָּכֵן|it is correct|Ezk.33.17|a
 כְּלִמַּת|the insult of|Ezk.34.29|n
-פֹּארֹתָיו|its branches|Ezk.31.5|n
 חֲבֵרָיו|its associates|Ezk.37.16|n
-וְחַיַּת|and the animal of|Ezk.34.28|n
-וְדָמוֹ|and his blood|Ezk.33.6|n
-הָרָשָׁע|the wicked|Ezk.33.11|n
+פֹּארֹתָיו|its branches|Ezk.31.5|n
 בְּיַרְכְּתֵי|in the remotest parts of|Ezk.32.23|n
-חַרְבוֹתָם|their swords|Ezk.32.27|n
-הַגֶּשֶׁם|the rain|Ezk.34.26|n
-וְחֶרְפַּת|and the reproach of|Ezk.36.15|n
-וְשָׁמְעוּ|and they hear|Ezk.33.31|a
-בְּשׁוּב|when turns back|Ezk.33.11|o
-סְבִיבוֹתָיו|around it|Ezk.32.22|n
-וִחְיִיתֶם|and you will live|Ezk.37.5|a
-בְּרַגְלֵיכֶם|with your feet|Ezk.34.18|n
-לָרָשָׁע|to the wicked|Ezk.33.8|n
-הַנְּשַׁמָּה|desolated|Ezk.36.34|o
-שְׁאוֹלָה|to the grave|Ezk.31.15|n
+הַפָּלִיט|the escapee|Ezk.33.21|n
+עָרִיצֵי|ruthless of|Ezk.31.12|o
+חִתִּיתָם|their terror|Ezk.32.24|n
+רִשְׁתִּי|my net|Ezk.32.3|n
 תַּחְתִּית|lowest|Ezk.31.14|o
-עוֹר|skin|Ezk.37.6|n
-בְּאָמְרִי|when I say|Ezk.33.8|o
-וְרָאִיתִי|and I saw|Ezk.37.8|a
-וְעַבְדִּי|and my servant|Ezk.34.24|n
-לַחַיָּה|to the animal|Ezk.33.27|n
-בְּרוּחַ|by the spirit of|Ezk.37.1|n
-צֻוֵּיתִי|I was commanded|Ezk.37.7|a
-לְמַעַנְכֶם|your for sake|Ezk.36.22|o
-תִּרְעֶינָה|they will graze|Ezk.34.14|a
-מִצִּדְקָתוֹ|from his righteousness|Ezk.33.18|n
-וְהִנַּחְתִּי|and I will set down|Ezk.37.14|a
-בְּמוֹת|in the death of|Ezk.33.11|n
-לַצַּדִּיק|to the righteous|Ezk.33.13|o
-פְּשָׁעֵינוּ|our transgressions|Ezk.33.10|n
-אֶחְפֹּץ|I take pleasure|Ezk.33.11|a
-בְּקִנְאָתִי|in my jealousy|Ezk.36.6|n
-לָאֲפִיקִים|to the ravines|Ezk.36.4|n
+הַחֲזָקָה|the strong|Ezk.34.16|o
+הַדָּגָן|the grain|Ezk.36.29|n
+תַּחְתִּיּוֹת|lowest parts|Ezk.32.18|o
 עָנָף|branch|Ezk.31.3|n
-חֲבֹל|a pledge|Ezk.33.15|n
 שַׂעַר|shuddering|Ezk.32.10|n
-צִדְקֹתָיו|his righteousness|Ezk.33.13|n
-הַצַּדִּיק|the righteous|Ezk.33.12|o
-לִרְגָעִים|to moments|Ezk.32.10|n
-יְבוּלָהּ|its produce|Ezk.34.27|n
-בָּאתֶם|you have gone|Ezk.36.22|a
-וְיֵשְׁבוּ|so they may sit|Ezk.33.31|o
-הֲשֵׁבֹתֶם|you have brought back|Ezk.34.4|a
-נִלְקָח|he was taken|Ezk.33.6|a
-וְגוֹיַיִךְ|and your nations|Ezk.36.14|n
-הֻכְּתָה|it has been struck|Ezk.33.21|a
-הָרָיו|its mountains|Ezk.35.8|n
-לְעֵץ|into a piece of wood|Ezk.37.17|n
-לְדָם|to blood|Ezk.35.6|n
-נִחְיֶה|will we live|Ezk.33.10|a
-תִּרְעוּ|you shepherd|Ezk.34.3|a
-וְשָׁפַטְתִּי|and I will judge|Ezk.34.20|a
-וַיִּשְׁכְּבוּ|and they lay|Ezk.32.30|a
-וְלַנִּשְׁבֶּרֶת|and the broken|Ezk.34.4|o
-הָאֹבֶדֶת|the lost|Ezk.34.4|o
-יִרְדֲּפֶךָ|it will pursue you|Ezk.35.6|a
-חִלַּלְתֶּם|you have profaned|Ezk.36.22|a
-שָׁפְכוּ|they had poured out|Ezk.36.18|a
-וְדָרַשְׁתִּי|and I will seek|Ezk.34.10|a
-תִּזְבָּחוּ|you slaughter|Ezk.34.3|a
-עֲצָמוֹת|bones|Ezk.37.1|n
-הֲמונוֹ|his multitude|Ezk.31.18|n
-תָּקַע|he will give a blast|Ezk.33.6|a
-וְצַדִּיק|and a righteous|Ezk.33.12|o
-וַתְּפוּצֶינָה|and they have been scattered|Ezk.34.5|a
-פִּשְׁעוֹ|his transgression|Ezk.33.12|n
-קִבְרוֹתֵיכֶם|your graves|Ezk.37.12|n
-מִקִּבְרוֹתֵיכֶם|from your graves|Ezk.37.12|n
+חֲבֹל|a pledge|Ezk.33.15|n
 הַנִּדַּחַת|the strayed|Ezk.34.4|o
-הֶחֳרָבוֹת|the waste places|Ezk.33.24|n
-בִּקְהַל|by a company of|Ezk.32.3|n
-קְהָלָהּ|its company|Ezk.32.22|n
-וַיִּטְּשֻׁהוּ|and they abandoned it|Ezk.31.12|a
 מִשְׁכָּב|a bed|Ezk.32.25|n
-בְּצַד|with side|Ezk.34.21|n
-לָשֶׂה|and a sheep|Ezk.34.17|n
-דָּמִיתָ|are you like|Ezk.31.2|a
 יָפֶה|beautiful|Ezk.31.9|o
+הֶחֳרָבוֹת|the waste places|Ezk.33.24|n
+וַיִּטְּשֻׁהוּ|and they abandoned it|Ezk.31.12|a
 טֻמְאוֹתֵיכֶם|your uncleanness|Ezk.36.25|n
-וְאַתֵּנָה|and you|Ezk.34.17|o
-יְדַעְתָּם|you have known them|Ezk.32.9|a
-וְנוֹדַעְתִּי|and I will make myself known|Ezk.35.11|a
-אַפִּיל|I will make fall|Ezk.32.12|a
-וְהוֹרַדְתִּי|and I will bring down|Ezk.34.26|a
-וּבְנוֹת|and the daughters of|Ezk.32.18|n
-תִּבָּנֶינָה|they will be rebuilt|Ezk.36.10|a
-בְּכָבוֹד|in splendor|Ezk.31.18|n
-וַיְנִיחֵנִי|and he set me down|Ezk.37.1|a
-בְּהִקָּדְשִׁי|when I show holy myself|Ezk.36.23|o
-אוֹרוֹ|its light|Ezk.32.7|n
-בְּגִלּוּלֵיהֶם|by their idols|Ezk.37.23|n
+בְּצַד|with side|Ezk.34.21|n
+דָּמִיתָ|you are like|Ezk.31.2|a
+הַצֶּמֶר|the wool|Ezk.34.3|n
+קְבֻרָתָהּ|its grave|Ezk.32.23|n
+הֶחֳרֵבוֹת|wasted|Ezk.36.35|o
+מַפַּלְתּוֹ|its fallen trunk|Ezk.31.13|n
+תְּקוֹנֵנָּה|they will chant|Ezk.32.16|a
+חִתִּית|terror|Ezk.32.23|n
+גִּדִים|sinews|Ezk.37.6|n
+צַמַּרְתּוֹ|its treetop|Ezk.31.3|n
+תִּדְלָחֵם|it will make turbid them|Ezk.32.13|a
+רָזָה|lean|Ezk.34.20|o
+בְּצִלּוֹ|in its shade|Ezk.31.17|n
+קִנְאָתִי|my jealousy|Ezk.36.5|n
 וְחָרְדוּ|and they will tremble|Ezk.32.10|a
-בְּחֻקַּי|in my statutes|Ezk.36.27|n
-מִמְּלֹאָהּ|from its fullness|Ezk.32.15|n
-וְהִזְהַרְתָּ|and you will warn|Ezk.33.7|a
-הִזְהַרְתָּ|you have warned|Ezk.33.9|a
-מֵרִשְׁעָתוֹ|from his wickedness|Ezk.33.19|n`,
-`אִם|if|Ezk.38.19|o
-סָבִיב|all around|Ezk.40.5|n
-וְהוּא|and he|Ezk.40.3|o
-עֶשְׂרֵה|teen|Ezk.40.1|o
-וַיַּעַל|and he went up|Ezk.40.6|a
-אַמּוֹת|cubits|Ezk.40.5|n
-וְיָדְעוּ|and they will know|Ezk.38.23|a
-אֵלָי|to me|Ezk.40.45|o
-בְּךָ|by you|Ezk.38.16|o
-נְחֹשֶׁת|bronze|Ezk.40.3|n
-וְרֹחַב|and breadth|Ezk.40.21|n
-הַקֹּדֶשׁ|holiness|Ezk.42.13|n
-חָמֵשׁ|five|Ezk.40.7|o
-עֹמֵד|standing|Ezk.40.3|o
-וַיָּמָד|and he measured|Ezk.40.5|a
-הָהֵם|those|Ezk.38.17|o
-מִפּוֹ|from here|Ezk.40.12|o
-פָּנֶיךָ|your face|Ezk.38.2|n
-רְאֵה|see|Ezk.40.4|a
-הַצָּפוֹן|the north|Ezk.40.20|n
-לָקַחַת|to take|Ezk.38.13|o
-הָרֵי|the mountains of|Ezk.38.8|n
-גִּבּוֹרִים|warriors|Ezk.39.18|n
-כּוּשׁ|Cush|Ezk.38.5|p
-רוּחִי|my spirit|Ezk.39.29|n
-מִפֹּה|from here|Ezk.40.10|o
+בְּנָוֶה|in pastureland|Ezk.34.14|n
+בִּצְעָם|their unjust gain|Ezk.33.31|n
+מֵרִשְׁעָתוֹ|from his wickedness|Ezk.33.19|n
+לְגָלוּתֵנוּ|of our exile|Ezk.33.21|n
+הַבְּרִיאָה|the fat|Ezk.34.3|o
+וּמִרְעֶה|and pasture|Ezk.34.14|n
+בַּיְּעָרִים|in the forests|Ezk.34.25|n
+לְשִׁמְמָה|into a desolation|Ezk.35.7|n
+וְנִזְרַעְתֶּם|and you will be sown|Ezk.36.9|a
+וְהִכְעַסְתִּי|and I will disturb|Ezk.32.9|a
+וּבְעַוְלוֹ|and in his unrighteousness|Ezk.33.13|n
+וּבְצִלּוֹ|and in its shade|Ezk.31.6|n
+מִצִּלּוֹ|from its shade|Ezk.31.12|n
+גֵּרַשְׁתִּהוּ|I drove it out|Ezk.31.11|a
+קֹמָתוֹ|its height|Ezk.31.5|n
+בְּקוֹמָה|in height|Ezk.31.10|n
+בְּקוֹמָתָם|in their height|Ezk.31.14|n
+שִׁבְרְךָ|your breaking|Ezk.32.9|n
+מוֹשְׁבֵי|the habitable places of|Ezk.34.13|n
+מוֹשְׁבֹתֵיהֶם|their dwelling places|Ezk.37.23|n
+וּכְקִנְאָתְךָ|and according to your jealousy|Ezk.35.11|n
+וְהַנֶּהֱרָסוֹת|and broken down|Ezk.36.35|o
+הַנֶּהֱרָסוֹת|the broken down|Ezk.36.36|o
+בֶּחֳרָבוֹת|in the waste places|Ezk.33.27|n
+וְלֶחֳרָבוֹת|and to the waste places|Ezk.36.4|n
+וְהֶחֳרָבוֹת|and the waste places|Ezk.36.10|n
+וּגְבַהּ|and tall of|Ezk.31.3|o
+וָאֶחְמֹל|and I showed pity|Ezk.36.21|a
+עֻלָּם|their yoke|Ezk.34.27|n
+הֶאֱבַלְתִּי|I caused mourning|Ezk.31.15|a
+וּבַמְּעָרוֹת|and in the caves|Ezk.33.27|n
+וַיִּזָּרוּ|and they were dispersed|Ezk.36.19|a
+בְּחֶרְמִי|in my net|Ezk.32.3|n
+וְהִכָּלְמוּ|and be humiliated|Ezk.36.32|a
+כֹּכְבֵיהֶם|their stars|Ezk.32.7|n
+בְּצוּרוֹת|fortified|Ezk.36.35|o
+מָשְׁכוּ|they have drawn down|Ezk.32.20|a
+כְּטֻמְאַת|like the uncleanness of|Ezk.36.17|n
+גִּשְׁמֵי|the rains of|Ezk.34.26|n
+וְזָרַקְתִּי|and I will sprinkle|Ezk.36.25|a
+גָּבְהָא|it was tall|Ezk.31.5|a
+וַתֶּאֱרַכְנָה|and they became long|Ezk.31.5|a
+וַיְקַנְאֻהוּ|and they envied it|Ezk.31.9|a
+גָּבַהְתָּ|you were tall|Ezk.31.10|a
+יִגְבְּהוּ|they may be lifted up|Ezk.31.14|a
+תִּקְוָתֵנוּ|our hope|Ezk.37.11|n
+שָׁרְשׁוֹ|its root|Ezk.31.7|n
+חֲבַשְׁתֶּם|you have bound up|Ezk.34.4|a
+אֶחֱבֹשׁ|I will bind up|Ezk.34.16|a
+דָּמוּ|they were like|Ezk.31.8|a
+דָּמָה|it was like|Ezk.31.8|a
+כְּרִשְׁעוֹ|according to its wickedness|Ezk.31.11|n
+הִרְעַשְׁתִּי|I caused to tremble|Ezk.31.16|a
+נִדְמֵיתָ|you became like|Ezk.32.2|a
+תִּרְבַּצְנָה|they will lie down|Ezk.34.14|a
+אַרְבִּיצֵם|I will make lie them down|Ezk.34.15|a
+וָאֶמְנַע|and I withheld|Ezk.31.15|a
+וְלָעַתּוּדִים|and male goats|Ezk.34.17|n
+אַדִּרִם|mighty|Ezk.32.18|o
+בְּעוֹפְפִי|when I brandish|Ezk.32.10|o
+רְדִיתֶם|you have ruled|Ezk.34.4|a
+וּבַעֲלִילוֹתָם|and by their practices|Ezk.36.17|n
+וּמְשַׁכֶּלֶת|and bereaving|Ezk.36.13|o
+תְּשַׁכְּלִי|you will bereave|Ezk.36.14|a
+וְהִזְהִיר|and he will warn|Ezk.33.3|a
+כִּמְבוֹא|like the coming of|Ezk.33.31|n
+וּפַרְסוֹת|and the hooves of|Ezk.32.13|n
+יִשְׁגּוּ|they wander|Ezk.34.6|a
+וַאֲפִקִים|and ravines|Ezk.32.6|n
+מְאוֹרֵי|the luminaries of|Ezk.32.8|n
+בָּאֲפִיקִים|in the ravines|Ezk.34.13|n
+תִּרְמְסוּ|you are trampling|Ezk.34.18|a
+אֲפִיקֶיךָ|your ravines|Ezk.35.8|n
+בְּגָבְהָם|by their height|Ezk.31.14|n
+וַיִּכָּלְאוּ|and they were restrained|Ezk.31.15|a
+וָאַקְדִּר|and I made mourn|Ezk.31.15|a
+וְהִקְדַּרְתִּי|and I will darken|Ezk.32.7|a
+אַקְדִּירֵם|I will darken them|Ezk.32.8|a
+מִשִּׂנְאָתֶיךָ|from your hatred|Ezk.35.11|n
+יֵחָצוּ|they will be divided|Ezk.37.22|a
+אֲטִילֶךָ|I will throw you|Ezk.32.4|a
+בְּגָדְלֶךָ|in your greatness|Ezk.31.2|n
+בְּגָדְלוֹ|in its greatness|Ezk.31.7|n
+בְּמִרְעֶה|in pasture|Ezk.34.14|n
+הַמִּרְעֶה|the pasture|Ezk.34.18|n
+מִרְעֵיכֶם|your pasture|Ezk.34.18|n
+נִגְזַרְנוּ|we have been cut off|Ezk.37.11|a
+וּפְחִי|and blow|Ezk.37.9|a
+תְּעָלֹתֶיהָ|its channels|Ezk.31.4|n
+תֶּהְדֹּפוּ|you push|Ezk.34.21|a
+תְּנַגְּחוּ|you thrust at|Ezk.34.21|a
+נְמַקִּים|wasting away|Ezk.33.10|o
+הַשְּׁמֵנָה|the fat|Ezk.34.16|o
+וַתַּגֵּר|and you poured|Ezk.35.5|a
+יְבֵשׁוֹת|dry|Ezk.37.2|o
+הַיְבֵשׁוֹת|dry|Ezk.37.4|o
+נֶאֱלַמְתִּי|I was dumb|Ezk.33.22|a
+מוֹרָשָׁה|a possession|Ezk.36.3|n
+וְדִבַּת|and the whispering of|Ezk.36.3|n
+וַיְּיִף|and it was beautiful|Ezk.31.7|a
+יִשְׂעֲרוּ|they will shudder|Ezk.32.10|a
+וְקוֹנְנוּהָ|and they will chant it|Ezk.32.16|a
+נָעָמְתָּ|you are lovely|Ezk.32.19|a
+בְּחִתִּיתָם|in their terror|Ezk.32.30|n
+חִתִּיתִי|my terror|Ezk.32.32|n
+וְחֹרֶשׁ|and forest|Ezk.31.3|n
+כְּפֹארֹתָיו|like its branches|Ezk.31.8|n
+וּבִקַּרְתִּים|and I will seek them|Ezk.34.11|a
+אֲבַקֵּר|I will seek|Ezk.34.12|a
+מִרְמַס|the trampling place of|Ezk.34.19|n
+וּלְלַעַג|and mockery|Ezk.36.4|n
+עַנְפְּכֶם|your branch|Ezk.36.8|n
+וַתָּגַח|and you burst forth|Ezk.32.2|a
+אַשְׁקִיעַ|I will make settle|Ezk.32.14|a
+וּבְפָרֶךְ|and with harshness|Ezk.34.4|n
+מַטָּע|a planting place|Ezk.34.29|n
+כְּקַדְמוֹתֵיכֶם|like your former state|Ezk.36.11|n`,
+`וַיָּמָד|and he measured|Ezk.40.5|a
+שְׁבוּת|the captivity of|Ezk.39.25|n
 הַדָּרוֹם|the south|Ezk.40.24|n
-קָנֶה|a reed|Ezk.40.5|n
-מִחוּץ|from outside|Ezk.40.5|n
-לֶחָצֵר|to the courtyard|Ezk.40.23|n
-שֻׁלְחָנוֹת|tables|Ezk.40.39|n
-מַעֲלוֹת|steps|Ezk.40.34|n
-עֹלָה|a burnt offering|Ezk.43.24|n
-הָאֹהֶל|the tent|Ezk.41.1|n
 וְאֵלַמָּיו|and its porches|Ezk.40.21|n
-וָאֶשְׁמַע|and I heard|Ezk.43.6|a
-וְהָיִיתָ|and you will become|Ezk.38.7|a
-וְרָאוּ|and they will see|Ezk.39.21|a
-עִזִּים|goats|Ezk.43.22|n
 וְתִמֹרִים|and palm trees|Ezk.40.26|n
-גָּזִית|hewn|Ezk.40.42|n
-וְשֵׁשׁ|and six|Ezk.40.12|o
-הַפֶּתַח|the entrance|Ezk.41.2|n
+הַסַּף|the threshold|Ezk.41.16|n
+בֶּעָשׂוֹר|on the ten|Ezk.40.1|n
 כַּמִּדּוֹת|according to the measurements|Ezk.40.24|n
-אוֹתְךָ|you|Ezk.38.4|o
-עֶבְרָתִי|my wrath|Ezk.38.19|n
-וְאַבְנֵי|and the stones of|Ezk.38.22|n
-שִׁשִּׁים|sixty|Ezk.40.14|o
-וּמִפּוֹ|and from here|Ezk.40.10|o
-דְּלָתוֹת|leaves|Ezk.41.24|n
 מָדַד|he measured|Ezk.40.20|a
-בִּקְנֵה|by the reed of|Ezk.42.16|n
-הַבִּנְיָן|the structure|Ezk.40.5|n
 הַגִּזְרָה|the separate place|Ezk.41.12|n
+הַבִּנְיָן|the structure|Ezk.40.5|n
 הַתַּחְתּוֹנָה|lower|Ezk.40.18|o
-הָאִיִּים|the islands|Ezk.39.6|n
-פָּרִים|bulls|Ezk.39.18|n
-וּמַלְכֵיהֶם|and their kings|Ezk.43.7|n
-הָעוֹלָה|the burnt offering|Ezk.40.39|n
-לְמָעְלָה|upwards|Ezk.41.7|o
-בָּשָׁן|Bashan|Ezk.39.18|p
-וְאֵילָיו|and its pillars|Ezk.40.9|n
-אֵילָיו|its pillars|Ezk.40.24|n
-וּמָדַד|and he measured|Ezk.40.24|a
-חֻקֹּתָיו|its statutes|Ezk.43.11|n
 מִדּוֹת|the measurements of|Ezk.42.15|n
+וּמָדַד|and he measured|Ezk.40.24|a
 לִשְׁכוֹת|the rooms of|Ezk.40.44|n
-קָנִים|reeds|Ezk.42.16|n
 וְחַלּוֹנוֹת|and windows|Ezk.40.16|n
-קָדָשִׁים|holy places|Ezk.43.12|n
-הָעֲזָרָה|the ledge|Ezk.43.14|n
-עַשְׁתֵּי|one|Ezk.40.49|o
-וְעַמִּים|and peoples|Ezk.38.9|n
-וְשַׁעַר|and a gate|Ezk.40.23|n
-מִשַּׁעַר|from gate|Ezk.40.23|n
-לְחַטָּאת|to a sin offering|Ezk.43.19|n
-תַּקְרִיב|you will bring near|Ezk.43.22|a
-וְאָרְכּוֹ|and its length|Ezk.41.12|n
-לְשָׁכוֹת|rooms|Ezk.40.17|n
+לְשָׂבְעָה|to satiety|Ezk.39.19|n
 וּמַעֲלוֹת|and steps|Ezk.40.26|n
+לְשָׁכוֹת|rooms|Ezk.40.17|n
 גָּבֹהַּ|high|Ezk.40.2|o
 הַחִצוֹנָה|outer|Ezk.40.31|o
 מַעֲלָיו|its ascents|Ezk.40.31|n
 וְתָאָיו|and its chambers|Ezk.40.21|n
-לַצָּפוֹן|to the north|Ezk.40.23|n
-וְהַחַטָּאת|and the sin offering|Ezk.40.39|n
-הַכָּתֵף|the side|Ezk.40.40|n
-לְשָׁרְתֵנִי|to serve me|Ezk.43.19|o
-חֵלֶב|fat|Ezk.39.19|n
-וְקָרָאתִי|and I will summon|Ezk.38.21|a
-וּבְאָזְנֶיךָ|and with your ears|Ezk.40.4|n
-וְגֶשֶׁם|and rain|Ezk.38.22|n
-וְעָלָיו|and on it|Ezk.40.2|o
-וַיְבִאֵנִי|and he brought me|Ezk.40.48|a
-מֵהַבַּיִת|from the inside|Ezk.40.7|n
-מֵהַבָּיִת|from the inside|Ezk.40.9|n
-לַבָּיִת|to the house|Ezk.41.9|n
-מֵעַמִּים|from peoples|Ezk.38.8|n
-וְעָלִיתָ|and you will go up|Ezk.38.9|a
-לַשַּׁעַר|to the gate|Ezk.40.16|n
-לִשְׁלָשְׁתָּם|to three of them|Ezk.40.10|o
-שָׁלוֹשׁ|three|Ezk.41.6|o
-וְאַמָּה|and a cubit|Ezk.40.12|n
-בַּעֲוֹנָם|for their iniquity|Ezk.39.23|n
-יַנִּיחוּ|they will set down|Ezk.42.13|a
-פֹּנֶה|facing|Ezk.43.1|o
-פְּנוֹת|to face|Ezk.43.17|o
-לְפֶתַח|to the entrance of|Ezk.40.40|n
-וּפֶתַח|and the entrance of|Ezk.41.11|n
-זֹבֵחַ|sacrificing|Ezk.39.17|o
-וָחֵצִי|and a half|Ezk.40.42|n
-וְקִיר|and the wall of|Ezk.41.12|n
-וּבִעֲרוּ|and they will kindle|Ezk.39.9|a
-וְהַהֵיכָל|and the temple|Ezk.41.15|n
-הָאֵילִים|the pillars|Ezk.40.49|n
-וְעַמֻּדִים|and columns|Ezk.40.49|n
-לַמִּקְדָּשׁ|of the sanctuary|Ezk.43.21|n
-חֳרָבוֹת|waste places|Ezk.38.12|n
-וָאַסְתִּר|and I hid|Ezk.39.23|a
 כְּמִדַּת|like the measurement of|Ezk.40.21|n
 הַלִּשְׁכָּה|the room|Ezk.40.45|n
-קְהָלֶךָ|your company|Ezk.38.7|n
-וּפַר|and a young bull|Ezk.43.25|n
-לְאֻלָם|to the porch of|Ezk.40.40|n
-וְחַלּוֹנִים|and windows|Ezk.40.25|n
-יִשְׁחֲטוּ|people slaughtered|Ezk.40.42|a
-וּמָגֵן|and shield|Ezk.38.4|n
-וְטִהֲרוּ|and they will cleanse|Ezk.39.16|a
-כֶּעָנָן|like cloud|Ezk.38.9|n
+חֳרָבוֹת|waste places|Ezk.38.12|n
 צֵלָע|side-chamber|Ezk.41.6|n
 לַצְּלָעוֹת|for the side-chambers|Ezk.41.6|n
+לְאֻלָם|to the porch of|Ezk.40.40|n
+וְחַלּוֹנִים|and windows|Ezk.40.25|n
 הַתִּמֹרָה|the palm tree|Ezk.41.19|n
+הָרֶמֶשׂ|creeping thing|Ezk.38.20|n
+אַמְטִיר|I will rain down|Ezk.38.22|a
 וְאֵילַמָּיו|and its porches|Ezk.40.22|n
 וּלְאֵלַמָּיו|and to its porches|Ezk.40.29|n
 וְהַתָּא|and the chamber|Ezk.40.7|n
 הַתָּאִים|the chambers|Ezk.40.7|n
-עָשׂוּי|made|Ezk.40.17|o
-דָּרֶךְ|a way|Ezk.42.12|n
-חֲרָבוֹת|swords|Ezk.38.4|n
-תּוֹרֹתָיו|its laws|Ezk.43.11|n
-לְשָׁרְתוֹ|to serve him|Ezk.40.46|o
-לְגָלוּתֵנוּ|of our exile|Ezk.40.1|n
-בִּלְחָיֶיךָ|in your jaws|Ezk.38.4|n
-וְגֹבַהּ|and height|Ezk.40.42|n`,
-`זֶה|this|Ezk.46.20|o
-הִיא|it|Ezk.46.16|o
-הַשַּׁעַר|the gate|Ezk.44.2|n
-וְכִי|and if|Ezk.46.12|o
-אוֹ|or|Ezk.46.12|o
-וְשֵׁם|and the name of|Ezk.48.35|n
-שְׁלֹשָׁה|three|Ezk.48.32|o
-הֶחָצֵר|the courtyard|Ezk.44.17|n
-יָשׁוּב|he will return|Ezk.46.9|a
-וְאֵלֶּה|and these|Ezk.48.1|o
-רְאוּבֵן|Reuven|Ezk.48.6|p
-הַמַּיִם|the waters|Ezk.47.5|n
-בָּאַמָּה|by the cubit|Ezk.47.3|n
-כֶּתֶף|the side of|Ezk.46.19|n
-מָקוֹם|a place|Ezk.45.4|n
-וְכֵן|and thus|Ezk.45.20|o
-מִפְּאַת|from the side of|Ezk.45.7|n
-תָּמִים|unblemished|Ezk.45.18|o
-וּשְׁלֹשִׁים|and thirty|Ezk.46.22|o
-וַיָּשֶׁב|and he brought back|Ezk.44.1|a
-עֲשׂוּ|do|Ezk.45.9|a
-יִפְּלוּ|they will fall|Ezk.47.22|a
-שְׁנַת|the year of|Ezk.46.17|n
-אָשֵׁר|Asher|Ezk.48.2|p
-סָגוּר|shut|Ezk.44.1|o
-הַבְּהֵמָה|the animal|Ezk.44.31|n
-וְהַכֹּהֲנִים|and the kohanim|Ezk.44.15|n
-תְּרוּמַת|the contribution of|Ezk.44.30|n
-לְנַחֲלָה|an inheritance|Ezk.44.28|n
-אֵילִים|rams|Ezk.45.23|n
-הַמִּקְדָּשׁ|the sanctuary|Ezk.44.1|n
-וַיְבִיאֵנִי|and he brought me|Ezk.44.4|a
-לִשְׁנֵי|to two|Ezk.47.13|o
-וַעֲשֶׂרֶת|and ten|Ezk.45.5|n
-וּבְיוֹם|and on the day of|Ezk.46.1|n
-לַנָּשִׂיא|to the prince|Ezk.46.17|n
+וְקִנְיָן|and possession|Ezk.38.12|n
+אֲטֻמוֹת|closed|Ezk.40.16|o
+הָרִצְפָה|the pavement|Ezk.40.17|n
+וְהַגִּזְרָה|and the separate place|Ezk.41.13|n
+אֲגַפֶּיךָ|your troops|Ezk.38.9|n
+וָטֹפַח|and a hand breadth|Ezk.40.5|n
+אַתִּיק|a gallery|Ezk.42.3|n
+צוּרֹתָיו|its designs|Ezk.43.11|n
+פְּרָזוֹת|villages|Ezk.38.11|n
+וְעָב|and a threshold of|Ezk.41.25|n
+צְלָעוֹת|side-chambers|Ezk.41.9|n
+לְעֵיט|to the bird of prey of|Ezk.39.4|n
+יְרַחֲקוּ|let them put far away|Ezk.43.9|a
+מַחֲשֶׁבֶת|a plan|Ezk.38.10|n
+וְרָצִאתִי|and I will accept|Ezk.43.27|a
+וּמִדָּה|and a measurement|Ezk.40.10|n
+וְחִצֶּיךָ|and your arrows|Ezk.39.3|n
+וּבְחִצִּים|and with arrows|Ezk.39.9|n
+הָעֶלְיוֹנֹת|upper|Ezk.42.5|o
+וּמְדָדוֹ|and he measured it|Ezk.42.15|a
+מָדָד|he measured|Ezk.42.18|a
+מְדָדוֹ|he measured it|Ezk.42.20|a
+וּמָדְדוּ|and they will measure|Ezk.43.10|a
+קְצֻרוֹת|short|Ezk.42.5|o
+וְרִחַמְתִּי|and I will have compassion on|Ezk.39.25|a
+בְּמַעֲלוֹתָיו|on its steps|Ezk.40.6|n
+וּבְמַעֲלוֹת|and by steps|Ezk.40.22|n
+וְלִשְׁכָּה|and a room|Ezk.40.38|n
+וְהַלִּשְׁכָּה|and the room|Ezk.40.46|n
+וּבַמַּעֲלוֹת|and on the steps|Ezk.40.49|n
+וְהַלְּשָׁכוֹת|and the rooms|Ezk.42.5|n
+וּמַעֲלֹתֵהוּ|and its steps|Ezk.43.17|n
+וְקוֹמָה|and height|Ezk.40.5|n
+וּבְקִנְאָתִי|and in my jealousy|Ezk.38.19|n
+הֵאִירָה|it gave light|Ezk.43.2|a
+יַבְדִּילוּ|they will set apart|Ezk.39.14|a
+לְהַבְדִּיל|to make a distinction|Ezk.42.20|o
+לְצִפּוֹר|to the bird of|Ezk.39.17|n
+וְהַצְּלָעוֹת|and the side-chambers|Ezk.41.6|n
+הַצְּלָעוֹת|the side-chambers|Ezk.41.8|n
+לַצֵּלָע|to the side-chamber|Ezk.41.9|n
+וְצַלְעוֹת|and the side-chambers of|Ezk.41.26|n
+הַנִּקְהָלִים|that have assembled|Ezk.38.7|o
+הִקְהַלְתָּ|you have assembled|Ezk.38.13|a
+מְלוֹ|the fullness of|Ezk.41.8|n
+וְחֵיק|and a gutter|Ezk.43.13|n
+וּמֵחֵיק|and from the gutter of|Ezk.43.14|n
+וְהַחֵיק|and the gutter|Ezk.43.17|n
+כְּטֻמְאָתָם|according to their uncleanness|Ezk.39.24|n
+וְלִזְרֹק|and to sprinkle|Ezk.43.18|o
+וְקִנֵּאתִי|and I will be zealous|Ezk.39.25|a
+וְאֻלָם|and the porch of|Ezk.40.9|n
+וּבְאֻלָם|and in the porch of|Ezk.40.39|n
+הָאֻלָם|the porch|Ezk.40.49|n
+וְאֻלַמֵּי|and the porches of|Ezk.41.15|n
+כְּפִרֶיהָ|its young lions|Ezk.38.13|n
+וְסַף|and the threshold of|Ezk.40.7|n
+בַּפְּנִימִי|in the inner|Ezk.41.17|o
+סִפָּם|their threshold|Ezk.43.8|n
+סִפִּי|my threshold|Ezk.43.8|n
+וְחַלֹּנוֹת|and windows|Ezk.40.16|n
+וְחַלּוֹנָיו|and its windows|Ezk.40.22|n
+כְּהַחֲלֹּנוֹת|like the windows|Ezk.40.25|n
+וְהַחַלּוֹנִים|and the windows|Ezk.41.16|n
+הַחַלֹּנוֹת|the windows|Ezk.41.16|n
+וְהַחַלֹּנוֹת|and the windows|Ezk.41.16|n
+מִגַּג|from the roof of|Ezk.40.13|n
+לְגַגּוֹ|to its roof|Ezk.40.13|n
+מַעֲלָם|their unfaithfulness|Ezk.39.26|n
+יַחְקֹרוּ|they will make a search|Ezk.39.14|a
+מוֹצָאֵיהֶן|their exits|Ezk.42.11|n
+וּמוֹצָאָיו|and its exits|Ezk.43.11|n
+וְרָחֲבָה|and it was broad|Ezk.41.7|a
+וּבַחִיצוֹן|and in the outer|Ezk.41.17|o
+הַחִצֹנָה|outer|Ezk.42.9|o
+לְמִשְׁמָר|a guard|Ezk.38.7|n
+וּבְפִגְרֵי|and by the corpses of|Ezk.43.7|n
+וּפִגְרֵי|and the corpses of|Ezk.43.9|n
+וְסֹחֲרֵי|and traders of|Ezk.38.13|o
+דְּגֵי|the fish of|Ezk.38.20|n
+תִּמֹרִים|palm trees|Ezk.40.16|n
+וְתִמֹרָיו|and its palm trees|Ezk.40.22|n
+וְתִמֹרָה|and a palm tree|Ezk.41.18|n
+וְהַתִּמֹרִים|and the palm trees|Ezk.41.20|n
+וּמְזוּזָתָם|and their doorpost|Ezk.43.8|n
+מְזוּזָתִי|my doorpost|Ezk.43.8|n
+וּבְמַקֵּל|and with the staff of|Ezk.39.9|n
+הָרֹמֵשׂ|which creeps|Ezk.38.20|o
+גֹּבַהּ|a height|Ezk.41.8|n
+לַדָּרוֹם|to the south|Ezk.41.11|n
+שֹׁלְלֵיהֶם|plundered them|Ezk.39.10|o
+וּבְרֹמַח|and with spear|Ezk.39.9|n
+לָאֵלַמּוֹת|to the porches|Ezk.40.16|n
+וּלְאֵילַמָּיו|and to its porches|Ezk.40.25|n
+וְאֵלַמּוֹת|and porches|Ezk.40.30|n
+כַּשֹּׁאָה|like storm|Ezk.38.9|n
+וְתָאֵי|and the chambers of|Ezk.40.10|n
+הַתָּאוֹת|the chambers|Ezk.40.12|n
+הַתָּא|the chamber|Ezk.40.13|n
+תָּאָיו|its chambers|Ezk.40.36|n
+מֵהַתַּחְתֹּנוֹת|more than the lower|Ezk.42.5|o
+מֵהַתַּחְתּוֹנוֹת|more than the lower|Ezk.42.6|o
+גַּב|the mound of|Ezk.43.13|n
+וּמִקְצֹעוֹתָיו|and its corners|Ezk.41.22|n
+וְגָדֵר|and wall|Ezk.42.7|n
+וּמַרְאוֹת|and visions|Ezk.43.3|n
+וְכִנַּסְתִּים|and I will gather them|Ezk.39.28|a
+וּפְתִיל|and a cord of|Ezk.40.3|n
+לַתִּיכוֹנָה|to the middle|Ezk.41.7|o
+וּמֵהַתִּכֹנוֹת|and more than the middle|Ezk.42.5|o
+וּמֵהַתִּיכֹנוֹת|and more than the middle|Ezk.42.6|o
+קַדְמוֹנִים|former|Ezk.38.17|o
+בְּנֶשֶׁק|with weapon|Ezk.39.9|n
+בַּנֶּשֶׁק|with the weapon|Ezk.39.10|n
+יַחְטְבוּ|they will cut|Ezk.39.10|a
+מְשֻׁלָּשׁוֹת|divided into three parts|Ezk.42.6|o
+הַגְּדֶרֶת|the wall|Ezk.42.12|n
+וּמֵהֳעֲזָרָה|and from the ledge|Ezk.43.14|n
+וְהָעֲזָרָה|and the ledge|Ezk.43.17|n
+מְרִיאֵי|the fatlings of|Ezk.39.18|n
+וְרִצְפָה|and a pavement|Ezk.40.17|n
+וְהָרִצְפָה|and the pavement|Ezk.40.18|n
+הָאֲטֻמוֹת|closed|Ezk.41.16|o
+רִצְפָה|pavement|Ezk.42.3|n
+אֲגַפֶּיהָ|its troops|Ezk.38.6|n
+וְגָפְרִית|and sulfur|Ezk.38.22|n
+וְהַבִּנְיָן|and the structure|Ezk.41.12|n
+בִּנְיָן|structure|Ezk.42.5|n
+זֶרֶת|a span|Ezk.43.13|n
+רְבָעָיו|its sides|Ezk.43.16|n
+רְבָעֶיהָ|its sides|Ezk.43.17|n
+וְכוֹבָע|and helmet|Ezk.38.5|n`,
+`הָאֵיפָה|the ephah|Ezk.45.11|n
+מִדָּה|measurement|Ezk.46.22|n
+אַלְמָנָה|a widow|Ezk.44.22|n
+אֻלָם|the porch of|Ezk.44.3|n
 תָּעוּ|they went astray|Ezk.44.10|a
-חָצֵר|a courtyard|Ezk.46.21|n
-פַּר|a young bull|Ezk.45.18|n
-כְּלִמָּתָם|their disgrace|Ezk.44.13|n
-שְׁלָמִים|peace offerings|Ezk.46.12|n
-בְּבוֹאָם|when they come|Ezk.44.17|o
-תִּתְּנוּ|you will give|Ezk.44.28|a
-תָּרִימוּ|you will offer up|Ezk.45.1|a
-הַתְּרוּמָה|the contribution|Ezk.45.13|n
-בַּמַּיִם|in the waters|Ezk.47.3|n
-הַחַטָּאת|the sin offering|Ezk.45.17|n
-מַצּוֹת|unleavened bread|Ezk.45.21|n
-לָאַיִל|for the ram|Ezk.46.5|n
-תְּמִימִם|unblemished|Ezk.45.23|o
+חֹמֶר|a homer|Ezk.45.14|n
+וְאֵיפָה|and an ephah|Ezk.45.24|n
+חֵרֶם|devoted thing|Ezk.44.29|n
 הַחֹמֶר|the homer|Ezk.45.11|n
 הִין|a hin|Ezk.45.24|n
-וָדָם|and blood|Ezk.44.7|n
-הַחוּץ|the outside|Ezk.47.2|n
-וַיַּעֲבִרֵנִי|and he made pass me|Ezk.47.3|a
-וְיָמָּה|and west -ward|Ezk.48.10|n
-מִגְּבוּל|from border|Ezk.47.18|n
-הַנָּחַל|the river|Ezk.47.6|n
-יִפָּתֵחַ|it will be opened|Ezk.44.2|a
-קָדִמָה|east -ward|Ezk.48.4|n
-וְאֹרֶךְ|and length|Ezk.45.6|n
-בְּמִקְדָּשִׁי|in my sanctuary|Ezk.44.7|n
-בִּתְעוֹת|when went astray|Ezk.44.10|o
-לַפָּר|for the young bull|Ezk.46.7|n
+הָעֲזָרָה|the ledge|Ezk.45.19|n
+אוּלָם|the porch of|Ezk.46.2|n
+מַאֲכָל|food|Ezk.47.12|n
 לָאֵיפָה|to the ephah|Ezk.45.24|n
-וְלַכְּבָשִׂים|and for the lambs|Ezk.46.5|n
 נְדָבָה|a freewill offering|Ezk.46.12|n
-וַיּוֹלִכֵנִי|and he led me|Ezk.47.6|a
-וּשְׁעָרִים|and gates|Ezk.48.32|n
-וְאַיִל|and a ram|Ezk.46.4|n
-תְּרוּמָה|a contribution|Ezk.45.1|n
-וְהָאָשָׁם|and the guilt offering|Ezk.44.29|n
 שְׂעִיר|a male goat of|Ezk.45.23|n
-שְׁמָע|hear|Ezk.44.5|a
-וַיּוֹצִאֵנִי|and he brought me out|Ezk.47.2|a
-וְהִשְׁתַּחֲווּ|and they will bow down|Ezk.46.3|a
-הַגֵּר|the stranger|Ezk.47.23|n
-לְחֹל|and a profane thing|Ezk.44.23|o
-וּבְבוֹא|and when comes|Ezk.46.8|o
-יֵשֶׁב|he will sit|Ezk.44.3|a
-וַיְשִׁבֵנִי|and he brought me back|Ezk.47.1|a
-וּבְצֵאתָם|and when they go out|Ezk.44.19|o
-וּמָאתָיִם|and two hundred|Ezk.48.17|o
-לַחְמִי|my food|Ezk.44.7|n
-וּבֶחֳדָשִׁים|and at the new moons|Ezk.45.17|n
-מִנַּחֲלַת|any of the inheritance of|Ezk.46.18|n
-לְמִנְחָה|to a flour offering|Ezk.45.15|n
-וְנֶגְבָּה|and south -ward|Ezk.48.10|n
-יִקְרְבוּ|they will draw near|Ezk.44.15|a
-מִגְרָשׁ|open land|Ezk.45.2|n
-וּמִפְּאַת|and from the side of|Ezk.45.7|n
-וְקָדִימָה|and east -ward|Ezk.48.10|n
-שְׂפָתוֹ|its bank|Ezk.47.12|n
-מִקְדַּשׁ|the sanctuary of|Ezk.48.10|n
-יוֹרוּ|they will instruct|Ezk.44.23|a
-הַחֲלָקִים|the portions|Ezk.45.7|n
-שְׁלָמָיו|his peace offerings|Ezk.46.2|n
-לִתְרוּמַת|of the contribution of|Ezk.45.7|n
-לַאֲחֻזָּה|to a possession|Ezk.45.5|n
-וְלַאֲחֻזַּת|and of the possession of|Ezk.45.7|n
-וּמֵאֲחֻזַּת|and from the possession of|Ezk.48.22|n
+וְהָאָשָׁם|and the guilt offering|Ezk.44.29|n
+וְקָו|and a measuring-line|Ezk.47.3|n
+מַעְשַׂר|the tenth part of|Ezk.45.11|n
 מֵחֹמֶר|from the homer of|Ezk.45.13|n
-יִשָׂשכָר|Yissachar|Ezk.48.25|p
-לְכַפֵּר|to make atonement|Ezk.45.15|o
 יְבַשְּׁלוּ|they will boil|Ezk.46.20|a
-וּבַת|and a bath of|Ezk.45.10|n
-הַבַּת|the bath|Ezk.45.14|n
+מַתָּנָה|a gift|Ezk.46.16|n
 הַבַּתִּים|the baths|Ezk.45.14|n
-וְחִטֵּאתָ|and you will cleanse from sin|Ezk.45.18|a
-וְהַמִּנְחָה|and the flour offering|Ezk.45.17|n
-וְלָבְשׁוּ|and they will put on|Ezk.44.19|a
-הַחִיצֹנָה|outer|Ezk.46.21|o
-כְּבָשִׂים|lambs|Ezk.46.4|n`,
-`אֵלָיו|to him|Hos.11.4|o
-אֶפְרַיִם|Efrayim|Hos.5.3|p
-מִיַּד|from the hand of|Hos.13.14|n
-לְבֵית|to the house of|Hos.5.12|n
-וַיִּהְיוּ|and they were|Hos.9.10|a
-חֶסֶד|covenant loyalty|Hos.6.6|n
-יֹאמְרוּ|they will say|Hos.10.3|a
-עִמָּנוּ|with us|Hos.12.5|o
-יִפֹּלוּ|they will fall|Hos.14.1|a
-אִמְרוּ|say|Hos.14.3|a
-לְבַקֵּשׁ|to seek|Hos.5.6|o
-יָדָעוּ|they know|Hos.5.4|a
-הֶעֱלָה|he brought up|Hos.12.14|a
-וַיִּבְרַח|and he fled|Hos.12.13|a
-מַלְכָּהּ|its king|Hos.10.7|n
-קָדוֹשׁ|holy|Hos.11.9|o
-כֹּהֲנִים|kohanim|Hos.6.9|n
-וְשֶׁמֶן|and oil|Hos.12.2|n
-רַעֲנָן|luxuriant|Hos.14.9|o
-מֵאֲנוּ|they have refused|Hos.11.5|a
-יָשׁוּבוּ|they will return|Hos.8.13|a
+בְּמִקְצֹעַ|in the corner of|Ezk.46.21|n
+מַתַּת|the gift of|Ezk.46.5|n
+דְּגָתָם|their fish|Ezk.47.10|n
+הַקְּרֵבִים|approaching|Ezk.45.4|o
+יַנְחִל|he will cause to inherit|Ezk.46.18|a
+תִּתְנַחֲלוּ|you will give as possession|Ezk.47.13|a
+רָחֲקוּ|they became distant|Ezk.44.10|a
+וְהָאַלְמָנָה|and the widow|Ezk.44.22|n
+מִדּוֹתֶיהָ|its measurements|Ezk.48.16|n
+הַסֹּלֶת|the fine flour|Ezk.46.14|n
+תָּמוֹד|you will measure|Ezk.45.3|a
+וַיָּפֵרוּ|and they broke|Ezk.44.7|a
+הַפָּסַח|the Pesach|Ezk.45.21|o
+נְבֵלָה|carcass|Ezk.44.31|n
+בְּלִשְׁכֹת|in the rooms of|Ezk.44.19|n
+וּגְרוּשָׁה|and a divorced|Ezk.44.22|o
+לְשָׁכֹת|rooms|Ezk.45.5|n
+יַחְגְּרוּ|they will gird themselves|Ezk.44.18|a
+אָפְסָיִם|ankles|Ezk.47.3|n
+לְמוֹשָׁב|for dwelling place|Ezk.48.15|n
+יִפְשְׁטוּ|they will take off|Ezk.44.19|a
+תְּבוּאָתוֹ|its produce|Ezk.48.18|n
+מַחְלְקוֹתָם|their portions|Ezk.48.29|n
+לַחֲרָמִים|for nets|Ezk.47.10|n
+הַשְּׂעֹרִים|the barley|Ezk.45.13|n
+לְמִינָה|to its kind|Ezk.47.10|n
+הַחִטִּים|the wheat|Ezk.45.13|n
+בַּיַּרְכָתַיִם|in the remotest parts|Ezk.46.19|n
+לְמֶלַח|to salt|Ezk.47.11|n
+מוֹצָאֵי|the exits of|Ezk.44.5|n
+הַחִיצוֹן|outer|Ezk.44.1|o
+יֹאפוּ|they will bake|Ezk.46.20|a
+בִּרְכָּיִם|knees|Ezk.47.4|n
+לְכַהֵן|to serve as kohanim|Ezk.44.13|o
+יְגַלֵּחוּ|they will shave|Ezk.44.20|a
+תּוֹצְאֹת|the exits of|Ezk.48.30|n
+לִמְבוֹא|to the entrance of|Ezk.44.5|n
+בַּמָּבוֹא|in the entrance|Ezk.46.19|n
+יוֹנוּ|they will oppress|Ezk.45.8|a
+מִמַּשְׁקֵה|from the well-watered land of|Ezk.45.15|n
+וּמִפֶּתִי|and from a simple person|Ezk.45.20|n
+לְהוֹנֹתָם|to oppress them|Ezk.46.18|o
+וְעָלֵהוּ|and its leafage|Ezk.47.12|n
+בִּכּוּרֵי|the bikkurim of|Ezk.44.30|n
+כְּאֶזְרָח|like native-born|Ezk.47.22|n
+צֶמֶר|wool|Ezk.44.17|n
+כִּדְגַת|like the fish of|Ezk.47.10|n
+יִשְׁרֹץ|it swarms|Ezk.47.9|a
+יָמֵר|anyone will exchange|Ezk.48.14|a
+וְהַבַּת|and the bath|Ezk.45.11|n
+הַבָּת|the bath|Ezk.45.11|n
+מִקְצוֹעֵי|the corners of|Ezk.46.21|n
+מִקְצֹעוֹת|the corners of|Ezk.46.22|n
+טָהֳרָתוֹ|his purification|Ezk.44.26|n
+הַכֹּר|the cor|Ezk.45.14|n
+הַדְּרוֹר|liberty|Ezk.46.17|n
+פַּאֲרֵי|the head-dresses of|Ezk.44.18|n
+הַטִּירוֹת|the rows of stones|Ezk.46.23|n
+גָּאוּ|they had risen|Ezk.47.5|a`,
+`אוֹי|woe|Hos.7.13|o
+שָׁוְא|worthlessness|Hos.12.12|n
+כָּזָב|falsehood|Hos.12.2|n
+דָּגָן|grain|Hos.7.14|n
 חָרָשׁ|a craftsman|Hos.8.6|n
-שֹׁד|devastation|Hos.7.13|n
-תּוֹרָתִי|my law|Hos.8.1|n
-לְמִצְרַיִם|to Egypt|Hos.12.2|p
 זוּלָתִי|besides me|Hos.13.4|n
-וּמִשְׁפָּט|and justice|Hos.12.7|n
-שָׂרִים|princes|Hos.7.3|n
-בָּתֵּיהֶם|their houses|Hos.11.11|n
-מַעַלְלֵיהֶם|their deeds|Hos.5.4|n
-חַטַּאת|the sin of|Hos.10.8|n
-שְׁתוּלָה|planted|Hos.9.13|o
-כְּאַרְיֵה|like a lion|Hos.11.10|n
-שָׂרֵיהֶם|their leaders|Hos.7.16|n
-מֹאזְנֵי|the scales of|Hos.12.8|n
-לֶהָרִים|to the mountains|Hos.10.8|n
-וּזְהָבָם|and their gold|Hos.8.4|n
-אֶשְׁפּוֹךְ|I will pour out|Hos.5.10|a
-וְלַגְּבָעוֹת|and to the hills|Hos.10.8|n
-תַּמְרוּרִים|bitterness|Hos.12.15|n
-וְעָנָה|and it testifies|Hos.5.5|a
-שָׂדָי|a field|Hos.10.4|n
-לַחֲטֹא|for sinning|Hos.8.11|o
+עֶבְרָתִי|my wrath|Hos.5.10|n
+הַאֲזִינוּ|give ear|Hos.5.1|a
 כַּתַּנּוּר|like oven|Hos.7.6|n
-אֱהִי|where?|Hos.13.10|o
-עֹשֵׂהוּ|his maker|Hos.8.14|o
-לַחְמָם|their bread|Hos.9.4|n
-וּבִקְשׁוּ|and they will seek|Hos.5.15|a
-יַרְבֶּה|he increases|Hos.12.2|a
-לְצוֹר|to Tzor|Hos.9.13|p
-נָפָלוּ|they have fallen|Hos.7.7|a
-נֹאמַר|we will say|Hos.14.4|a
-בְּפָנָיו|in its face|Hos.5.5|n
-וְנָשׁוּבָה|so let us return|Hos.6.1|o
-רָעַתְכֶם|your wickedness|Hos.10.15|n
-אֲשִׂימְךָ|will I make? you|Hos.11.8|a
-עָבַרְתִּי|I passed|Hos.10.11|a
-בַּנְּבִיאִים|by the prophets|Hos.6.5|n
-וּבְנָבִיא|and by a prophet|Hos.12.14|n
-כְּטוֹב|according to good|Hos.10.1|o
-יִמְצְאוּ|people will find|Hos.12.9|a
-יוֹסִפוּ|they increase|Hos.13.2|a
-זָכָרְתִּי|I remember|Hos.7.2|a
-וְיֵבוֹשׁ|and it may be ashamed|Hos.10.6|o
-שִׁחֵתוּ|they have dealt corruptly|Hos.9.9|a
-לִדְרוֹשׁ|to seek|Hos.10.12|o
-זָבַח|sacrifice|Hos.6.6|n
-זָעֲקוּ|they have cried out|Hos.7.14|a
-יְחַשְּׁבוּ|they plot|Hos.7.15|a
-כַּלְּבָנוֹן|like Levanon|Hos.14.6|p
-נִטְמָא|it has made itself impure|Hos.5.3|a
-מַשְׁכִּים|rising early|Hos.6.4|o
-חֶבְלֵי|the pains of|Hos.13.13|n
-נֶהְפַּךְ|it has been changed|Hos.11.8|a
+אֱהִי|where|Hos.13.10|o
+כְּזָבִים|lies|Hos.7.13|n
+כְּמֹץ|like chaff|Hos.13.3|n
+יָשֵׁן|sleeping|Hos.7.6|o
+אֶפְדֵּם|I will redeem them|Hos.7.13|a
 הִכְעִיס|he has provoked to anger|Hos.12.15|a
-יַחֲרוֹשׁ|it will plow|Hos.10.11|a
-חֲרַשְׁתֶּם|you have plowed|Hos.10.13|a
-כַּעֲנַן|like a cloud of|Hos.6.4|n
 מָשַׁךְ|he stretched out|Hos.7.5|a
 וְכַטַּל|and like dew|Hos.6.4|n
-אֶפְדֵּם|I will redeem them|Hos.7.13|a
+זִכְרוֹ|his memorial|Hos.12.6|n
+זָנַח|it has rejected|Hos.8.3|a
 עֲצַבִּים|idols|Hos.8.4|n
-שׁוּבָה|return|Hos.14.2|a
-וְהֵמַתִּי|and I will put to death|Hos.9.16|a
-מֵעֵינָי|from my eyes|Hos.13.14|n
-וּמִמִּצְרַיִם|and from Egypt|Hos.11.1|p
-מְקוֹמִי|my place|Hos.5.15|n
-מִמִּדְבָּר|from wilderness|Hos.13.15|n
-וּמוֹשִׁיעַ|and a deliverer|Hos.13.4|o
-וְאַשּׁוּר|and Ashur|Hos.11.5|p
-וְאֻסְּפוּ|and they will be gathered|Hos.10.10|a
-וְרֹדֵף|and pursuing|Hos.12.2|o
-קֵרְבוּ|they have brought near|Hos.7.6|a
-זִבְחֵיהֶם|their sacrifices|Hos.9.4|n
-נִרְכָּב|we will ride|Hos.14.4|a
-בְּחַבְלֵי|with the cords of|Hos.11.4|n
-בְּצִלּוֹ|in its shade|Hos.14.8|n
-בְּנָוֶה|in pastureland|Hos.9.13|n
+תַּלְמֵי|the furrows of|Hos.10.4|n
+נִכְמְרוּ|they have grown warm|Hos.11.8|a
+מָזוֹר|wound|Hos.5.13|n
+מַשְׂטֵמָה|animosity|Hos.9.7|n
 וְהַקְשִׁיבוּ|and pay attention|Hos.5.1|a
-וְדַעַת|and the knowledge of|Hos.6.6|n`,
-`הַגּוֹיִם|the nations|Jol.4.2|n
-וְהָיְתָה|and it will be|Jol.4.17|a
-הַמָּקוֹם|the place|Jol.4.7|n
-בִּימֵי|in the days of|Jol.1.2|n
-בָּקָר|cattle|Jol.1.18|n
-קָרוֹב|near|Jol.1.15|o
-בְּצִיּוֹן|in Tziyon|Jol.2.1|p
-אֲהָהּ|alas|Jol.1.15|o
-קָצִיר|harvest|Jol.4.13|n
-שֹׁלֵחַ|about to send|Jol.2.19|o
-יִרְאוּ|they will see|Jol.3.1|a
-רַבָּה|great|Jol.4.13|o
-אָכְלָה|it has consumed|Jol.1.19|a
-חוֹמָה|a wall|Jol.2.7|n
-חֶרְפָּה|a reproach|Jol.2.19|n
-מִסְפָּר|number|Jol.1.6|n
-וְקִבַּצְתִּי|and I will gather|Jol.4.2|a
-הִגְדִּיל|he has made great|Jol.2.20|a
+מִשְׁכְּבוֹתָם|their beds|Hos.7.14|n
+חָרָשִׁים|craftsmen|Hos.13.2|n
+יֹנְקוֹתָיו|its young shoots|Hos.14.7|n
+וְחָלָה|and it will whirl|Hos.11.6|a
+וְרֵיחַ|and fragrance|Hos.14.7|n
+פֹּעֲלֵי|doers of|Hos.6.8|o
+פָּעֲלוּ|they do|Hos.7.1|a
+יְשֹׁדֵד|he will destroy|Hos.10.2|a
+יוּשַּׁד|it will be devastated|Hos.10.14|a
+יִזְרָעוּ|they sow|Hos.8.7|a
+כַּגָּפֶן|like vine|Hos.14.8|n
+בְּרֵאשִׁיתָהּ|at its beginning|Hos.9.10|n
+תְּבַקְּעֵם|it will tear to pieces them|Hos.13.8|a
+תַּשִּׂיגֵם|it will overtake them|Hos.10.9|a
+יִקְצֹרוּ|they will reap|Hos.8.7|a
+יִבְלָעֻהוּ|they will swallow it|Hos.8.7|a
+נִבְלַע|it will be swallowed|Hos.8.8|a
+קִצְרוּ|reap|Hos.10.12|a
+קְצַרְתֶּם|you have reaped|Hos.10.13|a
+וְקַוֵּה|and wait|Hos.12.7|a
+יְרַצְּחוּ|they murder|Hos.6.9|a
+אֲגָרְשֵׁם|I will drive them out|Hos.9.15|a
+יְרֻחַם|he is shown compassion|Hos.14.4|a
+מָרְתָה|it has rebelled|Hos.14.1|a
+חָלַץ|he has withdrawn|Hos.5.6|a
+פָּשַׁט|it attacks|Hos.7.1|a
+יִתְבּוֹלָל|he mixes himself|Hos.7.8|a
+אַיְסִרֵם|I will chasten them|Hos.7.12|a
+יִסַּרְתִּי|I instructed|Hos.7.15|a
+וְאֶסֳּרֵם|and I will discipline them|Hos.10.10|o
+צַוָּארָהּ|its neck|Hos.10.11|n
+כִּתְבוּנָם|according to their skill|Hos.13.2|n
+פָּשָׁעוּ|they have rebelled|Hos.8.1|a
+כְּמַעֲלָלָיו|according to his deeds|Hos.12.3|n
+וּפֹשְׁעִים|and transgressors|Hos.14.10|o
+כְּצִפּוֹר|like a bird|Hos.11.11|n
+יִטּוֹשׁ|he will leave|Hos.12.15|a
+וְיֶחֱרַב|so it may be dried up|Hos.13.15|o
+בִּתְאֵנָה|on a fig tree|Hos.9.10|n
+וְיֶחֶרְדוּ|and they may tremble|Hos.11.10|o
+יֶחֶרְדוּ|they will tremble|Hos.11.11|a
+וּבְמִרְמָה|and with deceit|Hos.12.1|n
+אַהֲבָתָם|to love them|Hos.9.15|o
+אַהֲבָה|love|Hos.11.4|n
+כַּזַּיִת|like olive tree|Hos.14.7|n
+עָשׁוּק|oppressed|Hos.5.11|o
+גָּרְנוֹת|the threshing floors of|Hos.9.1|n
+אֶמְשְׁכֵם|I drew them|Hos.11.4|a
+לַעֲשֹׁק|to defraud|Hos.12.8|o
+מִגֹּרֶן|from a threshing floor|Hos.13.3|n
+יִפְרַח|it will blossom|Hos.14.6|a
+וְיִפְרְחוּ|so they may blossom|Hos.14.8|o
+יֶאְשְׁמוּ|they will be held guilty|Hos.5.15|a
+כַּגֶּשֶׁם|like the rain|Hos.6.3|n
+זָרְקָה|it has sneaked in|Hos.7.9|a
+עֶגְלֵךְ|your calf|Hos.8.5|n
+וַיֶּאְשַׁם|and he became guilty|Hos.13.1|a
+יִשָּׁקוּן|they will kiss|Hos.13.2|a
+תֶּאְשַׁם|it will be held guilty|Hos.14.1|a
+כְּגַלִּים|like heaps of stones|Hos.12.12|n
+וְיַחְבְּשֵׁנוּ|and he will bind us up|Hos.6.1|o
+נִכְחַד|it is hidden|Hos.5.3|a
+וְכַכְּפִיר|and like young lion|Hos.5.14|n
+הַפְּקֻדָּה|punishment|Hos.9.7|n
+מַצֵּבוֹתָם|their sacred pillars|Hos.10.2|n
+צְפוּנָה|stored up|Hos.13.12|o
+וּכְיוֹנָה|and like a dove|Hos.11.11|n
+כַּטַּל|like the dew|Hos.14.6|n
+יְיֵלִילוּ|they wail|Hos.7.14|a
+אֲדַמֶּה|I gave parables|Hos.12.11|a
+חֲצֹצְרָה|a trumpet|Hos.5.8|n
+כְּקֶצֶף|like a twig|Hos.10.7|n
+תּוֹכֵחָה|rebuke|Hos.5.9|n
+לֹצְצִים|scorners|Hos.7.5|o
+שִׁקּוּצִים|detestable things|Hos.9.10|n
+נֹדְדִים|wanderers|Hos.9.17|o
+מוֹצָאוֹ|his going forth|Hos.6.3|n
+יִתְעוֹפֵף|it will fly away|Hos.9.11|a
+אֶטְרֹף|I will tear to pieces|Hos.5.14|a
+טָרָף|he has torn to pieces|Hos.6.1|a
+חָצַבְתִּי|I will cut in pieces|Hos.6.5|a
+מֵאֹפֶה|from a baker|Hos.7.4|n
+אֹפֵהֶם|their baker|Hos.7.6|n
+יִסְּכוּ|they will pour out|Hos.9.4|a
+מִשֹּׁד|from devastation|Hos.9.6|n
+וּכְעָשָׁן|and like smoke|Hos.13.3|n
+בַּשַּׁחַר|at dawn|Hos.10.15|n
+בַּעֲבֹתוֹת|with the ropes of|Hos.11.4|n
+וְשִׁכַּלְתִּים|and I will bereave them|Hos.9.12|a
+וְלַפְּסִלִים|and to the idols|Hos.11.2|n
+מַעְיָנוֹ|his spring|Hos.13.15|n
+וְרֶשֶׁת|and a net|Hos.5.1|n
+מִזַּעַם|from the indignation of|Hos.7.16|n
+יְכַחֶשׁ|it will fail|Hos.9.2|a
+יֵחַמּוּ|they are hot|Hos.7.7|a
+יְשַׁוֶּה|he made|Hos.10.1|a
+לְחֵיהֶם|their jaws|Hos.11.4|n
+בְּעֶזְרֶךָ|in your helper|Hos.13.9|n
+שְׁכַן|the inhabitant of|Hos.10.5|n
+עֹלְלֵיהֶם|their children|Hos.14.1|n
+כִּבְרוֹשׁ|like a cypress tree|Hos.14.9|n
+רְצוּץ|crushed of|Hos.5.11|o
+שֵׂיבָה|gray hair|Hos.7.9|n
+כַּעֲנָבִים|like grapes|Hos.9.10|n
+חִכְּךָ|your mouth|Hos.8.1|n
+מְקוֹרוֹ|his spring|Hos.13.15|n
+וְגַנָּב|and a thief|Hos.7.1|n
+עָשַׁרְתִּי|I have become rich|Hos.12.9|a
+כַּשּׁוֹשַׁנָּה|like lily|Hos.14.6|n
+לָעֲצַבִּים|to idols|Hos.14.9|n
+וְסוּפָתָה|and a storm-wind|Hos.8.7|n
+וָיֶקֶב|and wine press|Hos.9.2|n
+לָדוּשׁ|to thresh|Hos.10.11|o
+יְגִיעַי|my toil|Hos.12.9|n
+וְהָרִיּוֹתָיו|and its pregnant|Hos.14.1|o
+תַּנּוּר|an oven|Hos.7.4|n
+נִדְמֶה|be destroyed|Hos.10.7|o
+אָשׁוּר|I will watch|Hos.13.7|a
+וַאֲשׁוּרֶנּוּ|and I will watch it over|Hos.14.9|o
+וּכְחַכֵּי|and as wait for|Hos.6.9|o
+לְעֶגְלוֹת|for the heifers of|Hos.10.5|n
+אֶפְגְּשֵׁם|I will meet them|Hos.13.8|a
+כְּלָבִיא|like a lion|Hos.13.8|n
+מַחֲמַדֵּי|the precious things of|Hos.9.16|n
+וּבְאוֹנוֹ|and in his manly vigor|Hos.12.4|n
+אוֹן|wealth|Hos.12.9|n
+כָּעָשׁ|like moth|Hos.5.12|n
+יְשַׁחֲרֻנְנִי|they will seek earnestly me|Hos.5.15|a
+חוֹחַ|thorn|Hos.9.6|n
+כָּרֹאשׁ|like poisonous plant|Hos.10.4|n
+לִמְשׁוּבָתִי|to my apostasy|Hos.11.7|n
+מְשׁוּבָתָם|their apostasy|Hos.14.5|n
+יִשְׁסֶה|it will plunder|Hos.13.15|a
+פֶּרֶא|a wild donkey|Hos.8.9|n
+וַיִּנָּזְרוּ|and they devoted themselves|Hos.9.10|a
+כְּמַרְעִיתָם|according to their pasture|Hos.13.6|n
+צָו|a command|Hos.5.11|n
+גִּיל|rejoicing|Hos.9.1|n
+מֵאֲרֻבָּה|from a window|Hos.13.3|n
+כְּמַלְקוֹשׁ|like spring rain|Hos.6.3|n
+יֶעֶרְבוּ|they will be pleasing|Hos.9.4|a
+כַּשַּׁחַל|like lion|Hos.5.14|n
+לַעְגָּם|their mockery|Hos.7.16|n
+בְּאַוָּתִי|at my desire|Hos.10.10|n
+מִמֹּעֲצוֹתֵיהֶם|from their schemes|Hos.11.6|n
+יְסֹעֵר|it is storm-driven|Hos.13.3|a
+שָׁחַל|a lion|Hos.13.7|n
+וּבְכַחֲשֵׁיהֶם|and by their lies|Hos.7.3|n
+יִתְגּוֹרָרוּ|they assemble themselves|Hos.7.14|a
+יַעֲרֹף|he will break|Hos.10.2|a
+כָּחַשׁ|lying|Hos.10.13|n
+רֻטָּשָׁה|she was dashed in pieces|Hos.10.14|a
+בְּכַחַשׁ|with lying|Hos.12.1|n
+כְּנָמֵר|like a leopard|Hos.13.7|n
+יְרֻטָּשׁוּ|they will be dashed in pieces|Hos.14.1|a`,
+`נְאוֹת|the pastures of|Jol.1.19|n
+צִיָּה|dry|Jol.2.20|n
 עֵדֶן|Eden|Jol.2.3|p
-וְרַב|and great of|Jol.2.13|o
-וּבָעֵת|and at the time|Jol.4.1|n
-בָּרִאשׁוֹן|in the first|Jol.2.23|o
-שֻׁבוּ|return|Jol.2.12|a
+כְּגַן|like the garden of|Jol.2.3|n
+עָצוּם|mighty|Jol.1.6|o
 וּשְׁמָמָה|and desolation|Jol.2.20|n
-וְהַגְּבָעוֹת|and the hills|Jol.4.18|n
-יִשְׁאָג|he will roar|Jol.4.16|a
-זְקֵנִים|elders|Jol.1.14|o
+הָאַחֲרוֹן|western|Jol.2.20|o
+הָאוּלָם|the porch|Jol.2.17|n
 הָאַרְבֶּה|the locust|Jol.1.4|n
-שֹׁתֵי|drinkers of|Jol.1.5|o
 יָבְשׁוּ|they have dried up|Jol.1.20|a
+תְּאֵנָה|fig tree|Jol.2.22|n
 תִּירוֹשׁ|new wine|Jol.1.10|n
 אֲפִיקֵי|the ravines of|Jol.4.18|n
-וָבֹאוּ|and come|Jol.4.11|a
-בִּימֵיכֶם|in your days|Jol.1.2|n
-עַמֶּךָ|your people|Jol.2.17|n
-וְהַאֲזִינוּ|and give ear|Jol.1.2|a
+עָסִיס|sweet wine|Jol.1.5|n
+בַּחוּרֵיכֶם|your young men|Jol.3.1|n
 וַאֲפֵלָה|and gloom|Jol.2.2|n
-לִבְנֵיהֶם|to their children|Jol.1.3|n
-הֲבֵאתֶם|you took|Jol.4.5|a
-וּבָאָרֶץ|and on the earth|Jol.3.3|n
-יֵלֵכוּן|they go|Jol.2.7|a
-לְקַחְתֶּם|you took|Jol.4.5|a
-בְּרֹאשְׁכֶם|on your head|Jol.4.4|n
-נִכְרָת|has it been cut off|Jol.1.16|a
-חֵילִי|my army|Jol.2.25|n
-קִבְּצוּ|they gather|Jol.2.6|a
-וְהִשְׁלִיךְ|and it has thrown away|Jol.1.7|a
-יְרֻצוּן|they run|Jol.2.7|a
-יִבְכּוּ|let them weep|Jol.2.17|a
-הֲמוֹנִים|multitudes|Jol.4.14|n
+גִּילִי|be glad|Jol.2.21|a
+נִקֵּיתִי|I left unpunished|Jol.4.21|a
 יִרְגְּזוּ|let them tremble|Jol.2.1|a
-מְכַרְתֶּם|you sold|Jol.4.6|a
+עֶדְרֵי|the herds of|Jol.1.18|n
 וְסִפְדוּ|and lament|Jol.1.13|a
 רָעֲשׁוּ|they shake|Jol.2.10|a
-נִקֵּיתִי|I left unpunished|Jol.4.21|a
-וָנֶסֶךְ|and drink offering|Jol.1.9|n
-עֶדְרֵי|the herds of|Jol.1.18|n
-גִּילִי|be glad|Jol.2.21|a
 נָגְהָם|their brightness|Jol.2.10|n
-אֻמְלַל|it has dried out|Jol.1.10|a
-אֻמְלָלָה|it has dried out|Jol.1.12|a
 גְּמֻלְכֶם|your recompense|Jol.4.4|n
 קָדָרוּ|they become dark|Jol.2.10|a
-הַיְקָבִים|the wine-vats|Jol.2.24|n
-וּבְנוֹתֵיכֶם|and your daughters|Jol.3.1|n
-וְנַחֲלָתִי|and my inheritance|Jol.4.2|n
-לִצְדָקָה|for righteousness|Jol.2.23|n
-בַּהֲמוֹת|the animals of|Jol.1.20|n
-לְחֹשֶׁךְ|into darkness|Jol.3.4|n
-וּמָכַרְתִּי|and I will sell|Jol.4.8|a
-וְרָעֲשׁוּ|and they will shake|Jol.4.16|a
+אֻמְלַל|it has dried out|Jol.1.10|a
+אֻמְלָלָה|it has dried out|Jol.1.12|a
+הַיְקָבִים|the wine vats|Jol.2.24|n
+הַקַּדְמֹנִי|eastern|Jol.2.20|o
+הַיֶּלֶק|the locust|Jol.1.4|n
+יַדּוּ|they have cast|Jol.4.3|a
+שִׁנָּיו|its teeth|Jol.1.6|n
+מַרְכָּבוֹת|chariots|Jol.2.5|n
+אֹכֶל|food|Jol.1.16|n
+וְהַתְּאֵנָה|and the fig tree|Jol.1.12|n
 חִטָּה|wheat|Jol.1.11|n
+וְרָעֲשׁוּ|and they will shake|Jol.4.16|a
 כְּשַׁחַר|like dawn|Jol.2.2|n
-הָקִיצוּ|awake|Jol.1.5|a`,
-`אָמַר|he says|Amo.1.3|a
-מִשָּׁם|from there|Amo.6.2|o
-עִמּוֹ|with him|Amo.2.3|o
-יַחְדָּו|together|Amo.1.15|o
-בַּמִּדְבָּר|in the wilderness|Amo.2.10|n
-יוֹאָשׁ|Yoash|Amo.1.1|p
-אִתְּכֶם|with you|Amo.5.14|o
-גְּאוֹן|the pride of|Amo.6.8|n
-וְיִשְׂרָאֵל|and Yisrael|Amo.7.11|p
-יַיִן|wine|Amo.6.6|n
-עֲשָׂרָה|ten|Amo.5.3|n
-נִקְרָא|it is called|Amo.9.12|a
-וּפָקַדְתִּי|and I will visit|Amo.3.14|a
-שׁוֹפָר|a trumpet|Amo.2.2|n
-עֵינֵי|the eyes of|Amo.9.8|n
-קוֹלוֹ|his voice|Amo.1.2|n
-הַקִּיר|the wall|Amo.5.19|n
-וְהַבַּיִת|and the house|Amo.6.11|n
-וּבָנוּ|and they will rebuild|Amo.9.14|a
-עֵינִי|my eye|Amo.9.4|n
-אֲשִׁיבֶנּוּ|I will revoke it|Amo.1.3|a
-יַעֲמֹד|he will stand|Amo.2.15|a
-אֶפְקֹד|I will visit|Amo.3.2|a
-וְקָרְאוּ|and people will call|Amo.5.16|a
-דִּרְשׁוּ|seek|Amo.5.6|a
-לֶאֱכוֹל|to eat|Amo.7.2|o
-חוּצוֹת|streets|Amo.5.16|n
-לִשְׁתּוֹת|to drink|Amo.4.8|o
-לָנֶצַח|to perpetuity|Amo.8.7|n
-שַׁבְתֶּם|you returned|Amo.4.6|a
-עָדַי|to me|Amo.4.6|o
-וְהִכֵּיתִי|and I will strike|Amo.3.15|a
-אֲדָמָה|ground|Amo.7.17|n
-הַמַּמְלָכוֹת|the kingdoms|Amo.6.2|n
-חָזָה|he saw|Amo.1.1|a
+הָקִיצוּ|awake|Jol.1.5|a
+וְצִידוֹן|and Tzidon|Jol.4.4|p
+הַגָּזָם|the locust|Jol.1.4|n
+פָּארוּר|a glow|Jol.2.6|n
+יָבֵשׁוּ|they have dried up|Jol.1.12|a
+אֹרְחוֹתָם|their paths|Jol.2.7|n
+וּכְפָרָשִׁים|and like horsemen|Jol.2.4|n
+אַרְחִיק|I will remove far away|Jol.2.20|a
+הַרְחִיקָם|to remove far them away|Jol.4.6|o
+שִׁנֵּי|the teeth of|Jol.1.6|n
+גַּפְנִי|my vine|Jol.1.7|n
+וְהִדַּחְתִּיו|and I will drive it away|Jol.2.20|a
+וָגֶפֶן|and vine|Jol.2.22|n
+נְעוּרֶיהָ|her youth|Jol.1.8|n
+גִּילוּ|be glad|Jol.2.23|a
+חֲגֻרַת|girded of|Jol.1.8|o
+וְהָרִיעוּ|and sound a battle signal|Jol.2.1|a
+וְנִקֵּיתִי|and I will leave unpunished|Jol.4.21|a
+וּתְאֵנָתִי|and my fig tree|Jol.1.7|n
+אָבְלוּ|they are in mourning|Jol.1.9|a
+יְכִילֶנּוּ|he will endure it|Jol.2.11|a
+מֵחֶדְרוֹ|from his room|Jol.2.16|n
+וְהַתִּירוֹשׁ|and new wine|Jol.2.19|n
+גֹּמְלִים|making recompense|Jol.4.4|o
+מוֹפְתִים|wonders|Jol.3.3|n
+וּמָעוֹז|and a stronghold|Jol.4.16|n
+נֶאְשָׁמוּ|they have suffered|Jol.1.18|a
+שְׂעֹרָה|barley|Jol.1.11|n
+וְכַלָּה|and bride|Jol.2.16|n
+וַיְקַנֵּא|and he became jealous|Jol.2.18|a
+וְיֹנְקֵי|and the suckling-children of|Jol.2.16|n
+וְעָצוּם|and mighty|Jol.2.2|o
+הַחַלּוֹנִים|the windows|Jol.2.9|n
+וְהֵילִלוּ|and wail|Jol.1.5|a
+וּבְבְכִי|and with weeping|Jol.2.12|n
+נִמְנַע|it has been withheld|Jol.1.13|a
+יַחֲלֹמוּן|they will dream|Jol.3.1|a
+וּבַשְּׂרִידִים|and among the survivors|Jol.3.5|n
+בָּשַׁל|it has grown ripe|Jol.4.13|a
+בִּמְסִלָּתוֹ|on its track|Jol.2.8|n
+וּבְצוֹם|and with fasting|Jol.2.12|n
+וּכְשֹׁד|and like devastation|Jol.1.15|n
+וְהַיִּצְהָר|and fresh oil|Jol.2.19|n
+וְיִצְהָר|and fresh oil|Jol.2.24|n
+וּמַעְיָן|and a spring|Jol.4.18|n
+עוֹלָלִים|children|Jol.2.16|n
+מַחֲסֶה|a refuge|Jol.4.16|n
+יִטְּפוּ|they will drip|Jol.4.18|a
+כַּגַּנָּב|like thief|Jol.2.9|n
+כֹּתּוּ|beat|Jol.4.10|a
+קָשׁ|stubble|Jol.2.5|n
+יִבְצָעוּ|they stop|Jol.2.8|a
+וּבְמִסְפֵּד|and with wailing|Jol.2.12|n
+לִרְמָחִים|into spears|Jol.4.10|n
+נֶאֶנְחָה|it has groaned|Jol.1.18|a
+מִרְעֶה|pasture|Jol.1.18|n
+וּמַחֲמַדַּי|and my desirable things|Jol.4.5|n
+לַהַב|a flame of|Jol.2.5|n
+לִהֲטָה|it has set ablaze|Jol.1.19|a
+תְּלַהֵט|it sets ablaze|Jol.2.3|a
+הַנְחַת|bring down|Jol.4.11|a
+פִּזְּרוּ|they have scattered|Jol.4.2|a
+הַיָּלֶק|the locust|Jol.1.4|n
+יְרַקֵּדוּן|they leap|Jol.2.5|a
+חֶזְיֹנוֹת|visions|Jol.3.1|n
+הִלְבִּינוּ|they have become white|Jol.1.7|a
+הַשֶּׁלַח|the weapon|Jol.2.8|n
+הַמּוֹרֶה|the early rain|Jol.2.23|n
+וְתַפּוּחַ|and apple tree|Jol.1.12|n
+יְעַבְּטוּן|they exchange|Jol.2.7|a
+יָשֹׁקּוּ|they rush|Jol.2.9|a
+וְהֶחָסִיל|and the locust|Jol.2.25|n`,
+`כְּפִיר|a young lion|Amo.3.4|n
+גָּזִית|hewn|Amo.5.11|n
+בַּגּוֹלָה|in exile|Amo.1.15|n
+שֹׁד|devastation|Amo.5.9|n
+קָרְחָה|baldness|Amo.8.10|n
 עָמוֹס|Amos|Amo.1.1|p
-בַּכֶּסֶף|for silver|Amo.2.6|n
-וְאִמְרוּ|and say|Amo.3.9|a
-וִחְיוּ|and live|Amo.5.4|a
-עֲנִיֵּי|afflicted of|Amo.8.4|o
-וְשַׁבְתִּי|and I will turn back|Amo.9.14|a
-יִגְלֶה|it will go into exile|Amo.5.5|a
-יָנוּס|he will flee|Amo.2.16|a
+שֵׁן|ivory|Amo.6.4|n
 בִּתְרוּעָה|with a shout of alarm|Amo.1.14|n
 אֲנָךְ|tin|Amo.7.7|n
-וְקִרְאוּ|and proclaim|Amo.4.5|a
-אָקִים|I will raise up|Amo.9.11|a
-הַצְּבָאוֹת|hosts|Amo.3.13|n
-כַּמַּיִם|like water|Amo.5.24|n
-תִּנָּבֵא|you must prophesy|Amo.7.16|a
-נְשַׁמּוֹת|desolated|Amo.9.14|o
-פִּשְׁעֵיכֶם|your transgressions|Amo.5.12|n
-וְהָפַכְתִּי|and I will turn|Amo.8.10|a
 אֵיפָה|an ephah|Amo.8.5|n
-הַקֵּץ|the end|Amo.8.2|n
 מָר|bitter|Amo.8.10|o
-שִׁיר|song|Amo.6.5|n
 עָז|strong|Amo.5.9|o
-עֲוֹנֹתֵיכֶם|your iniquities|Amo.3.2|n
-לַבֹּקֶר|to the morning|Amo.4.4|n
+עֵקֶב|consequence|Amo.4.12|n
+הַגֶּשֶׁם|the rain|Amo.4.7|n
 הַסִּפִּים|the thresholds|Amo.9.1|n
-עֲנָבִים|grapes|Amo.9.13|n
-וְשָׁתוּ|and they will drink|Amo.9.14|a
-אֶבְיוֹן|needy|Amo.8.4|o
+וְנָטְעוּ|and they will plant|Amo.9.14|a
 לָעַד|for ever|Amo.1.11|n
-מַרְבֵּק|stall|Amo.6.4|n
-יְמַלֵּט|he will save|Amo.2.14|a
-חַגֵּיכֶם|your feasts|Amo.5.21|n
-קָיִץ|summer fruit|Amo.8.1|n
 שְׁלֵמָה|complete|Amo.1.6|o
-וְיָשָׁבוּ|and they will dwell|Amo.9.14|a
-תֵּשְׁבוּ|you will dwell|Amo.5.11|a
+קָיִץ|summer fruit|Amo.8.1|n
 וְיָבֵשׁ|and it will wither|Amo.1.2|a
-נֹגַהּ|brightness|Amo.5.20|n
+הַשֵּׁן|ivory|Amo.3.15|n
 וְרֵאשִׁית|and the best of|Amo.6.6|n
-עָסִיס|sweet wine|Amo.9.13|n
-וְהַעֲלֵיתִי|and I will bring up|Amo.8.10|a
-אוֹרִידֵם|I will bring them down|Amo.9.2|a
-זִבְחֵיכֶם|your sacrifices|Amo.4.4|n
-וּפְרִי|and the fruit of|Amo.6.12|n
-וּנְטַעְתִּים|and I will plant them|Amo.9.15|a
-עֻזֵּךְ|your strength|Amo.3.11|n
+וְשֹׁד|and devastation|Amo.5.9|n
+נֹגַהּ|brightness|Amo.5.20|n
+אֶרְצֶה|I will accept|Amo.5.22|a
+עֲנָוִים|humble|Amo.2.7|o
 סוּפָה|a storm-wind|Amo.1.14|n
-וְעָם|and people|Amo.3.6|n
-וָאַעֲלֶה|and I caused to go up|Amo.4.10|a
-תַּעֲלוּ|you will offer up|Amo.5.22|a
-הַקֹּרֵא|who summons|Amo.9.6|o
-עֲבוֹר|to pass by|Amo.7.8|o
-תַּחְתֵּיכֶם|under you|Amo.2.13|n
-תּוֹסִיף|she will repeat|Amo.5.2|a
-תַּשְׁאִיר|it will have left|Amo.5.3|a
-כִּלָּה|it had finished|Amo.7.2|a
-וְגִבּוֹר|and a mighty|Amo.2.14|n
-וְאָבְדוּ|and they will perish|Amo.1.8|a
-הִנִּיחוּ|they thrust down|Amo.5.7|a
-וַיִּשְׁפְּכֵם|and he poured them out|Amo.5.8|a
-וְרֹכֵב|and rider of|Amo.2.15|o
 נְטַעְתֶּם|you have planted|Amo.5.11|a
 וְחָזָק|and a strong|Amo.2.14|o
 וְזֵיתֵיכֶם|and your olive trees|Amo.4.9|n
-חֶלְקָה|a portion of ground|Amo.4.7|n
-הַנַּעֲרָה|the young woman|Amo.2.7|n
-לְאֵבֶל|into mourning|Amo.8.10|n
-נַעֲלָיִם|a pair of sandals|Amo.2.6|n
 הַנָּחָשׁ|the snake|Amo.5.19|n
+חֶלְקָה|a portion of ground|Amo.4.7|n
+לְאֵבֶל|into mourning|Amo.8.10|n
 אֲחַפֵּשׂ|I will search for|Amo.9.3|a
-עָרֵיכֶם|your cities|Amo.4.6|n
-וְהִשְׁלַחְתִּי|and I will send|Amo.8.11|a
-וַיִּקָּחֵנִי|and he took me|Amo.7.15|a
-וּמִירוּשָׁלִַם|and from Yerushalayim|Amo.1.2|p
-יִמְצָאוּ|they will find|Amo.8.12|a
-אַחִים|brothers|Amo.1.9|n
-מִקִּרְבָּהּ|from its midst|Amo.2.3|n
-עֲצָמִים|bones|Amo.6.10|n
-אַשְׁמִיד|I will destroy|Amo.9.8|a
-מִזְרָח|east|Amo.8.12|n
+נַעֲלָיִם|a pair of sandals|Amo.2.6|n
+וְתוֹמֵךְ|and a holder of|Amo.1.5|o
+בַּר|grain|Amo.5.11|n
+הַשַּׁאֲנַנִּים|the at ease|Amo.6.1|o
+לְלַעֲנָה|into wormwood|Amo.5.7|n
+כְּלוּב|a basket of|Amo.8.1|n
+הוֹ|alas|Amo.5.16|o
+דָּל|poor|Amo.5.11|o
+רַחֲמָיו|his compassion|Amo.1.11|n
 יֶחֱרָדוּ|they tremble|Amo.3.6|a
-אַרְמְנֹתֶיהָ|its fortresses|Amo.1.7|n
-וְאֶבְיוֹנִים|and needy|Amo.5.12|o
-אֶבְיוֹנִים|needy|Amo.4.1|o
 נְבָלֶיךָ|your lyres|Amo.5.23|n
-נֶצַח|perpetuity|Amo.1.11|n`,
-`וַאֲנִי|and I|Jon.2.5|o
-וַיָּקָם|and he arose|Jon.1.3|a
-הַגְּבוּל|the border|Oba.1.7|n
-שְׁלֹשֶׁת|three|Jon.3.3|n
-כִּדְבַר|according to the word of|Jon.3.3|n
-וּמִן|and from|Jon.3.8|o
-הַגִּלְעָד|Gilad|Oba.1.19|p
-הֵיכַל|the temple of|Jon.2.5|n
-וַתָּבוֹא|and it came|Jon.2.8|a
-קוּמוּ|arise|Oba.1.1|a
-שַׂקִּים|sackcloth|Jon.3.5|n
-שְׁמוּעָה|a report|Oba.1.1|n
+צַלְמָוֶת|deep darkness|Amo.5.8|n
+בָּר|grain|Amo.8.5|n
+יַחְתְּרוּ|they will dig|Amo.9.2|a
+הָס|hush|Amo.6.10|a
+שִׁקְמִים|sycamores|Amo.7.14|n
+בַּשִּׁדָּפוֹן|with blight|Amo.4.9|n
+וּבַיֵּרָקוֹן|and with mildew|Amo.4.9|n
+חֲדַל|cease|Amo.7.5|a
+שִׁנַּיִם|teeth|Amo.4.6|n
+וּבֹרֵא|and created|Amo.4.13|o
+לַקָּצִיר|to the harvest|Amo.4.7|n
+בִּקְעָם|they ripped open|Amo.1.13|o
+וַיַּתְעוּם|and they have misled them|Amo.2.4|a
+בַּקֹּצֵר|the reaper|Amo.9.13|o
+וְסָמַךְ|and he leans|Amo.5.19|a
+וְנִגְרְשָׁה|and it will be tossed|Amo.8.8|a
+מַעֲלוֹתָיו|his stairs|Amo.9.6|n
+וּפְגָעוֹ|and it meets him|Amo.5.19|a
+סְלַח|forgive|Amo.7.2|a
+שֵׁבֶר|the ruin of|Amo.6.6|n
+וּמִבַּחוּרֵיכֶם|and some of your young men|Amo.2.11|n
+וְהָעִידוּ|and warn|Amo.3.13|a
+וְהַבַּחוּרִים|and the young men|Amo.8.13|n
+וְנָבֹזּוּ|and they will be plundered|Amo.3.11|a
+רְחֹבוֹת|open places|Amo.5.16|n
+הַיָּפוֹת|beautiful|Amo.8.13|o
+יְאַמֵּץ|he will make firm|Amo.2.14|a
+וּפִשְׁעוּ|and transgress|Amo.4.4|a
+לִפְשֹׁעַ|to transgress|Amo.4.4|o
+תִּרְגַּז|it will tremble|Amo.8.8|a
+נִטְּשָׁה|she has been abandoned|Amo.5.2|a
+וַהֲנִעוֹתִי|and I will shake|Amo.9.9|a
+יִנּוֹעַ|it is shaken|Amo.9.9|a
+וּתְאֵנֵיכֶם|and your fig trees|Amo.4.9|n
+וְאָבַל|and he will mourn|Amo.8.8|a
+הַנָּבֶל|the lyre|Amo.6.5|n
+כּוֹכַב|the star of|Amo.5.26|n
+הָעֹשְׁקוֹת|who oppress|Amo.4.1|o
+בְּמֹשֵׁךְ|sower of|Amo.9.13|o
+וַעֲגָלִים|and calves|Amo.6.4|n
+בְּסִירוֹת|with the hooks of|Amo.4.2|n
+יֵחָבְאוּ|they will hide themselves|Amo.9.3|a
+אַרְמְנוֹתָיִךְ|your fortresses|Amo.3.11|n
+מַעְשְׂרֹתֵיכֶם|your tithes|Amo.4.4|n
+בְּמִזְרְקֵי|in the bowls of|Amo.6.6|n
+וְאַרְמְנֹתָיו|and his fortresses|Amo.6.8|n
+כִּזְבֵיהֶם|their lies|Amo.2.4|n
+וַעֲצֻמִים|and numerous|Amo.5.12|o
+סֻכַּת|the booth of|Amo.9.11|n
+יִדֹּם|he will be silent|Amo.5.13|a
+וְיִרְעֲשׁוּ|so they may shake|Amo.9.1|o
+נוֹעָדוּ|they have met by appointment|Amo.3.3|a
+וְחֶלְקָה|and a portion of ground|Amo.4.7|n
+מִטּוֹת|the beds of|Amo.6.4|n
+חֲבֻלִים|taken in pledge|Amo.2.8|o
+וּמוֹקֵשׁ|and a snare|Amo.3.5|n
+נְדָבוֹת|freewill offerings|Amo.4.5|n
+וְתַקְדִּים|and it may meet|Amo.9.10|o
+וַיִּטְרֹף|and it tore|Amo.1.11|a
+הַרְחִיב|to enlarge|Amo.1.13|o
+בְּסַעַר|with a storm|Amo.1.14|n
+שַׁחַר|dawn|Amo.4.13|n
+כְּאֵבֶל|like the mourning of|Amo.8.10|n
+וְטֶרֶף|and prey|Amo.3.4|n
+בְּצִנּוֹת|with barbs|Amo.4.2|n
+יְתָעֵבוּ|they abhor|Amo.5.10|a
+הַפֶּגֶר|the corpse|Amo.8.3|n
+סוֹדוֹ|his secret counsel|Amo.3.7|n
+הַשְּׂמֵחִים|the joyful|Amo.6.13|o
+וְנַשְׁבִּירָה|so we may sell grain|Amo.8.5|o
+נַשְׁבִּיר|we will sell grain|Amo.8.6|a
+שָׁאָג|it has roared|Amo.3.8|a
+הַקָּיִץ|the summer|Amo.3.15|n
+בַּחֲרֻצוֹת|with the threshing sledges of|Amo.1.3|n
+וְסָפוּ|and they will snatch away|Amo.3.15|a
+הָרֹצְצוֹת|who crush|Amo.4.1|o
+וּפְרָצִים|and breaches|Amo.4.3|n
+נְקֻבֵי|distinguished of|Amo.6.1|o
+וְלָחֲצוּ|and they will oppress|Amo.6.14|a
+בְּאַשְׁמַת|by the guilt of|Amo.8.14|n
+הַחַטָּאָה|sinful|Amo.9.8|o
+חַטָּאֵי|sinners of|Amo.9.10|o
+פִּרְצֵיהֶן|their breaches|Amo.9.11|n
+בְּשָׁאוֹן|in uproar|Amo.2.2|n
+וְיִגַּל|and it may roll on|Amo.5.24|o
+תַּטִּיף|you must prophesy|Amo.7.16|a
+לְקִינָה|into lamentation|Amo.8.10|n
+הַכַּפְתּוֹר|the capital|Amo.9.1|n
+וְהִטִּיפוּ|and they will drip|Amo.9.13|a
+הָרָעַשׁ|the earthquake|Amo.1.1|n
+כְּגֹבַהּ|like the height of|Amo.2.9|n
+וְהִמְטַרְתִּי|and I sent rain|Amo.4.7|a
+תִּמָּטֵר|it was rained on|Amo.4.7|a
+תַּמְטִיר|it sent rain|Amo.4.7|a
+הֶחְשִׁיךְ|he makes dark|Amo.5.8|a
+צַלְמֵיכֶם|your images|Amo.5.26|n
+וְהַחֲשַׁכְתִּי|and I will make dark|Amo.8.9|a
+וַתָּמוֹג|and it melted|Amo.9.5|a
+תִּתְמוֹגַגְנָה|they will flow with|Amo.9.13|a
+דּוּשָׁם|they threshed|Amo.1.3|o
+הָרוֹת|pregnant of|Amo.1.13|o
+וְהַצִּיגוּ|and set up|Amo.5.15|a
+וּמִסְפֵּד|and wailing|Amo.5.16|n
+וּנְשָׁכוֹ|and it bites him|Amo.5.19|a
+וּבְצַעַם|and break them off|Amo.9.1|o
+וּנְשָׁכָם|and it will bite them|Amo.9.3|a
+וּמַשְׂאַת|and a portion of|Amo.5.11|n
+מִקָּל|from a swift|Amo.2.14|o
+וְקַל|and a swift|Amo.2.15|o
+מִשְׂרֵפָה|from burning|Amo.4.11|n
+יְשׁוֹטְטוּ|they will rove about|Amo.8.12|a
+מְהוּמֹת|disturbances|Amo.3.9|n
+גַּנּוֹתֵיכֶם|your gardens|Amo.4.9|n
+מֵחָמֵץ|from a thing leavened|Amo.4.5|o
+אָרִיחַ|I delight|Amo.5.21|a
+בְּעַצְּרֹתֵיכֶם|in your assemblies|Amo.5.21|n
+וּלְעַוֵּת|and to falsify|Amo.8.5|o
+עָרֶשׂ|a couch|Amo.3.12|n
+עַרְשׂוֹתָם|their couches|Amo.6.4|n
+וְגָדַרְתִּי|and I will wall up|Amo.9.11|a
+עֲנוּשִׁים|fines|Amo.2.8|n
+מִמְּעֹנָתוֹ|from its den|Amo.3.4|n
+כְּרָעַיִם|legs|Amo.3.12|n
+כָּאַלּוֹנִים|like oaks|Amo.2.9|n
+מְרִיאֵיכֶם|your fatlings|Amo.5.22|n
+בְּקַרְקַע|at the bottom of|Amo.9.3|n
+וּסְרֻחִים|and sprawled out|Amo.6.4|o
+וְנִשְׁקְעָה|and it will sink|Amo.8.8|a
+וְשָׁקְעָה|and it sinks|Amo.9.5|a`,
+`מְאוּמָה|anything|Jon.3.7|n
 חֲזוֹן|the vision of|Oba.1.1|n
 נִינְוֵה|Nineveh|Jon.1.2|p
 תּוֹדָה|thanksgiving|Jon.2.10|n
-אוֹסִיף|I will repeat|Jon.2.5|a
-יְמִינוֹ|his right|Jon.4.11|n
 סֶלַע|rock|Oba.1.3|n
-כַּנֶּשֶׁר|like eagle|Oba.1.4|n
-מַעֲשֵׂיהֶם|their deeds|Jon.3.10|n
-וְנֵדְעָה|so we may know|Jon.1.7|o
 לֶהָבָה|a flame|Oba.1.18|n
-קוֹלִי|my voice|Jon.2.3|n
 וַיְמַן|and he appointed|Jon.2.1|a
 הַקִּיקָיוֹן|the plant|Jon.4.6|n
-לֶאֱדוֹם|of Edom|Oba.1.1|p
-אָנָּה|I beg you|Jon.4.2|o
 אֶרֶךְ|long of|Jon.4.2|o
-תֵּרֶא|you look|Oba.1.12|a
-וְהַבְּהֵמָה|and the livestock|Jon.3.7|n
 יִרְאָה|a fear|Jon.1.10|n
 מַהֲלַךְ|a journey of|Jon.3.3|n
-לַחְמְךָ|your food|Oba.1.7|n
-קָדְשֶׁךָ|your holiness|Jon.2.5|n
-תִּשְׂמַח|you rejoice|Oba.1.12|a
+אָחוּס|I will have compassion|Jon.4.11|a
 וְנִינְוֵה|and Nineveh|Jon.3.3|p
-מִדַּרְכָּם|from their way|Jon.3.10|n
-גִּבּוֹרֶיךָ|your warriors|Oba.1.9|n
-וְחַתּוּ|and they will be dismayed|Oba.1.9|a
-מֵחֲמַס|from the violence of|Oba.1.10|n
-בְּנִינְוֵה|in Nineveh|Jon.3.7|p
-גַּנָּבִים|thieves|Oba.1.5|n
-תִּשְׁלַחְנָה|you stretch out|Oba.1.13|a
-וַתַּךְ|and it attacked|Jon.4.7|a
-לְרֹאשִׁי|to my head|Jon.2.6|n
-שְׁעָרָיו|his gates|Oba.1.11|n
-יַשְׁאִירוּ|will they leave|Oba.1.5|a
-יְסֹבְבֵנִי|it surrounds me|Jon.2.4|a
-נֹאבֵד|we will perish|Jon.1.6|a
-אָבָד|it perished|Jon.4.10|a
-מוֹתִי|my death|Jon.4.3|n
-גּוֹרָלוֹת|lots|Jon.1.7|n
-לִבְרֹחַ|to flee|Jon.1.3|o
-וְגָלֻת|and the exile of|Oba.1.20|n
-אֵידוֹ|his disaster|Oba.1.13|n
+הַשַּׁחַר|the dawn|Jon.4.7|n
+בּוּשָׁה|shame|Oba.1.10|n
 נָדַרְתִּי|I have vowed|Jon.2.10|a
-אַרְצֶךָ|your land|Jon.1.8|n
-אוֹרִידְךָ|I will bring you down|Oba.1.4|a
-וַיַּעֲנֵנִי|and he answered me|Jon.2.3|a
-שְׁלֹמֶךָ|your peace|Oba.1.7|n
-בְּרִיתֶךָ|your covenant|Oba.1.7|n
-וְנָהָר|and a river|Jon.2.4|n
-מֵאֱדוֹם|from Edom|Oba.1.8|p
-בָּזוּי|despised|Oba.1.2|o
-דַּיָּם|their sufficiency|Oba.1.5|n
-בֹּצְרִים|grape gatherers|Oba.1.5|o
-תְּפִלָּתִי|my prayer|Jon.2.8|n
+אֵידוֹ|his disaster|Oba.1.13|n
+שִׁוַּעְתִּי|I cried for help|Jon.2.3|a
+וְגָלֻת|and the exile of|Oba.1.20|n
+הַיַּבָּשָׁה|the dry land|Jon.1.9|n
+וְסֹעֵר|and storming|Jon.1.11|o
+וְיִשְׁתֹּק|so it may be calm|Jon.1.11|o
 נָקִיא|innocent|Jon.1.14|o
-סַעַר|a storm|Jon.1.4|n
+תְּבוּנָה|understanding|Oba.1.7|n
+וּתְבוּנָה|and understanding|Oba.1.8|n
 מִמְּעֵי|from the inward parts of|Jon.2.2|n
-תְּבוּנָה|understanding|Oba.1.7|n`,
-`וְהָיָה|and it will be|Mic.4.1|a
-אַחְאָב|Achav|Mic.6.16|p
-רָעָה|evil|Mic.2.3|o
-אָז|then|Mic.3.4|o
-וָאֹמַר|and I said|Mic.3.1|a
-וְיֶתֶר|and the rest of|Mic.5.2|n
-הֶהָרִים|the mountains|Mic.1.4|n
-בַּרְזֶל|iron|Mic.4.13|n
-יָדְעוּ|they know|Mic.4.12|a
-לִבְנוֹת|to build|Mic.7.11|o
-עָוֹן|iniquity|Mic.7.18|n
-כָּמוֹךָ|like you|Mic.7.18|o
-וְעִם|and with|Mic.6.2|o
-פִּשְׁעֵי|the transgressions of|Mic.1.13|n
-וְהָלְכוּ|and they will come|Mic.4.2|a
-מָצוֹר|Egypt|Mic.7.12|p
-בְּכֶסֶף|for money|Mic.3.11|n
-וּמֶה|and what?|Mic.6.5|o
-אֶשָּׂא|I will bear|Mic.7.9|a
-חֻקּוֹת|the statutes of|Mic.6.16|n
-לַחֶרֶב|to the sword|Mic.6.14|n
-הַמֶּרְכָּבָה|the chariot|Mic.1.13|n
-מַצִּיל|a deliverer|Mic.5.7|o
-מִשְׁפָּטִי|my justice|Mic.7.9|n
-יִשְׁעִי|my salvation|Mic.7.7|n
-וְנַעֲלֶה|so we may go up|Mic.4.2|o
-יַחַד|together|Mic.2.12|n
-הַגְּבָעוֹת|the hills|Mic.6.1|n
-יִדְרֹךְ|it will tread|Mic.5.4|a
-וְנֵלְכָה|so we may walk|Mic.4.2|o
-יָלָדָה|she has given birth|Mic.5.2|a
-כְּצֹאן|like sheep|Mic.2.12|n
-חַטָּאת|sin|Mic.1.13|n
-יָרִיב|he will conduct|Mic.7.9|a
-מַחְשְׁבוֹת|the thoughts of|Mic.4.12|n
+הַדָּגָה|the fish|Jon.2.2|n
+חַנּוּן|gracious|Jon.4.2|o
+וְרַחוּם|and compassionate|Jon.4.2|o
+נִרְדָּם|sleeping|Jon.1.6|o
+וַיִּיבָשׁ|and it withered|Jon.4.7|a
+שׁוֹדְדֵי|destroyers of|Oba.1.5|o
+לִבְלֹעַ|to swallow|Jon.2.1|o
+בַּצֵּל|in the shade|Jon.4.5|n
+שְׁבוֹת|took captive|Oba.1.11|o
+נִגְרַשְׁתִּי|I have been driven away|Jon.2.5|a
+וְנָכְרִים|and foreigners|Oba.1.11|o
+תּוֹלַעַת|a worm|Jon.4.7|n
+יִגְנְבוּ|they will steal|Oba.1.5|a
+בְּרִחֶיהָ|its bars|Jon.2.7|n
+כּוֹכָבִים|stars|Oba.1.4|n
+תַּגְבִּיהַּ|you will make high|Oba.1.4|a
+וְגַלֶּיךָ|and your waves|Jon.2.4|n
+חָבוּשׁ|wrapped round|Jon.2.6|o
+בִּמְעֵי|in the inward parts of|Jon.2.1|n
+לַמָּחֳרָת|to the next day|Jon.4.7|n
+אָנִיָּה|a ship|Jon.1.3|n
+וְהָאֳנִיָּה|and the ship|Jon.1.4|n
+בָּאֳנִיָּה|in the ship|Jon.1.5|n
+וַיִּדְּרוּ|and they vowed|Jon.1.16|a
+סֻכָּה|a shelter|Jon.4.5|n
+שְׂרִידָיו|his survivors|Oba.1.14|n
+שְׂכָרָהּ|its fare|Jon.1.3|n
+קִדַּמְתִּי|I did first time|Jon.4.2|a
+פְּלִיטָיו|his fugitives|Oba.1.14|n
+הַסַּעַר|the storm|Jon.1.12|n
+חַסְתָּ|you had compassion|Jon.4.10|a
+נֶחְפְּשׂוּ|they will be plundered|Oba.1.6|a
+הָאֵפֶר|ash|Jon.3.6|n
+גְּמֻלְךָ|your recompense|Oba.1.15|n
+וְיוֹנָה|and Yonah|Jon.1.5|p
+דָּג|a fish|Jon.2.1|n
+הַדָּג|the fish|Jon.2.1|n
+לַדָּג|to the fish|Jon.2.11|n
+נִינְוֶה|Nineveh|Jon.3.3|p
+הִשִּׁיאֶךָ|it has deceived you|Oba.1.3|a
+הִשִּׁיאוּךָ|they will deceive you|Oba.1.7|a
+לְקַשׁ|stubble|Oba.1.18|n
+נִדְמֵיתָה|you will be destroyed|Oba.1.5|a
+הֵטִיל|he threw|Jon.1.4|a
+וַיָּטִלוּ|and they threw|Jon.1.5|a
+וַהֲטִילֻנִי|and throw me|Jon.1.12|a
+וַיְטִלֻהוּ|and they threw him|Jon.1.15|a
+מִטַּעַם|from the decree of|Jon.3.7|n
+מְצוּלָה|deep|Jon.2.4|n
+יִטְעֲמוּ|they taste|Jon.3.7|a
+עָמַלְתָּ|you had toiled|Jon.4.10|a
+רִבּוֹ|ten thousand|Jon.4.11|n
+וְדָלְקוּ|and they will burn|Oba.1.18|a
+וַיַּחְתְּרוּ|and they rowed|Jon.1.13|a
+וַיָּקֵא|and it vomited up|Jon.2.11|a
+הַחֵל|the fortress|Oba.1.20|n
+וַיֵּרָדַם|and he had fallen fast asleep|Jon.1.5|a
+שִׁבְתּוֹ|his dwelling|Oba.1.3|o
+עֹלֵלוֹת|gleanings|Oba.1.5|n
+מִזַּעְפּוֹ|from its storming|Jon.1.15|n`,
+`מִרְמָה|deceit|Mic.6.11|n
 וְהוֹכִיחַ|and he will decide|Mic.4.3|a
-שֹׁאֵל|asking|Mic.7.3|o
-בְּפִיהֶם|in their mouth|Mic.6.12|n
-יַעֲנָה|an ostrich|Mic.1.8|n
-וּבָאָה|and it will come|Mic.4.8|a
-בָּאָדָם|among humankind|Mic.7.2|n
-מֵאַשּׁוּר|from Ashur|Mic.5.5|p
-הָרִאשֹׁנָה|former|Mic.4.8|o
-לָאוֹר|to the light|Mic.7.9|n
-מֵאָדָם|from humankind|Mic.2.12|n
-בָּמֳתֵי|the high places of|Mic.1.3|n
-חֹשֵׁב|planning|Mic.2.3|o
-מִקִּרְבֶּךָ|from your midst|Mic.5.9|n
-עֲלֵי|on|Mic.5.6|o
-יְשׁוּבוּן|they will return|Mic.5.2|a
-מִדְּרָכָיו|from his ways|Mic.4.2|n
-לְגוֹי|into a nation|Mic.4.7|n
-עָנָה|did he answer|Mic.6.5|a
-וּבֹשׁוּ|and they will be ashamed|Mic.3.7|a
-תִּבְכּוּ|you weep|Mic.1.10|a
-פֶּשַׁע|transgression|Mic.7.18|n
-גְּבוּרָתָם|their strength|Mic.7.16|n
+וּמְלֹאָהּ|and what fills it|Mic.1.2|n
 מִבְצָרֶיךָ|your fortresses|Mic.5.10|n
-כַּתַּנִּים|like jackals|Mic.1.8|n
 וְכִתְּתוּ|and they will beat|Mic.4.3|a
 הַחֹזִים|the seers|Mic.3.7|n
 וְנָהֲרוּ|and they will stream|Mic.4.1|a
-שָׂפָם|a moustache|Mic.3.7|n
-בְּאַף|in anger|Mic.5.14|n
-לְמַעֲשֵׂה|to the work of|Mic.5.12|n
 לְמִרְמָס|a trampling place|Mic.7.10|n
-בּוּשָׁה|shame|Mic.7.10|n
-הָאֹמְרָה|who says|Mic.7.10|o
-בְּאַרְצֵנוּ|in our land|Mic.5.4|n
-וַתֵּלְכוּ|and you have walked|Mic.6.16|a
-לַאֲבֹתֵינוּ|to our fathers|Mic.7.20|n
-וַיַּעֲבֹרוּ|and they have passed through|Mic.2.13|a
-לָאֵלֶּה|of these|Mic.2.6|o
-בְּאַלְפֵי|among the families of|Mic.5.1|n
-וְיִרְאוּ|and they may be afraid|Mic.7.17|o
-וְחֶבֶל|and destruction|Mic.2.10|n
-תִּדְרֹךְ|you will tread|Mic.6.15|a
 בְּעַוְלָה|with injustice|Mic.3.10|n
-כַּרְמֶל|a garden-land|Mic.7.14|n
+חָסִיד|faithful|Mic.7.2|o
 הַלְּחִי|the cheek|Mic.4.14|n
-כֻּלָּךְ|all of you|Mic.2.12|n
-וּלְיִשְׂרָאֵל|and to Yisrael|Mic.3.8|p
-וּבָתִּים|and houses|Mic.2.2|n
-קוֹלֶךָ|your voice|Mic.6.1|n
-וּנְבִיאֶיהָ|and its prophets|Mic.3.11|n
-וּמָלַךְ|and he will reign|Mic.4.7|a
-מָלֵאתִי|I am full|Mic.3.8|a
-נַחֲלָתֶךָ|your inheritance|Mic.7.14|n
-חַטֹּאותָם|their sins|Mic.7.19|n
-לְבָמוֹת|the high places of|Mic.3.12|n
-עַצְמוֹתָם|their bones|Mic.3.2|n
-תִּבְטְחוּ|you trust|Mic.7.5|a
-מִגְּבָעוֹת|more than hills|Mic.4.1|n
-תִּשְׂמְחִי|you rejoice|Mic.7.8|a
-וְהַנִּדָּחָה|and the outcast|Mic.4.6|o
-מַכּוֹתֶיהָ|its wounds|Mic.1.9|n
-מַרְכְּבֹתֶיךָ|your chariots|Mic.5.9|n
-וְהָרַסְתִּי|and I will tear down|Mic.5.10|a
+כַּרְמֶל|a garden-land|Mic.7.14|n
+אֶדֶר|a mantle|Mic.2.8|n
 תִּזְרַע|you will sow|Mic.6.15|a
+וְהַנִּדָּחָה|and the outcast|Mic.4.6|o
 הַקְשִׁיבִי|pay attention|Mic.1.2|a
-בִּטְנִי|my belly|Mic.6.7|n
-מִשְׁכְּבוֹתָם|their beds|Mic.2.1|n
-בִּצְעָם|their unjust gain|Mic.4.13|n
-בְּאֹרְחֹתָיו|in his paths|Mic.4.2|n`,
-`אַתֶּם|you|Zep.2.12|o
-גָּדוֹל|great|Zep.1.10|o
-לְפָנָיו|before him|Hab.3.5|n
-בַּגּוֹיִם|among the nations|Hab.1.5|n
-בָּךְ|in you|Nam.2.1|o
-אָרֶץ|earth|Hab.3.9|n
-מֵאֵין|from not|Zep.2.5|n
-לְשַׁמָּה|a waste|Zep.2.15|n
-צָרָה|trouble|Nam.1.7|n
-זֶבַח|a sacrifice|Zep.1.7|n
-הַשָּׁמָיִם|the heavens|Zep.1.5|n
-אָשִׂים|I will make|Nam.1.14|a
-יֶתֶר|the rest of|Hab.2.8|n
-כְּמוֹ|like|Hab.3.14|o
-קָדִימָה|east -ward|Hab.1.9|n
-כָּסֶף|silver|Zep.1.11|n
-עוּרִי|awake|Hab.2.19|a
-גְּבוּלָם|their territory|Zep.2.8|n
-מוּסָר|correction|Zep.3.2|n
-רַגְלֵי|the feet of|Nam.2.1|n
-בְּאֵשׁ|in the fire of|Nam.2.4|n
-שָׂרֶיהָ|its officials|Zep.3.3|n
-לִשְׁמָמָה|a desolation|Zep.1.13|n
-חָזוֹן|vision|Hab.2.2|n
-וְנָטִיתִי|and I will stretch out|Zep.1.4|a
-לִשְׁפֹּךְ|to pour out|Zep.3.8|o
-הָרִיעוּ|shout|Zep.3.14|a
-שְׁאָר|the remnant of|Zep.1.4|n
-יְשׁוּעָה|salvation|Hab.3.8|n
-כָּאֵשׁ|like fire|Nam.1.6|n
-מִשְׁפָּטוֹ|his judgment|Zep.2.3|n
-וְהוֹשַׁעְתִּי|and I will save|Zep.3.19|a
-בְּדֵי|for the sufficiency of|Nam.2.13|n
-וְנֹגַהּ|and brightness|Hab.3.4|n
-אֲקַבֵּץ|I will gather|Zep.3.19|a
-טֶרֶף|prey|Nam.2.13|n
-לְעֵינֵיכֶם|to your eyes|Zep.3.20|n
-יְדַבְּרוּ|they will speak|Zep.3.13|a
-תַּאֲמִינוּ|you will believe|Hab.1.5|a
-וְרָבְצוּ|and they will lie down|Zep.2.14|a
-לָבִיא|lioness|Nam.2.12|n
-כִּסְדֹם|like Sedom|Zep.2.9|p
-רַגְלַי|my feet|Hab.3.19|n
-חֲמָתְךָ|your rage|Hab.2.15|n
+מַרְכְּבֹתֶיךָ|your chariots|Mic.5.9|n
+בְּשֹׁחַד|for a bribe|Mic.3.11|n
+יִתְוַכָּח|he will argue|Mic.6.2|a
+פְּדִיתִיךָ|I ransomed you|Mic.6.4|a
+חוּלִי|writhe in pain|Mic.4.10|a
+נְשַׁדֻּנוּ|we are devastated|Mic.2.4|a
+יִרְחַק|it will be far|Mic.7.11|a
+בְּשִׁנֵּיהֶם|with their teeth|Mic.3.5|n
+וְתַחַז|and let it look|Mic.4.11|a
+יִתְבַּקָּעוּ|they will be cleft|Mic.1.4|a
+הַמַּתְעִים|who mislead|Mic.3.5|o
+יְקַוֶּה|it waits|Mic.5.6|a
+תִּקְצוֹר|you will reap|Mic.6.15|a
+פָּרְצוּ|they will break through|Mic.2.13|a
+תְּגָרְשׁוּן|you drive out|Mic.2.9|a
+וַחֲנִיתֹתֵיהֶם|and their spears|Mic.4.3|n
+יְרַחֲמֵנוּ|he will have compassion on us|Mic.7.19|a
+תָּרִיעִי|you do shout|Mic.4.9|a
+צַוְּארֹתֵיכֶם|your necks|Mic.2.3|n
+יְיַחֵל|it waits|Mic.5.6|a
+יֶאֱרֹבוּ|they lie in wait|Mic.7.2|a
+כְּעֵדֶר|like a flock|Mic.2.12|n
+בְּעֶדְרֵי|among the flocks of|Mic.5.7|n
+וְעָשְׁקוּ|and they oppress|Mic.2.2|a
+גֹּרְנָה|to threshing floor|Mic.4.12|n
+מְצַפֶּיךָ|your watchmen|Mic.7.4|o
+אֲצַפֶּה|I will watch|Mic.7.7|a
+מֵחָזוֹן|from vision|Mic.3.6|n
+בַּעֲגָלִים|with calves|Mic.6.6|n
+בְּאַרְמְנֹתֵינוּ|on our fortresses|Mic.5.4|n
+כִּכְפִיר|like a young lion|Mic.5.7|n
+וּמַצֵּבוֹתֶיךָ|and your sacred pillars|Mic.5.12|n
+פְּקֻדָּתְךָ|your punishment|Mic.7.4|n
+עֲצֻמִים|mighty|Mic.4.3|o
+כְּטַל|like dew|Mic.5.6|n
+אֶסְפְּדָה|I will lament|Mic.1.8|o
+וְאֵילִילָה|and I will wail|Mic.1.8|o
+וְגָזָלוּ|and they seize|Mic.2.2|a
+כְּלִמּוֹת|ignomini|Mic.2.6|n
+הֲדָרִי|my glory|Mic.2.9|n
+גֹּזְלֵי|tearers away of|Mic.3.2|o
+יְעָדָהּ|he appointed it|Mic.6.9|a
+תְּחַבֵּל|it will destroy|Mic.2.10|a
+אֲקַדֵּם|I will come to meet|Mic.6.6|a
+תַּפְלִיט|you will bring to safety|Mic.6.14|a
+תְּפַלֵּט|you will bring to safety|Mic.6.14|a
+אִוְּתָה|it craves|Mic.7.1|a
+הַרְחִבִי|make large|Mic.1.16|a
+וְחָמְדוּ|and they desire|Mic.2.2|a
+וְטָרַף|and it tears|Mic.5.7|a
+מְנַבֵּל|treating with contempt|Mic.7.6|o
+יִפְחָדוּ|they will be in dread|Mic.7.17|a
+וְאֵבֶל|and a mourning|Mic.1.8|n
+וְלַשֵּׁכָר|and of strong drink|Mic.2.11|n
+צָעִיר|insignificant|Mic.5.1|o
+פְּסִילֶיךָ|your images|Mic.5.12|n
+עֲשִׁירֶיהָ|its rich|Mic.6.12|o
+הַמֲתַעֲבִים|who loathe|Mic.3.9|o
+תֵּאתֶה|it will come|Mic.4.8|a
+וּפַרְסֹתַיִךְ|and your hooves|Mic.4.13|n
+תָּמִישׁוּ|you will remove|Mic.2.3|a
+עֹלָלֶיהָ|her children|Mic.2.9|n
+מִקְּסֹם|from divining|Mic.3.6|o
+יִקְסֹמוּ|they divine|Mic.3.11|a
+וִיסֹדֶיהָ|and its foundations|Mic.1.6|n
+וְרָמַס|and it tramples|Mic.5.7|a
+הֶלְאֵתִיךָ|I have made weary you|Mic.6.3|a
+תַּטִּפוּ|you prophesy|Mic.2.6|a
+יַטִּיפוּן|they prophesy|Mic.2.6|a
+יַטִּפוּ|they will prophesy|Mic.2.6|a
+אַטִּף|I will prophesy|Mic.2.11|a
+מַטִּיף|prophesier of|Mic.2.11|o
+יָצוּדוּ|they hunt|Mic.7.2|a
+וְחָשְׁכָה|and it will grow dark|Mic.3.6|a
+וְקָדַר|and it will be dark|Mic.3.6|a
+וְחָפְרוּ|and they will be abashed|Mic.3.7|a
+וְעָטוּ|and they will cover|Mic.3.7|a
+הַמֶּמְשָׁלָה|the dominion|Mic.4.8|n
+מִמִּסְגְּרֹתֵיהֶם|from their strongholds|Mic.7.17|n
+שַׂלְמָה|a garment|Mic.2.8|n
+כִּזֵּב|he told a lie|Mic.2.11|a
+וּשְׁאֵרָם|and their flesh|Mic.3.2|n
+שְׁאֵר|the flesh of|Mic.3.3|n
+הַנֹּשְׁכִים|who bite|Mic.3.5|o
+וָדוֹשִׁי|and thresh|Mic.4.13|a
+בְּרִבְבוֹת|in the tens of thousands of|Mic.6.7|n
+הַוַּת|the craving of|Mic.7.3|n
+וָגֹזִּי|and shear|Mic.1.16|a
+וּמִרְיָם|and Miriam|Mic.6.4|p
+בְּמֹאזְנֵי|with the balances of|Mic.6.11|n
+יָמִיר|he exchanges|Mic.2.4|a
+יִכְבֹּשׁ|he will subdue|Mic.7.19|a
+וַהֲדִקּוֹת|and you will crush|Mic.4.13|a
+וְתוּשִׁיָּה|and success|Mic.6.9|n
+זְעוּמָה|accursed|Mic.6.10|o
+גְּדֵרָיִךְ|your walls|Mic.7.11|n
+אֶתְנַנֶּיהָ|its hire|Mic.1.7|n
+מֵאֶתְנַן|from the hire of|Mic.1.7|n
+אֶתְנַן|the hire of|Mic.1.7|n
+קָרְחָתֵךְ|your baldness|Mic.1.16|n
+תֶּחֱנָף|let her be polluted|Mic.4.11|a
+וּמְעוֹנְנִים|and soothsayers|Mic.5.11|o
+בַּחֲמֹתָהּ|on her mother-in-law|Mic.7.6|n
+בִּמְצֻלוֹת|in the depths of|Mic.7.19|n
+מֻגָּרִים|poured out|Mic.1.4|o
+וְהִגַּרְתִּי|and I will pour down|Mic.1.6|a
+בִּגְלַלְכֶם|on account of you|Mic.3.12|n
+יִסַּג|it will be turned back|Mic.2.6|a
+וְתַסֵּג|and you will carry away|Mic.6.14|a
+תָּסוּךְ|you will anoint yourself|Mic.6.15|a
+אֶשְׁכּוֹל|a cluster of grapes|Mic.7.1|n
+וְאֶתְמוּל|and yesterday|Mic.2.8|n
+פִּצֵּחוּ|they have broken in pieces|Mic.3.3|a
+תִּתְגֹּדְדִי|you will cut yourself|Mic.4.14|a
+מֹסְדֵי|the foundations of|Mic.6.2|n
+מַעֲנֵה|an answer of|Mic.3.7|n
+בְּמֹעֲצוֹתָם|in their schemes|Mic.6.16|n
+בְּמוֹרָד|on a slope|Mic.1.4|n
+לְמַטָּעֵי|into a planting place of|Mic.1.6|n
+וָגֹחִי|and burst forth|Mic.4.10|a
+כִּרְבִיבִים|like copious showers|Mic.5.6|n
+כְּשָׁפִים|sorceries|Mic.5.11|n
+כְּעֹלְלֹת|like the gleanings of|Mic.7.1|n
+זַעַף|the indignation of|Mic.7.9|n
+יְלַחֲכוּ|they will lick up|Mic.7.17|a`,
+`לְשַׁמָּה|a waste|Zep.2.15|n
+לָנֶצַח|to perpetuity|Hab.1.4|n
+חָזָה|he saw|Hab.1.1|a
 בִּרְכַּיִם|knees|Nam.2.11|n
 אָסֵף|I will bring to an end|Zep.1.2|o
-מֵעָלָיִךְ|from on you|Nam.1.13|o
-חַיְתוֹ|the animal of|Zep.2.14|n
-תִּירָאִי|you be afraid|Zep.3.16|a
-לְאֹיְבָיו|to his enemies|Nam.1.2|o
-סוּסֶיךָ|your horses|Hab.3.8|n
-יֵינָם|their wine|Zep.1.13|n
-קֵצֶה|an end|Nam.2.10|n
-יֵיטִיב|he will do good|Zep.1.12|a
-נָשַׁמּוּ|they are desolate|Zep.3.6|a
-תְּאֵנָה|fig tree|Hab.3.17|n
-וְכַרְמֶל|and Carmel|Nam.1.4|p
-וְשֹׁד|and devastation|Hab.1.3|n
-אֱלִילִים|idols|Hab.2.18|n
-עֲלִילוֹתָם|their practices|Zep.3.7|n
-צְעָקָה|a cry of distress|Zep.1.10|n
-כְּמֹץ|like chaff|Zep.2.2|n
-בַּחוּצוֹת|in the streets|Nam.2.5|n
-בַּמְּלָכִים|kings|Hab.1.10|n
-יְדַבֶּר|will he speak|Hab.2.1|a
-וְצִוָּה|and he has commanded|Nam.1.14|a
-יָרֵאתִי|I fear|Hab.3.2|a
-חַזֵּק|strengthen|Nam.2.2|a
-חָטָאוּ|they have sinned|Zep.1.17|a
-לֶאֱסֹף|to gather|Zep.3.8|o
-הַמִּשְׁתַּחֲוִים|those bow down|Zep.1.5|o
-מִנְחָתִי|my offering|Zep.3.10|n
-פִּנָּה|he has cleared away|Zep.3.15|a
-הַנְּהָרוֹת|the rivers|Nam.1.4|n
-תַּבִּיט|do you look at?|Hab.1.3|a
-וַחֲמַס|and the violence of|Hab.2.8|n
-וַתִּרְגַּז|and it trembled|Hab.3.16|a
-בֹּזּוּ|plunder|Nam.2.10|a
-נֹקֵם|avenging|Nam.1.2|o
-חֵרְפוּ|they have reproached|Zep.2.8|a
-יָשְׁרָה|it is upright|Hab.2.4|a
-לְיֵשַׁע|for the salvation of|Hab.3.13|n
 נָכְרִי|foreign|Zep.1.8|o
+בֹּזּוּ|plunder|Nam.2.10|a
+וַתִּרְגַּז|and it trembled|Hab.3.16|a
+חֵרְפוּ|they have reproached|Zep.2.8|a
+לְיֵשַׁע|for the salvation of|Hab.3.13|n
+נֹקֵם|avenging|Nam.1.2|o
+יָשְׁרָה|it is upright|Hab.2.4|a
 כִּחֵשׁ|it fails|Hab.3.17|a
-פָּנַיִךְ|your face|Nam.2.2|n
-וּלְשֵׁם|and a name|Zep.3.19|n
-כֹּהֲנֶיהָ|its kohanim|Zep.3.4|n
-נְבִיאֶיהָ|its prophets|Zep.3.4|n
-דָּמָם|their blood|Zep.1.17|n
-לְהַצִּילָם|to deliver them|Zep.1.18|o
-לְנַהֲרֵי|of the rivers of|Zep.3.10|n
-נִפְתָּחוּ|they have been opened|Nam.2.7|a
-בְּהֵמוֹת|animals|Hab.2.17|n
-בָּטַח|he relies|Hab.2.18|a
-מַרְאֵיהֶן|their appearance|Nam.2.5|n
-יֹצֵר|formed|Hab.2.18|o
-יִשְׂמַח|he rejoices|Hab.1.15|a
-לְצָרָיו|to his opponents|Nam.1.2|n
-וְהַבִּיטוּ|and look|Hab.1.5|a
-מְעַנַּיִךְ|afflicted you|Zep.3.19|o
-וְתָמִיד|and continually|Hab.1.17|n
-עֻזּוֹ|his strength|Hab.3.4|n
-קִנְאָתִי|my jealousy|Zep.3.8|n
+יְבוּל|produce|Hab.3.17|n
+וַיַּתֵּר|and he has made jump|Hab.3.6|a
 וּתְהִלָּתוֹ|and his praise|Hab.3.3|n
-עֶבְרַת|the fury of|Zep.1.18|n
-כַּעִוְרִים|like blind|Zep.1.17|o
 יָשִׂישׂ|he will rejoice|Zep.3.17|a
-טֹרֵף|tearing|Nam.2.13|o`,
-`יְהוֹשֻׁעַ|Yehoshua|Hag.1.1|p
-הֵמָּה|they|Mal.1.4|o
-עֶשְׂרִים|twenty|Hag.1.15|o
-בְּקוֹל|to the voice of|Hag.1.12|n
-וּמִי|and who?|Mal.3.2|o
-חֲמִשִּׁים|fifty|Hag.2.16|o
-לַחֹדֶשׁ|of the month|Hag.1.1|n
-מַשָּׂא|the oracle of|Mal.1.1|n
-הָאֶחָד|the one|Mal.2.15|o
-הֵן|there|Hag.2.12|o
-רָע|evil|Mal.1.8|o
-וַאֲמַרְתֶּם|and you say|Mal.1.2|a
-עֵשָׂו|Esav|Mal.1.2|p
-נַחֲלָתוֹ|his inheritance|Mal.1.3|n
-שִׂימוּ|set|Hag.1.5|a
-חַגַּי|Chaggai|Hag.1.1|p
-תּוֹרָה|instruction|Hag.2.11|n
-שִׁלַּחְתִּי|I have sent|Mal.2.4|a
-הַגֶּפֶן|the vine|Hag.2.19|n
-בְּעֵינֵיכֶם|in your view|Hag.2.3|n
-אַלְמָנָה|a widow|Mal.3.5|n
-שְׁלָחוֹ|he had sent him|Hag.1.12|a
-אֲבֹתֵינוּ|our ancestors|Mal.2.10|n
-לְיַעֲקֹב|to Yaakov|Mal.1.2|p
-וּמָה|and what?|Hag.2.3|o
-כַּפּוֹת|the soles of|Mal.3.21|n
-אֱמָר|say|Hag.2.2|a
+כַּעִוְרִים|like blind|Zep.1.17|o
+עַלִּיזֵי|exultant of|Zep.3.11|o
+קִפֹּד|hedgehog|Zep.2.14|n
+וַיַּבְּשֵׁהוּ|and he made dry it|Nam.1.4|a
+לְהוֹכִיחַ|to reprove|Hab.1.12|o
+פֹּעֵל|about to do|Hab.1.5|o
+פָּרָשָׁיו|its warhorses|Hab.1.8|n
+פָּעָלוּ|they have done|Zep.2.3|a
+יִזָּרַע|it will be sown|Nam.1.14|a
+וְאַמְהֹתֶיהָ|and its maidservants|Nam.2.8|n
+וְעָמָל|and mischief|Hab.1.3|n
+בַּגְּפָנִים|on the vines|Hab.3.17|n
+יְרִיעוֹת|the tent curtains of|Hab.3.7|n
+וַהֲצֵרֹתִי|and I will cause distress|Zep.1.17|a
+חִצֶּיךָ|your arrows|Hab.3.11|n
+יְחִיתַן|it will terrify them|Hab.2.17|a
+תְּבַקַּע|you split open|Hab.3.9|a
+כִּגְאוֹן|like the majesty of|Nam.2.3|n
+שֶׁבִי|captive|Hab.1.9|n
+בֶּאֱמוּנָתוֹ|by his faithfulness|Hab.2.4|n
+דָּבֶר|pestilence|Hab.3.5|n
+בַּנֵּרוֹת|with lamps|Zep.1.12|n
+גְּאוֹנָם|their pride|Zep.2.10|n
+וְאֶתְיַצְּבָה|and I will take my stand|Hab.2.1|o
+חֲנִיתֶךָ|your spear|Hab.3.11|n
+יְגָרְשׁוּהָ|they will drive it out|Zep.2.4|a
+וָדָל|and poor|Zep.3.12|o
+יִרְפּוּ|they drop|Zep.3.16|a
+וְיָגִיל|and he may be glad|Hab.1.15|o
+אָגִילָה|I will rejoice|Hab.3.18|o
+יָגִיל|he will be glad|Zep.3.17|a
+יְנַקֶּה|he will leave unpunished|Nam.1.3|a
+וְאַפְסִי|and I only|Zep.2.15|n
+בָּרְחֹבוֹת|in the open places|Nam.2.5|n
+יְסַדְתּוֹ|you have established it|Hab.1.12|a
+הַלֻּחוֹת|the tablets|Hab.2.2|n
+קִנְאָתוֹ|his jealousy|Zep.1.18|n
+יְבָזּוּם|they will plunder them|Zep.2.9|a
+בַּחֲרוֹן|at the burning of|Nam.1.6|n
+אַמֵּץ|make strong|Nam.2.2|a
+יִרְגְּזוּן|they tremble|Hab.3.7|a
+אֶרְגָּז|I trembled|Hab.3.16|a
+פָּשַׁעַתְּ|you have transgressed|Zep.3.11|a
+יָנִיעַ|he will shake|Zep.2.15|a
+הֶחֱרַבְתִּי|I have made desolate|Zep.3.6|a
+מְשִׁיחֶךָ|your anointed|Hab.3.13|n
+בְּחֶרְמוֹ|in his net|Hab.1.15|n
+לְחֶרְמוֹ|to his net|Hab.1.16|n
+חֶרְמוֹ|his net|Hab.1.17|n
+הַמַּר|bitter|Hab.1.6|o
+פָּעָלְךָ|your work|Hab.3.2|n
+וְחָסוּ|and they will take refuge|Zep.3.12|a
+וְתֵבֵל|and world|Nam.1.5|n
+לְמָעוֹז|a refuge|Nam.1.7|n
+צַפֵּה|watch|Nam.2.2|a
+וַאֲצַפֶּה|so I may watch|Hab.2.1|o
+תִּפְרָח|it buds|Hab.3.17|a
+אִיֵּי|the islands of|Zep.2.11|n
+וְנֹקֵם|and avenging|Nam.1.2|o
+וְאָשֵׁם|and he is guilty|Hab.1.11|a
+נְוֹת|the pastures of|Zep.2.6|n
+עֶבְרָתֶךָ|your fury|Hab.3.8|n
+עֶבְרָה|fury|Zep.1.15|n
+לְגָבְהָה|to be haughty|Zep.3.11|o
+לַכְּפִרִים|for young lions|Nam.2.12|n
+וּכְפִירַיִךְ|and your young lions|Nam.2.14|n
+שְׁבִיתָם|their captivity|Zep.2.7|n
+בַּסַּף|on the threshold|Zep.2.14|n
+שְׁבוּתֵיכֶם|your captiviti|Zep.3.20|n
+מְנַהֲגוֹת|moaning|Nam.2.8|o
+יוֹנִים|doves|Nam.2.8|n
+וּמַאֲכָלוֹ|and his food|Hab.1.16|n
+הַגַּגּוֹת|the roofs|Zep.1.5|n
+יִרְבָּצוּן|they will lie down|Zep.2.7|a
+בָּשְׁתָּם|their shame|Zep.3.19|n
+הַפִּנּוֹת|the corners|Zep.1.16|n
+פִּנּוֹתָם|their corners|Zep.3.6|n
+שְׁלֵמִים|complete|Nam.1.12|o
+חָלַף|it swept on|Hab.1.11|a
+תּוֹכַחְתִּי|my complaint|Hab.2.1|n
+אַדִּירָיו|his nobles|Nam.2.6|o
+יָעֻפוּ|they fly|Hab.1.8|a
+כְּנֶשֶׁר|like an eagle|Hab.1.8|n
+וְיִיגְעוּ|so they may labor|Hab.2.13|o
+בֶּעָשָׁן|in smoke|Nam.2.14|n
+הִרְחִיב|he has made large|Hab.2.5|a
+עֲלִילֹתַיִךְ|your practices|Zep.3.11|n
+טַרְפֵּךְ|your prey|Nam.2.14|n
+הָקִיצָה|wake up|Hab.2.19|a
+בְּזַעַם|in indignation|Hab.3.12|n
+עַנְוֵי|humble of|Zep.2.3|o
+נִתְּכָה|it is poured out|Nam.1.6|a
+כַּבְּרָקִים|like lightning flashes|Nam.2.5|n
+נָמֵס|melting|Nam.2.11|a
+שַׁחוּ|they have bowed down|Hab.3.6|a
+בְּרַק|the lightning flash of|Hab.3.11|n
+וְהַבְּרֹשִׁים|and the cypresses|Nam.2.4|n
+שֹׁאֲגִים|roaring|Zep.3.3|o
+כִּדְגֵי|like the fish of|Hab.1.14|n
+יָרִיק|he will empty|Hab.1.17|a
+שַׁכֵּר|you make drunk|Hab.2.15|o
+יְסוֹד|foundation|Hab.3.13|n
+נָקַבְתָּ|you pierced|Hab.3.14|a
+וּדְגֵי|and the fish of|Zep.1.3|n
+כַּעֲמֹרָה|like Amorah|Zep.2.9|p
+גַּאֲוָתֵךְ|your pride|Zep.3.11|n
+שִׁמְעֲךָ|your report|Hab.3.2|n
+בְּכַפְתֹּרֶיהָ|on its capitals|Zep.2.14|n
+מְעוֹנָהּ|its dwelling|Zep.3.7|n
+בְּרוּרָה|purified|Zep.3.9|o
+יוֹבִלוּן|they will bring|Zep.3.10|a
+וּפֶרַח|and the blossom of|Nam.1.4|n
+הִתְמֹגָגוּ|they melt|Nam.1.5|a
+כִּבְרֵכַת|like a pool of|Nam.2.9|n
+כְּרֶמֶשׂ|like creeping thing|Hab.1.14|n
+יְאַחֵר|it will delay|Hab.2.3|a
+חִידוֹת|riddles|Hab.2.6|n
+קָלוֹן|shame|Hab.2.16|n
+בְּסוּפָה|in storm-wind|Nam.1.3|n
+חָגִּי|celebrate a festival|Nam.2.1|a
+יְכַזֵּב|it will lie|Hab.2.3|a
+נֹשְׁכֶיךָ|pay interest to you|Hab.2.7|o
+שַׁלּוֹתָ|you have plundered|Hab.2.8|a
+יְשָׁלּוּךָ|they will plunder you|Hab.2.8|a
+אֶעְלוֹזָה|I will exult|Hab.3.18|o
+וְעָלְזִי|and exult|Zep.3.14|a
+נָגֹזּוּ|they will be cut down|Nam.1.12|a
+גּוֹעֵר|rebuking|Nam.1.4|o
+לְלִבְאֹתָיו|for its lionesses|Nam.2.13|n
+וּשְׂאֵתוֹ|and its dignity|Hab.1.7|n
+וְיָפֵחַ|and it will pant|Hab.2.3|a
+חַכֵּה|wait|Hab.2.3|a
+מָחַצְתָּ|you have shattered|Hab.3.13|a
+בִּנְגִינוֹתָי|with my stringed instruments|Hab.3.19|n
+הַנְּסוֹגִים|those have turned back|Zep.1.6|o
+וּמַהֵר|and hurrying|Zep.1.14|o
+חַכּוּ|wait|Zep.3.8|a
+כַּלַּפִּידִם|like torches|Nam.2.5|n
+בְּרִאָה|fat|Hab.1.16|o
+קִנּוֹ|his nest|Hab.2.9|n
+גָּזַר|someone cuts off|Hab.3.17|a
+שֹׁאָה|devastation|Zep.1.15|n
+הַרְרֵי|the mountains of|Hab.3.6|n
+וּמוֹסְרֹתַיִךְ|and your fetters|Nam.1.13|n
+וְנִגְאָלָה|and defiled|Zep.3.1|o
+מְאָדָּם|dyed red|Nam.2.4|o
+וּמָדוֹן|and contention|Hab.1.3|n
+בַּמִּסְתָּר|in the secret place|Hab.3.14|n
+וְנוֹטֵר|and maintaining|Nam.1.2|o
+בְּקָקוּם|they have laid waste to them|Nam.2.3|a
+וּמְעֹנֹתָיו|and its dens|Nam.2.13|n
+טְרֵפָה|torn flesh|Nam.2.13|n
+וְהִתַּמְּהוּ|and be astounded|Hab.1.5|a
+תְּמָהוּ|be astonished|Hab.1.5|a
+יִתְמַהְמָהּ|it will delay|Hab.2.3|a
+יִעָפוּ|they grow weary|Hab.2.13|a
+יִצְרוֹ|his form|Hab.2.18|n
+זֶרֶם|a downpour of|Hab.3.10|n
+וְגִדְרוֹת|and the folds of|Zep.2.6|n
+מְצֻרָה|fortification|Nam.2.2|n
+תִּצְעַד|you march|Hab.3.12|a
+מַלְבּוּשׁ|clothing|Zep.1.8|n
+הִתְקוֹשְׁשׁוּ|gather yourselves together|Zep.2.1|a
+וָקוֹשּׁוּ|and gather together|Zep.2.1|a
+נוּגֵי|grieved|Zep.3.18|o
+גּוּר|the cub of|Nam.2.12|n
+חֹרָיו|its hole|Nam.2.13|n
+מִזְּאֵבֵי|more than the wolves of|Hab.1.8|n
+וַיִּצְבֹּר|and it heaped up|Hab.1.10|a
+פֶּתַע|suddenly|Hab.2.7|n
+בְּרֹגֶז|in wrath|Hab.3.2|n
+רֶשֶׁף|lightning|Hab.3.5|n
+יִסְעֲרוּ|they storm|Hab.3.14|a
+וּמְצוּקָה|and distress|Zep.1.15|n
+הָעַלִּיזָה|jubilant|Zep.2.15|o
+זְאֵבֵי|the wolves of|Zep.3.3|n
+אֲבַק|the dust of|Nam.1.3|n
+וּבְשֶׁטֶף|and with a flood|Nam.1.8|n
+מֹטֵהוּ|his yoke-bar|Nam.1.13|n
+יִשְׁתַּקְשְׁקוּן|they rush around|Nam.2.5|a
+בַּהֲלִיכָתָם|on their journey|Nam.2.6|n
+מַכְתִּיר|surrounding|Hab.1.4|o
+לְמֶרְחֲבֵי|to the expanses of|Hab.1.6|n
+מִנְּמֵרִים|more than leopards|Hab.1.8|n
+וְחַדּוּ|and they are keen|Hab.1.8|a
+וְרֹזְנִים|and rulers|Hab.1.10|o
+יְגֹרֵהוּ|he drags it away|Hab.1.15|a
+לִמְשִׁסּוֹת|plunder|Hab.2.7|n
+מְסַפֵּחַ|pouring out|Hab.2.15|o
+פְּסָלוֹ|he has carved it|Hab.2.18|a
+הֲלִיכוֹת|the ways of|Hab.3.6|n
+אֹמֶר|a word|Hab.3.9|n
+וּשְׁדֵמוֹת|and fields|Hab.3.17|n
+נִכְסָף|ashamed|Zep.2.1|o
+תַּרְמִית|deceitfulness|Zep.3.13|n`,
+`חַגַּי|Chaggai|Hag.1.1|p
 פַּחַת|the governor of|Hag.1.1|n
-הַמִּצְוָה|the commandment|Mal.2.1|n
-כֻּלּוֹ|all of it|Mal.3.9|n
-מִנְחַת|the offering of|Mal.3.4|n
-כְּאַיִן|as nothing|Hag.2.3|n
-שְׁמַרְתֶּם|you have kept|Mal.3.7|a
-וּמִלֵּאתִי|and I will fill|Hag.2.7|a
-רִשְׁעָה|wickedness|Mal.1.4|n
-פִּסֵּחַ|a lame|Mal.1.8|o
-בְּתוֹכְכֶם|in midst of you|Hag.2.5|n
-זִכְרוּ|remember|Mal.3.22|a
-מַאֲכָל|food|Hag.2.12|n
-לְשָׂבְעָה|to satiety|Hag.1.6|n
-בֶּאֱמָרְכֶם|by saying you|Mal.1.7|o
 מַרְעִישׁ|about to shake|Hag.2.6|o
-דִּבְרֵיכֶם|your words|Mal.3.13|n
-וְאָשׁוּבָה|so let me return|Mal.3.7|o
-וְנִשְׁמַרְתֶּם|and you will take heed|Mal.2.15|a
-נוֹרָא|feared|Mal.1.14|o
-אָהֵב|he loves|Mal.2.11|a
-הֵיכָלוֹ|his temple|Mal.3.1|n
-הַדָּגָן|the grain|Hag.1.11|n
-חָרֵב|desolate|Hag.1.4|o
-זֵדִים|arrogant|Mal.3.15|o
-פְּנֵיכֶם|your faces|Mal.2.3|n
-דְּרָכַי|my ways|Mal.2.9|n
-אֶפְתַּח|I will open|Mal.3.10|a
-בֹּעֵר|burning|Mal.3.19|o
-וְהִשְׁמַדְתִּי|and I will destroy|Hag.2.22|a
-יֻסַּד|it was founded|Hag.2.18|a
-אֶרְצֶה|I will accept|Mal.1.10|a
-קַשׁ|stubble|Mal.3.19|n
 אֵפֶר|ash|Mal.3.21|n
-נֶעֶשְׂתָה|it has been done|Mal.2.11|a
-וְלָקַחַת|and to take|Mal.2.13|o
-בְּרוּחֲכֶם|in your spirit|Mal.2.15|n
-סַרְתֶּם|you have turned aside|Mal.2.8|a
-עֲבֹד|to serve|Mal.3.14|o
-וַחֲזַק|and be strong|Hag.2.4|a
-עֶת|a time|Hag.1.2|n
-הַזֶּרַע|the seed|Hag.2.19|n
-מְחַלְּלִים|profaning|Mal.1.12|o
+שָׂכִיר|a hired laborer|Mal.3.5|o
 נְעוּרֶיךָ|your youth|Mal.2.14|n
-הַזַּיִת|the olive|Hag.2.19|n
 הֵעִיד|he has testified|Mal.2.14|a
-יִרְאֵי|fearing|Mal.3.16|o
+הַזַּיִת|the olive|Hag.2.19|n
+הַמַּעֲשֵׂר|the tithe|Mal.3.8|n
 לְתַנּוֹת|for the jackals of|Mal.1.3|n
 חֶמְדַּת|the precious thing of|Hag.2.7|n
 לַתְּשִׁיעִי|of the ninth|Hag.2.10|o
-הָבִיאוּ|bring|Mal.3.10|a
-בְּבָתֵּיכֶם|in your houses|Hag.1.4|n
-וָאֶתְּנֵם|and I gave them|Mal.2.5|a
-וּבִירוּשָׁלִָם|and in Yerushalayim|Mal.2.11|p
-בֵּינְךָ|between you|Mal.2.14|o
-וּמִשְׁפָּטִים|and judgments|Mal.3.22|n
-יִבְנוּ|they will build|Mal.1.4|a
-לְחַלֵּל|to profane|Mal.2.10|o
-וְתוֹרָה|and instruction|Mal.2.7|n
-וְהַתְּאֵנָה|and the fig tree|Hag.2.19|n
-חֻקִּים|statutes|Mal.3.22|n
-בַּשְּׁבִיעִי|in the seventh|Hag.2.1|o
-וְאָרוּר|and cursed|Mal.1.14|o
+מְגֹאָל|defiled|Mal.1.7|o
+הַנָּזִיד|cooked food|Hag.2.12|n
+קֹבְעִים|robbing|Mal.3.8|o
 הַתִּירוֹשׁ|the new wine|Hag.1.11|n
-כְּעֶגְלֵי|like the calves of|Mal.3.20|n`,
-`לְךָ|to you|Zec.3.7|o
-וְאָמַרְתָּ|and you will say|Zec.1.3|a
-וְהָיוּ|and they will be|Zec.2.13|a
-רֹאשׁוֹ|his head|Zec.2.4|n
-אֶהְיֶה|I will become|Zec.2.9|a
-יָבֹאוּ|they will come|Zec.6.15|a
-אַדְמַת|the land of|Zec.2.16|n
-דְּבָרַי|my words|Zec.1.6|n
-וַיִּתְּנוּ|and they gave|Zec.7.11|a
-לְעָם|a people|Zec.2.15|n
-שְׁתֵּי|two|Zec.4.12|n
-בְּתוֹכֵךְ|in midst of you|Zec.2.14|n
-הַדֹּבֵר|who was speaking|Zec.1.9|o
-תֵּלֵךְ|you will walk|Zec.3.7|a
-וּבָאתָ|and you will go|Zec.6.10|a
-וְשִׁבְעָה|and seven|Zec.4.2|n
-הָאֵיפָה|the ephah|Zec.5.6|n
-וְיָשַׁב|and he will sit|Zec.6.13|a
-וָאֶשָּׂא|and I lifted up|Zec.2.1|a
-הָרָעִים|evil|Zec.1.4|o
-הָרִאשֹׁנִים|former|Zec.1.4|o
-מִדָּה|measurement|Zec.2.5|n
-וִיהוֹשֻׁעַ|and Yehoshua|Zec.3.3|p
-זְכַרְיָה|Zecharyah|Zec.1.1|p
-בְּהֵיכַל|in the temple of|Zec.6.14|n
-מִשְׁמַרְתִּי|my charge|Zec.3.7|n
-הַשְּׁמִינִי|eighth|Zec.1.1|o
-הַלָּז|this|Zec.2.8|o
-מִשְּׁמוֹעַ|from hearing|Zec.7.11|o
-וְהַנְּבִאִים|and the prophets|Zec.1.5|n
-וָאַעַן|and I answered|Zec.4.4|a
-רָחְבָּהּ|its breadth|Zec.2.6|n
-מִדַּרְכֵיכֶם|from your ways|Zec.1.4|n
-יְמִין|the right of|Zec.4.11|n
-וְשָׁכַנְתִּי|and I will dwell|Zec.2.14|a
-הָרְבִעִית|fourth|Zec.6.3|o
-קֶצֶף|wrath|Zec.7.12|n
-וּבָנָה|and he will build|Zec.6.12|a
-מְגִלָּה|a scroll|Zec.5.1|n
-גֵּר|stranger|Zec.7.10|n
-חֶמְדָּה|desire|Zec.7.14|n
-וְעָרֶיהָ|and its cities|Zec.7.7|n
-וְיָדַעַתְּ|and you will know|Zec.2.15|a
-רֹאשָׁהּ|its top|Zec.4.2|n
-כָּמוֹהָ|according to it|Zec.5.3|o
+בְּחֹרֵב|at Chorev|Mal.3.22|p
+זְרַעְתֶּם|you have sown|Hag.1.6|a
+וְאֶרְצֶה|so I may take pleasure|Hag.1.8|o
+בְּרָאָנוּ|he did create us|Mal.2.10|a
+וְעַוְלָה|and unrighteousness|Mal.2.6|n
+נִחַת|he was in awe|Mal.2.5|a
+מְכַבְּסִים|washers|Mal.3.2|o
+נִבְגַּד|we do deal treacherously|Mal.2.10|a
+בָּגְדָה|it has acted treacherously|Mal.2.11|a
+בָּגַדְתָּה|you have dealt treacherously|Mal.2.14|a
+יִבְגֹּד|anyone deal treacherously|Mal.2.15|a
+וַיַּקְשֵׁב|and he paid attention|Mal.3.16|a
+בָּזִינוּ|we have despised|Mal.1.6|a
+נִבְזִים|despised|Mal.2.9|o
+אֶהֱרוֹס|I will tear down|Mal.1.4|a
+תָּאִירוּ|you will set light to|Mal.1.10|a
+וְחָמַלְתִּי|and I will have compassion|Mal.3.17|a
+בְּעֶדְרוֹ|among his flock|Mal.1.14|n
+דָּי|sufficiency|Mal.3.10|n
+לְבוּשׁוֹ|his clothing|Mal.2.16|n
+מְצָרֵף|a refiner|Mal.3.2|o
+וְהָרִמּוֹן|and the pomegranate|Hag.2.19|n
+מִטָּל|from dew|Hag.1.10|n
+וְהִרְעַשְׁתִּי|and I will shake|Hag.2.7|a
+וּבַבָּרָד|and with hail|Hag.2.17|n
+וּבְחָנוּנִי|and test me|Mal.3.10|a
+בָּחֲנוּ|they have tested|Mal.3.15|a
+לְפֶחָתֶךָ|to your governor|Mal.1.8|n
+הוֹגַעְתֶּם|you have wearied|Mal.2.17|a
+הוֹגָעְנוּ|we did weary|Mal.2.17|a
+וּפִתְאֹם|and suddenly|Mal.3.1|o
+זִכָּרוֹן|remembrance|Mal.3.16|n
+וּבְמִישׁוֹר|and in uprightness|Mal.2.6|n
+תְּשַׁכֵּל|it will prove barren|Mal.3.11|a
+מְבוֹאוֹ|its setting|Mal.1.11|n
+שָׁנִיתִי|I change|Mal.3.6|a
+לְחֹם|to be warm|Hag.1.6|o
+מִשְׂתַּכֵּר|earning wages|Hag.1.6|o
+לְשָׁכְרָה|to become drunk|Hag.1.6|o
+וַהֲרִיקֹתִי|and I will pour out|Mal.3.10|a
+וְזָרְחָה|and it will rise|Mal.3.20|a
+כָּלְאוּ|they have withheld|Hag.1.10|a
+כָּלְאָה|it has withheld|Hag.1.10|a
+וּשְׁפָלִים|and lowly|Mal.2.9|o
+הַיֶּקֶב|the wine vat|Hag.2.16|n
+וְאִשְּׁרוּ|and they will call blessed|Mal.3.12|a
+מְאַשְּׁרִים|calling blessed|Mal.3.15|o
+כַּחוֹתָם|like signet ring|Hag.2.23|n
+הַפִּסֵּחַ|the lame|Mal.1.13|o
+גֹּעֵר|about to rebuke|Mal.2.3|o
+וְגָעַרְתִּי|and I will rebuke|Mal.3.11|a
+מוֹרָאִי|my fear|Mal.1.6|n
+וְהִפַּחְתֶּם|and you sniff at|Mal.1.13|a
+מוֹרָא|fear|Mal.2.5|n
+חֲפֵצִים|delighting|Mal.3.1|o
+עֲרֵמַת|a heap of|Hag.2.16|n
+לַחְשֹׂף|to draw|Hag.2.16|o
+גֵּאַלְנוּךָ|we have defiled you|Mal.1.7|a
+וְלִהַט|and it will set ablaze|Mal.3.19|a
+קַדְמֹנִיּוֹת|former|Mal.3.4|o
+וְעָרְבָה|and it will be pleasing|Mal.3.4|a
+סְגֻלָּה|a possession|Mal.3.17|n
+וְזִקַּק|and he will refine|Mal.3.3|a
+וְעָנָף|and branch|Mal.3.19|n
+סְפוּנִים|covered|Hag.1.4|o
+בַּמְכַשְּׁפִים|on the sorcerers|Mal.3.5|o
+קְבַעֲנוּךָ|we have robbed you|Mal.3.8|a`,
+`אַיֵּה|where|Zec.1.5|o
+קִנֵּאתִי|I am jealous|Zec.1.14|a
 וּבַמֶּרְכָּבָה|and with the chariot|Zec.6.2|n
-וּמֵאֵת|and from with|Zec.6.10|o
-סְבִיבֹתֶיהָ|around it|Zec.7.7|n
-כְּפִי|according to the mouth of|Zec.2.4|n
-וּבָחַר|and he will choose|Zec.1.17|a
-הַקְּרָנוֹת|the horns|Zec.2.2|n
 הַס|hush|Zec.2.17|a
-מִשְּׁנָתוֹ|from his sleep|Zec.4.1|n
-וְהַנֶּגֶב|and the Negev|Zec.7.7|p
-לַשָּׁקֶר|to falsehood|Zec.5.4|n
-קַרְנוֹת|the horns of|Zec.2.4|n
-לְהַקְשִׁיב|to pay attention|Zec.7.11|o
 רָנִּי|shout for joy|Zec.2.14|a
-וְקָו|and a measuring-line|Zec.1.16|n
-הִתְהַלַּכְנוּ|we have gone about|Zec.1.11|a
-וַיַּרְאֵנִי|and he showed me|Zec.2.3|a
-יוֹצְאוֹת|going forth|Zec.5.9|o
-יֹצְאוֹת|coming forth|Zec.6.1|o
-יִקְרְאוּ|they called|Zec.7.13|a
-כַּמָּה|how much?|Zec.2.6|o
-הָעֹמֵד|who was standing|Zec.1.10|o
-הַבְּגָדִים|the garments|Zec.3.4|n
-זֵרוּ|they scattered|Zec.2.2|a
-נִקָּה|he will be purged|Zec.5.3|a
-וַיָּעַד|and he admonished|Zec.3.6|a
 מֵהִתְיַצֵּב|from when presented themselves|Zec.6.5|o
-עָפָה|flying|Zec.5.1|o
+וַיָּעַד|and he admonished|Zec.3.6|a
+נִקָּה|he will be purged|Zec.5.3|a
 וְיָתוֹם|and fatherless|Zec.7.10|n
-תִּשְׁמְעוּן|you will listen|Zec.6.15|a
-וְעֹמֵד|and standing|Zec.3.3|o
-יִבָּנֶה|it will be rebuilt|Zec.1.16|a
-עֲוֹנֶךָ|your iniquity|Zec.3.4|n
-מֻצָּל|plucked out|Zec.3.2|o
-חֲצֵרָי|my courts|Zec.3.7|n
-וּלְכָבוֹד|and glory|Zec.2.9|n
-תַּחְשְׁבוּ|you plan|Zec.7.10|a
-לָבֻשׁ|clothed|Zec.3.3|o
-מַרְכָּבוֹת|chariots|Zec.6.1|n
-חֶלְקוֹ|his portion|Zec.2.16|n
-וְעָנִי|and poor|Zec.7.10|o
-חָרָשִׁים|craftsmen|Zec.2.3|n`,
-`וְאֶל|and to|Zec.10.10|o
-רַבִּים|many|Zec.8.22|o
-מִצְרָיִם|Egypt|Zec.14.19|p
-יָבוֹא|he will come|Zec.9.9|a
-הַנְּבִיאִים|the prophets|Zec.8.9|n
-בַּיָּמִים|in the days|Zec.8.6|n
-בְּנֵיהֶם|their children|Zec.10.9|n
-וּבָאוּ|and they will come|Zec.8.22|a
-לָבֶטַח|to security|Zec.14.11|n
-בִּיהוּדָה|in Yehudah|Zec.9.7|p
-בַּיָּם|in the sea|Zec.9.4|n
-חֵן|favor|Zec.12.10|n
-קָרָאתִי|I called|Zec.11.7|a
-מֵרֹב|from the abundance of|Zec.8.4|n
-סוּס|horse|Zec.12.4|n
-מִפִּי|from the mouth of|Zec.8.9|n
-מִשְׁפַּחַת|the clan of|Zec.12.12|n
-תֵּשֵׁב|it will remain|Zec.9.5|a
-לָיְלָה|night|Zec.14.7|n
-יֵצְאוּ|they will go out|Zec.14.8|a
-הַיּוֹצֵר|the potter|Zec.11.13|n
-רַבּוֹת|many|Zec.8.20|o
-יְדַבֵּרוּ|they speak|Zec.10.2|a
-וּמָלְאוּ|and they will be full|Zec.9.15|a
-לִשְׁאֵרִית|to the remnant of|Zec.8.11|n
-הַתְּרָפִים|the teraphim|Zec.10.2|n
-בַּגּוֹלָה|in exile|Zec.14.2|n
-חֲמוֹר|a donkey|Zec.9.9|n
-יִפְקֹד|he will visit|Zec.11.16|a
-בָּעַמִּים|among the peoples|Zec.10.9|n
-שְׁמוֹת|the names of|Zec.13.2|n
-הַבָּתִּים|the houses|Zec.14.2|n
-מִבֵּין|from between|Zec.9.7|o
-אוֹשִׁיעַ|I will save|Zec.8.13|a
-בְּשָׂרוֹ|its flesh|Zec.14.12|n
-קִנֵּאתִי|I am jealous|Zec.8.2|a
-וּבְנֵיהֶם|and their children|Zec.10.7|n
-מַגִּיד|declaring|Zec.9.12|o
-בְּקִרְבֵּךְ|in your midst|Zec.14.1|n
-אֶרֶז|a cedar|Zec.11.2|n
-בַּחוּרִים|young men|Zec.9.17|n
-וְשָׁפַכְתִּי|and I will pour out|Zec.12.10|a
-וְיָשְׁבָה|and it will remain|Zec.12.6|a
-בְּלִבָּם|in their heart|Zec.12.5|n
-מִשְׁפָּחוֹת|clans|Zec.12.12|n
-לְהֵיטִיב|to do good to|Zec.8.15|o
-פִּרְיָהּ|its fruit|Zec.8.12|n
-חַג|the festival of|Zec.14.16|n
+זֵרוּ|they scattered|Zec.2.2|a
+עָפָה|flying|Zec.5.1|o
+לְזִכָּרוֹן|to a memorial|Zec.6.14|n
+הַהֲדַסִּים|the myrtle trees|Zec.1.8|n
+הַיִּצְהָר|the fresh oil|Zec.4.14|n
+וְנָחַל|and he will inherit|Zec.2.16|a
+הִשִּׂיגוּ|they did overtake|Zec.1.6|a
+נֵרֹתֶיהָ|its lamps|Zec.4.2|n
+לַנֵּרוֹת|to the lamps|Zec.4.2|n
+תְּרַחֵם|you will have compassion on|Zec.1.12|a
+בְּרַחֲמִים|with compassion|Zec.1.16|n
+וְרַחֲמִים|and compassion|Zec.7.9|n
+יִסְּדוּ|they have founded|Zec.4.9|a
+מְנוֹרַת|a lampstand of|Zec.4.2|n
+הַמְּנוֹרָה|the lampstand|Zec.4.11|n
+וּמַעֲלְלֵיכֶם|and your deeds|Zec.1.4|n
+וּכְמַעֲלָלֵינוּ|and according to our deeds|Zec.1.6|n
+וְשֹׁקָטֶת|and undisturbed|Zec.1.11|o
+זֵיתִים|olive trees|Zec.4.3|n
+הָאָלָה|the curse|Zec.5.3|n
+קָצַף|he was angry|Zec.1.2|a
+קָצַפְתִּי|I was angry|Zec.1.15|a
+יִצְמָח|he will sprout|Zec.6.12|a
+וּלְבָנִים|and white|Zec.1.8|o
+וְקֶצֶף|and anger|Zec.1.15|n
+וְהַלְּבָנִים|and the white|Zec.6.6|o
+וְהַשָּׂטָן|and the accuser|Zec.3.1|o
+הַשָּׂטָן|the accuser|Zec.3.2|o
+תָּדִין|you will govern|Zec.3.7|a
+לְמִישֹׁר|level ground|Zec.4.7|n
+הַתֵּימָן|the south|Zec.6.6|n
+וְהָעֲטָרֹת|and the crown|Zec.6.14|n
+צַמְתֶּם|you fasted|Zec.7.5|a
+צַמְתֻּנִי|you did fast for me|Zec.7.5|a
+וּמַשְׁתִּי|and I will remove|Zec.3.9|a
+לְעַשְׁתֵּי|of one|Zec.1.7|n
+שִׁבֲּלֵי|the clusters of|Zec.4.12|n
+הַמְרִיקִים|which are pouring out|Zec.4.12|o
+מִמְּעוֹן|from the dwelling place of|Zec.2.17|n
+הַגַּנָּב|the thief|Zec.5.4|n
+הַשֹּׁלְלִים|who plundered|Zec.2.12|o
+תְּבַצַּעְנָה|they will finish|Zec.4.9|a
+וְגֻלָּהּ|and a bowl|Zec.4.2|n
+הַגֻּלָּה|the bowl|Zec.4.3|n
+הָרִשְׁעָה|wickedness|Zec.5.8|n
+מְשׁוֹטְטִים|roving about|Zec.4.10|o
+זָעַמְתָּה|you have been indignant|Zec.1.12|a
+פִּתֻּחָהּ|its engraving|Zec.3.9|n
+הִנָּזֵר|I will consecrate myself|Zec.7.3|o
+עֹפֶרֶת|lead|Zec.5.7|n
+הָעֹפֶרֶת|lead|Zec.5.8|n
+וּשְׁלֵוָה|and at ease|Zec.7.7|o
+וְאֵסָעֲרֵם|and I will storm them away|Zec.7.14|o
+הַהַדַסִּים|the myrtle trees|Zec.1.10|n
+לְשִׂטְנוֹ|to accuse him|Zec.3.1|o
+הַבְּדִיל|tin|Zec.4.10|n
+הַחֲסִידָה|stork|Zec.5.9|n
+שְׁחֹרִים|black|Zec.6.2|o
+הַשְּׁחֹרִים|black|Zec.6.6|o`,
+`גֶּשֶׁם|rain|Zec.10.1|n
+תִּפְאֶרֶת|the splendor of|Zec.12.7|n
+אַפְסֵי|the ends of|Zec.9.10|n
 מִשְׁנֶה|double|Zec.9.12|n
-הָאַחֲרוֹן|western|Zec.14.8|o
-וְהַר|and the mountain of|Zec.8.3|n
-כֶּעָפָר|like dust|Zec.9.3|n
-עֶרֶב|evening|Zec.14.7|n
-הַקַּדְמוֹנִי|eastern|Zec.14.8|o
-הַהֲרֵגָה|slaughter|Zec.11.4|n
 וְצוֹם|and the fast of|Zec.8.19|n
-נֵלְכָה|let us go|Zec.8.21|o
-שַׁבְתִּי|I have returned|Zec.8.3|a
-תֵּאָכֵל|it will be consumed|Zec.9.4|a
-מֵאֶפְרַיִם|from Efrayim|Zec.9.10|p
-אֶרְעֶה|I will shepherd|Zec.11.9|a
-שִׁפְטוּ|judge|Zec.8.16|a
-נֹטֶה|stretched out|Zec.12.1|o
-וְרֹכְבוֹ|and its rider|Zec.12.4|o
-לְהָרַע|to do harm|Zec.8.14|o
-תִּיבָשׁ|it will wither|Zec.11.17|a
-שְׂמֹאול|left|Zec.12.6|n
-יָתֵד|a peg|Zec.10.4|n
-יָגֵן|he will defend|Zec.9.15|a
-וְעָמְדוּ|and they will stand|Zec.14.4|a
-וְנִשְׁאַר|and it will be left|Zec.9.7|a
-יִתְהַלָּכוּ|they will go about|Zec.10.12|a
-וְהַשָּׁלוֹם|and peace|Zec.8.19|n
-בְּדַם|by the blood of|Zec.9.11|n
-וְהוֹשִׁיעָם|and he will deliver them|Zec.9.16|a
-וְהוֹשִׁיעַ|and he will save|Zec.12.7|a
-וָאֶרְעֶה|and I shepherded|Zec.11.7|a
-וְנַסְתֶּם|and you will flee|Zec.14.5|a
-מִשְׁפָּחֹת|clans|Zec.12.14|n
-וְהֹבִישׁוּ|and they will put to shame|Zec.10.5|a
-תִּגְדַּל|it will be great|Zec.12.7|a
-וּלְשִׂמְחָה|and gladness|Zec.8.19|n
+יְבוּלָהּ|its produce|Zec.8.12|n
 יִגֹּף|he will strike|Zec.14.12|a
-וָאֶגְדַּע|and I cut up|Zec.11.10|a
 שְׂכַר|the wage of|Zec.8.10|n
 שְׂכָרִי|my wage|Zec.11.12|n
-כְּדָוִיד|like David|Zec.12.8|p
-וְשַׂמְתִּיךְ|and I will make you|Zec.9.13|a
-אֶעֱנֶה|I will answer|Zec.13.9|a
-וְהֶחֱזִיקוּ|and they will take hold|Zec.8.23|a
-רְעֵה|shepherd|Zec.11.4|a
-וְאֻסַּף|and it will be gathered|Zec.14.14|a
-בִּלְבַבְכֶם|in your heart|Zec.8.17|n
-יִזָּכְרוּ|they will be remembered|Zec.13.2|a
-הַמִּשְׁפָּחוֹת|the clans|Zec.12.14|n
-אֲקַבְּצֵם|I will gather them|Zec.10.10|a
-וּבְשַׂר|and the flesh of|Zec.11.16|n
-וְחֵמָה|and rage|Zec.8.2|n
-לְחַלּוֹת|to entreat|Zec.8.21|o
-רֹכְבֵי|riders of|Zec.10.5|o
-וְחָנִיתִי|and I will encamp|Zec.9.8|a
-זְרוֹעוֹ|his arm|Zec.11.17|n
-יַגִּיעַ|it will reach|Zec.14.5|a
-וּלְבָנוֹן|and Levanon|Zec.10.10|p
+וָאֶגְדַּע|and I cut up|Zec.11.10|a
+מַקְלִי|my staff|Zec.11.10|n
+לָחֹג|to celebrate a festival|Zec.14.18|o
+זָמַמְתִּי|I planned|Zec.8.14|a
+מְהוּמַת|a panic of|Zec.14.13|n
 וְיֹסֵד|and founded|Zec.12.1|o
-שִׁנָּיו|its teeth|Zec.9.7|n
-וְצִידוֹן|and Tzidon|Zec.9.2|p
 יֶאְשָׁמוּ|they will be held guilty|Zec.11.5|a
 עֲצוּמִים|mighty|Zec.8.22|o
-וּבְחַנְתִּים|and I will test them|Zec.13.9|a`
+וּשְׂכַר|and the wage of|Zec.8.10|n
+פְּדִיתִים|I have redeemed them|Zec.10.8|a
+וְתָחִיל|so it may be in anguish|Zec.9.5|o
+חֲדָלוּ|refrain|Zec.11.12|a
+שֻׁדָּדוּ|they have been devastated|Zec.11.2|a
+וְאֶזְרָעֵם|and I will sow them|Zec.10.9|o
+הַגָּמָל|the camel|Zec.14.15|n
+חִצּוֹ|his arrow|Zec.9.14|n
+הַשָּׁוא|worthlessness|Zec.10.2|n
+וְתִפְאֶרֶת|and the splendor of|Zec.12.7|n
+וְנִבְקַע|and it will be split open|Zec.14.4|a
+בְּתֻלוֹת|young women|Zec.9.17|n
+לְהָפֵיר|to break|Zec.11.10|o
+וַתֻּפַר|and it was broken|Zec.11.11|a
+הַמַּכּוֹת|the wounds|Zec.13.6|n
+רִחַמְתִּים|I have compassion on them|Zec.10.6|a
+מִנְּעוּרָי|since my youth|Zec.13.5|n
+יָגֵל|it may rejoice|Zec.10.7|a
+הָרִיעִי|shout for joy|Zec.9.9|a
+בִּרְחֹבוֹת|in the open places of|Zec.8.4|n
+וּרְחֹבוֹת|and the open places of|Zec.8.5|n
+יַחְמוֹל|he will have compassion|Zec.11.5|a
+וּמְטַר|and the rain of|Zec.10.1|n
+יְכַלְכֵּל|he will sustain|Zec.11.16|a
+וְחֵרֶם|and total destruction|Zec.14.11|n
+הַטֻּמְאָה|uncleanness|Zec.13.2|n
+בְּהַקְצִיף|when provoked to anger|Zec.8.14|o
+הַתִּקְוָה|hope|Zec.9.12|n
+וּצְרַפְתִּים|and I will refine them|Zec.13.9|a
+כַּמִּזְרָק|like bowl|Zec.9.15|n
+טוּבוֹ|its goodness|Zec.9.17|n
+כְּפִירִים|young lions|Zec.11.3|n
+וָאַכְחִד|and I annihilated|Zec.11.8|a
+וְהַנִּכְחֶדֶת|and the is being destroyed|Zec.11.9|o
+תִּכָּחֵד|let it be destroyed|Zec.11.9|a
+הַנִּכְחָדוֹת|those are being destroyed|Zec.11.16|o
+כַּמִּזְרָקִים|like the bowls|Zec.14.20|n
+טַלָּם|their dew|Zec.8.12|n
+וּשְׁבֻעַת|and an oath of|Zec.8.17|n
+הֵילֵל|wail|Zec.11.2|a
+וְסָפְדָה|and it will mourn|Zec.12.12|a
+הָעַתּוּדִים|the leaders|Zec.10.3|n
+וּלְנִדָּה|and for impurity|Zec.13.1|n
+וְשִׁקֻּצָיו|and its detestable things|Zec.9.7|n
+וּבִשְּׁלוּ|and they will boil|Zec.14.21|a
+אַדִּרִים|majestic|Zec.11.2|o
+מַגֵּפַת|the plague of|Zec.14.15|n
+כַּמַּגֵּפָה|like the plague|Zec.14.15|n
+נֵזֶר|a crown|Zec.9.16|n
+וְגִבַּרְתִּי|and I will make strong|Zec.10.6|a
+וְגִבַּרְתִּים|and I will make them strong|Zec.10.12|a
+בְּסַעֲרוֹת|in the storm winds of|Zec.9.14|n
+יִגְוָעוּ|they will perish|Zec.13.8|a
+נוֹגֵשׂ|ruler|Zec.10.4|o
+כְּכִיּוֹר|like a pot of|Zec.12.6|n
+קֶלַע|a sling|Zec.9.15|n
+וַיִּשְׁקְלוּ|and they weighed out|Zec.11.12|a
+כַּחֵשׁ|to deceive|Zec.13.4|o
+וְעַזָּה|and Azzah|Zec.9.5|p
+מֵעַזָּה|from Azzah|Zec.9.5|p
+כַּבָּרָק|like lightning|Zec.9.14|n
+וּפַרְסֵיהֶן|and their hooves|Zec.11.16|n
+וְהַקּוֹסְמִים|and the diviners|Zec.10.2|o
+זְנַחְתִּים|I had rejected them|Zec.10.6|a
+אֶפְקַח|I will open|Zec.12.4|a
+וּמָשׁ|and it will depart|Zec.14.4|a
+בַּקַּיִץ|in the summer|Zec.14.8|n
+וְחָרוּץ|and gold|Zec.9.3|n
+יָפְיוֹ|its beauty|Zec.9.17|n
+וּבַמֶּרְחַקִּים|and in the distant places|Zec.10.9|n
+מַקְלוֹת|staffs|Zec.11.7|n
+וְתַחֲנוּנִים|and supplications|Zec.12.10|n
+מָקוֹר|a fountain|Zec.13.1|n
+וַאעְשִׁר|so I may gain riches|Zec.11.5|o
+הַיְקָר|the value|Zec.11.13|n
+הָעֲצַבִּים|the idols|Zec.13.2|n
+כְּמִסְפֵּד|like mourning|Zec.12.10|n
+וְהָמֵר|and they will show bitterness|Zec.12.10|o
+כְּהָמֵר|as shows bitterness|Zec.12.10|o
+הַמִּסְפֵּד|the mourning|Zec.12.11|n
+כְּמִסְפַּד|like the mourning of|Zec.12.11|n
+יִקְבֵי|the wine presses of|Zec.14.10|n
+וְלָחֹג|and to celebrate a festival|Zec.14.16|o
+וְכָבְשׁוּ|and they will subdue|Zec.9.15|a
+צָבְאוּ|they have waged war|Zec.14.12|a
+בְּטִיט|in the mud of|Zec.10.5|n
+וּכְלַפִּיד|and like a torch of|Zec.12.6|n
+מִשְׁעַנְתּוֹ|his staff|Zec.8.4|n
+בּוֹסִים|treading down|Zec.10.5|o
+אֶשְׁרְקָה|I will whistle|Zec.10.8|o
+אַדַּרְתָּם|their splendor|Zec.11.3|n
+הַיָּחִיד|only|Zec.12.10|o
+עֲמִיתִי|my community|Zec.13.7|n
+אֲסִירַיִךְ|your prisoners|Zec.9.11|n
+מְצוּלוֹת|the depths of|Zec.10.11|n
+יָקַרְתִּי|I was valued|Zec.11.13|a
+דָּקָרוּ|they have pierced through|Zec.12.10|a
+הָמֵק|he will cause to rot|Zec.14.12|o
+תִּמַּקְנָה|they will rot|Zec.14.12|a
+תִּמַּק|it will rot|Zec.14.12|a
+מֵחֶזְיֹנוֹ|from his vision|Zec.13.4|n
+קְרָב|battle|Zec.14.3|n
+עַיִר|a male donkey|Zec.9.9|n
+מַלְקוֹשׁ|spring rain|Zec.10.1|n
+הַבָּצִיר|of the vintage|Zec.11.2|n
+וַתִּצְבָּר|and it heaped up|Zec.9.3|a
+שַׁאֲגַת|the roaring of|Zec.11.3|n
+וּבָחֹרֶף|and in the winter|Zec.14.8|n
+בְּחֹרֵיהֶן|in their sockets|Zec.14.12|n
+וְנָשַׁסּוּ|and they will be plundered|Zec.14.2|a`
 ];
 const naviPhrases = [
-`לַחְפֹּר אֶת הָאָרֶץ|2|to spy out/·/the land|Jos.2.2
-וַיְהִי כַּאֲשֶׁר תַּמּוּ כָל הַגּוֹי|4|and it was/just when/they had finished/all/the nation|Jos.5.8
+`וַנִּשְׁמַע וַיִּמַּס לְבָבֵנוּ|1|and we heard/and it melted/our heart|Jos.2.11
+לֹא יִתְיַצֵּב אִישׁ לְפָנֶיךָ|1|not/he will stand/anyone/before you|Jos.1.5
+מָלֵא עַל כָּל גְּדוֹתָיו|3|it is full/over/all/its banks|Jos.3.15
+וַתִּטְמְנֵם בְּפִשְׁתֵּי הָעֵץ|1|and she had hidden them/among the flax of/the tree|Jos.2.6
+בַּיַּבָּשָׁה עָבַר יִשְׂרָאֵל|0|on the dry ground/it passed over/Yisrael|Jos.4.22
+שַׁל נַעַלְךָ מֵעַל רַגְלֶךָ|1|take off/your sandal/from on/your foot|Jos.5.15
 נְשֵׁיכֶם טַפְּכֶם וּמִקְנֵיכֶם|1|your wives/your little one/and your livestock|Jos.1.14
-לְבִלְתִּי הַרְאוֹתָם אֶת הָאָרֶץ|0|to not/to let to see them/·/the land|Jos.5.6
-וְאֶל כָּל אֲשֶׁר תִּשְׁלָחֵנוּ|3|and to/every/where/you will send us|Jos.1.16
-שִׁבְטֵי בְנֵי יִשְׂרָאֵל|1|the tribes of/the people of/Yisrael|Jos.4.8
-וַיַּעֲבִרוּם עִמָּם אֶל הַמָּלוֹן|0|and they took them over/with them/to/the lodging place|Jos.4.8
-וַתֹּאמֶר לָהֶם הָהָרָה לֵּכוּ|0|and she said/to them/to the hill country/go|Jos.2.16
-הָלְכוּ בְנֵי יִשְׂרָאֵל בַּמִּדְבָּר|0|they had walked/the people of/Yisrael/in the wilderness|Jos.5.6
-וְכֹל אֲשֶׁר יִהְיֶה אִתָּךְ בַּבַּיִת|2|and every/who/he will be/with you/in the house|Jos.2.19
-תִּהְיֶה זֹאת אוֹת|0|it may be/this/a sign|Jos.4.6
-כַּאֲשֶׁר יָרְאוּ אֶת מֹשֶׁה|1|just as/they had feared/·/Moshe|Jos.4.14
-וְלֹא הָיָה בָם עוֹד רוּחַ|1|and not/it was/in them/still/spirit|Jos.5.1
-כִּי לֹא עֲבַרְתֶּם בַּדֶּרֶךְ|2|for/not/you have passed/in the way|Jos.3.4
 פֶּן יִפְגְּעוּ בָכֶם|1|lest/they should meet/you|Jos.2.16
-וַיִּשְׂאוּ אֶת אֲרוֹן הַבְּרִית|0|and they lifted up/·/the holy ark of/the covenant|Jos.3.6
-לְכוּ רְאוּ אֶת הָאָרֶץ|0|go/see/·/the land|Jos.2.1
-שְׂאוּ אֶת אֲרוֹן הַבְּרִית|0|lift up/·/the holy ark of/the covenant|Jos.3.6
-וְעַד הַיָּם הַגָּדוֹל|1|and to/the sea/great|Jos.1.4
-וַיְצַוּוּ אֶת הָעָם לֵאמֹר|2|and they commanded/·/the people/saying|Jos.3.3`,
-`לָתֵת לָכֶם אֶת כָּל הָאָרֶץ|4|to give/to you/·/all/the land|Jos.9.24
-וְלֹא הָיָה בָהֶם יָדַיִם לָנוּס|1|and not/it was/in them/hands/to flee|Jos.8.20
-וְתֶן לוֹ תוֹדָה|0|and give/to him/confession|Jos.7.19
-אֵת אֲשֶׁר עָשָׂה יְהוֹשֻׁעַ לִירִיחוֹ|3|·/which/he had done/Yehoshua/to Yericho|Jos.9.3
-לָבוֹא אֶל עָרֵיהֶם|2|to go/into/their cities|Jos.10.19
-וְהַפְקִידוּ עָלֶיהָ אֲנָשִׁים|2|and appoint/it over/men|Jos.10.18
-אַל תֶּרֶף יָדֶיךָ|1|may not/you let drop/your hands|Jos.10.6
-וַיַּעֲלוּ מִן הָעָם שָׁמָּה|2|and they went up/some of/the people/there|Jos.7.4
-וְלֹא יֻכְלוּ בְּנֵי יִשְׂרָאֵל|2|and not/they are able/the people of/Yisrael|Jos.7.12
-אִם לֹא תַשְׁמִידוּ הַחֵרֶם|2|if/not/you will destroy/the devoted thing|Jos.7.12
-וַיֵּלְכוּ אֶל הַמַּאְרָב|0|and they went/to/the ambush|Jos.8.9
-רַק בַּיּוֹם הַהוּא|1|only/on the day/that|Jos.6.15
-וְלֹא יִהְיֶה עָלֵינוּ קֶצֶף|1|and not/it will be/towards us/wrath|Jos.9.20
-וַיִּהְיוּ תְּלוּיִם עַל הָעֵצִים|0|and they were/hanged/on/the trees|Jos.10.26
-וַיְבִאוּם אֶל יְהוֹשֻׁעַ|0|and they brought them/to/Yehoshua|Jos.7.23
-וְאֶת כָּל הַנֶּפֶשׁ אֲשֶׁר בָּהּ|2|·/every/person/who/in it|Jos.10.28
-וְגַם לָקְחוּ מִן הַחֵרֶם|3|and also/they have taken/some of/the devoted thing|Jos.7.11
-כַּאֲשֶׁר עָשָׂה לִירִיחוֹ וּלְמַלְכָּהּ|3|just as/he had done/to Yericho/and to its king|Jos.10.1
-אֲנַחְנוּ נִשְׁבַּעְנוּ לָהֶם|1|we/we have sworn an oath/to them|Jos.9.19
-וּנְעָלוֹת בָּלוֹת וּמְטֻלָּאוֹת בְּרַגְלֵיהֶם|0|and sandals/worn out/and patched/on their feet|Jos.9.5`,
-`וְעָרִים גְּדֹלוֹת בְּצֻרוֹת|0|and cities/large/fortified|Jos.14.12
-לֹא הָיוּ לוֹ בָּנִים|1|not/they belonged/to him/sons|Jos.17.3
-לֹא הָיְתָה עִיר|2|not/it was/a city|Jos.11.19
-מַדּוּעַ נָתַתָּה לִּי נַחֲלָה|1|why?/have you given/to me/an inheritance|Jos.17.14
-זֶה גְּבוּל בְּנֵי יְהוּדָה סָבִיב|1|this/the border of/the descendants of/Yehudah/around|Jos.15.12
-עָרֵי מַמְלְכוּת עוֹג|1|the cities of/the kingdom of/Og|Jos.13.31
-וְלִפְנֵי הַנְּשִׂיאִים לֵאמֹר|0|and before/the leaders/saying|Jos.17.4
-וּמִכֹּל הַר יְהוּדָה|2|and from all/the hill country of/Yehudah|Jos.11.21
-כִּי אִם עָרִים לָשֶׁבֶת|2|that/except/cities/to dwell in|Jos.14.4
-וְאֵת כָּל מַלְכֵיהֶם לָכַד|3|·/all/their kings/he captured|Jos.11.17
-וְכֹל עָרֵי הַמִּישֹׁר|1|and all/the cities of/the plain|Jos.13.21
-כִּי רֶכֶב בַּרְזֶל לוֹ|1|for/the chariotry of/iron/to him|Jos.17.18
-וַיְדַבְּרוּ בְּנֵי יוֹסֵף|2|and they spoke/the descendants of/Yosef|Jos.17.14
-אֲשֶׁר נָתַן לָהֶם מֹשֶׁה|3|which/he had given/to them/Moshe|Jos.13.8
-וַיְהִי הַגּוֹרָל לְמַטֵּה מְנַשֶּׁה|0|and it belonged/the lot/to the tribe of/Menashe|Jos.17.1
-וַיֹּאמֶר אֲלֵיהֶם יְהוֹשֻׁעַ|0|and he said/to them/Yehoshua|Jos.17.15
-וַיַּעַשׂ לָהֶם יְהוֹשֻׁעַ|0|and he did/to them/Yehoshua|Jos.11.9
-עֹלֶה מִירִיחוֹ בָּהָר|1|going up/from Yericho/in the hill country|Jos.16.1
+וַיֵּלְכוּ כִתְמוֹל שִׁלְשׁוֹם|2|and they went/as yesterday/three days ago|Jos.4.18
+בְּאָכְלָם מֵעֲבוּר הָאָרֶץ|1|when they ate/some of the produce of/the land|Jos.5.12
+מַצַּב רַגְלֵי הַכֹּהֲנִים|0|the standing-place of/the feet of/the kohanim|Jos.4.9
+וַיִּשְׁבֹּת הַמָּן מִמָּחֳרָת|2|and it ceased/the mon/from next day|Jos.5.12
+וְנַחְבֵּתֶם שָׁמָּה שְׁלֹשֶׁת יָמִים|0|and you will hide yourselves/there/three/days|Jos.2.16
+מִמַּצַּב רַגְלֵי הַכֹּהֲנִים|0|from the standing-place of/the feet of/the kohanim|Jos.4.3
+מִתְּבוּאַת אֶרֶץ כְּנַעַן|0|some of the produce of/the land of/Kenaan|Jos.5.12
+גַּלּוֹתִי אֶת חֶרְפַּת מִצְרַיִם|0|I have rolled away/·/the reproach of/Egypt|Jos.5.9
+רַק חֲזַק וֶאֱמַץ מְאֹד|2|only/be strong/and be bold/exceedingly|Jos.1.7
+תַּנְחִיל אֶת הָעָם הַזֶּה|0|you will cause to inherit/·/the people/this|Jos.1.6
+בַּחַלּוֹן אֲשֶׁר הוֹרַדְתֵּנוּ בוֹ|0|in the window/which/you let us down/in it|Jos.2.18
+וַתִּקְשֹׁר אֶת תִּקְוַת הַשָּׁנִי|3|and she bound/·/the cord of/the scarlet|Jos.2.21`,
+`עַד יִקֹּם גּוֹי אֹיְבָיו|1|until/it avenged itself on/nation/its enemies|Jos.10.13
+וּלְעוֹג מֶלֶךְ הַבָּשָׁן|0|and to Og/the king of/Bashan|Jos.9.10
+וְהִנֵּה עָלָה עֲשַׁן הָעִיר הַשָּׁמַיְמָה|2|and there/it went up/the smoke of/the city/to the heavens|Jos.8.20
+תַּצִּיתוּ אֶת הָעִיר בָּאֵשׁ|0|you will set on fire/·/the city/with fire|Jos.8.8
+וְאֵת כָּל אֶרֶץ גֹּשֶׁן|3|·/all/the land of/Goshen|Jos.10.41
+יָרִיעוּ כָל הָעָם|0|they will shout/all/the people|Jos.6.5
+עַד הֲסִירְכֶם הַחֵרֶם|2|until/remove you/the devoted thing|Jos.7.13
+וַיִּדֹּם הַשֶּׁמֶשׁ וְיָרֵחַ עָמָד|0|and it was still/the sun/and moon/it stood still|Jos.10.13
+יִשְׂאוּ שִׁבְעָה שׁוֹפְרוֹת יוֹבְלִים|3|they will carry/seven/the trumpets of/rams’ horns|Jos.6.6
+וַיַּצִּיתוּ אֶת הָעִיר|0|and they set on fire/·/the city|Jos.8.19
+לָמָּה רִמִּיתֶם אֹתָנוּ לֵאמֹר|1|why/you did deceive/us/saying|Jos.9.22
+אֲשֶׁר נֶחְבְּאוּ שָׁם|1|where/they had hidden themselves/there|Jos.10.27
+וּבְכֹל חוֹף הַיָּם הַגָּדוֹל|1|and in all/the coast of/the sea/great|Jos.9.1
+וְהָיָה הַנִּלְכָּד בַּחֵרֶם|2|and it will be/the is taken by lot/with the devoted thing|Jos.7.15
+אֶת פִּי הַמְּעָרָה|2|·/the mouth of/the cave|Jos.10.22
+אֶל עָרֵי הַמִּבְצָר|2|into/the cities of/fortification|Jos.10.20
+גֹּלּוּ אֲבָנִים גְּדֹלוֹת|0|roll/stones/large|Jos.10.18
+עַד יוֹם אָמְרִי אֲלֵיכֶם הָרִיעוּ|4|until/day/I say/to you/shout|Jos.6.10
+אֲשֶׁר לֹא הֵנִיף עֲלֵיהֶן|2|which/not/anyone has wielded/on them|Jos.8.31
+וְלוּ הוֹאַלְנוּ וַנֵּשֶׁב|1|and if/we had been willing/and we had remained|Jos.7.7`,
+`אֶת סוּסֵיהֶם עִקֵּר|2|·/their horses/he hamstrung|Jos.11.9
+וְהָיוּ תֹּצְאוֹת הַגְּבוּל|1|and they are/the extremities of/the territory|Jos.15.4
+עַזָּה בְּנוֹתֶיהָ וַחֲצֵרֶיהָ|0|Azzah/its daughters/and its villages|Jos.15.47
 אֵת גֻּלֹּת עִלִּיּוֹת|1|·/springs/upper|Jos.15.19
-וְהָיוּ תֹּצְאוֹת הַגְּבוּל|1|and they are/the extremities of/the territory|Jos.15.11`,
-`וּבֵין דֹּרוֹתֵינוּ אַחֲרֵינוּ|1|and between/our generations/after us|Jos.22.27
-נַחֲלַת מַטֵּה בְנֵי שִׁמְעוֹן|3|the inheritance of/the tribe of/the descendants of/Shimon|Jos.19.8
-וְלֹא יַסְגִּרוּ אֶת הָרֹצֵחַ|1|and not/they will deliver up/·/the killer|Jos.20.5
-לְמַטֵּה בְנֵי שִׁמְעוֹן|2|for the tribe of/the descendants of/Shimon|Jos.19.1
-וְהַטּוּ אֶת לְבַבְכֶם|0|and turn/·/your heart|Jos.24.23
+כַּחוֹל אֲשֶׁר עַל שְׂפַת הַיָּם|0|like the sand/which/on/the shore of/the sea|Jos.11.4
+הַמִּבְדָּלוֹת לִבְנֵי אֶפְרַיִם|0|the separate places/for the descendants of/Efrayim|Jos.16.9
+וְכֹל עָרֵי הַמִּישֹׁר|2|and all/the cities of/the plain|Jos.13.21
+וְתָאַר הַגְּבוּל מֵרֹאשׁ הָהָר|0|and it turns/the border/from the top of/the mountain|Jos.15.9
+עָרֵי מַמְלְכוּת עוֹג|1|the cities of/the kingdom of/Og|Jos.13.31
+אֶת סוּסֵיהֶם תְּעַקֵּר|2|·/their horses/you will hamstring|Jos.11.6
+אֲשֶׁר נִחַל מֹשֶׁה|1|which/he gave as a possession/Moshe|Jos.13.32
+אֲשֶׁר נִחֲלוּ אוֹתָם|1|which/they gave as a possession/them|Jos.14.1
+וְהָיוּ תֹּצְאוֹת הַגְּבוּל|1|and they are/the extremities of/the territory|Jos.15.11
+וְאֵלֶּה אֲשֶׁר נָחֲלוּ בְנֵי יִשְׂרָאֵל|2|and these/which/they inherited/the people of/Yisrael|Jos.14.1
+עַל אֹדוֹתַי וְעַל אֹדוֹתֶיךָ|3|on/my causes/and on/your causes|Jos.14.6
+כָּל מַמְלְכוּת עוֹג בַּבָּשָׁן|2|all/the kingdom of/Og/in Bashan|Jos.13.12
+אַתָּה זָקַנְתָּה בָּאתָ בַיָּמִים|1|you/you are old/you have come/in days|Jos.13.1
+וַתְּסִיתֵהוּ לִשְׁאוֹל מֵאֵת אָבִיהָ שָׂדֶה|0|and she incited him/to ask/from with/her father/a field|Jos.15.18
+וּבֵרֵאתָ לְךָ שָׁם|0|and you will cut down/for yourself/there|Jos.17.15
+עוֹג מֶלֶךְ הַבָּשָׁן|0|Og/the king of/Bashan|Jos.12.4`,
+`וְהָיוּ תֹצְאֹתָיו הַיָּמָּה|1|and they are/its extremities/to the sea|Jos.19.29
+הוּא יֶהְדֳּפֵם מִפְּנֵיכֶם|1|he/he will drive them out/from before you|Jos.23.5
+הָבוּ לָכֶם שְׁלֹשָׁה אֲנָשִׁים|0|provide/for yourselves/three/men|Jos.18.4
+אֶת עִיר מִקְלַט הָרֹצֵחַ|2|·/the city of/the refuge of/the killer|Jos.21.38
+וָאֶשְׁלַח לִפְנֵיכֶם אֶת הַצִּרְעָה|3|and I sent/before you/·/the hornet|Jos.24.12
+אֶת עִיר מִקְלַט הָרֹצֵחַ|2|·/the city of/the refuge of/the killer|Jos.21.27
+וְהָיוּ תֹּצְאוֹת הַגְּבוּל|1|and they are/the extremities of/the territory|Jos.18.19
+וּדְבַקְתֶּם בְּיֶתֶר הַגּוֹיִם הָאֵלֶּה|0|and you will cling/to the remainder of/the nations/these|Jos.23.12
+וְהָיְתָה בָכֶם לְעֵדָה|2|and it will become/on you/a witness|Jos.24.27
+וְהַיַּרְדֵּן יִגְבֹּל אֹתוֹ|1|and the Yarden/it borders/it|Jos.18.20
+וַתְּגָרֶשׁ אוֹתָם מִפְּנֵיכֶם|0|and it drove out/them/from before you|Jos.24.12
 תְּנוּ לָכֶם אֶת עָרֵי הַמִּקְלָט|4|assign/for yourselves/·/the cities of/refuge|Jos.20.2
-לְהוֹרִישׁ אֶת הַגּוֹיִם הָאֵלֶּה|2|to dispossess/·/the nations/these|Jos.23.13
-נַחֲלַת מַטֵּה בְנֵי יִשָּׂשכָר|0|the inheritance of/the tribe of/the descendants of/Yissachar|Jos.19.23
-וְאֶלְעָזָר בֶּן אַהֲרֹן|0|and Elazar/son of/Aharon|Jos.24.33
-אֶל אֶרֶץ הַגִּלְעָד|2|to/the land of/Gilad|Jos.22.13
-וַיֹּאמֶר יְהוֹשֻׁעַ אֶל הָעָם|3|and he said/Yehoshua/to/the people|Jos.24.22
-וַאֲשֶׁר עָשָׂה לְעֵינֵינוּ|2|and who/he did/to our eyes|Jos.24.17
-מֵחֲצִי מַטֵּה מְנַשֶּׁה|2|from half of/the tribe of/Menashe|Jos.21.27
-אֶת עִיר מִקְלַט הָרֹצֵחַ|1|·/the city of/the refuge of/the killer|Jos.21.38
-אִישׁ אֶחָד מִכֶּם|0|a man/one/of you|Jos.23.10
-וִידַעְתֶּם בְּכָל לְבַבְכֶם וּבְכָל נַפְשְׁכֶם|3|and you know/with all/your heart/and with all/your being|Jos.23.14
-קֵדְמָה מִזְרַח הַשֶּׁמֶשׁ|1|east -ward/the rising of/the sun|Jos.19.12
-וְאֶל רָאשֵׁי אֲבוֹת הַמַּטּוֹת|3|and to/the leaders of/the fathers of/the tribes|Jos.21.1
-בִּבְנֹתְכֶם לָכֶם מִזְבֵּחַ|2|when you build/for yourselves/an altar|Jos.22.19
-אֶת הָאֹתוֹת הַגְּדֹלוֹת הָאֵלֶּה|1|·/the signs/great/these|Jos.24.17`,
-`וַיְהִי כַּאֲשֶׁר כִּלָּה|0|and it was/just when/he had finished|Jdg.3.18
-וַתֹּאמֶר דְּבֹרָה אֶל בָּרָק קוּם|0|and she said/Devorah/to/Barak/arise|Jdg.4.14
-וַיַּקְרֵב אֶת הַמִּנְחָה|2|and he brought near/·/the tribute|Jdg.3.17
-וְאֶת כָּל הָעָם|2|·/all/the people|Jdg.4.13
-וְלֹא שְׁמַעְתֶּם בְּקֹלִי|2|and not/you have listened/to my voice|Jdg.2.2
-רָדַף אַחֲרֵי הָרֶכֶב וְאַחֲרֵי הַמַּחֲנֶה|2|he pursued/after/the chariotry/and after/the army|Jdg.4.16
-וְהָיוּ לָכֶם לְצִדִּים|0|and they will become/for you/sides|Jdg.2.3
-וַעֲשֶׂרֶת אֲלָפִים אִישׁ|1|and ten/thousand/man|Jdg.4.14
-יַעַן אֲשֶׁר עָבְרוּ הַגּוֹי הַזֶּה|3|because/that/they have transgressed/the nation/this|Jdg.2.20
-וַיִּתֶּן לָהּ כָּלֵב|2|and he gave/to her/Kalev|Jdg.1.15
+כְּרָמִים וְזֵיתִים אֲשֶׁר לֹא נְטַעְתֶּם|1|vineyards/and olive trees/which/not/you had planted|Jos.24.13
+וְהָיוּ תֹּצְאוֹת גְּבוּלָם|1|and they are/the extremities of/their territory|Jos.19.22
+וְהִתְחַתַּנְתֶּם בָּהֶם וּבָאתֶם בָּהֶם|0|and you will intermarry/with them/and you will go/among them|Jos.23.12
+וְהָיוּ לָכֶם לְפַח וּלְמוֹקֵשׁ|3|and they will become/for you/a trap/and a snare|Jos.23.13
+מַכֵּה נֶפֶשׁ בִּשְׁגָגָה|2|strikes down/a person/by inadvertence|Jos.20.3
+מָעַל מַעַל בַּחֵרֶם|0|he did act unfaithfully/unfaithfulness/in the devoted thing|Jos.22.20
+וּמִמַּחֲצִית מַטֵּה מְנַשֶּׁה|0|and from half of/the tribe of/Menashe|Jos.21.25
+וּלְשֹׁטֵט בְּצִדֵּיכֶם וְלִצְנִנִים בְּעֵינֵיכֶם|2|and a scourge/in your sides/and thorns/in your view|Jos.23.13`,
+`וַתֹּאמֶר לוֹ הָבָה לִּי בְרָכָה|2|and she said/to him/give/to me/a blessing|Jdg.1.15
+כִּי לֹא שָׁלַף הַחֶרֶב|2|that/not/he drew out/the sword|Jdg.3.22
+מִן הַפְּסִילִים אֲשֶׁר אֶת הַגִּלְגָּל|1|from/the idols/which/with/Gilgal|Jdg.3.19
+וַיָּבֹא גַם הַנִּצָּב אַחַר הַלַּהַב|2|and it went/also/the hilt/after/the blade|Jdg.3.22
+וְהוּא עָבַר אֶת הַפְּסִילִים|3|and he/he passed by/·/the idols|Jdg.3.26
+דְּבַר סֵתֶר לִי אֵלֶיךָ|1|a word of/secrecy/to me/to you|Jdg.3.19
+וְהִנֵּה בָרָק רֹדֵף אֶת סִיסְרָא|1|and there/Barak/pursuing/·/Sisera|Jdg.4.22
+לֹא אָפֵר בְּרִיתִי אִתְּכֶם|1|not/I will break/my covenant/with you|Jdg.2.1
+וְהִיא יוֹשֶׁבֶת תַּחַת תֹּמֶר דְּבוֹרָה|4|and she/dwelling/under/the palm tree of/Devorah|Jdg.4.5
+וַתִּתְקַע אֶת הַיָּתֵד בְּרַקָּתוֹ|2|and she drove/·/the peg/in his temple|Jdg.4.21
+אֶת עִיר הַתְּמָרִים|1|·/the city of/the palm trees|Jdg.3.13
+וַתָּבוֹא אֵלָיו בַּלָּאט|2|and she went/to him/in secrecy|Jdg.4.21
+הַרְאֵנוּ נָא אֶת מְבוֹא הָעִיר|3|show us/please/·/the entrance of/the city|Jdg.1.24
+וְהִנֵּה דַּלְתוֹת הָעֲלִיָּה|2|and there/the doors of/the roof chamber|Jdg.3.24
+וַיֵּרֶד סִיסְרָא מֵעַל הַמֶּרְכָּבָה|1|and he went down/Sisera/from on/the chariot|Jdg.4.15
+וְשַׂר צְבָאוֹ סִיסְרָא|2|and the commander of/his army/Sisera|Jdg.4.2
+וַיִּסְגֹּר הַחֵלֶב בְּעַד הַלַּהַב|3|and it closed up/the fat/behind/the blade|Jdg.3.22
+וַיַּרְאֵם אֶת מְבוֹא הָעִיר|2|and he showed them/·/the entrance of/the city|Jdg.1.25
 אֵת גֻּלֹּת עִלִּית|1|·/springs/upper|Jdg.1.15
-וְהִנֵּה אֵינֶנּוּ פֹתֵחַ|1|and there/he not/opening|Jdg.3.25
-וְכֹל יְמֵי הַזְּקֵנִים|0|and all/the days of/the old|Jdg.2.7
-וַיַּזְעֵק סִיסְרָא אֶת כָּל רִכְבּוֹ|0|and he summoned/Sisera/·/all/his chariotry|Jdg.4.13
-וַיָּבֹא גַם הַנִּצָּב אַחַר הַלַּהַב|0|and it went/also/the hilt/after/the blade|Jdg.3.22
-אֲשֶׁר נִשְׁבַּעְתִּי לַאֲבֹתֵיכֶם|2|which/I swore/to your ancestors|Jdg.2.1
-וַיִּשְׁאֲלוּ בְּנֵי יִשְׂרָאֵל|2|and they enquired/the people of/Yisrael|Jdg.1.1
-רַק אֲשֶׁר לְפָנִים|2|only/which/before|Jdg.3.2
-מַה זֹּאת עֲשִׂיתֶם|2|what?/this/have you done|Jdg.2.2
-וַיָּסַר אֵלֶיהָ הָאֹהֱלָה|0|and he turned aside/to her/to the tent|Jdg.4.18`,
-`אָז יְרַד שָׂרִיד|2|then/he went down/survivor|Jdg.5.13
-וְכֹל אֲשֶׁר יִכְרַע עַל בִּרְכָּיו|4|and every/who/he will bow down/on/his knees|Jdg.7.5
-וַיִּתְקְעוּ שְׁלֹשׁ מֵאוֹת הַשּׁוֹפָרוֹת|2|and they gave a blast/three/hundred/the trumpets|Jdg.7.22
-וּתְקַעְתֶּם בַּשּׁוֹפָרוֹת גַּם אַתֶּם|0|and you will give a blast/on the trumpets/also/you|Jdg.7.18
-וְעַל כָּל הָאָרֶץ|2|and on/all/the ground|Jdg.6.40
-כִּי תוֹשִׁיעַ בְּיָדִי אֶת יִשְׂרָאֵל|2|that/you will deliver/by my hand/·/Yisrael|Jdg.6.37
-כִּי הֵם וּמִקְנֵיהֶם יַעֲלוּ וְאָהֳלֵיהֶם|4|for/they/and their livestock/they came up/and their tents|Jdg.6.5
-וַיּוֹרֶד אֶת הָעָם|0|and he brought down/·/the people|Jdg.7.5
-וְלֹא זָכְרוּ בְּנֵי יִשְׂרָאֵל|2|and not/they remembered/the people of/Yisrael|Jdg.8.34
-לֵךְ בְּכֹחֲךָ זֶה|1|go/in your strength/this|Jdg.6.14
-אֶל קְצֵה הַחֲמֻשִׁים|1|to/the edge of/those arrayed for battle|Jdg.7.11
-כִּי נָשִׁים רַבּוֹת|1|for/wives/many|Jdg.8.30
-וַיִּקְרָא לוֹ בַיּוֹם הַהוּא|0|and someone called/him/on the day/that|Jdg.6.32
-וַיָּרָץ כָּל הַמַּחֲנֶה וַיָּרִיעוּ|2|and it ran/all/the army/and they shouted in distress|Jdg.7.21
-וְלָקַחְתָּ אֶת הַפָּר הַשֵּׁנִי|0|and you will take/·/the young bull/second|Jdg.6.26
-הוּא יֵלֵךְ אִתָּךְ|1|he/he will go/with you|Jdg.7.4
-אֲשֶׁר יָרִיב לוֹ יוּמַת|3|who/he will conduct a case/for him/he will be put to death|Jdg.6.31
-וַיִּזְעֲקוּ בְנֵי יִשְׂרָאֵל|0|and they cried out/the people of/Yisrael|Jdg.6.6
-אֲנַסֶּה נָּא רַק הַפַּעַם בַּגִּזָּה|0|let me put to test/please/only/this time/by the fleece|Jdg.6.39
-וַיָּשֶׂם אֶת שְׁמוֹ|2|and he made/·/his name|Jdg.8.31`,
-`עַל שִׁבְעִים עֲיָרִם|2|on/seventy/donkeys|Jdg.12.14
-וְלָמָה עֲלִיתֶם אֵלַי הַיּוֹם הַזֶּה|1|and why?/have you come up/against me/the day/this|Jdg.12.3
-עַל רָאשֵׁי הֶהָרִים|1|on/the tops of/the mountains|Jdg.9.25
-וּמַדּוּעַ לֹא הִצַּלְתֶּם|2|and why?/not/did you recover|Jdg.11.26
-וַיִּתְּנוּ לוֹ שִׁבְעִים כֶּסֶף|0|and they gave/to him/seventy/silver|Jdg.9.4
-וּמִן בְּנֵי עַמּוֹן|2|and from/the people of/Ammon|Jdg.10.11
-אִם לֹא כִדְבָרְךָ|2|if/not/according to your word|Jdg.11.10
-בְּאָזְנֵי כָּל בַּעֲלֵי שְׁכֶם|0|in the ears of/all/the citizens of/Shechem|Jdg.9.3
-וְלֹא הוֹשַׁעְתֶּם אוֹתִי|1|and not/you delivered/me|Jdg.12.2
-וַיֶּחֱצֵם לִשְׁלֹשָׁה רָאשִׁים|2|and he divided them/into three/companies|Jdg.9.43
-וַיִּבְגְּדוּ בַעֲלֵי שְׁכֶם|2|and they dealt treacherously/the citizens of/Shechem|Jdg.9.23
-וְלֹא שָׁמַע מֶלֶךְ אֱדוֹם|3|and not/he listened/the king of/Edom|Jdg.11.17
+וַיַּזְעֵק סִיסְרָא אֶת כָּל רִכְבּוֹ|1|and he summoned/Sisera/·/all/his chariotry|Jdg.4.13`,
+`אֶת קוֹצֵי הַמִּדְבָּר|1|with/the thorns of/the wilderness|Jdg.8.7
+אָז יְרַד שָׂרִיד|2|then/he went down/survivor|Jdg.5.13
+אֶת קְצֵה הַמִּשְׁעֶנֶת אֲשֶׁר בְּיָדוֹ|2|·/the end of/the staff/which/in his hand|Jdg.6.21
+הַבָּשָׂר שָׂם בַּסַּל|2|the meat/he put/in the basket|Jdg.6.19
+וְכֹל אֲשֶׁר יִכְרַע עַל בִּרְכָּיו|2|and every/who/he will bow down/on/his knees|Jdg.7.5
+וְעַל כָּל הָאָרֶץ חֹרֶב|3|and on/all/the ground/dryness|Jdg.6.37
+וַיַּחַץ אֶת שְׁלֹשׁ מֵאוֹת הָאִישׁ|0|and he divided/·/three/hundred/the man|Jdg.7.16
+אֶת הַמִּנְהָרוֹת אֲשֶׁר בֶּהָרִים|1|·/the dens/which/in the mountains|Jdg.6.2
+וָאֲגָרֵשׁ אוֹתָם מִפְּנֵיכֶם|0|and I drove out/them/from before you|Jdg.6.9
+וְיִשָּׂשכָר כֵּן בָּרָק|2|and Yissachar/so/Barak|Jdg.5.15
+וַיִּקַּח אֶת הַשַּׂהֲרֹנִים|2|and he took/·/the ornaments|Jdg.8.21
+וְהָלְמָה סִיסְרָא מָחֲקָה רֹאשׁוֹ|2|and she struck/Sisera/she shattered/his head|Jdg.5.26
+רֹאשׁ הָאַשְׁמֹרֶת הַתִּיכוֹנָה|1|the beginning of/the watch/middle|Jdg.7.19
+שְׁלַל צְבָעִים לְסִיסְרָא|1|the plunder of/colored cloth/for Sisera|Jdg.5.30
+וַתִּשְׁקֹט הָאָרֶץ אַרְבָּעִים שָׁנָה|0|and it was at peace/the land/forty/year|Jdg.8.28
+כָּרְעוּ עַל בִּרְכֵיהֶם|2|they bowed down/on/their knees|Jdg.7.6
+אִם זָרַע יִשְׂרָאֵל|1|if/it sowed/Yisrael|Jdg.6.3
+עַד שַׁקַּמְתִּי דְּבוֹרָה|2|until/that I arose/Devorah|Jdg.5.7
+וַיֹּאמֶר הִנֵּה חֲלוֹם חָלַמְתִּי|3|and he said/here/a dream/I have dreamed|Jdg.7.13
+וַתָּעָז יַד מִדְיָן|0|and it prevailed/the hand of/Midyan|Jdg.6.2`,
+`וַיָּבֹאוּ אֶל צְרִיחַ|2|and they went/into/the underground chamber of|Jdg.9.46
+וַיִּצָּעֵק אִישׁ אֶפְרַיִם|0|and it was summoned/the man of/Efrayim|Jdg.12.1
+וַיֶּאֶרְבוּ עַל שְׁכֶם|0|and they lay in wait/on/Shechem|Jdg.9.34
+וַיַּצִּיתוּ עֲלֵיהֶם אֶת הַצְּרִיחַ|0|and they set on fire/them over/·/the underground chamber|Jdg.9.49
+תֵּצֵא אֵשׁ מִן הָאָטָד|3|let it go out/a fire/from/the thorn bush|Jdg.9.15
+וְאִם כִּגְמוּל יָדָיו|1|and if/according to the dealing of/his hands|Jdg.9.16
 עַל גַּג הַמִּגְדָּל|2|on/the roof of/the tower|Jdg.9.51
-וַיִּגַּשׁ עַד פֶּתַח הַמִּגְדָּל|2|and he drew near/to/the entrance of/the tower|Jdg.9.52
-וַיִּתְלַקְּטוּ אֶל יִפְתָּח אֲנָשִׁים רֵיקִים|0|and they joined themselves/to/Yiftach/men/unprincipled|Jdg.11.3
-וּשְׁלֹשִׁים בָּנוֹת שִׁלַּח הַחוּצָה|1|and thirty/daughters/he sent away/to the outside|Jdg.12.9
-בֵּין בְּנֵי יִשְׂרָאֵל|2|between/the people of/Yisrael|Jdg.11.27
-וַיֹּאמֶר הָאָטָד אֶל הָעֵצִים|1|and it said/the thorn bush/to/the trees|Jdg.9.15
-וַיָּנֻסוּ שָׁמָּה כָּל הָאֲנָשִׁים וְהַנָּשִׁים|3|and they fled/to there/all/the men/and the women|Jdg.9.51
-וַיֵּאָסְפוּ בְּנֵי יִשְׂרָאֵל|2|and they gathered/the people of/Yisrael|Jdg.10.17`,
-`קוּמָה וְנַעֲלֶה עֲלֵיהֶם|0|arise/so we may go up/on them|Jdg.18.9
-וַיִּקַּח אֶת הָאֵפוֹד|0|and he took/·/the ephod|Jdg.18.20
-וַיֵּלֶךְ הָאִישׁ מֵהָעִיר|1|and he went/the man/from the city|Jdg.17.8
-לֶאֱסוֹר אֶת שִׁמְשׁוֹן עָלִינוּ|3|to bind/·/Shimshon/we have come up|Jdg.15.10
-וּמָנוֹחַ וְאִשְׁתּוֹ רֹאִים|1|and Manoach/and his wife/looking|Jdg.13.20
-וַיּוֹרִידוּ אוֹתוֹ עַזָּתָה|2|and they brought down/him/to Azzah|Jdg.16.21
-וַיָּבֹא אֶל הָאִישׁ|2|and he came/to/the man|Jdg.13.11
-וַיַּבְעֶר אֵשׁ בַּלַּפִּידִים|0|and he kindled/fire/on the torches|Jdg.15.5
-אֶת שֶׁבַע מַחְלְפוֹת רֹאשִׁי|3|·/seven/the plaits of/my head|Jdg.16.13
-וַיֹּאמְרוּ אֶל אֲחֵיהֶם|2|and they said/to/their brothers|Jdg.18.14
-וַיֹּאמְרוּ לוֹ לֶאֱסָרְךָ יָרַדְנוּ|3|and they said/to him/to bind you/we have come down|Jdg.15.12
-וַיְהִי בַּיּוֹם הַשְּׁבִיעִי|1|and it was/on the day/seventh|Jdg.14.17
-וַיַּגֵּד לְאָבִיו וּלְאִמּוֹ|0|and he told/to his father/and to his mother|Jdg.14.2
-עַד בֵּית מִיכָה|2|to/the house of/Michah|Jdg.18.13
-בִּשְׁנַיִם עֲבֹתִים חֲדָשִׁים|0|with two/ropes/new|Jdg.15.13
-וַתְּיַשְּׁנֵהוּ עַל בִּרְכֶּיהָ|0|and she made sleep him/on/her knees|Jdg.16.19
-וַיְהִי כְּכַלֹּתוֹ לְדַבֵּר|0|and it was/when he finished/to speak|Jdg.15.17
-וַיָּקָם בַּחֲצִי הַלַּיְלָה|0|and he arose/in the middle of/the night|Jdg.16.3
-וְשֵׁשׁ מֵאוֹת הָאִישׁ|0|and six/hundred/the man|Jdg.18.17
-וַתִּקְרָא אֶת שְׁמוֹ|0|and she called/·/his name|Jdg.13.24`,
-`וַיָּבִיאוּ אֶת הַנַּעַר|2|and they brought/·/the lad|1Sa.1.25
-וַיַּךְ אֶת אַנְשֵׁי הָעִיר|0|and he struck/·/the men of/the city|1Sa.5.9
-וְהִתְהַלֵּךְ לִפְנֵי מְשִׁיחִי|0|and he will walk about/before/my anointed|1Sa.2.35
-אוֹ בַקַּלַּחַת אוֹ בַפָּרוּר|3|or/in the caldron/or/in the pot|1Sa.2.14
+וַיִּכְרֹת שׂוֹכַת עֵצִים|1|and he cut off/a branch of/wood|Jdg.9.48
+וַיִּתֹּץ אֶת הָעִיר|0|and he pulled down/·/the city|Jdg.9.45
+וַיִּקַּח אֲבִימֶלֶךְ אֶת הַקַּרְדֻּמּוֹת בְּיָדוֹ|3|and he took/Avimelech/·/the axes/in his hand|Jdg.9.48
+וַיֹּאמֶר לוֹ שְׁלֹף חַרְבְּךָ וּמוֹתְתֵנִי|2|and he said/to him/draw/your sword/and kill me|Jdg.9.54
+וַיִּכָּנְעוּ בְּנֵי עַמּוֹן|0|and they were subdued/the people of/Ammon|Jdg.11.33
+הַרְפֵּה מִמֶּנִּי שְׁנַיִם חֳדָשִׁים|0|refrain/from me/two/months|Jdg.11.37
+פָּשְׁטוּ עַל כָּל אֲשֶׁר בַּשָּׂדֶה|0|they made a raid/on/all/who/in the field|Jdg.9.44
+וַיִּרְעֲצוּ וַיְרֹצְצוּ אֶת בְּנֵי יִשְׂרָאֵל|0|and they shattered/and they crushed/·/the people of/Yisrael|Jdg.10.8
+וַיֶּחֱצֵם לִשְׁלֹשָׁה רָאשִׁים|0|and he divided them/into three/companies|Jdg.9.43
+וּמִגְדַּל עֹז הָיָה בְתוֹךְ הָעִיר|0|and a tower of/strength/it was/in the middle of/the city|Jdg.9.51
+עַל שִׁבְעִים עֲיָרִם|2|on/seventy/donkeys|Jdg.12.14
+וּפָשַׁטְתָּ עַל הָעִיר|0|and you will make a raid/on/the city|Jdg.9.33
+עִם אֵלוֹן מֻצָּב|1|near/great tree/set up|Jdg.9.6`,
+`אֶת פֶּסֶל מִיכָה|1|·/the carved image of/Michah|Jdg.18.31
+אֲשֶׁר לֹא חֹרָבוּ|2|which/not/they had been dried|Jdg.16.8
+לוּלֵא חֲרַשְׁתֶּם בְּעֶגְלָתִי|2|if not/you had plowed/with my heifer|Jdg.14.18
+וַתְּיַשְּׁנֵהוּ עַל בִּרְכֶּיהָ|2|and she made sleep him/on/her knees|Jdg.16.19
+הַחִידָה חַדְתָּ לִבְנֵי עַמִּי|1|the riddle/you have asked riddle/to sons of/my people|Jdg.14.16
+וּמָנוֹחַ וְאִשְׁתּוֹ רֹאִים|0|and Manoach/and his wife/looking|Jdg.13.20
+בִּשְׁנַיִם עֲבֹתִים חֲדָשִׁים|1|with two/ropes/new|Jdg.15.13
+וַיְהִי מִיָּמִים בִּימֵי קְצִיר חִטִּים|4|and it was/from days/in the days of/the harvest of/wheat|Jdg.15.1
+וַיָּחֶל שְׂעַר רֹאשׁוֹ לְצַמֵּחַ|1|and it began/the hair of/his head/to grow back|Jdg.16.22
+אִם תַּעְצְרֵנִי לֹא אֹכַל בְּלַחְמֶךָ|1|if/you will detain me/not/I will eat/in your food|Jdg.13.16
+אֶת הַתְּשׁוּעָה הַגְּדֹלָה|1|·/the victory/great|Jdg.15.18
+וַיַּעַשׂ אֵפוֹד וּתְרָפִים|2|and he made/an ephod/and teraphim|Jdg.17.5
+וְנָתַתִּי לָכֶם שְׁלֹשִׁים סְדִינִים|3|and I will give/to you/thirty/linen garments|Jdg.14.12
+מָקוֹם אֲשֶׁר אֵין שָׁם מַחְסוֹר|4|a place/where/there not/there/the lack of|Jdg.18.10
+וַיִּקְחוּ שְׁלֹשִׁים מֵרֵעִים|2|and they took/thirty/companions|Jdg.14.11
+וְעַתָּה אָמוּת בַּצָּמָא|2|and now/I die/with thirst|Jdg.15.18
+וְהִנֵּה עֲדַת דְּבוֹרִים בִּגְוִיַּת הָאַרְיֵה|3|and there/a swarm of/bees/in the carcass of/the lion|Jdg.14.8
+שְׁלֹשׁ מֵאוֹת שׁוּעָלִים|2|three/hundred/foxes|Jdg.15.4
+וַיְשַׁסְּעֵהוּ כְּשַׁסַּע הַגְּדִי|2|and he tore it apart/as tears apart/kid|Jdg.14.6
+זֶה שָׁלֹשׁ פְּעָמִים הֵתַלְתָּ בִּי|3|this/three/times/you have deceived/me|Jdg.16.15`,
+`וַיַּשְׁכִּמוּ בַבֹּקֶר מִמָּחֳרָת|2|and they rose early/in the morning/from next day|1Sa.5.4
+רָחַב פִּי עַל אוֹיְבַי|0|it has opened wide/my mouth/on/my enemies|1Sa.2.1
+וְכִעֲסַתָּה צָרָתָהּ גַּם כַּעַס|3|and she provoked her/her rival/also/provocation|1Sa.1.6
+מֶה קוֹל הַתְּרוּעָה הַגְּדוֹלָה הַזֹּאת|2|what/the sound of/the shout/great/this|1Sa.4.6
+עַד יִגָּמֵל הַנַּעַר וַהֲבִאֹתִיו|1|until/he will be weaned/the lad/and I will take him|1Sa.1.22
+וַתַּעֲלֵהוּ עִמָּהּ כַּאֲשֶׁר גְּמָלַתּוּ|3|and she brought him up/with her/just when/she had weaned him|1Sa.1.24
+וְגַם מַגֵּפָה גְדוֹלָה|1|and also/a slaughter/great|1Sa.4.17
+וְכָל מַרְבִּית בֵּיתְךָ|1|and all/the increase of/your house|1Sa.2.33
+וַיְהִי לִתְקֻפוֹת הַיָּמִים|1|and it was/to the circuit of/the days|1Sa.1.20
 וַיַּכּוּ בַמַּעֲרָכָה בַּשָּׂדֶה|1|and they struck down/in the battle line/in the field|1Sa.4.2
-וַיֹּאמֶר לֹא קָרָאתִי|2|and he said/not/I summoned|1Sa.3.5
-וְהָיָה כִּי הִרְבְּתָה|2|and it was/that/she had increased|1Sa.1.12
-וְאָמַר לֹא כִּי עַתָּה תִתֵּן|4|and he said/no/that/now/you will give|1Sa.2.16
+הַמַּכִּים אֶת מִצְרַיִם בְּכָל מַכָּה|4|who struck/·/Egypt/with every/plague|1Sa.4.8
+לְהַקְטִיר קְטֹרֶת לָשֵׂאת אֵפוֹד|3|to make smoke/incense/to bear/an ephod|1Sa.2.28
+עָלָיו בַּשָּׁמַיִם יַרְעֵם|2|on him/in the heavens/he will thunder|1Sa.2.10
+אִם תְּכַחֵד מִמֶּנִּי דָּבָר|1|if/you will hide/from me/a word|1Sa.3.17
+וַתִּתְפַּלֵּל חַנָּה וַתֹּאמַר|1|and she prayed/Channah/and she said|1Sa.2.1
 יִתֵּן מָנָה אַחַת|1|he gave/a portion/one|1Sa.1.5
-תִּמְצָא שִׁפְחָתְךָ חֵן|0|may she find/your maidservant/favor|1Sa.1.18
-וְטֶרֶם יִגָּלֶה אֵלָיו|1|and not yet/it was revealed/to him|1Sa.3.7
-מֶה קוֹל הֶהָמוֹן|2|what?/the sound of/the uproar|1Sa.4.14
-וּמְעִיל קָטֹן תַּעֲשֶׂה לּוֹ אִמּוֹ|2|and a robe/small/she made/for him/his mother|1Sa.2.19
-אִם תְּכַחֵד מִמֶּנִּי דָּבָר|3|if/you will hide/from me/a word|1Sa.3.17
-לְכַלּוֹת אֶת עֵינֶיךָ|2|to cause to fail/·/your eyes|1Sa.2.33
+וְהִכָּה בַכִּיּוֹר אוֹ בַדּוּד|3|and he thrust/in the pot/or/in the kettle|1Sa.2.14
 שְׂבֵעִים בַּלֶּחֶם נִשְׂכָּרוּ|2|satisfied/for food/they hire themselves out|1Sa.2.5
-וְזֶה לְּךָ הָאוֹת|2|and this/for you/the sign|1Sa.2.34
-וּשְׁנֵי בְנֵי עֵלִי מֵתוּ|0|and two/sons of/Eli/they died|1Sa.4.11
-כַּאֲשֶׁר בִּלְבָבִי וּבְנַפְשִׁי|2|according to which/in my heart/and in my soul|1Sa.2.35
-וַיָּשֻׁבוּ וַיָּבֹאוּ אֶל בֵּיתָם|1|and they returned/and they went/to/their house|1Sa.1.19`,
-`יָקֵל אֶת יָדוֹ מֵעֲלֵיכֶם|0|he will lighten/·/his hand/from with you|1Sa.6.5
-וַיִּגְבַּהּ מִכָּל הָעָם|0|and he was tall/more than all/the people|1Sa.10.23
-אֶל כָּל בֵּית יִשְׂרָאֵל לֵאמֹר|2|to/all/the house of/Yisrael/saying|1Sa.7.3
-וַיַּעֲשׂוּ הָאֲנָשִׁים כֵּן|1|and they did/the men/thus|1Sa.6.10
-אֵת מִשְׁפַּט הַמְּלֻכָה|1|·/the right of/the kingship|1Sa.10.25
-אִם בְּכָל לְבַבְכֶם|2|if/with all/your heart|1Sa.7.3
-וּנְתַתֶּם אֹתוֹ אֶל הָעֲגָלָה|3|and you will put/it/into/the cart|1Sa.6.8
-כִּי מַגֵּפָה אַחַת לְכֻלָּם|2|for/a plague/one/to all of them|1Sa.6.4
-בָּאִים בְּתוֹךְ הָעִיר|2|coming/in the midst of/the city|1Sa.9.14
-וּזְעַקְתֶּם בַּיּוֹם הַהוּא|1|and you will cry out/in the day/that|1Sa.8.18
-וְהִנֵּה חֶבֶל נְבִאִים|2|and there/a company of/prophets|1Sa.10.10
-כְּכָל הַמַּעֲשִׂים אֲשֶׁר עָשׂוּ|1|according to all/the deeds/which/they have done|1Sa.8.8
-וַיַּעַן שְׁמוּאֵל אֶת שָׁאוּל|0|and he answered/Shmuel/·/Shaul|1Sa.9.19
-אֲשֶׁר הָלַכְנוּ עָלֶיהָ|1|which/we have walked/on it|1Sa.9.6
-וְאֶת אֶלְעָזָר בְּנוֹ קִדְּשׁוּ|3|·/Elazar/his son/they consecrated|1Sa.7.1
-מָה הָאָשָׁם אֲשֶׁר נָשִׁיב לוֹ|1|what?/the guilt offering/which/we will send back/to him|1Sa.6.4
-כֹּל אֲשֶׁר יְדַבֵּר|2|all/that/he speaks|1Sa.9.6
-הִנֵּה נִמְצָא בְיָדִי|1|here/found/in my hand|1Sa.9.8
-וַיְשַׁלַּח שְׁמוּאֵל אֶת כָּל הָעָם|1|and he sent away/Shmuel/·/all/the people|1Sa.10.25
-אוּלַי יַגִּיד לָנוּ|1|perhaps/he will tell/to us|1Sa.9.6`,
-`הִנֵּה שָׁמַעְתִּי בְקֹלְכֶם|2|here/I have listened/to your voice|1Sa.12.1
-הַצִּילֵנוּ מִיַּד אֹיְבֵינוּ|1|deliver us/from the hand of/our enemies|1Sa.12.10
-וְאֶת כָּל הָעָם|2|·/all/the people|1Sa.15.8
-וַאֲנִי וְיוֹנָתָן בְּנִי|2|and I/and Yonatan/my son|1Sa.14.40
-אֲשֶׁר שָׂם לוֹ בַּדֶּרֶךְ|3|which/it set/to it/on the way|1Sa.15.2
-הֶרֶף וְאַגִּידָה לְּךָ|0|be quiet/so let me tell/to you|1Sa.15.16
-וַיַּעַט הָעָם אֶל הַשָּׁלָל|0|and it rushed/the people/to/the plunder|1Sa.14.32
-מִשּׁוֹר וְעַד שֶׂה|0|from an ox/and unto/a sheep|1Sa.15.3
-וְשָׁאוּל עוֹדֶנּוּ בַגִּלְגָּל|0|and Shaul/he still/at Gilgal|1Sa.13.7
-בֶּן שְׁלֹשִׁים שָׁנָה|2|a son of/thirty/year|1Sa.13.1
-כַּאֲשֶׁר בָּא יַעֲקֹב|2|just when/he went/Yaakov|1Sa.12.8
-גַּם עַתָּה הִתְיַצְּבוּ וּרְאוּ|3|also/now/stand/and see|1Sa.12.16
-וְכָל יִשְׂרָאֵל שָׁמְעוּ לֵאמֹר|0|and all/Yisrael/they heard/saying|1Sa.13.4
-וְשֵׁם שְׁתֵּי בְנֹתָיו|1|and the name of/two/his daughters|1Sa.14.49
-כְּכַלֹּתוֹ לְהַעֲלוֹת הָעֹלָה|2|when he finished/to offer up/the burnt offering|1Sa.13.10
-וַיִּהְיוּ בְּנֵי שָׁאוּל|0|and they were/sons of/Shaul|1Sa.14.49
-כִּי הִתְאַבֵּל שְׁמוּאֵל|2|for/he mourned/Shmuel|1Sa.15.35
-כִּי לֹא שָׁמַרְתָּ|2|for/not/you have kept|1Sa.13.14
-וְלָמָּה לֹא שָׁמַעְתָּ|2|and why?/not/did you listen|1Sa.15.19
-וּמִיַּד מִי לָקַחְתִּי כֹפֶר|2|and from the hand of/whom?/have I taken/a ransom|1Sa.12.3`,
-`וְאִם כֹּה אֹמַר לָעֶלֶם|3|and if/thus/I will say/to the young man|1Sa.20.22
-וּבָא הָאֲרִי וְאֶת הַדּוֹב|1|and it came/the lion/and with/the bear|1Sa.17.34
-וַיֹּאמֶר דָּוִד אֶל שָׁאוּל|0|and he said/David/to/Shaul|1Sa.18.18
-כִּי לְחָרֵף אֶת יִשְׂרָאֵל|3|for/to defy/·/Yisrael|1Sa.17.25
-אֵת כָּל הַדְּבָרִים|2|·/all/the words|1Sa.19.7
-וַהֲסִרֹתִי אֶת רֹאשְׁךָ מֵעָלֶיךָ|2|and I will remove/·/your head/from on you|1Sa.17.46
-וְרָוַח לְשָׁאוּל וְטוֹב לוֹ|1|and it was relief/to Shaul/and good/to him|1Sa.16.23
-וַיָּטֶל שָׁאוּל אֶת הַחֲנִית עָלָיו|3|and he threw/Shaul/·/the spear/on him|1Sa.20.33
-כִּי אֶהְיֶה חָתָן|2|that/I will be/a son-in-law|1Sa.18.18
+וַיָּרִעוּ כָל יִשְׂרָאֵל|0|and they shouted/all/Yisrael|1Sa.4.5
+וּמְעִיל קָטֹן תַּעֲשֶׂה לּוֹ אִמּוֹ|0|and a robe/small/she made/for him/his mother|1Sa.2.19`,
+`וַיִּנָּהוּ כָּל בֵּית יִשְׂרָאֵל|0|and they mourned/all/the house of/Yisrael|1Sa.7.2
+וּמְשַׁחְתּוֹ לְנָגִיד עַל עַמִּי יִשְׂרָאֵל|1|and you will anoint him/to ruler/over/my people/Yisrael|1Sa.9.16
+אֲשֶׁר הֲשֵׁבֹתֶם לוֹ אָשָׁם|3|which/you have sent back/to him/a guilt offering|1Sa.6.8
+וְדָאַג לָכֶם לֵאמֹר|0|and he is anxious/to you/saying|1Sa.10.2
+טְלֵה חָלָב אֶחָד|0|a lamb of/milk/one|1Sa.7.9
+אֵת מִשְׁפַּט הַמְּלֻכָה|2|·/the right of/the kingship|1Sa.10.25
+וַאֲסַרְתֶּם אֶת הַפָּרוֹת בָּעֲגָלָה|2|and you will harness/·/the cows/on the cart|1Sa.6.7
+קֹצְרִים קְצִיר חִטִּים|2|harvesting/the harvest of/wheat|1Sa.6.13
+וְלִפְנֵיהֶם נֵבֶל וְתֹף וְחָלִיל וְכִנּוֹר|4|and before them/lyre/and tambourine/and flute/and harp|1Sa.10.5
+וַיָּרִעוּ כָל הָעָם וַיֹּאמְרוּ|0|and they shouted/all/the people/and they said|1Sa.10.24
+חֲמִשָּׁה טְחֹרֵי זָהָב|1|five/the tumors of/gold|1Sa.6.4
+כְּהַפְנֹתוֹ שִׁכְמוֹ לָלֶכֶת מֵעִם שְׁמוּאֵל|1|when he turned/his shoulder/to go/from with/Shmuel|1Sa.10.9
+נִמְצְאוּ הָאֲתֹנוֹת אֲשֶׁר הָלַכְתָּ לְבַקֵּשׁ|1|they have been found/the she-asses/which/you went/to seek|1Sa.10.2
+לְבַקֵּשׁ אֶת הָאֲתֹנוֹת|2|to seek/·/the she-asses|1Sa.10.14
+וּתְשׁוּרָה אֵין לְהָבִיא|0|and a gift/there not/to bring|1Sa.9.7
+שְׁתֵּי פָרוֹת עָלוֹת|1|two/cows/nursing|1Sa.6.10
+וַיְהִי שֶׁם בְּנוֹ הַבְּכוֹר יוֹאֵל|4|and it was/the name of/his son/the firstborn/Yoel|1Sa.8.2
+וַיִשַּׁרְנָה הַפָּרוֹת בַּדֶּרֶךְ|0|and they were straight/the cows/in the road|1Sa.6.12
+עֹלִים בְּמַעֲלֵה הָעִיר|1|going up/on the ascent of/the city|1Sa.9.11
+וְחָלַפְתָּ מִשָּׁם וָהָלְאָה|0|and you will pass on/from there/and beyond|1Sa.10.3`,
+`וַיָּבֹא הָעָם אֶל הַיַּעַר|3|and it came/the people/into/the forest|1Sa.14.26
+וַיִּצָּעֲקוּ הָעָם אַחֲרֵי שָׁאוּל|0|and they were summoned/the people/after/Shaul|1Sa.13.4
+וַיֹּאֶל שָׁאוּל אֶת הָעָם לֵאמֹר|0|and he had put under oath/Shaul/·/the people/saying|1Sa.14.24
+הִתְיַצְּבוּ וְאִשָּׁפְטָה אִתְּכֶם|0|present yourselves/so let me enter into judgment/with you|1Sa.12.7
+וְהַחֲרַמְתֶּם אֶת כָּל אֲשֶׁר לוֹ|0|and you will totally destroy/·/all/that/to it|1Sa.15.3
+רְאוּ נָא כִּי אֹרוּ עֵינַי|3|see/please/that/they brightened/my eyes|1Sa.14.29
+כַּחוֹל אֲשֶׁר עַל שְׂפַת הַיָּם|0|like the sand/which/on/the shore of/the sea|1Sa.13.5
+וַיִּקַּח צֶמֶד בָּקָר וַיְנַתְּחֵהוּ|1|and he took/a pair of/ox/and he cut in pieces it|1Sa.11.7
+וַאֲנִי זָקַנְתִּי וָשַׂבְתִּי|1|and I/I am old/and I am gray haired|1Sa.12.2
+וְהִנֵּה הֶהָמוֹן נָמוֹג|2|and there/the multitude/it melted away|1Sa.14.16
+וּמִיַּד מִי לָקַחְתִּי כֹפֶר|3|and from the hand of/whom/I have taken/a ransom|1Sa.12.3
+אֲשֶׁר לֹא יוֹעִילוּ וְלֹא יַצִּילוּ|2|which/not/they will benefit/and not/they will rescue|1Sa.12.21
+וְגַם נֵצַח יִשְׂרָאֵל|1|and also/the eminence of/Yisrael|1Sa.15.29
+וְשָׁאוּל לָכַד הַמְּלוּכָה|2|and Shaul/he had taken/the kingship|1Sa.14.47
+וְעֵד מְשִׁיחוֹ הַיּוֹם הַזֶּה|1|and a witness/his anointed/the day/this|1Sa.12.5
+כֵּן תִּשְׁכַּל מִנָּשִׁים|1|so/she will become childless/from women|1Sa.15.33
+גֹּלּוּ אֵלַי הַיּוֹם|0|roll/to me/this day|1Sa.14.33
+וַיִּפְדּוּ הָעָם אֶת יוֹנָתָן|0|and they redeemed/the people/·/Yonatan|1Sa.14.45
+וְשֵׁן הַסֶּלַע מֵהָעֵבֶר|0|and the tooth of/the rock/from the other side|1Sa.14.4
+וְהָיְתָה הַפְּצִירָה פִים|1|and it was/the charge/two thirds of a shekel|1Sa.13.21`,
+`לֹא יָדַע מְאוּמָה|2|not/he knew/anything|1Sa.20.39
+נָתְנוּ לְדָוִד רְבָבוֹת|2|they have ascribed/to David/ten thousands|1Sa.18.8
+וַיִּטֹּשׁ דָּוִד אֶת הַכֵּלִים מֵעָלָיו|0|and he left/David/·/the baggage/from with him|1Sa.17.22
+וְהָאִישׁ נֹשֵׂא הַצִּנָּה|2|and the man/bearer/of the body shield|1Sa.17.41
+וְלָקַח דָּוִד אֶת הַכִּנּוֹר|3|and he took/David/·/the harp|1Sa.16.23
+וַיַּךְ אֶת הַחֲנִית|2|and he struck/·/the spear|1Sa.19.10
+מִיכַל אִשְׁתּוֹ לֵאמֹר|0|Michal/his wife/saying|1Sa.19.11
 מְצָא נָא אֶת הַחִצִּים|3|find/please/·/the arrows|1Sa.20.36
-וַיָּבֹא דָוִד אֶל שָׁאוּל|3|and he came/David/to/Shaul|1Sa.16.21
-וְיִשְׂרָאֵל עֹמְדִים אֶל הָהָר|3|and Yisrael/standing/to/the mountain|1Sa.17.3
-וְלָמָּה תֶחֱטָא בְּדָם נָקִי|1|and why?/will you sin/against blood/innocent|1Sa.19.5
-וְאֵת בֵּית אָבִיו|2|·/the house of/his father|1Sa.17.25
+וַיָּטֶל שָׁאוּל אֶת הַחֲנִית|0|and he threw/Shaul/·/the spear|1Sa.18.11
 וְאֵת כְּבִיר הָעִזִּים|1|·/the quilt of/goat hair|1Sa.19.13
-וְכִרְאוֹת שָׁאוּל אֶת דָּוִד|1|and just as saw/Shaul/·/David|1Sa.17.55
-וְהִנֵּה אֶשְׁלַח אֶת הַנַּעַר|1|and there/I will send/·/the lad|1Sa.20.21
-בְּרוּ לָכֶם אִישׁ|2|commission/for yourselves/a man|1Sa.17.8
-אֶת לַהֲקַת הַנְּבִיאִים נִבְּאִים|2|·/the company of/the prophets/prophesying|1Sa.19.20
-אֲשֶׁר יִרְאֶה הָאָדָם|1|which/he sees/man|1Sa.16.7`,
-`חֲנִית אוֹ חָרֶב|0|a spear/or/a sword|1Sa.21.9
-וְכֹל אֲשֶׁר לְךָ|0|and all/that/to you|1Sa.25.6
-וַיְשַׁמַּע שָׁאוּל אֶת כָּל הָעָם|1|and he summoned/Shaul/·/all/the people|1Sa.23.8
-וְאַתָּה הִגַּדְתָּ הַיּוֹם|2|and you/you have told/this day|1Sa.24.19
-וְכָל בֵּית אָבִיךָ|0|and all/the house of/your father|1Sa.22.16
-לֹא תִהְיֶה בָּךְ|1|not/it will be/on you|1Sa.24.13
-וְלֹא הִגִּידָה לּוֹ|1|and not/she told/to him|1Sa.25.36
-וַיֹּאמֶר דָּוִד לְאֶבְיָתָר|2|and he said/David/to Evyatar|1Sa.22.22
-וְיִמְצְאוּ הַנְּעָרִים חֵן בְּעֵינֶיךָ|1|and let them find/the young men/favor/in your view|1Sa.25.8
-כַּאֲשֶׁר שָׁב שָׁאוּל|2|just when/he returned/Shaul|1Sa.24.2
-כָּל יְמֵי הִתְהַלַּכְנוּ אִתָּם|1|all/days/we went about/with them|1Sa.25.15
-לְהָסֵךְ אֶת רַגְלָיו|2|to cover/·/his feet|1Sa.24.4
-כִּי כָלְתָה הָרָעָה אֶל אֲדֹנֵינוּ|4|for/it has been determined/evil/against/our master|1Sa.25.17
-לָמָּה תִשְׁמַע אֶת דִּבְרֵי אָדָם|3|why?/do you listen to/·/the words of/someone|1Sa.24.10
-כִּי גַם יָדָם עִם דָּוִד|2|for/also/their hand/with/David|1Sa.22.17
-וְאַתָּה שָׁלוֹם וּבֵיתְךָ שָׁלוֹם|2|and you/peace/and your house/peace|1Sa.25.6
-וְלוֹ צֹאן שְׁלֹשֶׁת אֲלָפִים|2|and to him/sheep/three/thousand|1Sa.25.2
-הַיּוֹם רַבּוּ עֲבָדִים|2|this day/they are many/servants|1Sa.25.10
-וַיֵּלֶךְ דָּוִד מִשָּׁם|0|and he went/David/from there|1Sa.22.1
-וְהוּא בֶּן בְּלִיַּעַל|2|and he/a son of/worthlessness|1Sa.25.17`,
-`הִנֵּה הִסְכַּלְתִּי וָאֶשְׁגֶּה|2|here/I have behaved foolishly/and I have gone astray|1Sa.26.21
-כִּי מָה רָאִית|2|for/what?/have you seen|1Sa.28.13
-כִּי לֹא אָכַל לֶחֶם|2|for/not/he had eaten/food|1Sa.28.20
-כִּי לֹא אָבוֹא וְנִלְחַמְתִּי|3|that/not/I will go/and I will fight|1Sa.29.8
-גַּם בַּחֲלֹמוֹת גַּם בָּאוּרִים|1|neither/by dreams/nor/by Urim|1Sa.28.6
-לְבַקֵּשׁ אֶת פַּרְעֹשׁ אֶחָד|3|to seek/·/a flea/one|1Sa.26.20
-כִּי לֹא מָצָאתִי בְךָ רָעָה|2|for/not/I have found/in you/evil|1Sa.29.6
-וְלֹא יִהְיֶה לָּנוּ לְשָׂטָן|1|and not/he will become/of us/an adversary|1Sa.29.4
-כִּי בָא אַחַד הָעָם|3|if/he came/one of/the people|1Sa.26.15
-גַּם כֹּחַ לֹא הָיָה בוֹ|3|also/strength/not/it was/in him|1Sa.28.20
-כִּי מֶה עָשִׂיתִי|2|for/what?/have I done|1Sa.26.18
-וּכְחֵלֶק הַיֹּשֵׁב עַל הַכֵּלִים|3|and like the share of/the remained/with/the baggage|1Sa.30.24
-וַיַּגֵּשׁ אֶבְיָתָר אֶת הָאֵפֹד|0|and he brought near/Evyatar/·/the ephod|1Sa.30.7
-כֹּה עָשָׂה דָוִד וְכֹה מִשְׁפָּטוֹ|4|thus/he has done/David/and thus/his practice|1Sa.27.11
-מִיּוֹם אֲשֶׁר הָיִיתִי לְפָנֶיךָ|3|from day/when/I was/before you|1Sa.29.8
-אִישׁ זָקֵן עֹלֶה|0|a man/old/coming up|1Sa.28.14
-וַיִּלְבַּשׁ בְּגָדִים אֲחֵרִים|0|and he was clothed/garments/other|1Sa.28.8
-כִּי כְּחֵלֶק הַיֹּרֵד בַּמִּלְחָמָה|3|for/like the share of/the went down/in the battle|1Sa.30.24
-וָאֶשְׁמַע אֶת דְּבָרֶיךָ|0|and I have listened to/·/your words|1Sa.28.21
-דָּוִד וּשְׁתֵּי נָשָׁיו|1|David/and two/his wives|1Sa.27.3`,
-`וָאֶקַּח הַנֵּזֶר אֲשֶׁר עַל רֹאשׁוֹ|0|and I took/the crown/which/on/his head|2Sa.1.10
-וַיֹּאמֶר אֵלָיו דָּוִד|0|and he said/to him/David|2Sa.1.16
-וַיִּשְׁלַח מַלְאָכִים אַחֲרֵי אַבְנֵר|3|and he sent/messengers/after/Avner|2Sa.3.26
-כִּי מֵת אַבְנֵר בְּחֶבְרוֹן|3|that/he had died/Avner/in Chevron|2Sa.4.1
-וַיֵּלֶךְ אִתָּהּ אִישָׁהּ|2|and he went/with her/her husband|2Sa.3.16
-וְדָוִד וְכָל בֵּית יִשְׂרָאֵל|2|and David/and all/the house of/Yisrael|2Sa.6.5
-וַיִּקְחוּ אֶת רֹאשׁוֹ|2|and they took/·/his head|2Sa.4.7
-וַיֹּאמֶר אֵלָיו אַבְנֵר לֵךְ שׁוּב|0|and he said/to him/Avner/go/return|2Sa.3.16
-וַיֵּצֵא יוֹאָב מֵעִם דָּוִד|0|and he went out/Yoav/from with/David|2Sa.3.26
-וְלֹא אָבָה דָוִד|1|and not/he was willing/David|2Sa.6.10
-וַיִּשְׁלַח דָּוִד מַלְאָכִים|1|and he sent/David/messengers|2Sa.3.14
-וַיִּקְרָא לַמָּקוֹם הַהוּא|1|and someone called/the place/that|2Sa.2.16
-כִּי לֹא יִחְיֶה|2|that/not/he will live|2Sa.1.10
-אַף כִּי אֲנָשִׁים רְשָׁעִים|2|indeed?/if/men/wicked|2Sa.4.11
-וְאֶת כָּל בֵּיתוֹ|2|·/all/his household|2Sa.6.11
-אֲשֶׁר נָטָה לוֹ|1|which/he had pitched/for it|2Sa.6.17
-וַיִּשְׁלַח דָּוִד מַלְאָכִים|0|and he sent/David/messengers|2Sa.2.5
-כִּי אִם הֱסִירְךָ|2|that/except/he will turn aside you|2Sa.5.6
-כִּי מָרָה תִהְיֶה|2|that/bitter/it will be|2Sa.2.26
-וְרַגְלֶיךָ לֹא לִנְחֻשְׁתַּיִם הֻגָּשׁוּ|0|and your feet/not/to bronze fetters/they were brought near|2Sa.3.34`,
-`כִּי בֶן מָוֶת|2|for/a son of/death|2Sa.12.5
-וַיַּעַרְכוּ אֲרָם לִקְרַאת דָּוִד|3|and they deployed/Aram/to meet/David|2Sa.10.17
-וְשָׁכַב עִם נָשֶׁיךָ|2|and he will lie/with/your wives|2Sa.12.11
-וַיָּשָׁב דָּוִד וְכָל הָעָם|1|and he returned/David/and all/the people|2Sa.12.31
-וַיָּקֻמוּ זִקְנֵי בֵיתוֹ עָלָיו|2|and they stood/elders of/his house/with him|2Sa.12.17
-וַיְהִי אַחֲרֵי כֵן|0|and it was/after/thus|2Sa.10.1
+חֵרַפְתִּי אֶת מַעַרְכוֹת יִשְׂרָאֵל|2|I defy/·/the battle lines of/Yisrael|1Sa.17.10
+וַיַּךְ בָּהֶם מַכָּה גְדוֹלָה|2|and he defeated/them/a defeat/great|1Sa.19.8
+וְשִׁלַּשְׁתָּ תֵּרֵד מְאֹד|0|and you will do three times/you will come down/exceedingly|1Sa.20.19
+וְהוּא יָרָה הַחֵצִי|2|and he/he shot/the arrow|1Sa.20.36
+כִּי לֹא בְּחֶרֶב וּבַחֲנִית|3|that/not/by sword/and by spear|1Sa.17.47
+וַיַּלְבֵּשׁ שָׁאוּל אֶת דָּוִד מַדָּיו|4|and he clothed/Shaul/·/David/his garments|1Sa.17.38
+וַיִּקַּח מִשָּׁם אֶבֶן וַיְקַלַּע|3|and he took/from there/a stone/and he slung|1Sa.17.49
+הַעֲלוּ אֹתוֹ בַמִּטָּה אֵלַי|2|bring up/him/on the bed/to me|1Sa.19.15
+וְכוֹבַע נְחֹשֶׁת עַל רֹאשׁוֹ|0|and a helmet of/bronze/on/his head|1Sa.17.5
+גַּם אֶת הָאֲרִי גַּם הַדּוֹב|4|both/·/the lion/as well as/the bear|1Sa.17.36`,
+`וְלֹא נִפְקַד לָהֶם מְאוּמָה|3|and not/it has been missing/to them/anything|1Sa.25.7
+נָתַן אֶת מִיכַל בִּתּוֹ|2|he had given/·/Michal/his daughter|1Sa.25.44
+שֹׁסִים אֶת הַגֳּרָנוֹת|2|plundering/·/the threshing floors|1Sa.23.1
+הַיּוֹם רַבּוּ עֲבָדִים|1|this day/they are many/servants|1Sa.25.10
+הִנֵּה אֲמָתְךָ לְשִׁפְחָה|1|here/your maidservant/to a maid|1Sa.25.41
+וַיַּחְגְּרוּ אִישׁ אֶת חַרְבּוֹ|0|and they girded on/everyone/·/his sword|1Sa.25.13
+אֶהְיֶה לְּךָ לְמִשְׁנֶה|2|I will become/to you/second in rank|1Sa.23.17
+וַיִּשְׁלַח דָּוִד וַיְדַבֵּר בַּאֲבִיגַיִל|3|and he sent/David/and he spoke/with Avigayil|1Sa.25.39
+וְיֹרֶדֶת בְּסֵתֶר הָהָר|1|and going down/in the cover of/the mountain|1Sa.25.20
+וַיְתָיו עַל דַּלְתוֹת הַשַּׁעַר|0|and he made marks/on/the doors of/the gate|1Sa.21.14
+וְהוּא בֶּן בְּלִיַּעַל|2|and he/a son of/worthlessness|1Sa.25.17
+לֹא תֵשֵׁב בַּמְּצוּדָה|2|not/you must remain/in the stronghold|1Sa.22.5
+וַיֵּשֶׁב דָּוִד בַּמִּדְבָּר בַּמְּצָדוֹת|3|and he dwelt/David/in the wilderness/in the strongholds|1Sa.23.14
+וַיְשַׁסַּע דָּוִד אֶת אֲנָשָׁיו בַּדְּבָרִים|0|and he reprimanded/David/·/his men/by the words|1Sa.24.8
+וַיְשַׁנּוֹ אֶת טַעְמוֹ בְּעֵינֵיהֶם|2|and he changed it/·/his sense/in their view|1Sa.21.14
+וְהָאִישׁ קָשֶׁה וְרַע מַעֲלָלִים|3|and the man/hard/and evil of/deeds|1Sa.25.3
+וַיִּפְגַּע הוּא בַּכֹּהֲנִים|0|and he fell/he/on the kohanim|1Sa.22.18
+חֲנִית אוֹ חָרֶב|0|a spear/or/a sword|1Sa.21.9
+וַיִּקֹּד דָּוִד אַפַּיִם אַרְצָה|0|and he bowed low/David/face/to ground|1Sa.24.9
+וְאֶת עַבְדּוֹ חָשַׂךְ מֵרָעָה|2|·/his servant/he has restrained/from evil|1Sa.25.39`,
+`וַיִּקֹּד אַפַּיִם אַרְצָה|0|and he bowed low/face/to ground|1Sa.28.14
+וַיַּגֵּשׁ אֶבְיָתָר אֶת הָאֵפֹד|3|and he brought near/Evyatar/·/the ephod|1Sa.30.7
+כַּאֲשֶׁר יִרְדֹּף הַקֹּרֵא|2|just as/someone pursues/the partridge|1Sa.26.20
+וַיִּפֹּל מְלֹא קוֹמָתוֹ אַרְצָה|1|and he fell/the fullness of/his stature/to ground|1Sa.28.20
+תַּחַת אֲשֶׁר יָקְרָה נַפְשִׁי בְּעֵינֶיךָ|2|because/that/it was precious/my life/in your view|1Sa.26.21
+עַתָּה אֶסָּפֶה יוֹם אֶחָד|1|now/I will be swept away/a day/one|1Sa.27.1
+כִּי נִבְהַל מְאֹד|1|that/he was terrified/exceedingly|1Sa.28.21
+הִנֵּה הִסְכַּלְתִּי וָאֶשְׁגֶּה|1|here/I have behaved foolishly/and I have gone astray|1Sa.26.21
+וְלֹא אָבָה נֹשֵׂא כֵלָיו|1|and not/he was willing/bearer of/his armor|1Sa.31.4
+וַתֵּצֶר לְדָוִד מְאֹד|0|and it was distress/to David/exceedingly|1Sa.30.6
+אִם יִקְּרֵךְ עָוֹן|1|if/it will happen to you/punishment|1Sa.28.10
+וְלֹא יִהְיֶה לָּנוּ לְשָׂטָן|3|and not/he will become/of us/an adversary|1Sa.29.4
+אֶת הַגְּדוּד הַבָּא עָלֵינוּ|1|·/the marauding band/which came/on us|1Sa.30.23
+וַיַּכֵּר שָׁאוּל אֶת קוֹל דָּוִד|0|and he recognized/Shaul/·/the voice of/David|1Sa.26.17
+הֵסִיר הָאֹבוֹת וְאֶת הַיִּדְּעֹנִים|3|he had removed/the necromancers/·/the soothsayers|1Sa.28.3
+לְבַקֵּשׁ אֶת פַּרְעֹשׁ אֶחָד|2|to seek/·/a flea/one|1Sa.26.20
+וַיִּקְבְּרוּ תַחַת הָאֶשֶׁל|2|and they buried/under/the tamarisk tree|1Sa.31.13
+וַיַּעַן כָּל אִישׁ רָע וּבְלִיַּעַל|4|and he answered/every/man/evil/and worthlessness|1Sa.30.22
+אֶרְדֹּף אַחֲרֵי הַגְּדוּד הַזֶּה|2|I will pursue/after/the marauding band/this|1Sa.30.8
+וַיִּקְחוּ אֶת גְּוִיַּת שָׁאוּל|2|and they took/·/the corpse of/Shaul|1Sa.31.12`,
+`יָחֻלוּ עַל רֹאשׁ יוֹאָב|0|let them whirl/over/the head of/Yoav|2Sa.3.29
+נִשְׁעָן עַל חֲנִיתוֹ|2|leaning/on/his spear|2Sa.1.6
+חַלַּת לֶחֶם אַחַת|0|a cake of/bread/one|2Sa.6.19
+אוֹ כָל מְאוּמָה|2|or/all/anything|2Sa.3.35
+וַיִּפְגְּשׁוּם עַל בְּרֵכַת גִּבְעוֹן|0|and they met them/at/the pool of/Givon|2Sa.2.13
+וְהִנֵּה הָרֶכֶב וּבַעֲלֵי הַפָּרָשִׁים|3|and there/the chariotry/and the owners of/the horses|2Sa.1.6
+וּלְמִיכַל בַּת שָׁאוּל|0|and to Michal/the daughter of/Shaul|2Sa.6.23
+בְּכֹל אֲשֶׁר תְּאַוֶּה|2|over all/that/it desires|2Sa.3.21
+גַּם אֶתְמוֹל גַּם שִׁלְשׁוֹם|1|both/yesterday/as well as/three days ago|2Sa.5.2
+וְחַרְבּוֹ בְּצַד רֵעֵהוּ|1|and his sword/in the side of/his neighbor|2Sa.2.16
+וְלָדַעַת אֶת מוֹצָאֲךָ וְאֶת מוֹבָאֶךָ|2|and to know/·/your exit/·/your entrance|2Sa.3.25
+וּבְכִנֹּרוֹת וּבִנְבָלִים וּבְתֻפִּים|0|and on harps/and on lyres/and on tambourines|2Sa.6.5
+וְכָל הָעָם הִכִּירוּ|2|and all/the people/they paid regard|2Sa.3.36
+אֲשֶׁר אֵרַשְׂתִּי לִי|1|whom/I betrothed/to myself|2Sa.3.14
+וְאֶצְעָדָה אֲשֶׁר עַל זְרֹעוֹ|0|and an armlet/which/on/his arm|2Sa.1.10
+וַיַּצִּגוּ אֹתוֹ בִּמְקוֹמוֹ|0|and they set/it/in its place|2Sa.6.17
+הַמַּעֲלֶה עֲדִי זָהָב|1|who brought up/the ornament of/gold|2Sa.1.24
+וַיַּכֵּהוּ שָׁם הַחֹמֶשׁ|2|and he struck him/there/the belly|2Sa.3.27
+וַיְקַצְּצוּ אֶת יְדֵיהֶם וְאֶת רַגְלֵיהֶם|0|and they cut off/·/their hands/·/their feet|2Sa.4.12
+גַּשׁ פְּגַע בּוֹ|1|draw near/fall/on him|2Sa.1.15`,
+`עַד יְצַמַּח זְקַנְכֶם|2|until/it will grow back/your beard|2Sa.10.5
+אֵת שִׁלְטֵי הַזָּהָב|1|·/the shields of/gold|2Sa.8.7
+בְּכָל אֱדוֹם שָׂם נְצִבִים|3|in all/Edom/he put/garrisons|2Sa.8.14
+בַּעֲבוּר הַיֶּלֶד חַי צַמְתָּ וַתֵּבְךְּ|3|for the sake of/the child/alive/you fasted/and you wept|2Sa.12.21
+וְלֹא יֹסִיפוּ בְנֵי עַוְלָה לְעַנּוֹתוֹ|3|and not/they will repeat/sons of/injustice/to afflict it|2Sa.7.10
+אֵת כָּל הַגְּדוּלָּה|2|·/all/the greatness|2Sa.7.21
+וַיָּצָם דָּוִד צוֹם|2|and he fasted/David/a fast|2Sa.12.16
+אֶלֶף וּשְׁבַע מֵאוֹת פָּרָשִׁים|3|one thousand/and seven/hundred/horsemen|2Sa.8.4
+וַיִּכְרֹת אֶת מַדְוֵיהֶם בַּחֵצִי|2|and he cut off/·/their robes/at the middle|2Sa.10.4
+אֶת כִּבְשַׂת הָאִישׁ הָרָאשׁ|1|·/the ewe-lamb of/the man/poor|2Sa.12.4
 הוֹאֵל וּבָרֵךְ אֶת בֵּית עַבְדְּךָ|0|be willing/and bless/·/the house of/your servant|2Sa.7.29
-וְהֶעֱבִיר אוֹתָם בַּמַּלְבֵּן|0|and he caused to pass/them/in the brick mold|2Sa.12.31
-וְאַתָּה יָדַעְתָּ אֶת עַבְדְּךָ|3|and you/you know/·/your servant|2Sa.7.20
-וְהֹכַחְתִּיו בְּשֵׁבֶט אֲנָשִׁים|1|and I will reprove him/with a rod of/men|2Sa.7.14
-כֹּל אֲשֶׁר בִּלְבָבְךָ|2|all/that/in your heart|2Sa.7.3
 וַיְגַלַּח אֶת חֲצִי זְקָנָם|0|and he shaved/·/half of/their beard|2Sa.10.4
-כִּי הָיוּ הָאֲנָשִׁים|2|for/they were/the men|2Sa.10.5
-כִּי מֵת הַיָּלֶד|2|that/he had died/the child|2Sa.12.19
-הָיוּ כְּלֵי כֶסֶף וּכְלֵי זָהָב|1|they were/the articles of/silver/and the articles of/gold|2Sa.8.10
-אֶלֶף וּשְׁבַע מֵאוֹת פָּרָשִׁים|1|one thousand/and seven/hundred/horsemen|2Sa.8.4
-וְאִם בְּנֵי עַמּוֹן יֶחֱזְקוּ מִמְּךָ|3|and if/the people of/Ammon/they will be strong/for you|2Sa.10.11
-וַתָּבֹא אֲרַם דַּמֶּשֶׂק|0|and it came/Aram/Damesek|2Sa.8.5
-כִּי לֹא יָשַׁבְתִּי בְּבַיִת|2|for/not/I have dwelt/in a house|2Sa.7.6
-אֲשֶׁר לֹא חָמָל|2|that/not/he showed pity|2Sa.12.6`,
-`וְצֹאן וּשְׁפוֹת בָּקָר|0|and sheep/and the cheese of/herd|2Sa.17.29
-אַל נָא תְכַחֲדִי מִמֶּנִּי דָּבָר|4|may not/please/you hide/from me/anything|2Sa.14.18
-וַיִּתְקַע יוֹאָב בַּשֹּׁפָר|0|and he gave a blast/Yoav/on the trumpet|2Sa.18.16
-לָאִישׁ הַמַּגִּיד לוֹ|0|to the man/who had told/to him|2Sa.18.11
-וּמַדּוּעַ לֹא הִכִּיתוֹ שָׁם|2|and why?/not/did you strike him down/there|2Sa.18.11
-חָפוּ אִישׁ רֹאשׁוֹ|2|they covered/each/his head|2Sa.15.30
-וַיֹּאמֶר הַמֶּלֶךְ לְצָדוֹק|0|and he said/the king/to Tzadok|2Sa.15.25
-מִכַּף רַגְלוֹ וְעַד קָדְקֳדוֹ|0|from the sole of/his foot/and to/his scalp|2Sa.14.25
-שָׂם בְּפִי שִׁפְחָתְךָ|1|he put/in the mouth of/your maidservant|2Sa.14.19
-הִנֵּה יוֹשֵׁב בִּירוּשָׁלִַם|2|there/dwelling/in Yerushalayim|2Sa.16.3
-בּוֹכִים קוֹל גָּדוֹל|1|weeping/a voice/great|2Sa.15.23
-וַיַּצִּבוּ עָלָיו גַּל אֲבָנִים|3|and they set up/him over/a heap of/stones|2Sa.18.17
-וְעַל בֵּית אָבִי|2|and on/the house of/my father|2Sa.14.9
-וְאַל תָּסוּכִי שֶׁמֶן|2|and may not/you anoint yourself/oil|2Sa.14.2
-וַיֹּאמְרוּ תְּנִי אֶת מַכֵּה אָחִיו|1|and they have said/deliver up/·/struck down/his brother|2Sa.14.7
-פֶּן יְבֻלַּע לַמֶּלֶךְ|2|lest/it should be swallowed up/to the king|2Sa.17.16
-וַיֹּאמֶר לוֹ יוֹאָב|0|and he said/to him/Yoav|2Sa.18.20
-וְשָׁקַל אֶת שְׂעַר רֹאשׁוֹ|2|and he weighed/·/the hair of/his head|2Sa.14.26
+וְהֶעֱבִיר אוֹתָם בַּמַּלְבֵּן|2|and he caused to pass/them/in the brick mold|2Sa.12.31
+וַיְעַקֵּר דָּוִד אֶת כָּל הָרֶכֶב|0|and he hamstrung/David/·/all/the chariotry|2Sa.8.4
+אֶת עִיר הַמְּלוּכָה|2|·/the city of/royalty|2Sa.12.26
+וְלֹא בָרָא אִתָּם|1|and not/he ate/with them|2Sa.12.17
+כִּי נִגְּפוּ לִפְנֵי יִשְׂרָאֵל|1|that/they were defeated/before/Yisrael|2Sa.10.19
+אֲשֶׁר פָּדִיתָ לְּךָ מִמִּצְרַיִם|1|which/you redeemed/for yourself/from Egypt|2Sa.7.23
+וַיָּבֹא הֵלֶךְ לְאִישׁ הֶעָשִׁיר|1|and he came/a traveler/to man/rich|2Sa.12.4
+וַיָּשֶׂם בֶּאֱדוֹם נְצִבִים|2|and he put/in Edom/garrisons|2Sa.8.14`,
+`וַיִּנָּצוּ שְׁנֵיהֶם בַּשָּׂדֶה|0|and they struggled together/two of them/in the field|2Sa.14.6
+וַיְהִי הַקֶּשֶׁר אַמִּץ|1|and it was/the conspiracy/strong|2Sa.15.12
 אֶת דְּבַר אֲמָתוֹ|2|·/the word of/his maidservant|2Sa.14.15
-וַיִּשְׁלַח אַבְשָׁלוֹם אֶל יוֹאָב|3|and he sent/Avshalom/to/Yoav|2Sa.14.29`,
-`וַחֲמֵשֶׁת עָשָׂר בָּנָיו וְעֶשְׂרִים עֲבָדָיו|3|and five/teen/his sons/and twenty/his servants|2Sa.19.18
-וַתִּדְבַּק יָדוֹ אֶל הַחֶרֶב|3|and it cleaved/his hand/to/the sword|2Sa.23.10
-וַיַּעַל דָּוִד כִּדְבַר גָּד|0|and he went up/David/according to the word of/Gad|2Sa.24.19
-לְהַכּוֹת אֶת דָּוִד|2|to strike down/·/David|2Sa.21.16
-כִּי קָרוֹב הַמֶּלֶךְ אֵלַי|2|for/close/the king/to me|2Sa.19.43
-וַיַּעֲבֹר הַמֶּלֶךְ הַגִּלְגָּלָה|1|and he passed over/the king/to Gilgal|2Sa.19.41
-וַיִּשְׁתַּחוּ לַמֶּלֶךְ אַפָּיו|1|and he bowed down/to the king/his face|2Sa.24.20
-פֶּן מָצָא לוֹ עָרִים בְּצֻרוֹת|3|lest/he has found/for himself/cities/fortified|2Sa.20.6
-וְנִחַת קֶשֶׁת נְחוּשָׁה|0|and it will stretch/a bow of/bronze|2Sa.22.35
-לֹא תֵצֵא עוֹד אִתָּנוּ לַמִּלְחָמָה|1|not/you will go out/again/with us/for battle|2Sa.21.17
-כִּי יָדַע עַבְדְּךָ|2|for/he knows/your servant|2Sa.19.21
-וִיהוּדָה בָּא הַגִּלְגָּלָה|0|and Yehudah/it came/to Gilgal|2Sa.19.16
-וַיַּעַל עַל עֲלִיַּת הַשַּׁעַר|3|and he went up/to/the upper room of/the gate|2Sa.19.1
-כִּי אַתָּה נֵירִי|2|for/you/my lamp|2Sa.22.29
-כִּי לֹא כֵן בֵּיתִי|3|for/not/thus/my house?|2Sa.23.5
-לַעֲבִיר אֶת בֵּית הַמֶּלֶךְ|2|to bring over/·/the household of/the king|2Sa.19.19
-עַל אֲשֶׁר הֵמִית|2|on/that/he put to death|2Sa.21.1
-יוּמַת אִישׁ בְּיִשְׂרָאֵל|0|will he be put to death?/anyone/in Yisrael|2Sa.19.23
-וּלְכָל הָעָם הִגִּידוּ לֵאמֹר|0|and to all/the people/people told/saying|2Sa.19.9
-וַיֵּצְאוּ אַחֲרָיו אַנְשֵׁי יוֹאָב|0|and they went out/after him/the men of/Yoav|2Sa.20.7`,
-`וַיַּעַן הַמֶּלֶךְ וַיֹּאמֶר|1|and he answered/the king/and he said|1Ki.3.27
-וְהוּא יָרַד לִקְרָאתִי הַיַּרְדֵּן|1|and he/he came down/to meet me/the Yarden|1Ki.2.8
-וְשַׁאֲלִי לוֹ אֶת הַמְּלוּכָה|0|and ask/for him/·/the kingship|1Ki.2.22
-וַהֲסִירֹתָ דְּמֵי חִנָּם|0|and you will remove/the blood of/without cause|1Ki.2.31
-יִהְיֶה עִם שְׁלֹמֹה|2|he will be/with/Shlomo|1Ki.1.37
-כִּי לֹא יָשִׁיב|2|for/not/he will turn away|1Ki.2.17
-לְכִי אִיעָצֵךְ נָא|0|come/let me counsel you/please|1Ki.1.12
-וְעַתָּה אַל תְּנַקֵּהוּ|2|and therefore/may not/you leave unpunished him|1Ki.2.9
-וַיְצַו אֶת שְׁלֹמֹה בְנוֹ|3|and he commanded/·/Shlomo/his son|1Ki.2.1
+וְלוֹ בְאֵר בַּחֲצֵרוֹ|1|and to him/a well/in his courtyard|2Sa.17.18
+אֵין בְּשׂוֹרָה מֹצֵאת|1|not/good news/finding|2Sa.18.22
+לְבִלְתִּי יִדַּח מִמֶּנּוּ|1|to not/he will be cast out/from him|2Sa.14.14
+לֹא יִכָּחֵד מִן הַמֶּלֶךְ|1|not/it is hidden/from/the king|2Sa.18.13
+וְאֶל בְּשׂוֹרָה טוֹבָה|1|and with/news/good|2Sa.18.27
+וְהַלֶּחֶם וְהַקַּיִץ לֶאֱכוֹל הַנְּעָרִים|1|and the bread/and the summer fruit/to eat/the young men|2Sa.16.2
+וַיִּנָּגְפוּ שָׁם עַם יִשְׂרָאֵל|0|and they were defeated/there/the people of/Yisrael|2Sa.18.7
+וְאַבְשָׁלוֹם רֹכֵב עַל הַפֶּרֶד|3|and Avshalom/riding/on/the mule|2Sa.18.9
+וַיַּחֲבֹשׁ אֶת הַחֲמוֹר|0|and he saddled/·/the donkey|2Sa.17.23
+פֶּן יְבֻלַּע לַמֶּלֶךְ|1|lest/it should be swallowed up/to the king|2Sa.17.16
+וַיֶּרֶב הַיַּעַר לֶאֱכֹל בָּעָם|1|and it increased/the forest/to consume/among the people|2Sa.18.8
+לְהַצִּיל אֶת אֲמָתוֹ|2|to deliver/·/his maidservant|2Sa.14.16
+וְהַפֶּרֶד אֲשֶׁר תַּחְתָּיו|0|and the mule/which/under him|2Sa.18.9
+אֶת גַּחַלְתִּי אֲשֶׁר נִשְׁאָרָה|1|·/my coal/which/it is left|2Sa.14.7
+הָבוּ לָכֶם עֵצָה|0|give/for yourselves/counsel|2Sa.16.20
+וְהַיּוֹם אֲנִיעֲךָ עִמָּנוּ לָלֶכֶת|1|and this day/I will make you wander/with us/to go|2Sa.15.20
+הִנֵּה בְנִי אֲשֶׁר יָצָא מִמֵּעַי|4|here/my son/who/he went out/from my inward parts|2Sa.16.11`,
+`וְלֹא אָבָה לִשְׁתּוֹתָם|1|and not/he was willing/to drink them|2Sa.23.16
+הִנֵּה הַמֶּלֶךְ בֹּכֶה וַיִּתְאַבֵּל|3|here/the king/weeping/and he mourned|2Sa.19.2
+וַיָּבֹאוּ מִבְצַר צֹר|1|and they came/the fortress of/Tzor|2Sa.24.7
+וַיָּסֶת אֶת דָּוִד בָּהֶם לֵאמֹר|0|and he incited/·/David/against them/saying|2Sa.24.1
+וְהַמֹּרִגִּים וּכְלֵי הַבָּקָר|0|and the threshing-sledges/and the equipment of/the ox|2Sa.24.22
+בֹּקֶר לֹא עָבוֹת|2|morning/not/clouds|2Sa.23.4
+וַיִּשְׁפְּכוּ סֹלְלָה אֶל הָעִיר|1|and they poured out/a mound/against/the city|2Sa.20.15
+וַיָּבֹאוּ וַיָּצֻרוּ עָלָיו|1|and they came/and they laid siege/on him|2Sa.20.15
+לֵךְ מְנֵה אֶת יִשְׂרָאֵל|1|go/count/·/Yisrael|2Sa.24.1
+וְיוֹאָב חָגוּר מִדּוֹ לְבֻשׁוּ|3|and Yoav/girded/his robe/his clothing|2Sa.20.8
+וַתְּהִי הַתְּשֻׁעָה בַּיּוֹם הַהוּא לְאֵבֶל|1|and it became/the deliverance/on the day/that/mourning|2Sa.19.3
+וְהוּא עוֹרֵר אֶת חֲנִיתוֹ|3|and he/he wielded/·/his spear|2Sa.23.18
+וְאִישׁ יְהוּדָה דָּבְקוּ בְמַלְכָּם|2|and the man of/Yehudah/they clung/to their king|2Sa.20.2
+מָגִנִּי וְקֶרֶן יִשְׁעִי|2|my shield/and the horn of/my salvation|2Sa.22.3
+וַיִּתְגַּנֵּב הָעָם בַּיּוֹם הַהוּא|0|and it acted stealthily/the people/on the day/that|2Sa.19.4
+בְּנֵי מִיכַל בַּת שָׁאוּל|1|sons of/Michal/the daughter of/Shaul|2Sa.21.8
+וְאֶת בְּגָדָיו לֹא כִבֵּס|3|·/his clothes/not/he had washed|2Sa.19.25
+וְכִלְכַּלְתִּי אֹתְךָ עִמָּדִי|0|and I will supply/you/with me|2Sa.19.34
+וַיִּתְגָּעַשׁ וַתִּרְעַשׁ הָאָרֶץ|0|and it shook back and forth/and it quaked/the earth|2Sa.22.8
+וְנִחַת קֶשֶׁת נְחוּשָׁה|0|and it will stretch/a bow of/bronze|2Sa.22.35`,
+`אֲשֶׁר פָּדָה אֶת נַפְשִׁי|1|who/he has ransomed/·/my life|1Ki.1.29
+וְגַם הוּא טוֹב תֹּאַר מְאֹד|3|and also/he/good of/appearance/very|1Ki.1.6
+וַיְגָרֶשׁ שְׁלֹמֹה אֶת אֶבְיָתָר|0|and he drove out/Shlomo/·/Evyatar|1Ki.2.27
+וַיַּחֲבֹשׁ אֶת חֲמֹרוֹ|0|and he saddled/·/his donkey|1Ki.2.40
+אֲשֶׁר לֹא יִמָּנֶה וְלֹא יִסָּפֵר|2|which/not/it will be numbered/and not/it will be counted|1Ki.3.8
+וַיִּזְבַּח שׁוֹר וּמְרִיא וְצֹאן לָרֹב|2|and he has sacrificed/ox/and fatling/and sheep/to abundance|1Ki.1.19
+וָאָעִד בְּךָ לֵאמֹר|0|and I did warn/you/saying|1Ki.2.42
+וַיִּזְבַּח שׁוֹר וּמְרִיא וְצֹאן לָרֹב|2|and he has sacrificed/ox/and fatling/and sheep/to abundance|1Ki.1.25
 זוּלָתִי שְׁתַּיִם אֲנַחְנוּ|0|except/two/we|1Ki.3.18
-אֶת הַחֶסֶד הַגָּדוֹל הַזֶּה|1|·/the covenant loyalty/great/this|1Ki.3.6
-גִּזְרוּ אֶת הַיֶּלֶד הַחַי|0|cut/·/the child/living|1Ki.3.25
-וַיֻּגַּד לַמֶּלֶךְ שְׁלֹמֹה|1|and it was told/to the king/Shlomo|1Ki.2.29
-הִנֵּה נָתַתִּי לְךָ|1|here/I give/to you|1Ki.3.12
-וְאִם רָעָה תִמָּצֵא בוֹ|1|and if/evil/it will be found/in him|1Ki.1.52
-כִּי שְׁלֹמֹה בְנֵךְ יִמְלֹךְ אַחֲרַי|1|that/Shlomo/your son/he will reign/after me|1Ki.1.30
-וּבַיּוֹם הַזֶּה לֹא אֲמִיתֶךָ|0|and on the day/this/not/I will put to death you|1Ki.2.26
-וַיְגָרֶשׁ שְׁלֹמֹה אֶת אֶבְיָתָר|1|and he drove out/Shlomo/·/Evyatar|1Ki.2.27
-אֵין זָר אִתָּנוּ בַּבַּיִת|3|there not/a stranger/with us/in the house|1Ki.3.18
-לְכִי וּבֹאִי אֶל הַמֶּלֶךְ דָּוִד|3|come/and go/to/the king/David|1Ki.1.13`,
-`וְשָׁמַעְתָּ הַשָּׁמַיִם מְכוֹן שִׁבְתְּךָ|0|and you will hear/the heavens/place/dwelling you|1Ki.8.49
-וְיִהְיוּ דְבָרַי אֵלֶּה|1|and may they be/my words/these|1Ki.8.59
-חֲצִי הָאַמָּה קוֹמָה|0|half of/cubit/height|1Ki.7.35
-וְנָתַתָּ לָאִישׁ כְּכָל דְּרָכָיו|0|and you will give/to the person/according to all/his ways|1Ki.8.39
-אֵת כָּל הַתְּפִלָּה וְהַתְּחִנָּה|2|·/all/the prayer/and the supplication|1Ki.8.54
-וְכַנְפֵיהֶם אֶל תּוֹךְ הַבַּיִת|0|and their wings/to/the middle of/the house|1Ki.6.27
-אֲשֶׁר לֹא מֵעַמְּךָ יִשְׂרָאֵל|3|who/not/one of your people/Yisrael|1Ki.8.41
-אֶת שְׁתֵּי גֻּלֹּת הַכֹּתָרֹת|3|·/two/the bowls of/the capitals|1Ki.7.42
-וַיֵּשֶׁב יְהוּדָה וְיִשְׂרָאֵל לָבֶטַח|1|and it dwelt/Yehudah/and Yisrael/to security|1Ki.5.5
-וַיְהִי לֶחֶם שְׁלֹמֹה|2|and it was/the food of/Shlomo|1Ki.5.2
-כִּי עָשָׂה שָׁם|1|for/he offered/there|1Ki.8.64
-בַּיּוֹם הַשְּׁמִינִי שִׁלַּח אֶת הָעָם|4|on the day/eighth/he sent away/·/the people|1Ki.8.66
-דְּבַר יוֹם בְּיוֹמוֹ|0|a matter of/a day/in its day|1Ki.8.59
-שְׁנֵי טוּרִים רִמֹּנִים לַשְּׂבָכָה הָאֶחָת|0|two/rows/pomegranates/to the network/one|1Ki.7.42
-וַיָּכִינוּ הָעֵצִים וְהָאֲבָנִים|2|and they prepared/the wood/and the stones|1Ki.5.32
-אֶל דָּוִד אָבִיךָ|2|to/David/your father|1Ki.6.12
-וַיְהִי כְּכַלּוֹת שְׁלֹמֹה|2|and it was/when had finished/Shlomo|1Ki.8.54
-אֲשֶׁר עָלָיו לֶחֶם הַפָּנִים|2|which/on it/the bread of/the presence|1Ki.7.48
-עַל כִּסֵּא יִשְׂרָאֵל|1|on/the throne of/Yisrael|1Ki.8.25
-עַל רֹאשׁ הָעַמּוּדִים|1|on/the top of/the pillars|1Ki.7.17`,
-`וַתָּשָׁב יַד הַמֶּלֶךְ אֵלָיו|2|and it came back/the hand of/the king/to him|1Ki.13.6
-אָבִיךָ הִכְבִּיד אֶת עֻלֵּנוּ|3|your father/he made heavy/·/our yoke|1Ki.12.10
-אֵת אֲשֶׁר צִוָּה|2|·/which/he had commanded|1Ki.11.10
+לֹא יִפֹּל מִשַּׂעֲרָתוֹ|2|not/it will fall/one of his hair|1Ki.1.52
+לֵךְ פְּגַע בּוֹ|1|go/fall/on him|1Ki.2.29
+נִשְׁבַּעְתָּ לַאֲמָתְךָ לֵאמֹר|1|you did swear an oath/to your maidservant/saying|1Ki.1.13
+וְהַמֶּלֶךְ דָּוִד זָקֵן|2|and the king/David/he was old|1Ki.1.1
+כַּחוֹל אֲשֶׁר עַל הַיָּם|0|like the sand/which/at/the sea|1Ki.4.20
+וְעֹג מֶלֶךְ הַבָּשָׁן|0|and Og/the king of/Bashan|1Ki.4.19
+וְשַׁאֲלִי לוֹ אֶת הַמְּלוּכָה|3|and ask/for him/·/the kingship|1Ki.2.22
+וְלֹא שָׁאַלְתָּ לְּךָ עֹשֶׁר|3|and not/you asked/for yourself/wealth|1Ki.3.11
+וְכִלְכְּלוּ אֶת הַמֶּלֶךְ|0|and they supplied/·/the king|1Ki.4.7
+וְלֹא תוֹרֵד שֵׂיבָתוֹ בְּשָׁלֹם|2|and not/you must bring down/his grey hair/in peace|1Ki.2.6
+וְאֹתוֹ צִוִּיתִי לִהְיוֹת נָגִיד|3|and him/I have appointed/to be/ruler|1Ki.1.35`,
+`מִתַּחַת לַכִּיֹּר הַכְּתֵפֹת יְצֻקוֹת|1|from under/to the laver/the supports/cast|1Ki.7.30
+אַתָּה תִּשְׁמַע הַשָּׁמַיִם מְכוֹן שִׁבְתֶּךָ|3|you/you will hear/the heavens/place/dwelling you|1Ki.8.43
+וְנָתַתָּה מָטָר עַל אַרְצְךָ|1|and you will give/rain/on/your land|1Ki.8.36
+אֲשֶׁר שָׁבוּ אֹתָם|1|who/they have taken captive/them|1Ki.8.48
+וְאֶת הַכִּיֹּרֹת עֲשָׂרָה|1|·/the lavers/ten|1Ki.7.43
+וְנָשָׁא בוֹ אָלָה|2|and he will impose/on him/an oath|1Ki.8.31
+שְׁלֹשִׁים כֹּר סֹלֶת|2|thirty/the cor of/fine flour|1Ki.5.2
+וְכָל הַפְּתָחִים וְהַמְּזוּזוֹת|2|and all/the openings/and the doorposts|1Ki.7.5
+וַיִּבֶן לוֹ מִבַּיִת לִדְבִיר|3|and he built/for it/from inside/to an innermost room|1Ki.6.16
+אַרְבַּע בָּאַמָּה הַכִּיּוֹר הָאֶחָד|2|four/by the cubit/the laver/one|1Ki.7.38
+אֵת כָּל הַתְּפִלָּה וְהַתְּחִנָּה|3|·/all/the prayer/and the supplication|1Ki.8.54
+אֶבֶן שְׁלֵמָה מַסָּע|2|stone/perfect/quarry|1Ki.6.7
+וַיָּצַר אֶת שְׁנֵי הָעַמּוּדִים|0|and he fashioned/·/two/the pillars|1Ki.7.15
+וְעֶשְׂרִים אַמָּה קוֹמָתוֹ|2|and twenty/cubit/its height|1Ki.6.20
+אַרְבָּעִים אֶלֶף אֻרְוֹת סוּסִים|2|forty/thousand/the stalls of/horses|1Ki.5.6
+וְעַל רֹאשׁ הַמְּכֹנָה יְדֹתֶיהָ|2|and on/the top of/the stand/its hands|1Ki.7.35
+אָלָה לִפְנֵי מִזְבַּחֲךָ|0|he will swear an oath/before/your altar|1Ki.8.31
+וּשְׂכַר עֲבָדֶיךָ אֶתֵּן לְךָ|0|and the wage of/your servants/I will give/to you|1Ki.5.20
+וְאֵת אוּלָם הָעַמּוּדִים עָשָׂה|1|·/the porch of/the pillars/he made|1Ki.7.6
+וַיַּעַשׂ אֶת הַמְּכֹנוֹת עֶשֶׂר|2|and he made/·/the stands/ten|1Ki.7.27`,
+`וַיַּעַשׂ כֹּהֲנִים מִקְצוֹת הָעָם|2|and he appointed/kohanim/from the ends of/the people|1Ki.12.31
+וַיַּחְבְּשׁוּ לוֹ הַחֲמוֹר|0|and they saddled/for him/the donkey|1Ki.13.13
 בָּהֶם דָּבַק שְׁלֹמֹה|1|to them/he cleaved/Shlomo|1Ki.11.2
+וַיֵּצֵא חִירָם מִצֹּר|1|and he came out/Chiram/from Tzor|1Ki.9.12
+וְאֵת חֵשֶׁק שְׁלֹמֹה|1|·/the desire of/Shlomo|1Ki.9.19
+וּמֵעֻלּוֹ הַכָּבֵד אֲשֶׁר נָתַן עָלֵינוּ|0|and some of his yoke/heavy/which/he put/on us|1Ki.12.4
+וַיִּפְשְׁעוּ יִשְׂרָאֵל בְּבֵית דָּוִד|0|and they have rebelled/Yisrael/against the house of/David|1Ki.12.19
+וַיַּנַּח אֶת נִבְלָתוֹ|2|and he placed/·/his corpse|1Ki.13.30
+שֹׁמַעַת אֶת שֵׁמַע שְׁלֹמֹה|2|hearing/·/the report of/Shlomo|1Ki.10.1
+שָׂרוֹת שְׁבַע מֵאוֹת|0|noble ladies/seven/hundred|1Ki.11.3
+וְהָיָה יִשְׂרָאֵל לְמָשָׁל וְלִשְׁנִינָה|2|and it will become/Yisrael/a byword/and a taunt|1Ki.9.7
+לֹא אָכַל הָאַרְיֵה אֶת הַנְּבֵלָה|4|not/it had eaten/the lion/·/the corpse|1Ki.13.28
 זוּלָתִי שֵׁבֶט יְהוּדָה|0|except/the tribe of/Yehudah|1Ki.12.20
-כִּי כֵן צִוָּה אֹתִי|2|for/thus/he commanded/me|1Ki.13.9
-רַב לָכֶם מֵעֲלוֹת יְרוּשָׁלִַם|3|much/for you/for going up/Yerushalayim|1Ki.12.28
-עַל כִּסֵּא יִשְׂרָאֵל|2|on/the throne of/Yisrael|1Ki.10.9
-אֲשֶׁר לֹא הִגִּיד|2|which/not/he told|1Ki.10.3
-אֲשֶׁר נָתַן אָבִיךָ|1|which/he put/your father|1Ki.12.9
-יַעַן אֲשֶׁר הָיְתָה זֹּאת עִמָּךְ|2|because/that/it has been/this/with you|1Ki.11.11
-לֹא נֶחְשָׁב בִּימֵי שְׁלֹמֹה|3|not/reckoned/in the days of/Shlomo|1Ki.10.21
-לִשְׁמֹעַ אֶת חָכְמָתוֹ|2|to hear/·/his wisdom|1Ki.10.24
-פַּרְעֹה מֶלֶךְ מִצְרַיִם עָלָה|2|Pharaoh/the king of/Egypt/he had gone up|1Ki.9.16
-וַאעַנֶּה אֶת זֶרַע דָּוִד|3|so I may afflicted/·/the offspring of/David|1Ki.11.39
-וְלֹא הָיָה בָהּ עוֹד|1|and not/it was/in her/still|1Ki.10.5
-אֲשֶׁר הֵרִים יָד|1|why/he raised/a hand|1Ki.11.27
-וַיִּמְצָא אֶת נִבְלָתוֹ מֻשְׁלֶכֶת בַּדֶּרֶךְ|2|and he found/·/his corpse/thrown down/in the road|1Ki.13.28
-אֶת כָּל חֶפְצָהּ אֲשֶׁר שָׁאָלָה|2|·/all/her desire/which/she asked|1Ki.10.13
-לֹא יִכָּרֵת לְךָ אִישׁ|1|not/it will be cut off/to you/a man|1Ki.9.5`,
-`וְנָדָב וְכָל יִשְׂרָאֵל|0|and Nadav/and all/Yisrael|1Ki.15.27
-וְאַתָּה הֲסִבֹּתָ אֶת לִבָּם|3|and you/you have turned around/·/their heart|1Ki.18.37
-וְלֹא עָנוּ הָעָם אֹתוֹ|2|and not/they answered/the people/him|1Ki.18.21
-אַחַר הַדְּבָרִים הָאֵלֶּה|1|after/the things/these|1Ki.17.17
-עַד אֲשֶׁר לֹא נוֹתְרָה בּוֹ|3|until/that/not/it was left/in him|1Ki.17.17
-וַיִּמְלֹךְ אָסָא בְנוֹ|2|and he became king/Asa/his son|1Ki.15.8
-שִׁבְטֵי בְנֵי יַעֲקֹב|0|the tribes of/sons of/Yaakov|1Ki.18.31
-אֲשֶׁר עַל הַבַּיִת|2|who/over/the household|1Ki.16.9
-אֲשֶׁר הָיוּ לְפָנֶיךָ|1|who/they were/before you|1Ki.14.9
-הוּא דִבֶּר עָלַי לְמֶלֶךְ|3|he/he spoke/on me/to king|1Ki.14.2
-וַיִּקָּבֵר עִם אֲבֹתָיו|2|and he was buried/with/his ancestors|1Ki.15.24
-וְהִנֵּה שָׁם אִשָּׁה אַלְמָנָה|3|and there/there/a woman/a widow|1Ki.17.10
-תָּשָׁב נָא נֶפֶשׁ הַיֶּלֶד הַזֶּה|0|let it return/please/the life of/the lad/this|1Ki.17.21
-עַל כָּל גִּבְעָה גְבֹהָה|2|on/every/hill/high|1Ki.14.23
-כִּי קָמוּ עֵינָיו|2|for/they were fixed/his eyes|1Ki.14.4
-וַיָּבֹא אֶל פֶּתַח הָעִיר|0|and he came/to/the entrance of/the city|1Ki.17.10
-וְאֶת הַמַּיִם אֲשֶׁר בַּתְּעָלָה|1|·/the water/which/in the trench|1Ki.18.38
-וְכָל אֲשֶׁר עָשָׂה|2|and all/that/he did|1Ki.16.14
-מָלַךְ עַל יִשְׂרָאֵל|2|he became king/over/Yisrael|1Ki.16.29
-לְאָסָא מֶלֶךְ יְהוּדָה|1|of Asa/the king of/Yehudah|1Ki.16.15`,
-`וַיִּמְלֹךְ עַל יִשְׂרָאֵל|2|and he reigned/over/Yisrael|1Ki.22.52
-וְנִלָּחֲמָה אוֹתָם בַּמִּישׁוֹר|2|and let us fight/them/on the level ground|1Ki.20.25
-וְכָל אֲשֶׁר לִי|0|and all/that/to me|1Ki.20.4
-וַיִּשְׁאַל אֶת נַפְשׁוֹ לָמוּת|0|and he asked/·/his self/to die|1Ki.19.4
-וַיָּסַר אֶת הָאֲפֵר|0|and he removed/·/the bandage|1Ki.20.41
-אֲשֶׁר לֹא נָשַׁק|2|which/not/it has kissed|1Ki.19.18
-וְכָל צְבָא הַשָּׁמַיִם עֹמֵד עָלָיו|2|and all/the host of/the heavens/standing/at him|1Ki.22.19
-וַיֹּאמֶר לוֹ לֵךְ שׁוּב|3|and he said/to him/go/turn back|1Ki.19.20
-וַיֹּאמֶר זֶה בְּכֹה|0|and it said/this/by thus|1Ki.22.20
-כַּאֲשֶׁר שָׁלְחָה אֲלֵיהֶם|1|just as/she had sent/to them|1Ki.21.11
-מִלְאוּ אֶת הָאָרֶץ|2|they filled/·/the land|1Ki.20.27
-וַיֹּאמֶר אֶל עֲבָדָיו שִׂימוּ|3|and he said/to/his servants/set yourselves|1Ki.20.12
-וַיַּכּוּ אִישׁ אִישׁוֹ|0|and they struck down/everyone/his man|1Ki.20.20
-וַיִּקְבְּרוּ אֶת הַמֶּלֶךְ|2|and people buried/·/the king|1Ki.22.37
-וְנָתַתִּי אֶת בֵּיתְךָ|2|and I will make/·/your house|1Ki.21.22
-בְּכָל דֶּרֶךְ אָסָא אָבִיו|2|in all/the way of/Asa/his father|1Ki.22.43
-וַיֹּאמֶר אֵלָיו עֲלֵה וְהַצְלַח|2|and he said/to him/go up/and succeed|1Ki.22.15
-אִם לֹא נֶחֱזַק|2|if/not/we will be strong|1Ki.20.23
-וַיַּךְ אֶת הַסּוּס|0|and he struck down/·/the horse|1Ki.20.21
-כִּי עָזְבוּ בְרִיתְךָ בְּנֵי יִשְׂרָאֵל|1|for/they have forsaken/your covenant/the people of/Yisrael|1Ki.19.10`,
-`וַיֵּצֵא אֶל מוֹצָא הַמַּיִם|3|and he went out/to/the outlet of/the waters|2Ki.2.21
-וְהָיָה בְּבֹאוֹ אֵלֵינוּ|0|and it will be/when he comes/to us|2Ki.4.10
-וַיִּרְאוּ מוֹאָב מִנֶּגֶד אֶת הַמַּיִם|4|and they saw/Moav/from before/·/the water|2Ki.3.22
-וַיְהִי מִדֵּי עָבְרוֹ|1|and it was/as often as/he passed by|2Ki.4.8
-כִּי עָלוּ הַמְּלָכִים|1|that/they had come up/the kings|2Ki.3.21
-וַיִּפְצְרוּ בוֹ עַד בֹּשׁ|0|and they urged/him/until/was ashamed|2Ki.2.17
-אִם אָמַרְתִּי לָךְ|1|except/I have said/to you|2Ki.4.24
-אַחַת הֵנָּה וְאַחַת הֵנָּה|2|one/hither/and one/hither|2Ki.4.35
-לַמּוֹעֵד הַזֶּה כָּעֵת חַיָּה|2|to the appointed time/this/about the time/living|2Ki.4.16
-וַיָּשָׁב לִקְרָאתוֹ וַיַּגֶּד לוֹ לֵאמֹר|0|and he went back/to meet him/and he told/to him/saying|2Ki.4.31
-מַדּוּעַ אַתְּ הֹלֶכֶת אֵלָיו הַיּוֹם|4|why?/you/going/to him/this day|2Ki.4.23
-אֵין לְשִׁפְחָתְךָ כֹל בַּבַּיִת|3|not/to your maidservant/anything/in the house|2Ki.4.2
-וַתֹּאמֶר אֶל נַעֲרָהּ|0|and she said/to/her servant|2Ki.4.24
-אֶל מֶלֶךְ יִשְׂרָאֵל|2|to/the king of/Yisrael|2Ki.5.5
-וַיֹּאמֶר אֲלֵהֶם לְכוּ דִרְשׁוּ|2|and he said/to them/go/consult|2Ki.1.2
-וְנֶפֶשׁ עֲבָדֶיךָ אֵלֶּה חֲמִשִּׁים|0|and the life of/your servants/these/fifty|2Ki.1.13
-אָז יֶאֱסֹף אֹתוֹ|1|then/he will deliver/him|2Ki.5.3
-כִּי יֵשׁ נָבִיא|2|that/there/a prophet|2Ki.5.8
-וְהִנֵּה רֶכֶב אֵשׁ וְסוּסֵי אֵשׁ|1|and there/a chariot of/fire/and the horses of/fire|2Ki.2.11
-וַיָּצַר כִּכְּרַיִם כֶּסֶף בִּשְׁנֵי חֲרִטִים|0|and he secured/two talents/silver/in two/bags|2Ki.5.23`,
-`עַל סֵפֶר דִּבְרֵי הַיָּמִים|1|on/the scroll of/matters of/the days|2Ki.10.34
-וַיֻּגַּד לוֹ לֵאמֹר|0|and it was told/to him/saying|2Ki.6.13
-וַיִּתְפַּלֵּל אֱלִישָׁע וַיֹּאמַר|2|and he prayed/Elisha/and he said|2Ki.6.17
-וַיִּסָּעֵר לֵב מֶלֶךְ אֲרָם|2|and it was enraged/the heart of/the king of/Aram|2Ki.6.11
-הִנֵּה שְׁנֵי הַמְּלָכִים|1|there/two/the kings|2Ki.10.4
-וַיְהִי סְאָה סֹלֶת בְּשֶׁקֶל|0|and it was/a seah of/fine flour/for a shekel|2Ki.7.16
-וֶאֱלִישָׁע יֹשֵׁב בְּבֵיתוֹ|2|and Elisha/sitting/in his house|2Ki.6.32
-וַיִּכְתֹּב אֲלֵיהֶם סֵפֶר שֵׁנִית לֵאמֹר|0|and he wrote/to them/a letter/second/saying|2Ki.10.6
+וְהוּא מִתְכַּסֶּה בְּשַׂלְמָה חֲדָשָׁה|2|and he/covering himself/with a cloak/new|1Ki.11.29
+וְאֵת כָּל חֵשֶׁק שְׁלֹמֹה|2|·/all/the desire of/Shlomo|1Ki.9.1
+וַיַּחֲבָשׁ לוֹ הַחֲמוֹר|0|and he saddled/for him/the donkey|1Ki.13.23
+וַיַּנְחֵם בְּעָרֵי הָרֶכֶב|0|and he led them/in the cities of/chariotry|1Ki.10.26
+בְּכֹל אֲשֶׁר תְּאַוֶּה|2|over all/that/it will desire|1Ki.11.37
+לְעֵת זִקְנַת שְׁלֹמֹה|1|to the time of/the old age of/Shlomo|1Ki.11.4
+וַיֶּאֱסֹף שְׁלֹמֹה רֶכֶב וּפָרָשִׁים|3|and he gathered/Shlomo/chariotry/and horsemen|1Ki.10.26`,
+`וְהִנֵּה שָׁם אִשָּׁה אַלְמָנָה|3|and there/there/a woman/a widow|1Ki.17.10
+וְנָדָב וְכָל יִשְׂרָאֵל|0|and Nadav/and all/Yisrael|1Ki.15.27
+לֹא עָכַרְתִּי אֶת יִשְׂרָאֵל|1|not/I have troubled/·/Yisrael|1Ki.18.18
+וַיְהִי חָלְיוֹ חָזָק מְאֹד|1|and it was/his sickness/severe/very|1Ki.17.17
+בִּגְלַל חַטֹּאות יָרָבְעָם אֲשֶׁר חָטָא|0|on the account of/the sins of/Yeravam/which/he has sinned|1Ki.14.16
+וְיִצְקוּ עַל הָעֹלָה|0|and pour/on/the burnt offering|1Ki.18.34
+וַיַּחְבִּיאֵם חֲמִשִּׁים אִישׁ בַּמְּעָרָה|3|and he hid them/fifty/man/in the cave|1Ki.18.4
+וַיָּסַר אֶת כָּל הַגִּלֻּלִים|3|and he removed/·/all/the idols|1Ki.15.12
+וְנָתַשׁ אֶת יִשְׂרָאֵל|0|and he will pluck up/·/Yisrael|1Ki.14.15
+אֶל אַרְמוֹן בֵּית הַמֶּלֶךְ|1|into/the fortress of/the house of/the king|1Ki.16.18
+וַיְנַתַּח אֶת הַפָּר|0|and he cut it in pieces/·/the young bull|1Ki.18.33
+וַיִּתְמֹדֵד עַל הַיֶּלֶד שָׁלֹשׁ פְּעָמִים|0|and he stretched himself/over/the lad/three/times|1Ki.17.21
+אוּלַי נִמְצָא חָצִיר|2|perhaps/we will find/grass|1Ki.18.5
+קוּמִי נָא וְהִשְׁתַּנִּית|2|arise/please/and you will disguise yourself|1Ki.14.2
+וַיֹּרִדֵהוּ מִן הָעֲלִיָּה הַבַּיְתָה|2|and he brought him down/from/the upper room/to the house|1Ki.17.23
+רַק לְעֵת זִקְנָתוֹ|2|only/to the time of/his old age|1Ki.15.23
+לֹא הִשְׁאִיר כָּל נְשָׁמָה לְיָרָבְעָם|3|not/he left/any/breathing thing/of Yeravam|1Ki.15.29
+וְאֶת הַמַּיִם אֲשֶׁר בַּתְּעָלָה|3|·/the water/which/in the trench|1Ki.18.38
+וַיִּקַּח אִשָּׁה אֶת אִיזֶבֶל|3|and he took/a wife/·/Izevel|1Ki.16.31
+חֲמִשִּׁים חֲמִשִּׁים אִישׁ בַּמְּעָרָה|3|fifty/fifty/man/in the cave|1Ki.18.13`,
+`אֲשֶׁר הֵסַתָּה אֹתוֹ|1|whom/she incited/him|1Ki.21.25
+וַיִּצֶק דַּם הַמַּכָּה|2|and it flowed/the blood of/the wound|1Ki.22.35
+וַיַּכֵּר אֹתוֹ מֶלֶךְ יִשְׂרָאֵל|0|and he recognized/him/the king of/Yisrael|1Ki.20.41
+וַיָּבֹא שָׁם אֶל הַמְּעָרָה|3|and he went/there/into/the cave|1Ki.19.9
+וַיָּלֹקּוּ הַכְּלָבִים אֶת דָּמוֹ|1|and they licked up/the dogs/·/his blood|1Ki.22.38
+וַיָּסַר אֶת הָאֲפֵר|2|and he removed/·/the bandage|1Ki.20.41
+אֶת מִזְבְּחֹתֶיךָ הָרָסוּ|2|·/your altars/they have torn down|1Ki.19.10
+מִי יְפַתֶּה אֶת אַחְאָב|1|who/he will deceive/·/Achav|1Ki.22.20
+אֶת מִזְבְּחֹתֶיךָ הָרָסוּ|2|·/your altars/they have torn down|1Ki.19.14
+וְהָיָה כָּל מַחְמַד עֵינֶיךָ|2|and it will be/every/the desirable thing of/your eyes|1Ki.20.6
+יַעַן שִׁלַּחְתָּ אֶת אִישׁ חֶרְמִי|4|because/you have let go/·/the man of/my total destruction|1Ki.20.42
+וּבֵית הַשֵּׁן אֲשֶׁר בָּנָה|1|and the house of/ivory/which/he built|1Ki.22.39
+וַיְהִי לִתְשׁוּבַת הַשָּׁנָה|1|and it was/to the return of/the year|1Ki.20.26
+וַיִּשְׁכַּב עַל מִטָּתוֹ|2|and he lay down/on/his bed|1Ki.21.4
+הָיָה מָעֳמָד בַּמֶּרְכָּבָה|2|he was/placed/in the chariot|1Ki.22.35
+מָשַׁךְ בַּקֶּשֶׁת לְתֻמּוֹ|2|he drew/on the bow/to his innocence|1Ki.22.34
+וַתִּשְׁלַח אִיזֶבֶל מַלְאָךְ|1|and she sent/Izevel/a messenger|1Ki.19.2
+נַעֲרֵי שָׂרֵי הַמְּדִינוֹת|2|the young men of/the officials of/the provinces|1Ki.20.17
+וַיֵּלֶךְ בְּכֹחַ הָאֲכִילָה הַהִיא|2|and he went/in the strength of/the food/that|1Ki.19.8
+וַיִּתְחַפֵּשׂ מֶלֶךְ יִשְׂרָאֵל|0|and he disguised himself/the king of/Yisrael|1Ki.22.30`,
+`וַיִּתְקַלְּסוּ בוֹ וַיֹּאמְרוּ לוֹ|0|and they derided/him/and they said/to him|2Ki.2.23
+וַיָּצַר כִּכְּרַיִם כֶּסֶף בִּשְׁנֵי חֲרִטִים|4|and he secured/two talents/silver/in two/bags|2Ki.5.23
+וְנָשִׂים לוֹ שָׁם מִטָּה וְשֻׁלְחָן|3|and let us put/for him/there/a bed/and a table|2Ki.4.10
+וַיְפַלַּח אֶל סִיר הַנָּזִיד|3|and he sliced/into/the pot of/the cooked food|2Ki.4.39
+וַיְהִי קֶצֶף גָּדוֹל|1|and it was/wrath/great|2Ki.3.27
+מֶלֶךְ מוֹאָב פָּשַׁע בִּי|2|the king of/Moav/he has rebelled/against me|2Ki.3.7
+וְכָל מַעְיְנֵי מַיִם|1|and all/the springs of/water|2Ki.3.19
+וְזֵיתִים וּכְרָמִים וְצֹאן וּבָקָר|0|and olive trees/and vineyards/and sheep/and cattle|2Ki.5.26
+נַעֲשֶׂה נָּא עֲלִיַּת קִיר קְטַנָּה|2|let us make/please/an upper room of/a wall/small|2Ki.4.10
+אֲשֶׁר יָצַק מַיִם|1|who/he poured/water|2Ki.3.11
+מַשָּׂא צֶמֶד פְּרָדִים|2|the load of/a pair of/mules|2Ki.5.17
+קְחוּ לִי צְלֹחִית חֲדָשָׁה|2|fetch/for me/a jar/new|2Ki.2.20
+כַּאֲשֶׁר הָפַךְ אִישׁ מֵעַל מֶרְכַּבְתּוֹ|4|just when/he turned/a man/from on/his chariot|2Ki.5.26
+וַיִּפְצַר בּוֹ לָקַחַת|0|and he urged/him/to accept|2Ki.5.16
+הִנֵּה חָשַׂךְ אֲדֹנִי|1|here/he has restrained/my master|2Ki.5.20
+וְכֹל הַחֶלְקָה הַטּוֹבָה|1|and every/portion of land/good|2Ki.3.19
+וַיְזוֹרֵר הַנַּעַר עַד שֶׁבַע פְּעָמִים|0|and he sneezed/the lad/until/seven/times|2Ki.4.35
+וְקַח מִשְׁעַנְתִּי בְיָדְךָ וָלֵךְ|1|and take/my staff/in your hand/and go|2Ki.4.29
+רֶכֶב יִשְׂרָאֵל וּפָרָשָׁיו|2|the chariotry of/Yisrael/and its horsemen|2Ki.2.12
+וַיִּפֹּל מֵעַל הַמֶּרְכָּבָה לִקְרָאתוֹ|2|and he fell/from on/the chariot/to meet him|2Ki.5.21`,
+`כִּי אִם הַגֻּלְגֹּלֶת וְהָרַגְלַיִם|2|that/except/the skull/and the feet|2Ki.9.35
+וַיְהִי הָאֶחָד מַפִּיל הַקּוֹרָה|3|and it was/the one/making fall/the beam|2Ki.6.5
+וַיִּקַּח הַמַּכְבֵּר וַיִּטְבֹּל בַּמַּיִם|2|and he took/the coverlet/and he dipped/in water|2Ki.8.15
+וְסָאתַיִם שְׂעֹרִים בְּשֶׁקֶל|1|and two seahs/barley/for a shekel|2Ki.7.16
+וְרֹבַע הַקַּב דִּבְיוֹנִים|0|and the fourth part of/the kab/quano|2Ki.6.25
+עֹשֶׂה אֲרֻבּוֹת בַּשָּׁמַיִם|1|making/windows/in the heavens|2Ki.7.2
 וְלֹא יָסְפוּ עוֹד גְּדוּדֵי אֲרָם|3|and not/they repeated/again/the marauding bands of/Aram|2Ki.6.23
-וַיָּשִׂימוּ אֶת רָאשֵׁיהֶם בַּדּוּדִים|2|and they put/·/their heads/in baskets|2Ki.10.7
-רָאשֵׁי בְנֵי הַמֶּלֶךְ|2|the heads of/sons of/the king|2Ki.10.8
-צָעֲקָה אֵלָיו לֵאמֹר|0|she cried out/to him/saying|2Ki.6.26
-כַּאֲשֶׁר אָמַר לוֹ|1|just as/he had said/to him|2Ki.8.19
-עֹשֶׂה אֲרֻבּוֹת בַּשָּׁמַיִם|1|making/windows/in the heavens|2Ki.7.19
-וַיְהִי כְּכַלֹּתוֹ לַעֲשׂוֹת הָעֹלָה|0|and it was/when he finished/to offer/the burnt offering|2Ki.10.25
-וְלֹא נִשְׁאַר אִישׁ|2|and not/he was left/anyone|2Ki.10.21
-וַיִּקְצָב עֵץ וַיַּשְׁלֶךְ שָׁמָּה|0|and he cut off/a piece of wood/and he threw/to there|2Ki.6.6
-וַיֵּלֶךְ רֹכֵב הַסּוּס לִקְרָאתוֹ|2|and he went/rider of/the horse/to meet him|2Ki.9.18
-וַיָּבֹא אֱלִישָׁע דַּמֶּשֶׂק|2|and he went/Elisha/Damesek|2Ki.8.7
-לֹא סָר יֵהוּא|2|not/he turned aside/Yehu|2Ki.10.29`,
-`עַל כִּסֵּא הַמְּלָכִים|2|on/the throne of/the kings|2Ki.11.19
-בִּשְׁנַת עֶשְׂרִים וְשָׁלֹשׁ שָׁנָה|1|in year/twenty/and three/year|2Ki.13.1
-אֶת דְּמוּת הַמִּזְבֵּחַ וְאֶת תַּבְנִיתוֹ|2|·/the likeness of/the altar/·/its pattern|2Ki.16.10
+וַיִּקְבְּרוּ אֹתוֹ בִקְבֻרָתוֹ עִם אֲבֹתָיו|2|and they buried/him/in his grave/with/his ancestors|2Ki.9.28
+לַאֲשֶׁר עַל הַמֶּלְתָּחָה|2|to who/over/the wardrobe|2Ki.10.22
+אֶת בְּשַׂר אִיזָבֶל|2|·/the flesh of/Izevel|2Ki.9.36
+וְהִנֵּה הַשַּׂק עַל בְּשָׂרוֹ|1|and there/sackcloth/on/his flesh|2Ki.6.30
+וַיָּשִׂימוּ אֶת רָאשֵׁיהֶם בַּדּוּדִים|3|and they put/·/their heads/in baskets|2Ki.10.7
+וְיֵהוּא עָשָׂה בְעָקְבָּה|2|and Yehu/he acted/with guile|2Ki.10.19
+כִּי מָה עַבְדְּךָ הַכֶּלֶב|3|that/what/your servant/the dog|2Ki.8.13
+הַיּוֹם הַזֶּה יוֹם בְּשֹׂרָה הוּא|3|the day/this/a day of/good news/it|2Ki.7.9
+וַיִּסָּעֵר לֵב מֶלֶךְ אֲרָם|0|and it was enraged/the heart of/the king of/Aram|2Ki.6.11
+לָתֵת לוֹ נִיר לְבָנָיו|2|to give/to him/a lamp/to his sons|2Ki.8.19
+וַיַּרְא אֶת שִׁפְעַת יֵהוּא בְּבֹאוֹ|2|and he saw/·/the crowd of/Yehu/when he came|2Ki.9.17
+וְסָאתַיִם שְׂעֹרִים בְּשֶׁקֶל|1|and two seahs/barley/for a shekel|2Ki.7.1
+וְהָיְתָה נִבְלַת אִיזֶבֶל|1|and it will be/the corpse of/Izevel|2Ki.9.37`,
+`אֶת בֶּדֶק הַבָּיִת|1|·/the damage of/the house|2Ki.12.9
+וְהִנֵּה רָאוּ אֶת הַגְּדוּד|3|and there/they saw/·/marauding band|2Ki.13.21
+כֶּסֶף אָשָׁם וְכֶסֶף חַטָּאוֹת|1|the money of/guilt offering/and the money of/sin offerings|2Ki.12.17
+וְלִקְנוֹת עֵצִים וְאַבְנֵי מַחְצֵב|3|and to acquire/wood/and the stones of/hewing|2Ki.12.13
+וַיִּמְלֹךְ יֶרַח יָמִים|1|and he reigned/a month of/days|2Ki.15.13
+וְלָמָּה תִתְגָּרֶה בְּרָעָה|1|and why/you will engage in strife/with harm|2Ki.14.10
+וֶאֱלִישָׁע חָלָה אֶת חָלְיוֹ|3|and Elisha/he became sick/·/his sickness|2Ki.13.14
+וַיֹּאמֶר קַח הַחִצִּים|2|and he said/take/the arrows|2Ki.13.18
+אֶת הַחֲנִית וְאֶת הַשְּׁלָטִים|1|·/the spear/·/the shields|2Ki.11.10
+אֶת בֶּדֶק הַבָּיִת|1|·/the damage of/the house|2Ki.12.7
+יְחַזְּקוּ אֶת בֶּדֶק הַבַּיִת|2|they will repair/·/the damage of/the house|2Ki.12.6
+וְלֹא אָבָה הַשְׁחִיתָם|1|and not/he was willing/to destroy them|2Ki.13.23
 אֹתוֹ וְאֶת מֵינִקְתּוֹ|2|him/·/his suckling-nurse|2Ki.11.2
-וְלֹא עָמַד שָׁם|1|and not/he remained/there|2Ki.15.20
-וַיִּתֵּן אֹתוֹ עַל יֶרֶךְ הַמִּזְבֵּחַ|0|and he put/it/on/the side of/the altar|2Ki.16.14
-וְעֶשְׂרִים וָתֵשַׁע שָׁנָה|1|and twenty/and nine/year|2Ki.14.2
-וְאֵת כָּל הַזָּהָב|2|·/all/the gold|2Ki.12.19
-יִקְחוּ לָהֶם הַכֹּהֲנִים|2|let them take/themselves/the kohanim|2Ki.12.6
-סִפּוֹת כֶּסֶף מְזַמְּרוֹת מִזְרָקוֹת חֲצֹצְרוֹת|1|the basins of/silver/snuffers/bowls/trumpets|2Ki.12.14
-עַל סֵפֶר דִּבְרֵי הַיָּמִים|1|on/the scroll of/matters of/the days|2Ki.15.6
-וַיַּעֲשׂוּ שָׂרֵי הַמֵּאוֹת|0|and they did/the commanders of/the hundreds|2Ki.11.9
-וַיִּקְשְׁרוּ עָלָיו קֶשֶׁר בִּירוּשָׁלִַם|2|and people conspired/on him/a conspiracy/in Yerushalayim|2Ki.14.19
-אֶל יְהוֹיָדָע הַכֹּהֵן|2|to/Yehoyada/the kohen|2Ki.11.9
-עֲלֵה וְהוֹשִׁעֵנִי מִכַּף מֶלֶךְ אֲרָם|2|come up/and deliver me/from the hand of/the king of/Aram|2Ki.16.7
-יָשַׁב עַל כִּסְאוֹ|0|he sat/on/his throne|2Ki.13.13
-אֶת כָּל הַכֶּסֶף|2|·/all/the money|2Ki.12.10
-וִהְיוּ אֶת הַמֶּלֶךְ|2|and be/with/the king|2Ki.11.8
-עַל סֵפֶר דִּבְרֵי הַיָּמִים|3|on/the scroll of/matters of/the days|2Ki.16.19
-כִּי אָמַר הַכֹּהֵן|1|for/he had said/the kohen|2Ki.11.15`,
-`וַאֲשֶׁר שָׁלַחְתִּי אֲלֵיכֶם|1|and which/I sent/to you|2Ki.17.13
-בָּזָה לְךָ לָעֲגָה לְךָ|2|she has despised/you/she has mocked/you|2Ki.19.21
-וַיִּמְלֹךְ יֹאשִׁיָּהוּ בְנוֹ|2|and he became king/Yoshiyahu/his son|2Ki.21.26
-וַיַּעַמְדוּ בִּתְעָלַת הַבְּרֵכָה הָעֶלְיוֹנָה|0|and they stood/at the conduit of/the pool/upper|2Ki.18.17
-וַיַּעֲשׂוּ דְּבָרִים רָעִים|0|and they did/things/evil|2Ki.17.11
-בְּכֹל אֲשֶׁר יֵצֵא|0|in all/that/he went out|2Ki.18.7
-אֶת הַבְּרֵכָה וְאֶת הַתְּעָלָה|1|·/the pool/·/the conduit|2Ki.20.20
-וַיֵּלְכוּ בְּנֵי יִשְׂרָאֵל|0|and they walked/the people of/Yisrael|2Ki.17.22
-וַיִּמְצָא אֶת מֶלֶךְ אַשּׁוּר|0|and he found/·/the king of/Ashur|2Ki.19.8
-וְהֶעֱבִיר אֶת בְּנוֹ בָּאֵשׁ|0|and he made pass/·/his son/in the fire|2Ki.21.6
-זִרְעוּ וְקִצְרוּ וְנִטְעוּ כְרָמִים|2|sow/and reap/and plant/vineyards|2Ki.19.29
-הֶחֱרִיבוּ מַלְכֵי אַשּׁוּר אֶת הַגּוֹיִם|4|they have made desolate/the kings of/Ashur/·/the nations|2Ki.19.17
-מִקְצֵה שָׁלֹשׁ שָׁנִים|1|from the end of/three/years|2Ki.18.10
-שְׁלֹשׁ מֵאוֹת כִּכַּר כֶּסֶף|0|three/hundred/the talent of/silver|2Ki.18.14
-וַיִּשְׁמַע עֲלֵיהֶם חִזְקִיָּהוּ|2|and he listened/to them/Chizkiyahu|2Ki.20.13
-וְהֹסַפְתִּי עַל יָמֶיךָ|2|and I will add/to/your days|2Ki.20.6
-לַהְשׁוֹת גַּלִּים נִצִּים|1|to make desolate/heaps/ruined|2Ki.19.25
-וַיְצַו מֶלֶךְ אַשּׁוּר לֵאמֹר|2|and he commanded/the king of/Ashur/saying|2Ki.17.27
-רַק אִם יִשְׁמְרוּ לַעֲשׂוֹת|2|only/if/they will take care/to do|2Ki.21.8
-אָמַרְתָּ אַךְ דְּבַר שְׂפָתַיִם|0|you have said/only/a word of/lips|2Ki.18.20`,
-`אֲשֶׁר הִיא נִצְּתָה בָנוּ|2|which/it/it has been kindled/in us|2Ki.22.13
-אֲשֶׁר הָיוּ אִתּוֹ|1|who/they were/with him|2Ki.25.25
-עַל יַד עֹשֵׂי הַמְּלָאכָה|3|on/the hand of/doers of/the work|2Ki.22.9
-עַל הַמָּקוֹם הַזֶּה|1|on/the place/this|2Ki.22.20
-וְאֶת הַמַּחְתּוֹת וְאֶת הַמִּזְרָקוֹת|1|·/the fire-pans/·/the bowls|2Ki.25.15
-בַּחֹדֶשׁ הָעֲשִׂירִי בֶּעָשׂוֹר לַחֹדֶשׁ|0|in the month/tenth/on the ten/of the month|2Ki.25.1
-מָה הַצִּיּוּן הַלָּז|1|what?/the monument/this|2Ki.23.17
-עַל הַסֵּפֶר הַזֶּה|1|on/the scroll/this|2Ki.23.3
-וּשְׁלֹשִׁים וְאַחַת שָׁנָה|0|and thirty/and one/year|2Ki.22.1
-אַל יָנַע עַצְמֹתָיו|2|may not/he disturb/his bones|2Ki.23.18
-עַל דִּבְרֵי הַסֵּפֶר הַנִּמְצָא|1|on/the words of/the scroll/which had been found|2Ki.22.13
-עַל אֲשֶׁר לֹא שָׁמְעוּ אֲבֹתֵינוּ|3|on/that/not/they listened/our ancestors|2Ki.22.13
-וְלֹא תִרְאֶינָה עֵינֶיךָ|2|and not/they will look/your eyes|2Ki.22.20
-וְעִבְדוּ אֶת מֶלֶךְ בָּבֶל|3|and serve/·/the king of/Bavel|2Ki.25.24
-וַיִּשְׂרֹף עַל הַמִּזְבֵּחַ|0|and he burned/on/the altar|2Ki.23.16
-וַיְהִי בִשְׁנַת הַתְּשִׁיעִית לְמָלְכוֹ|1|and it was/in year/ninth/of his reigning|2Ki.25.1
-עַבְדֵי נְבֻכַדְנֶאצַּר מֶלֶךְ בָּבֶל|1|the servants of/Nevuchadnetzar/the king of/Bavel|2Ki.24.10
-וְיֶתֶר דִּבְרֵי יְהוֹיָקִים|1|and the rest of/the matters of/Yehoyakim|2Ki.24.5
-וַיְמַלֵּא אֶת מְקוֹמָם|0|and he filled/·/their place|2Ki.23.14
-וַיִּקַּח רַב טַבָּחִים|2|and he took/the chief of/bodyguards|2Ki.25.18`,
-`כָּל שְׂכִיּוֹת הַחֶמְדָּה|2|all/the ships of/desire|Isa.2.16
-וַיְהִי הָעָם כְּמַאֲכֹלֶת אֵשׁ|1|and it was/the people/like the fuel of/a fire|Isa.9.18
-כִּי פְרִי מַעַלְלֵיהֶם|1|for/the fruit of/their deeds|Isa.3.10
-מִשְּׁנֵי זַנְבוֹת הָאוּדִים הָעֲשֵׁנִים|1|from two/the stumps of/pieces of firewood/smoking|Isa.7.4
-דֶּרֶךְ הַיָּם עֵבֶר הַיַּרְדֵּן|2|the way of/the sea/the other side of/the Yarden|Isa.8.23
-וְהִנֵּה צָרָה וַחֲשֵׁכָה מְעוּף צוּקָה|4|and there/trouble/and darkness/the gloom of/distress|Isa.8.22
-אֲשֶׁר בַּמַּעְדֵּר יֵעָדֵרוּן|2|which/with the hoe/they were hoed|Isa.7.25
-וְדַם פָּרִים וּכְבָשִׂים וְעַתּוּדִים|2|and the blood of/bulls/and lambs/and goats|Isa.1.11
-וְהָיָה מֻטּוֹת כְּנָפָיו|2|and it will be/the spreading of/its wings|Isa.8.8
-הַשְׁמֵן לֵב הָעָם הַזֶּה|0|make fat/the heart of/the people/this|Isa.6.10
-וְאֶת דְּמֵי יְרוּשָׁלִַם|1|·/the blood of/Yerushalayim|Isa.4.4
-וְאָשִׁיבָה יָדִי עָלַיִךְ|1|and I will turn/my hand/on you|Isa.1.25
-לְמַעֲשֵׂה יָדָיו יִשְׁתַּחֲווּ|1|to the work of/his hands/they bow down|Isa.2.8
-כִּי גָמְלוּ לָהֶם|1|for/they have done/to themselves|Isa.3.9
-בְּכָל זֹאת לֹא שָׁב אַפּוֹ|4|for all/this/not/it has turned back/his anger|Isa.9.20
-יִשְׂרָאֵל לֹא יָדַע|0|Yisrael/not/it knows|Isa.1.3
-לָכֵן גָּלָה עַמִּי|2|therefore/it will go into exile/my people|Isa.5.13
+אֶת בֶּדֶק הַבָּיִת|1|·/the damage of/the house|2Ki.12.8
+וְאֶת מְבוֹא הַמֶּלֶךְ הַחִיצוֹנָה|1|·/the entrance of/the king/outer|2Ki.16.18
+כִּי לָחַץ אֹתָם|1|that/he oppressed/them|2Ki.13.4
+וַיִּקְשְׁרוּ עָלָיו קֶשֶׁר בִּירוּשָׁלִַם|2|and they conspired/on him/a conspiracy/in Yerushalayim|2Ki.14.19
+אֶת דְּמוּת הַמִּזְבֵּחַ וְאֶת תַּבְנִיתוֹ|1|·/the likeness of/the altar/·/its pattern|2Ki.16.10
+וּגְדוּדֵי מוֹאָב יָבֹאוּ בָאָרֶץ|0|and the marauding bands of/Moav/they came/in the land|2Ki.13.20
+סִפּוֹת כֶּסֶף מְזַמְּרוֹת מִזְרָקוֹת חֲצֹצְרוֹת|2|the basins of/silver/snuffers/bowls/trumpets|2Ki.12.14`,
+`לַהְשׁוֹת גַּלִּים נִצִּים|1|to make desolate/heaps/ruined|2Ki.19.25
+אֶת הַגִּלֻּלִים אֲשֶׁר עָבַד אָבִיו|1|·/the idols/which/he had served/his father|2Ki.21.21
+וַיַּצִּבוּ לָהֶם מַצֵּבוֹת|2|and they erected/for themselves/sacred pillars|2Ki.17.10
+וְעַתָּה הִתְעָרֶב נָא|1|and therefore/make a wager/please|2Ki.18.23
+בָּזָה לְךָ לָעֲגָה לְךָ|0|she has despised/you/she has mocked/you|2Ki.19.21
+הֶחֱרִיבוּ מַלְכֵי אַשּׁוּר אֶת הַגּוֹיִם|0|they have made desolate/the kings of/Ashur/·/the nations|2Ki.19.17
+יָשׁוּב הַצֵּל אֲחֹרַנִּית|1|let it go back/the shadow/backwards|2Ki.20.10
+וַיֵּלְכוּ אַחֲרֵי הַהֶבֶל וַיֶּהְבָּלוּ|3|and they walked/after/vanity/and they became vain|2Ki.17.15
+וַיַּעַמְדוּ בִּתְעָלַת הַבְּרֵכָה הָעֶלְיוֹנָה|2|and they stood/at the conduit of/the pool/upper|2Ki.18.17
+אֶרֶץ זֵית יִצְהָר וּדְבַשׁ|2|a land of/the olive tree of/fresh oil/and honey|2Ki.18.32
+וַיִּקָּבֵר בְּגַן בֵּיתוֹ|1|and he was buried/in the garden of/his house|2Ki.21.18
+וְהָיוּ לְבַז וְלִמְשִׁסָּה|1|and they will become/spoil/and plunder|2Ki.21.14
+וַיִּקְחוּ וַיָּשִׂימוּ עַל הַשְּׁחִין|3|and they took/and they put/on/the boil|2Ki.20.7
+וַיָּשֶׁב אֶת הַצֵּל|2|and he turned back/·/the shadow|2Ki.20.11
+וַיִּקְבְֹּר אֹתוֹ בִּקְבֻרָתוֹ|2|and someone buried/him/in his grave|2Ki.21.26
+וַיַּתְעֵם מְנַשֶּׁה לַעֲשׂוֹת אֶת הָרָע|0|and he misled them/Menashe/to do/·/evil|2Ki.21.9
+וְלֹא יְקַדְּמֶנָּה מָגֵן|1|and not/he will confront it/a shield|2Ki.19.32
+אַחֲרֶיךָ רֹאשׁ הֵנִיעָה|2|behind you/a head/she has shaken|2Ki.19.21
+וְאָבוֹאָה מְלוֹן קִצּוֹ|1|and I went/the lodging place of/its end|2Ki.19.23
+אֲשֶׁר גִּדְּפוּ נַעֲרֵי מֶלֶךְ אַשּׁוּר|1|which/they have blasphemed/the servants of/the king of/Ashur|2Ki.19.6`,
+`וַיִּשְׂרֹף אֶת הַבָּמָה הֵדַק לְעָפָר|3|and he burned/·/the high place/he crushed/to dust|2Ki.23.15
+וַיִּקַּח רַב טַבָּחִים|2|and he took/the chief of/bodyguards|2Ki.25.18
+דַּלַּת עַם הָאָרֶץ|0|the poor people of/the people of/the land|2Ki.24.14
+וַיִּתֶּן עֹנֶשׁ עַל הָאָרֶץ|1|and he put/a fine/on/the land|2Ki.23.33
+הַיָּם הָאֶחָד וְהַמְּכֹנוֹת|2|the sea/one/and the stands|2Ki.25.16
+מָה הַצִּיּוּן הַלָּז|1|what/the monument/this|2Ki.23.17
+וְנָתַץ אֶת בָּמוֹת הַשְּׁעָרִים|0|and he broke down/·/the high places of/the gates|2Ki.23.8
+וְלִקְנוֹת עֵצִים וְאַבְנֵי מַחְצֵב|3|and to acquire/wood/and the stones of/hewing|2Ki.22.6
+לֹא הָיָה מִשְׁקָל|2|not/it belonged/weight|2Ki.25.16
+וְהִשְׁבִּית אֶת הַכְּמָרִים|2|and he removed/·/the pagan kohanim|2Ki.23.5
+וּשְׂבָכָה וְרִמֹּנִים עַל הַכֹּתֶרֶת סָבִיב|1|and a network/and pomegranates/on/the capital/all around|2Ki.25.17
+כִּי אִם אָכְלוּ מַצּוֹת|3|that/except/they ate/unleavened bread|2Ki.23.9
+אֲשֶׁר אָסְפוּ שֹׁמְרֵי הַסַּף|3|which/they have gathered/keepers of/the threshold|2Ki.22.4
+וַיְבִיאֵם מֶלֶךְ בָּבֶל גּוֹלָה|3|and he brought them/the king of/Bavel/exile|2Ki.24.16
+לַשֶּׁמֶשׁ וְלַיָּרֵחַ וְלַמַּזָּלוֹת|2|to the sun/and to the moon/and to the constellations|2Ki.23.5
+וְאֶת מַרְכְּבוֹת הַשֶּׁמֶשׁ|1|·/the chariots of/the sun|2Ki.23.11
+וְשִׁבַּר אֶת הַמַּצֵּבוֹת|2|and he broke/·/the sacred pillars|2Ki.23.14
+מֵחֲרוֹן אַפּוֹ הַגָּדוֹל|0|from the burning of/his anger/great|2Ki.23.26
+וְאֶת הַמַּחְתּוֹת וְאֶת הַמִּזְרָקוֹת|1|·/the fire pans/·/the bowls|2Ki.25.15
+לִהְיוֹת לְשַׁמָּה וְלִקְלָלָה|1|to become/a horror/and a curse|2Ki.22.19`,
+`וְהָיָה תַחַת בֹּשֶׂם מַק יִהְיֶה|2|and it will be/the in place of/perfume/rottenness/it will be|Isa.3.24
+וְכִתְּתוּ חַרְבוֹתָם לְאִתִּים|0|and they will beat/their swords/plowshares|Isa.2.4
+יְמַהֵר יָחִישָׁה מַעֲשֵׂהוּ|1|let it hurry/let it make haste/his work|Isa.5.19
+מְלֹא רֹחַב אַרְצְךָ|0|the fullness of/the breadth of/your land|Isa.8.8
+וְנֹגַהּ אֵשׁ לֶהָבָה|2|and the brightness of/fire/a flame|Isa.4.5
+הָסִירוּ רֹעַ מַעַלְלֵיכֶם|2|remove/the wickedness of/your deeds|Isa.1.16
+תֹּף וְחָלִיל וָיַיִן|1|tambourine/and flute/and wine|Isa.5.12
+בְּגַאֲוָה וּבְגֹדֶל לֵבָב|0|with pride/and with the greatness of/heart|Isa.9.8
+הַכָּרַת פְּנֵיהֶם עָנְתָה בָּם|0|the expression of/their faces/it has testified/against them|Isa.3.9
+תְּעָלַת הַבְּרֵכָה הָעֶלְיוֹנָה|1|the conduit of/the pool/upper|Isa.7.3
 וְאֵת מַטֵּה שִׁכְמוֹ|2|·/the staff of/its shoulder|Isa.9.3
-נַעֲלֶה בִיהוּדָה וּנְקִיצֶנָּה|0|let us go up/on Yehudah/and let us demolish it|Isa.7.6
-וְהָיָה בַּיּוֹם הַהוּא|0|and it will be/in the day/that|Isa.7.18`,
-`אֵיךְ נָפַלְתָּ מִשָּׁמַיִם|1|how/you have fallen/from heaven|Isa.14.12
-זֶה חֵלֶק שׁוֹסֵינוּ|1|this/the portion of/plunder us|Isa.17.14
-כִּנְשֹׂא נֵס הָרִים תִּרְאוּ|2|when lifts up/a standard/mountains/you will see|Isa.18.3
-כִּי לִפְנֵי קָצִיר כְּתָם פֶּרַח|1|for/before/harvest/when is finished/bud|Isa.18.5
-אִם לֹא כְדַמֶּשֶׂק|2|or?/not/like Damesek|Isa.10.9
-לֹא פָתַח בָּיְתָה|1|not/he opened/to home|Isa.14.17
-עַל כָּל הַגּוֹיִם|2|over/all/the nations|Isa.14.26
-בְּיוֹם נִטְעֵךְ תְּשַׂגְשֵׂגִי|2|on the day of/your planting/you cause to grow|Isa.17.11
-לִהְיוֹת אַלְמָנוֹת שְׁלָלָם|2|to be/widows/their prey|Isa.10.2
-יוֹרְדֵי אֶל אַבְנֵי בוֹר|3|go down/to/the stones of/pit|Isa.14.19
-לֹא תָחוּס עֵינָם|1|not/it will look with pity/their eye|Isa.13.18
-עַל כָּל הָאָרֶץ|2|on/all/the earth|Isa.14.26
-הִנֵּה דַמֶּשֶׂק מוּסָר מֵעִיר|3|there/Damesek/about to be removed/from a city|Isa.17.1
+רֹאשׁ וְזָנָב כִּפָּה וְאַגְמוֹן|2|head/and tail/palm branch/and bulrush|Isa.9.13
+הַפְּאֵרִים וְהַצְּעָדוֹת וְהַקִּשֻּׁרִים|0|the head-dresses/and the ankle chains/and the sashes|Isa.3.20
+יַעַן כִּי גָבְהוּ בְּנוֹת צִיּוֹן|2|because/that/they are haughty/the daughters of/Tziyon|Isa.3.16
+וְשַׁח גַּבְהוּת הָאָדָם|0|and it will be humbled/the haughtiness of/humankind|Isa.2.17
+וְהָיָה כִנּוֹר וָנֶבֶל|1|and it will be/harp/and lyre|Isa.5.12
+אֲשֶׁר חִצָּיו שְׁנוּנִים|1|which/its arrows/sharpened|Isa.5.28
+כָּל מִגְדָּל גָּבֹהַ|1|every/tower/high|Isa.2.15
+מַהלָּכֶם תְּדַכְּאוּ עַמִּי|1|what - to you/you crush/my people|Isa.3.15
+יְחַיֶּה אִישׁ עֶגְלַת בָּקָר|2|he will preserve alive/a person/a heifer of/herd|Isa.7.21`,
+`וְגָר זְאֵב עִם כֶּבֶשׂ|1|and it will sojourn/wolf/with/lamb|Isa.11.6
+וּמָלְאוּ פְנֵי תֵבֵל|2|and they will fill/the surface of/world|Isa.14.21
+לָשׂוּם הָאָרֶץ לְשַׁמָּה|2|to make/the land/a waste|Isa.13.9
+וְעֵגֶל וּכְפִיר וּמְרִיא יַחְדָּו|0|and calf/and young lion/and fatling/together|Isa.11.6
+וּמַה תַּעֲשׂוּ לְיוֹם פְּקֻדָּה|3|and what/you will do/to the day of/punishment|Isa.10.3
+בִּבְכִי יַעֲלֶה בּוֹ|0|with weeping/it is going up/on it|Isa.15.5
+וְסִכַּרְתִּי אֶת מִצְרַיִם|0|and I will hand over/·/Egypt|Isa.19.4
+כִּשְׁאוֹן מַיִם כַּבִּירִים|0|like the uproar of/waters/mighty|Isa.17.12
+הָבִיאִי עֵצָה עֲשׂוּ פְלִילָה|3|bring/counsel/make/a decision|Isa.16.3
+לִהְיוֹת אַלְמָנוֹת שְׁלָלָם|1|to be/widows/their prey|Isa.10.2
+חֲלֻצֵי מוֹאָב יָרִיעוּ|2|armed of/Moav/they are shouting|Isa.15.4
+וּמַצֵּבָה אֵצֶל גְּבוּלָהּ|0|and a pillar/beside/its border|Isa.19.19
+הָכִינוּ לְבָנָיו מַטְבֵּחַ|2|prepare/for his sons/a place of slaughter|Isa.14.21
+לֹא תֵשֵׁב לָנֶצַח|2|not/it will remain/to perpetuity|Isa.13.20
 וְעַל מְאוּרַת צִפְעוֹנִי|2|and over/the nest of/a viper|Isa.11.8
-לֹא כֵן יַחְשֹׁב|2|not/thus/it planned|Isa.10.7
-כִּי עַל קֵיצֵךְ וְעַל קְצִירֵךְ|2|for/on/your summer fruit/and on/your harvest|Isa.16.9
-וּמָלְאוּ פְנֵי תֵבֵל|0|and they will fill/the surface of/world|Isa.14.21
-זֹאת הָעֵצָה הַיְּעוּצָה|1|this/the plan/which is planned|Isa.14.26
-אֵיךְ תֹּאמְרוּ אֶל פַּרְעֹה|1|how?/will you say/to/Pharaoh|Isa.19.11
-וְהִשְׁבַּתִּי גְּאוֹן זֵדִים|1|and I will put an end to/the pride of/arrogant|Isa.13.11`,
-`וְנָדוֹשׁ מוֹאָב תַּחְתָּיו|1|and it will be trampled down/Moav/its in place|Isa.25.10
-כָּל כְּלֵי הַנְּבָלִים|1|all/the vessels of/the jars|Isa.22.24
-בְּשׂוּמוֹ כָּל אַבְנֵי מִזְבֵּחַ|3|when he makes/all/the stones of/altar|Isa.27.9
-וְכָבַד עָלֶיהָ פִּשְׁעָהּ|0|and it will be heavy/on it/its transgression|Isa.24.20
-אֶת הַדָּבָר הַזֶּה|1|·/the word/this|Isa.24.3
-לֹא לְעֵזֶר וְלֹא לְהוֹעִיל|1|not/for help/and not/to confer profit|Isa.30.5
-וְהֵקִיץ וְרֵיקָה נַפְשׁוֹ|2|and he awakes/and empty/his appetite|Isa.29.8
-כֹּל מַעֲבַר מַטֵּה מוּסָדָה|3|every/the blow of/the staff of/appointment|Isa.30.32
-וְגַם אֵלֶּה בַּיַּיִן שָׁגוּ|3|and also/these/with wine/they reeled|Isa.28.7
-וְהָרַג אֶת הַתַּנִּין|2|and he will slay/·/the sea monster|Isa.27.1
-וַתְּהִי יִרְאָתָם אֹתִי|1|and it has been/their fear/me|Isa.29.13
-כָּרַתְנוּ בְרִית אֶת מָוֶת|1|we have made/a covenant/with/death|Isa.28.15
-יְשׁוּעֹת בַּל נַעֲשֶׂה אֶרֶץ|3|deliverance/not/we accomplish/earth|Isa.26.18
-וְהָיָה בַּיּוֹם הַהוּא|0|and it will be/in the day/that|Isa.23.15
-לַעֲשׂוֹת עֵצָה וְלֹא מִנִּי|1|by making/a plan/and not/from me|Isa.30.1
-וְלֶחֶם תְּבוּאַת הָאֲדָמָה|2|and food/the produce of/the ground|Isa.30.23
-כִּי כֹה אָמַר אֵלַי|2|for/thus/he has said/to me|Isa.21.6
-יַשְׁפִּילֶנָּה יַשְׁפִּילָהּ עַד אֶרֶץ|0|he will bring low it/he will bring low it/to/ground|Isa.26.5
-מִי יִתְּנֵנִי שָׁמִיר שַׁיִת בַּמִּלְחָמָה|1|who?/will he give me/thorn/bush/in battle|Isa.27.4
-וְהָיָה בַּיּוֹם הַהוּא|0|and it will be/in the day/that|Isa.27.12`,
-`הֵפֵר בְּרִית מָאַס עָרִים|1|someone has broken/a covenant/someone has rejected/cities|Isa.33.8
-וּלְכָל בָּהֶן חַיֵּי רוּחִי|0|and to all/in them/the life of/my spirit|Isa.38.16
-וְגַם הוּא חָכָם וַיָּבֵא רָע|3|and also/he/wise/and he has brought/calamity|Isa.31.2
-הִנֵּה אַתָּה שָׁמַעְתָּ|2|here/you/you have heard|Isa.37.11
+וּפִתַּחְתָּ הַשַּׂק מֵעַל מָתְנֶיךָ|1|and you will loosen/the sackcloth/from on/your hips|Isa.20.2
+גּוֹי קַו קָו וּמְבוּסָה|3|a nation of/the strength of/strength/and trampling|Isa.18.7
+יָסוּר סֻבֳּלוֹ מֵעַל שִׁכְמֶךָ|3|it will be removed/its burden/from on/your shoulder|Isa.10.27
+לֹא יַרְבִּצוּ שָׁם|1|not/they will make lie down/there|Isa.13.20
+וְסִכְסַכְתִּי מִצְרַיִם בְּמִצְרַיִם|0|and I will provoke/Egypt/against Egypt|Isa.19.2`,
+`וְיֵצֶר אָמַר לְיוֹצְרוֹ|0|and a pot/it said/to its potter|Isa.29.16
+וְהָמַם גִּלְגַּל עֶגְלָתוֹ וּפָרָשָׁיו|0|and he sets in motion/the wheel of/his cart/and his horses|Isa.28.28
+כָּל כְּלֵי הַנְּבָלִים|2|all/the vessels of/the jars|Isa.22.24
+שָׁבַת מְשׂוֹשׂ תֻּפִּים|1|it has ceased/the gaiety of/tambourines|Isa.24.8
+וְשָׂם חִטָּה שׂוֹרָה וּשְׂעֹרָה נִסְמָן|2|and he does put/wheat/a row/and barley/an appointed|Isa.28.25
+כִּי לֹא בֶחָרוּץ יוּדַשׁ קֶצַח|2|that/not/with threshing sledge/it is threshed/black cumin|Isa.28.27
+וַתְּאַבֵּד כָּל זֵכֶר|2|and you have destroyed/all/remembrance|Isa.26.14
+וְאוֹר הַחַמָּה יִהְיֶה שִׁבְעָתַיִם|1|and the light of/the sun/it will be/sevenfold|Isa.30.26
+צְוָחָה עַל הַיַּיִן|0|an outcry/on/wine|Isa.24.11
+רֹאוֹת אֶת מוֹרֶיךָ|2|seeing/·/your teachers|Isa.30.20
+אֵת נֶשֶׁף חִשְׁקִי|1|·/the twilight of/my desire|Isa.21.4
+וְהֵקִיץ וְהִנֵּה עָיֵף|0|and he awakes/and there/faint|Isa.29.8
+וְיָעָה בָרָד מַחְסֵה כָזָב|2|and it will sweep away/hail/the refuge of/falsehood|Isa.28.17
+אֶפְעֶה וְשָׂרָף מְעוֹפֵף|1|viper/and serpent/flying|Isa.30.6
+וְלֹא יִמָּצֵא בִמְכִתָּתוֹ חֶרֶשׂ|3|and not/it will be found/among its fragment/a potsherd|Isa.30.14
+לֹא תֶחֱזוּ לָנוּ|1|not/you must see/for us|Isa.30.10
+יִשְׂאוּ עַל כֶּתֶף עֲיָרִים חֵילֵהֶם|3|they carry/on/the shoulder of/donkeys/their wealth|Isa.30.6
+הִנְנִי יִסַּד בְּצִיּוֹן|1|here I am/he has laid/in Tziyon|Isa.28.16
+כִּי חָצַבְתָּ לְּךָ פֹּה|1|that/you have dug out/for yourself/here|Isa.22.16
+פּוֹר הִתְפּוֹרְרָה אֶרֶץ|1|utterly/it has been split through/earth|Isa.24.19`,
+`תִּשְׁמַע הָאָרֶץ וּמְלֹאָהּ|2|let it hear/the earth/and what fills it|Isa.34.1
+אָז חֻלַּק עַד שָׁלָל מַרְבֶּה|4|then/it will be divided/the booty of/plunder/in abundance|Isa.33.23
+עָשְׁקָה לִּי עָרְבֵנִי|0|oppression/to me/stand surety for me|Isa.38.14
+וְלֹא שָׁעוּ עַל קְדוֹשׁ יִשְׂרָאֵל|1|and not/they look/on/holy of/Yisrael|Isa.31.1
 וְעַתָּה הִתְעָרֶב נָא|1|and now/make a wager/please|Isa.36.8
-וַיַּסֵּב חִזְקִיָּהוּ פָּנָיו|0|and he turned/Chizkiyahu/his face|Isa.38.2
-אֲשֶׁר הִצִּילוּ אֶת אַרְצָם|3|which/they have delivered/·/their land|Isa.36.20
-נִסַּע וְנִגְלָה מִנִּי|0|it has been pulled up/and it has been removed/from me|Isa.38.12
-סֹפֵר אֶת הַמִּגְדָּלִים|2|counted/·/the towers|Isa.33.18
-עַד יֵעָרֶה עָלֵינוּ רוּחַ|3|until/it will be poured out/on us/spirit|Isa.32.15
-וְלֹא יוֹרֶה שָׁם|1|and not/he will shoot/there|Isa.37.33
-לֹא תִנָּתֵן הָעִיר הַזֹּאת|2|not/it will be given/the city/this|Isa.36.15
-לֹא יִוָּתֵר דָּבָר|2|not/it will remain/anything|Isa.39.6
-וְאֵת כָּל בֵּית כֵּלָיו|2|·/all/the house of/his weapons|Isa.39.2
-עַל אַדְמַת עַמִּי|1|on/the land of/my people|Isa.32.13
-הִנֵּה יָמִים בָּאִים|1|here/days/coming|Isa.39.6
-כִּי אַרְמוֹן נֻטָּשׁ|2|for/palace/it will be forsaken|Isa.32.14
-וְשַׂמְתִּי חַחִי בְּאַפֶּךָ|1|and I will put/my hook/in your nose|Isa.37.29
-מִי יָגוּר לָנוּ|1|who?/will he sojourn/of us|Isa.33.14
-וַיֹּאמֶר אֲלֵיהֶם יְשַׁעְיָהוּ|2|and he said/to them/Yeshayahu|Isa.37.6`,
-`בִּנְתִיבוֹת לֹא יָדְעוּ|2|by paths/not/they have known|Isa.42.16
-יִקְרָא בְשֵׁם יַעֲקֹב|2|he will call out/with the name of/Yaakov|Isa.44.5
-לֹא תִבְעַר בָּךְ|1|not/it will burn/you|Isa.43.2
-לְמַעַנְכֶם שִׁלַּחְתִּי בָבֶלָה|1|your for sake/I have sent/to Bavel|Isa.43.14
-יִתְקַבְּצוּ כֻלָּם יַעֲמֹדוּ|2|let them gather together/all of them/let them stand up|Isa.44.11
-וּלְעָרֵי יְהוּדָה תִּבָּנֶינָה|0|and of the cities of/Yehudah/they will be rebuilt|Isa.44.26
-לִפְתֹּחַ לְפָנָיו דְּלָתַיִם|1|to open/before him/doors|Isa.45.1
-וָאֹמַר לְךָ עַבְדִּי אַתָּה|0|and I said/to you/my servant/you|Isa.41.9
-וְשָׁקַל בַּפֶּלֶס הָרִים|1|and has he weighed?/with balance/mountains|Isa.40.12
-הִגִּיד אֶת אֵלֶּה|0|has he declared/·/these|Isa.48.14
+וּנְגִנוֹתַי נְנַגֵּן כָּל יְמֵי חַיֵּינוּ|0|and my songs/we will play/all/the days of/our lives|Isa.38.20
+וְאָבוֹא מְרוֹם קִצּוֹ|1|so I may come/the height of/its end|Isa.37.24
+כְּסוּס עָגוּר כֵּן אֲצַפְצֵף|1|like a swallow/a crane/so/I chirp|Isa.38.14
+אַחֲרֶיךָ רֹאשׁ הֵנִיעָה|2|behind you/a head/she has shaken|Isa.37.22
+וַתִּשָּׂא מָרוֹם עֵינֶיךָ|1|and you have lifted up/height/your eyes|Isa.37.23
+חֹרֶיהָ וְאֵין שָׁם|0|its nobles/and there not/there|Isa.34.12
+וְעַל עַם חֶרְמִי|2|and on/the people of/my total destruction|Isa.34.5
+דַּלּוּ עֵינַי לַמָּרוֹם|2|they are cast down/my eyes/to the height|Isa.38.14
+יוֹם צָרָה וְתוֹכֵחָה וּנְאָצָה|3|a day of/distress/and rebuke/and insult|Isa.37.3
+שָׂשׂוֹן וְשִׂמְחָה יַשִּׂיגוּ|0|joy/and gladness/they will overtake|Isa.35.10
+וְהָיְתָה נְוֵה תַנִּים|2|and it will be/a habitation of/jackals|Isa.34.13
+לְחַבֵּל עֲנִיִּים בְּאִמְרֵי שֶׁקֶר|2|to ruin/afflicted/with the words of/falsehood|Isa.32.7
+וְהָיָה מִדְבָּר לַכַּרְמֶל|2|and it will become/wilderness/orchard|Isa.32.15
+וּבַל יֹאמַר שָׁכֵן|2|and not/he will say/an inhabitant|Isa.33.24
+אֶדַּדֶּה כָל שְׁנוֹתַי|0|I will walk deliberately/all/my years|Isa.38.15`,
+`בְּרוֹשׁ תִּדְהָר וּתְאַשּׁוּר|0|cypress/elm/and box tree|Isa.41.19
 אַף יָחֹם וְיֹאמַר הֶאָח|1|also/he is warm/and he may say/aha|Isa.44.16
-הָבִיאִי בָנַי מֵרָחוֹק|1|bring/my sons/from a distance|Isa.43.6
-מִי עִוֵּר כִּי אִם עַבְדִּי|4|who?/blind/that/except/my servant|Isa.42.19
-לֹא אָמַרְתִּי לְזֶרַע יַעֲקֹב|1|not/I said/to the offspring of/Yaakov|Isa.45.19
-אַף תֵּיטִיבוּ וְתָרֵעוּ|1|also/you will do good/and you may do harm|Isa.41.23
-עָלַיִךְ יַעֲבֹרוּ וְלָךְ יִהְיוּ|3|to you/they will pass over/and to you/they will belong|Isa.45.14
-וָאֶקְרָא לְךָ בִּשְׁמֶךָ|2|and I summoned/you/by your name|Isa.45.4
-דַּלְתוֹת נְחוּשָׁה אֲשַׁבֵּר|1|the doors of/bronze/I will break|Isa.45.2
-לְמַעַן עַבְדִּי יַעֲקֹב|1|for sake of/my servant/Yaakov|Isa.45.4
-תִּזְרֵם וְרוּחַ תִּשָּׂאֵם|2|you will winnow them/and a wind/it will carry them away|Isa.41.16`,
-`וְעַל מַבּוּעֵי מַיִם|1|and to/the springs of/water|Isa.49.10
-כִּי יָמִין וּשְׂמֹאול|2|for/right/and left|Isa.54.3
-וְשַׂמְתִּי כָל הָרַי|0|and I will make/all/my mountains|Isa.49.11
-וְאֵלֶּה מִי גִדֵּל|2|and these/who?/did he bring up|Isa.49.21
-כֻּלָּנוּ כַּצֹּאן תָּעִינוּ|0|all of us/like sheep/we have gone astray|Isa.53.6
-וְשָׁמָּה לֹא יָשׁוּב|2|and to there/not/it returns|Isa.55.10
-וְהוּא חֵטְא רַבִּים נָשָׂא|1|and he/the sin of/many/he bore|Isa.53.12
-לַסָּרִיסִים אֲשֶׁר יִשְׁמְרוּ אֶת שַׁבְּתוֹתַי|4|to the eunuchs/who/they keep/·/my Shabbatot|Isa.56.4
-לָמָּה תִשְׁקְלוּ כֶסֶף בְּלוֹא לֶחֶם|1|why?/do you weigh out/money/for not/bread|Isa.55.2
-מִיָּדִי הָיְתָה זֹּאת לָכֶם|1|from my hand/it will belong/this/to you|Isa.50.11
-כִּי כַבֶּגֶד יֹאכְלֵם עָשׁ|2|for/like garment/it will eat them/moth|Isa.51.8
-וַיִּתֵּן אֶת רְשָׁעִים קִבְרוֹ|0|and someone assigned/with/wicked/his grave|Isa.53.9
-כִּי יַרְבֶּה לִסְלוֹחַ|1|for/he will increase/to forgive|Isa.55.7
-אֵתָיוּ אֶקְחָה יַיִן|0|come/let me take/wine|Isa.56.12
-עַל דְּרָכִים יִרְעוּ|1|on/roads/they will graze|Isa.49.9
-וְכָל לָשׁוֹן תָּקוּם אִתָּךְ לַמִּשְׁפָּט|1|and every/tongue/it will arise/with you/to judgment|Isa.54.17
-נִקְבְּצוּ בָאוּ לָךְ|1|they have gathered together/they have come/to you|Isa.49.18
-וְהִנֵּה אֵלֶּה מִצָּפוֹן וּמִיָּם|3|and here/these/from north/and from west|Isa.49.12
-כִּי בֹשֶׁת עֲלוּמַיִךְ תִּשְׁכָּחִי|2|for/the shame of/your youth/you will forget|Isa.54.4
-אֲשֶׁר מָכַרְתִּי אֶתְכֶם|1|whom/I sold/you|Isa.50.1`,
-`יוֹם עַנּוֹת אָדָם|2|a day/to humble/anyone|Isa.58.5
-כָּל הַיּוֹם וְכָל הַלַּיְלָה תָּמִיד|1|all/the day/and all/the night/continually|Isa.62.6
-וְשַׂמְתִּי בָהֶם אוֹת|2|and I will perform/among them/a sign|Isa.66.19
-בֶּן מֵאָה שָׁנָה יָמוּת|3|a son of/one hundred/year/he will die|Isa.65.20
-אֲשֶׁר שַׂמְתִּי בְּפִיךָ|2|which/I have put/in your mouth|Isa.59.21
-בֵּית קָדְשֵׁנוּ וְתִפְאַרְתֵּנוּ|1|the house of/our holiness/and our splendor|Isa.64.10
-וְתָפֵק לָרָעֵב נַפְשֶׁךָ|2|and you will offer/to the hungry/your self|Isa.58.10
-כָּל יְמֵי עוֹלָם|2|all/the days of/antiquity|Isa.63.9
-אִם תָּשִׁיב מִשַּׁבָּת רַגְלֶךָ|3|if/you will turn back/from Shabbat/your foot|Isa.58.13
-וְהִנַּחְתֶּם שִׁמְכֶם לִשְׁבוּעָה לִבְחִירַי|0|and you will leave/your name/to a curse/to my chosen ones|Isa.65.15
-שֶׁמֶן שָׂשׂוֹן תַּחַת אֵבֶל|3|the oil of/joy/the in place of/mourning|Isa.61.3
-בְּטֶרֶם יָבוֹא חֵבֶל לָהּ|1|before/it came/labor-pain/to her|Isa.66.7
-הַקָּטֹן יִהְיֶה לָאֶלֶף|2|the small/he will become/thousand|Isa.60.22
-נַחֲלַת יַעֲקֹב אָבִיךָ|0|the inheritance of/Yaakov/your ancestor|Isa.58.14
-וְאַרְיֵה כַּבָּקָר יֹאכַל תֶּבֶן|3|and lion/like the ox/it will eat/straw|Isa.65.25
-וְאַתֶּם תִּצְעֲקוּ מִכְּאֵב לֵב|1|and you/you will cry out/from the pain of/heart|Isa.65.14
-כִּי חָלָה גַּם יָלְדָה צִיּוֹן|1|for/she was in labor/also/she gave birth to/Tziyon|Isa.66.8
-מִי רָאָה כָּאֵלֶּה|1|who?/has he seen/like these|Isa.66.8
-כִּי הִלְבִּישַׁנִי בִּגְדֵי יֶשַׁע|3|for/he has clothed me/the garments of/salvation|Isa.61.10
-כְּבוֹד הַלְּבָנוֹן אֵלַיִךְ יָבוֹא|0|the splendor of/Levanon/to you/it will come|Isa.60.13`,
-`יֵאָמֵר לָעָם הַזֶּה וְלִירוּשָׁלִַם|3|it will be said/to the people/this/and to Yerushalayim|Jer.4.11
-עַל הַגּוֹיִם וְעַל הַמַּמְלָכוֹת|1|over/the nations/and over/kingdoms|Jer.1.10
-גּוֹי מֵעוֹלָם הוּא|0|a nation/from long ago/it|Jer.5.15
-אוֹתִי לֹא יָדָעוּ|2|me/not/they know|Jer.4.22
-יֹאכְלוּ בָּנֶיךָ וּבְנוֹתֶיךָ|0|they will devour/your sons/and your daughters|Jer.5.17
-וְאָכַל קְצִירְךָ וְלַחְמֶךָ|2|and it will devour/your harvest/and your food|Jer.5.17
-רְאֵה הִפְקַדְתִּיךָ הַיּוֹם הַזֶּה|1|see/I appoint you/the day/this|Jer.1.10
-שְׁבֻעוֹת חֻקּוֹת קָצִיר|2|the weeks of/the appointments of/harvest|Jer.5.24
+הַעִירוֹתִי מִצָּפוֹן וַיַּאת|2|I have stirred up/from north/and he has come|Isa.41.25
+לֹא בִמְחִיר וְלֹא בְשֹׁחַד|1|not/for hire/and not/for a bribe|Isa.45.13
+קָרְסוּ כָרְעוּ יַחְדָּו|1|they have stooped low/they have bowed down/together|Isa.46.2
+הַנּוֹטֶה כַדֹּק שָׁמַיִם|1|the stretched out/like curtain/heavens|Isa.40.22
+וְגַם נָשַׁף בָּהֶם וַיִּבָשׁוּ|3|and also/he blows/on them/and they have dried up|Isa.40.24
+יַחְדָּו הָלְכוּ בַכְּלִמָּה|2|alike/they will walk/in ignominy|Isa.45.16
+הִנְנִי עֹשֶׂה חֲדָשָׁה עַתָּה תִצְמָח|4|here I am/about to do/a new/now/it is springing up|Isa.43.19
+וַיַּעֲשֵׂהוּ כְּתַבְנִית אִישׁ|1|and he made it/like the form of/a man|Isa.44.13
+מִי תִכֵּן אֶת רוּחַ|1|who/he has directed/·/the spirit of|Isa.40.13
+עַל בָּנַי וְעַל פֹּעַל יָדַי|3|on/my children/and on/the work of/my hands|Isa.45.11
+מִמִּזְרַח שֶׁמֶשׁ וּמִמַּעֲרָבָה|2|from the rising of/sun/and from its setting place|Isa.45.6
+תִּפְתַּח אֶרֶץ וְיִפְרוּ יֶשַׁע|3|let it open up/earth/so they may bear fruit/salvation|Isa.45.8
+שָׁמַעְתָּ חֲזֵה כֻּלָּהּ|1|you have heard/look at/all of it|Isa.48.6
+אַף בַּל זֹרָעוּ|2|even/not/they have been sown|Isa.40.24
+כָּל הַבָּשָׂר חָצִיר|2|all/flesh/grass|Isa.40.6
+וַיִּקַּח תִּרְזָה וְאַלּוֹן|1|and he took/a cypress/and an oak|Isa.44.14
+רָאוּ אִיִּים וְיִירָאוּ|1|they have seen/islands/so they may be afraid|Isa.41.5
+יָבֵשׁ חָצִיר נָבֵל צִיץ|1|it dries up/grass/it withers/a flower|Isa.40.7`,
+`וְאָנֹכִי בָּרָאתִי מַשְׁחִית|1|and I/I created/a destroyer|Isa.54.16
+תִּבְאַשׁ דְּגָתָם מֵאֵין מַיִם|0|it will stink/their fish/from not/water|Isa.50.2
+וַתְּפַחֵד תָּמִיד כָּל הַיּוֹם|0|and you have been in dread/continually/all/the day|Isa.51.13
+יַצְדִּיק צַדִּיק עַבְדִּי|0|he will justify/righteous/my servant|Isa.53.11
+אַשְׁרֵי אֱנוֹשׁ יַעֲשֶׂה זֹּאת|0|how blessed/person/he does/this|Isa.56.2
+וְרָאוּ כָּל אַפְסֵי אָרֶץ|2|and they will see/all/the ends of/earth|Isa.52.10
+כִּי אִם הִרְוָה אֶת הָאָרֶץ|2|that/except/it has given water to/·/the earth|Isa.55.10
+הִתְנַעֲרִי מֵעָפָר קוּמִי שְּׁבִי|0|shake yourself free/from dust/arise/sit|Isa.52.2
+לֹא יִרְעָבוּ וְלֹא יִצְמָאוּ|3|not/they will be hungry/and not/they will be thirsty|Isa.49.10
+וּבְרִית שְׁלוֹמִי לֹא תָמוּט|3|and the covenant of/my peace/not/it will shake|Isa.54.10
+אֲשֶׁר הֶעֱרָה לַמָּוֶת נַפְשׁוֹ|1|that/he poured out/to death/his life|Isa.53.12
+גַּם שְׁבִי גִבּוֹר יֻקָּח|1|also/a captive of/a warrior/he will be taken|Isa.49.25
+הִסְתַּרְתִּי פָנַי רֶגַע מִמֵּךְ|2|I hid/my face/a moment/from you|Isa.54.8
+מוּסַר שְׁלוֹמֵנוּ עָלָיו|0|the chastening of/our peace/on him|Isa.53.5
+נָתַן לִי לְשׁוֹן לִמּוּדִים|3|he has given/to me/a tongue of/disciples|Isa.50.4
+וְלֹא יָמוּת לַשַּׁחַת|2|and not/he will die/to the pit|Isa.51.14
+וְאִם שְׁבִי צַדִּיק|1|and or/the captive of/righteous|Isa.49.24
+אֶת קֻבַּעַת כּוֹס חֲמָתִי|2|·/the bowl of/the cup of/my anger|Isa.51.22
+וְחַסְדִּי מֵאִתֵּךְ לֹא יָמוּשׁ|3|and my kindness/from with you/not/it will be removed|Isa.54.10
+בְּלוֹא כֶסֶף וּבְלוֹא מְחִיר|3|with not/money/and with not/price|Isa.55.1`,
+`הֵן בְּיוֹם צֹמְכֶם תִּמְצְאוּ חֵפֶץ|4|there/on the day of/your fasting/you find/pleasure|Isa.58.3
+וַנָּבֶל כֶּעָלֶה כֻּלָּנוּ|1|and we have withered/like leafage/all of us|Isa.64.5
+לֹא תָצוּמוּ כַיּוֹם|1|not/you fast/like this day|Isa.58.4
+קוֹל שָׁאוֹן מֵעִיר|1|a sound of/an uproar/from city|Isa.66.6
+וְיָנַקְתְּ חֲלֵב גּוֹיִם|1|and you will suck/the milk of/nations|Isa.60.16
+הֵן אַתָּה קָצַפְתָּ וַנֶּחֱטָא|2|there/you/you were angry/and we sinned|Isa.64.4
+וְהֵמָּה מָרוּ וְעִצְּבוּ|2|and they/they rebelled/and they grieved|Isa.63.10
+בֵּיצֵי צִפְעוֹנִי בִּקֵּעוּ|2|the eggs of/a viper/they have hatched|Isa.59.5
+לֹא אֶחֱשֶׂה כִּי אִם שִׁלַּמְתִּי|1|not/I will be silent/that/except/I will repay|Isa.65.6
+דַּבֶּר עֹשֶׁק וְסָרָה|1|we have spoken/oppression/and rebellion|Isa.59.13
+הָאֹכְלִים בְּשַׂר הַחֲזִיר|2|who eat/the flesh of/the pig|Isa.65.4
+אָז יִבָּקַע כַּשַּׁחַר אוֹרֶךָ|2|then/it will break forth/like the dawn/your light|Isa.58.8
+וְשַׂק וָאֵפֶר יַצִּיעַ|1|and sackcloth/and ash/he spreads as a bed|Isa.58.5
+וְהֻסַּג אָחוֹר מִשְׁפָּט|1|and it has been driven back/backwards/justice|Isa.59.14
+וְיֵז נִצְחָם עַל בְּגָדַי|1|and it spattered/their blood/on/my garments|Isa.63.3
+פּוּרָה דָּרַכְתִּי לְבַדִּי|0|winepress/I have trodden/me alone|Isa.63.3
+זֶה הָדוּר בִּלְבוּשׁוֹ|2|this one/adorned/in his clothing|Isa.63.1
+יַעֲלוּ עַל רָצוֹן מִזְבְּחִי|2|they will go up/on/acceptance/my altar|Isa.60.7
+שֶׁמֶן שָׂשׂוֹן תַּחַת אֵבֶל|1|the oil of/joy/the in place of/mourning|Isa.61.3
+מַחְשְׁבוֹתֵיהֶם מַחְשְׁבוֹת אָוֶן|0|their thoughts/the thoughts of/wickedness|Isa.59.7`,
+`שׁוֹטְטוּ בְּחוּצוֹת יְרוּשָׁלִַם|0|rove about/in the streets of/Yerushalayim|Jer.5.1
+אֵבֶל יָחִיד עֲשִׂי לָךְ|0|the mourning of/an only/observe/for yourself|Jer.6.26
 בָּחוֹן נְתַתִּיךָ בְעַמִּי|0|an assayer/I have made you/among my people|Jer.6.27
-הִנֵּה לֹא יָדַעְתִּי|2|here/not/I know|Jer.1.6
-שִׁמְעוּ נָא זֹאת|0|hear/please/this|Jer.5.21
 הִכִּיתָה אֹתָם וְלֹא חָלוּ|3|you struck/them/and not/they writhed|Jer.5.3
-כִּי אֱוִיל עַמִּי|2|for/a fool/my people|Jer.4.22
-יְרֹשֵׁשׁ עָרֵי מִבְצָרֶיךָ|0|it will shatter/the cities of/your fortifications|Jer.5.17
-וַיִּתְּנוּ עַל עָרֵי יְהוּדָה|0|and they have given forth/on/the cities of/Yehudah|Jer.4.16
-וְאֵת כָּל אֲשֶׁר אֲצַוְּךָ|3|·/all/that/I will command you|Jer.1.7
-עָלָה אַרְיֵה מִסֻּבְּכוֹ|2|it has gone up/a lion/from its thicket|Jer.4.7
-וְהַנְּבִיאִים יִהְיוּ לְרוּחַ|1|and the prophets/they will become/wind|Jer.5.13
-אֶל עָרֵי הַמִּבְצָר|2|to/the cities of/fortification|Jer.4.5
-הִנֵּה הַשְׁמִיעוּ עַל יְרוּשָׁלִַם|3|here/proclaim/to/Yerushalayim|Jer.4.16`,
-`אֶרְאֶה נִקְמָתְךָ מֵהֶם|0|let me see/your vengeance/from them|Jer.11.20
-גַּם עָשׂוּ פֶרִי|2|also/they have produced/fruit|Jer.12.2
-גֵּר יָתוֹם וְאַלְמָנָה לֹא תַעֲשֹׁקוּ|4|stranger/fatherless/and widow/not/you must oppress|Jer.7.6
-אַל יִתְהַלֵּל עָשִׁיר|1|may not/he boast/a rich|Jer.9.22
-כִּי בְאֵלֶּה חָפַצְתִּי|2|for/in these things/I delight|Jer.9.23
-וְעַד קְצֵה הָאָרֶץ|2|and to/the end of/the land|Jer.12.12
-וְעַל נְאוֹת מִדְבָּר קִינָה|2|and on/the pastures of/wilderness/lamentation|Jer.9.9
-בְּמִסְתָּרִים תִּבְכֶּה נַפְשִׁי|1|in secret places/it will weep/my self|Jer.13.17
-כִּי עָלָה מָוֶת בְּחַלּוֹנֵינוּ|2|for/it has come up/death/in our windows|Jer.9.20
-מִן הַמִּשְׁפָּחָה הָרָעָה|1|from/the family/evil|Jer.8.3
-אֲשֶׁר לֹא יוּכְלוּ|2|which/not/they will be able|Jer.11.11
+עֲלוּ בְשָׁרוֹתֶיהָ וְשַׁחֵתוּ|1|go up/among its vine rows/and destroy|Jer.5.10
+שָׁמַעְנוּ אֶת שָׁמְעוֹ|2|we heard/·/report of it|Jer.6.24
+אֵי לָזֹאת אֶסְלַח לָךְ|2|where/for this/I will forgive/you|Jer.5.7
+עַל זֹאת חִגְרוּ שַׂקִּים|3|on/this/gird yourself/sackcloth|Jer.4.8
+דִּין לֹא דָנוּ|2|a cause/not/they have pleaded|Jer.5.28
+אִם מִפָּנַי לֹא תָחִילוּ|3|or/from before me/not/you do tremble|Jer.5.22
+וּרְאוּ נָא וּדְעוּ וּבַקְשׁוּ בִרְחוֹבוֹתֶיהָ|4|and see/please/and observe/and search/in its open places|Jer.5.1
+וְהַכֹּהֲנִים יִרְדּוּ עַל יְדֵיהֶם|1|and the kohanim/they are ruling/on/their hands|Jer.5.31
+גֶּשֶׁם יוֹרֶה וּמַלְקוֹשׁ|0|rain/autumn rain/and spring rain|Jer.5.24
+שְׁבֻעוֹת חֻקּוֹת קָצִיר|2|the weeks of/the appointments of/harvest|Jer.5.24
+כְּהָקִיר בַּיִר מֵימֶיהָ|1|as keeps cool/a well/its water|Jer.6.7
+וְאִם תָּסִיר שִׁקּוּצֶיךָ מִפָּנַי|2|and if/you will remove/your detestable things/from before me|Jer.4.1
+פֶּן אֲשִׂימֵךְ שְׁמָמָה|2|lest/I should make you/a desolation|Jer.6.8
+אַכְזָרִי הוּא וְלֹא יְרַחֵמוּ|3|cruel/it/and not/they have mercy|Jer.6.23
+חִזְּקוּ פְנֵיהֶם מִסֶּלַע|2|they made strong/their faces/more than rock|Jer.5.3
+פֶּן תֵּקַע נַפְשִׁי|1|lest/it should be alienated/my self|Jer.6.8`,
+`הָעֵדֶר נִתַּן לָךְ|0|the flock/it was given/to you|Jer.13.20
+הִקְשַׁבְתִּי וָאֶשְׁמָע לוֹא כֵן יְדַבֵּרוּ|0|I have paid attention/and I have heard/not/right/they speak|Jer.8.6
+מִקִּצְפּוֹ תִּרְעַשׁ הָאָרֶץ|0|from his wrath/it shakes/the earth|Jer.10.10
+נְטַעְתָּם גַּם שֹׁרָשׁוּ|0|you have planted them/also/they have taken root|Jer.12.2
+גָּזִּי נִזְרֵךְ וְהַשְׁלִיכִי|0|cut off/your hair/and throw away|Jer.7.29
+אֶרְאֶה נִקְמָתְךָ מֵהֶם|1|let me see/your vengeance/from them|Jer.11.20
+לָשׂוּם אֶת עָרֵי יְהוּדָה שְׁמָמָה|4|to make/·/the cities of/Yehudah/a desolation|Jer.10.22
+בְּעֵת פְּקֻדָּתָם יִכָּשְׁלוּ|1|at the time of/their punishment/they will stumble|Jer.8.12
+סָפְתָה בְהֵמוֹת וָעוֹף|0|it has dwindled away/animals/and bird|Jer.12.4
+וְנָפְלָה נִבְלַת הָאָדָם|1|and it will fall/the corpse of/people|Jer.9.21
+וְעֵשֶׂב כָּל הַשָּׂדֶה|0|and the vegetation of/every/field|Jer.12.4
+עֲשׂוֹתָהּ הַמְזִמָּתָה הָרַבִּים|1|doing it/plan/the many|Jer.11.15
+נָתַתִּי אֶת יְדִדוּת נַפְשִׁי|2|I have given/·/the beloved one of/my self|Jer.12.7
+וַיֹּאכְלוּ אֶרֶץ וּמְלוֹאָהּ|2|and they have consumed/land/and what fills it|Jer.8.16
+עַל הֶהָרִים אֶשָּׂא בְכִי וָנֶהִי|4|on/the mountains/I will take up/weeping/and wailing|Jer.9.9
+קוֹל שָׂשׂוֹן וְקוֹל שִׂמְחָה|1|the sound of/joy/and the sound of/gladness|Jer.7.34
 כְּתֹמֶר מִקְשָׁה הֵמָּה וְלֹא יְדַבֵּרוּ|1|like a scarecrow of/a cucumber field/they/and not/they speak|Jer.10.5
-כִּי מִסְפַּר עָרֶיךָ|1|for/the number of/your cities|Jer.11.13
-אַךְ זֶה חֳלִי|2|surely/this/a sickness|Jer.10.19
-לָכֵן אֶתֵּן אֶת נְשֵׁיהֶם לַאֲחֵרִים|1|therefore/I will give/·/their wives/to others|Jer.8.10
-מִנָּבִיא וְעַד כֹּהֵן|0|from prophet/and unto/kohen|Jer.8.10
-עַל פְּנֵי הַשָּׂדֶה|1|on/the surface of/the field|Jer.9.21
-אִם גֵּיא הַהֲרֵגָה|1|except/the valley of/slaughter|Jer.7.32
-מִקִּצְפּוֹ תִּרְעַשׁ הָאָרֶץ|2|from his wrath/it shakes/the earth|Jer.10.10
-אַל תִּתְפַּלֵּל בְּעַד הָעָם הַזֶּה|1|may not/you pray/for/the people/this|Jer.11.14`,
-`וְהִנֵּההוּא עֹשֶׂה מְלָאכָה|2|and there - he/doing/work|Jer.18.3
-וְאֶת כָּל יְקָרָהּ|2|·/every/its precious thing|Jer.20.5
-כִּי לֹא תֹאבַד תּוֹרָה מִכֹּהֵן|3|for/not/it will be lost/instruction/from kohen|Jer.18.18
-לָשׂוּם אַרְצָם לְשַׁמָּה|1|to make/their land/into a waste|Jer.18.16
+וְאֶת עָרֵי יְהוּדָה אֶתֵּן שְׁמָמָה|4|·/the cities of/Yehudah/I will make/a waste|Jer.9.10
+וְתֹר וְסִיס וְעָגוּר|0|and a turtle dove/and a swift/and a crane|Jer.8.7
+בְּמִסְתָּרִים תִּבְכֶּה נַפְשִׁי|0|in secret places/it will weep/my self|Jer.13.17`,
+`וְהָיָה כְּעַרְעָר בָּעֲרָבָה|1|and he will be/like a bush/in the desert plain|Jer.17.6
+כִּי תָבִיא עֲלֵיהֶם גְּדוּד|3|if/you will bring/on them/a marauding band|Jer.18.22
+מִשְׁנֵה עֲוֹנָם וְחַטָּאתָם|0|the double of/their iniquity/and their sin|Jer.16.18
+וְיוֹם אָנוּשׁ לֹא הִתְאַוֵּיתִי|3|and a day/incurable/not/I have desired|Jer.17.16
+וְלֹא יִסְפְּדוּ לָהֶם|1|and not/they will mourn/for them|Jer.16.6
+וְאָכְלָה אַרְמְנוֹת יְרוּשָׁלִַם|1|and it will consume/the fortresses of/Yerushalayim|Jer.17.27
+אִם גֵּיא הַהֲרֵגָה|2|except/the valley of/slaughter|Jer.19.6
+אֲשֶׁר הוּא עֹשֶׂה בַּחֹמֶר|3|which/he/making/with the clay|Jer.18.4
+אִם לֹא שֵׁרִיתִיךָ|2|if/not/I will set you free|Jer.15.11
+גּוֹיִם יָבֹאוּ מֵאַפְסֵי אָרֶץ|2|nations/they will come/from the ends of/earth|Jer.16.19
+וַיִּתֵּן אֹתוֹ עַל הַמַּהְפֶּכֶת|3|and he put/him/on/the stock|Jer.20.2
+הָיִיתִי לִשְׂחוֹק כָּל הַיּוֹם|1|I have become/a laughing stock/all/the day|Jer.20.7
+חֲרוּשָׁה עַל לוּחַ לִבָּם|2|engraved/on/the tablet of/their heart|Jer.17.1
+חֵילְךָ וְאוֹצְרוֹתֶיךָ לָבַז אֶתֵּן|2|your wealth/and your treasures/to plunder/I will give|Jer.15.13
+לְכוּ וְנַחְשְׁבָה עַל יִרְמְיָהוּ מַחֲשָׁבוֹת|4|come/so let us plan/on/Yirmiyahu/plans|Jer.18.18
+וְלֹא יַשְׁקוּ אוֹתָם כּוֹס תַּנְחוּמִים|4|and not/they will give to drink/them/a cup of/consolations|Jer.16.7
 הֵבֵאתִי לָהֶם עַל אֵם בָּחוּר|4|I have brought/to them/on/a mother of/a young man|Jer.15.8
-וְקִדַּשְׁתֶּם אֶת יוֹם הַשַּׁבָּת|3|and you will set apart as holy/·/the day of/the Shabbat|Jer.17.22
-אַל תָּפֵר בְּרִיתְךָ|2|may not/you break/your covenant|Jer.14.21
-לִשְׂרֹף אֶת בְּנֵיהֶם בָּאֵשׁ|3|to burn/·/their children/in the fire|Jer.19.5
-כִּי שְׁכֵחֻנִי עַמִּי|2|for/they have forgotten me/my people|Jer.18.15
-כִּי מִדֵּי אֲדַבֵּר אֶזְעָק|3|for/as often as/I speak/I cry out|Jer.20.8
-הָיִיתִי לִשְׂחוֹק כָּל הַיּוֹם|3|I have become/a laughing stock/all/the day|Jer.20.7
-לְבִלְתִּי הָבִיא מַשָּׂא|2|to not/to bring/a burden|Jer.17.24
-לָמָּה הָיָה כְאֵבִי נֶצַח|3|why?/is it/my pain/perpetuity|Jer.15.18
-וְשָׁכַן חֲרֵרִים בַּמִּדְבָּר|1|and he will dwell/parched places/in the wilderness|Jer.17.6
-בַּחֶרֶב וּבָרָעָב יִתַּמּוּ|0|by the sword/and by famine/they will meet their end|Jer.14.15
-וְאִישׁ בְּשַׂר רֵעֵהוּ|0|and everyone/the flesh of/his neighbor|Jer.19.9
-עַל אֲשֶׁר עָשָׂה|2|on/which/he did|Jer.15.4
-שִׁכַּלְתִּי אִבַּדְתִּי אֶת עַמִּי|3|I have made childless/I have destroyed/·/my people|Jer.15.7
-כִּי כָרוּ שׁוּחָה|1|for/they have dug/a pit|Jer.18.20
-וּלְקַדֵּשׁ אֶת יוֹם הַשַּׁבָּת|2|and to set apart as holy/·/the day of/the Shabbat|Jer.17.24`,
-`זֶה דַרְכֵּךְ מִנְּעוּרַיִךְ|2|this/your way/since your youth|Jer.22.21
-כִּי לֹא שָׁמַעַתְּ|2|that/not/you have listened|Jer.22.21
-אֲשֶׁר הֶעֱלָה אֶת בְּנֵי יִשְׂרָאֵל|1|who/he brought up/·/the people of/Yisrael|Jer.23.7
-עַד תֻּמָּם מֵעַל הָאֲדָמָה|3|until/they are finished/from on/the ground|Jer.24.10
-וּבְנִיתִים וְלֹא אֶהֱרֹס|0|and I will build them up/and not/I will tear down|Jer.24.6
-הָיִיתִי כְּאִישׁ שִׁכּוֹר|0|I have become/like a person/drunken|Jer.23.9
-הִנֵּה רָעָה יֹצֵאת|1|there/calamity/about to go forth|Jer.25.32
+וְאֶת כָּל יְקָרָהּ|2|·/every/its precious thing|Jer.20.5
+וְעַל יוּבַל יְשַׁלַּח שָׁרָשָׁיו|1|and at/a stream/it sends out/its roots|Jer.17.8
+אֶרְאֶה נִקְמָתְךָ מֵהֶם|1|let me see/your vengeance/from them|Jer.20.12`,
+`וּנְתַתִּים לְזַעֲוָה לְרָעָה|1|and I will make them/into a terror/into an evil|Jer.24.9
+וּבְנִיתִים וְלֹא אֶהֱרֹס|2|and I will build them up/and not/I will tear down|Jer.24.6
+הִנְנִי מַאֲכִיל אוֹתָם לַעֲנָה|3|here I am/about to make eat/them/wormwood|Jer.23.15
+אֶת הָרָעָב וְאֶת הַדָּבֶר|3|·/the famine/·/the pestilence|Jer.24.10
+שְׁתוּ וְשִׁכְרוּ וּקְיוּ|1|drink/and become drunk/and vomit|Jer.25.27
+אֶבְנֶה לִּי בֵּית מִדּוֹת|3|I will build/for myself/a house of/size|Jer.22.14
+תְּאֵנִים רָעוֹת מְאֹד|0|figs/bad/very|Jer.24.2
+וְאֵת כָּל הָעֶרֶב|2|·/every/foreigner|Jer.25.20
+וְאֵת מַלְכֵי הָאִי|2|·/the kings of/the coastland|Jer.25.22
+רָחֲפוּ כָּל עַצְמוֹתַי|0|they have become weak/all/my bones|Jer.23.9
+שְׁנֵי דּוּדָאֵי תְאֵנִים|2|two/the baskets of/figs|Jer.24.1
 אִם עַל בִּצְעֶךָ|2|except/on/your unjust gain|Jer.22.17
-לָכֵן הִנֵּה יָמִים בָּאִים|2|therefore/here/days/coming|Jer.23.7
-מַדּוּעַ הוּטֲלוּ הוּא וְזַרְעוֹ|1|why?/have they been thrown out/he/and his offspring|Jer.22.28
-וַהֲשִׁבֹתִי אֶתְהֶן עַל נְוֵהֶן|3|and I will bring back/them/to/their pasture|Jer.23.3
-הַדָּבָר אֲשֶׁר הָיָה אֶל יִרְמְיָהוּ|4|the word/which/it came/to/Yirmiyahu|Jer.21.1
-לֹא יִסְפְּדוּ לוֹ|1|not/people will mourn/for him|Jer.22.18
-אֲשֶׁר לֹא יָדָעוּ|2|which/not/they knew|Jer.22.28
-אַתָּה וַעֲבָדֶיךָ וְעַמְּךָ|2|you/and your servants/and your people|Jer.22.2
-לְמַעַן הַדִּיחִי אֶתְכֶם וַאֲבַדְתֶּם|3|so as/I to drive out/you/and you will perish|Jer.27.15
-וּפָקַדְתִּי עֲלֵיכֶם כִּפְרִי מַעַלְלֵיכֶם|2|and I will visit/on you/according to the fruit of/your deeds|Jer.21.14
-וַיַּתְעוּ אֶת עַמִּי|0|and they caused to err/·/my people|Jer.23.13
-וְגַם אֶת חַיַּת הַשָּׂדֶה|3|and also/·/the animal of/the field|Jer.27.6
-וְאָנֹכִי לֹא שְׁלַחְתִּים וְלֹא צִוִּיתִים|2|and I/not/I sent them/and not/I appointed them|Jer.23.32`,
-`וְאֵת סֵפֶר הַגָּלוּי הַזֶּה|1|·/document/uncovered/this|Jer.32.14
-עוֹד יִהְיֶה בַּמָּקוֹם הַזֶּה|1|again/it will be/in the place/this|Jer.33.12
-אַחֲרֵי תִתִּי אֶת סֵפֶר הַמִּקְנָה|4|after/I gave/·/the document of/the purchase|Jer.32.16
-אֲשֶׁר יִשְׁמְעוּ אֶת כָּל הַטּוֹבָה|4|who/they will hear/·/all/the good|Jer.33.9
-כַּאֲשֶׁר הֵבֵאתִי אֶל הָעָם הַזֶּה|1|just as/I have brought/to/the people/this|Jer.32.42
-וַהֲקִמֹתִי עֲלֵיכֶם אֶת דְּבָרִי הַטּוֹב|0|and I will carry out/on you/·/my word/good|Jer.29.10
-וַתִּתֵּן לָהֶם אֶת הָאָרֶץ הַזֹּאת|3|and you gave/to them/·/the land/this|Jer.32.22
-וַהֲשִׁבֹתִי אֶת שְׁבוּת יְהוּדָה|2|and I will turn back/·/the captivity of/Yehudah|Jer.33.7
-וַיְהִי בַּשָּׁנָה הַהִיא|1|and it was/in the year/that|Jer.28.1
-הָיְתָה לִּי הָעִיר הַזֹּאת|2|it has been/to me/the city/this|Jer.32.31
-וְלֹא יַעַבְדוּ בוֹ עוֹד|1|and not/they will work/by him/again|Jer.30.8
-וְאֵת דָּוִד מַלְכָּם|1|·/David/their king|Jer.30.9
-בְּעוֹד שְׁנָתַיִם יָמִים|2|in yet/two years/days|Jer.28.11
-עַל בָּתֵּי הָעִיר הַזֹּאת|2|on/the houses of/the city/this|Jer.33.4
-יַעַן אֲשֶׁר עָשׂוּ נְבָלָה בְּיִשְׂרָאֵל|3|because/that/they did/folly/in Yisrael|Jer.29.23
+קוֹל שָׂשׂוֹן וְקוֹל שִׂמְחָה|1|the sound of/joy/and the sound of/gladness|Jer.25.10
+כֵּן אַכִּיר אֶת גָּלוּת יְהוּדָה|3|so/I will regard/·/the exile of/Yehudah|Jer.24.5
+לֹא יָחוּס עֲלֵיהֶם|1|not/he will have mercy/on them|Jer.21.7
+מַדּוּעַ הוּטֲלוּ הוּא וְזַרְעוֹ|1|why/they have been thrown out/he/and his offspring|Jer.22.28
+דִּבַּרְתִּי אֵלַיִךְ בְּשַׁלְוֹתַיִךְ|2|I spoke/to you/in your prosperity|Jer.22.21
+זֶה דַרְכֵּךְ מִנְּעוּרַיִךְ|2|this/your way/since your youth|Jer.22.21
+דִּינוּ לַבֹּקֶר מִשְׁפָּט|0|judge/to the morning/justice|Jer.21.12
+כִּי לְחָרְבָּה יִהְיֶה|1|that/a ruin/it will become|Jer.22.5`,
+`הָמוּ מֵעַי לוֹ|1|they are in a tumult/my inward parts/for him|Jer.31.20
+חֻקֹּת יָרֵחַ וְכוֹכָבִים|2|the fixed order of/moon/and stars|Jer.31.35
+וְיֵחָקְרוּ מוֹסְדֵי אֶרֶץ|1|so they may be explored/the foundations of/earth|Jer.31.37
+וְאֶת עַמִּי יִנְאָצוּן|2|·/my people/they spurn|Jer.33.24
+עוֹד תַּעְדִּי תֻפַּיִךְ|1|again/you will ornament yourself/your tambourines|Jer.31.4
 וְנָתַתָּה אֹתוֹ אֶל הַמַּהְפֶּכֶת|3|and you will put/him/into/the stock|Jer.29.26
-עַל רֹב עֲוֹנֵךְ|2|on/the greatness of/your iniquity|Jer.30.15
-וְלֹא יְלַמְּדוּ עוֹד|1|and not/they will teach/again|Jer.31.34
-קְנֵה לְךָ הַשָּׂדֶה בַּכֶּסֶף|0|buy/for yourself/the field/with silver|Jer.32.25
-אֵת כָּל הָרָעָה הַגְּדוֹלָה|2|·/all/the calamity/great|Jer.32.42`,
-`יַעַן דִּבַּרְתִּי אֲלֵיהֶם וְלֹא שָׁמֵעוּ|4|because/I spoke/to them/and not/they listened|Jer.35.17
-כִּי אֹתוֹ עָשׂוּ|2|for/it/they had made|Jer.37.15
-עַל הָעִיר הַזֹּאת|1|on/the city/this|Jer.37.8
-כֹּה תֹאמְרוּ אֶל מֶלֶךְ יְהוּדָה|3|thus/you will say/to/the king of/Yehudah|Jer.37.7
-כִּי אֵין הַלֶּחֶם עוֹד|1|for/there not/the food/yet|Jer.38.9
-לֹא תִמָּלֵט מִיָּדוֹ|1|not/you will escape/from his hand|Jer.34.3
-כָּתַבְתָּ אֶת כָּל הַדְּבָרִים הָאֵלֶּה|3|did you write/·/all/the words/these|Jer.36.17
-כִּי נָתַן מֶלֶךְ בָּבֶל שְׁאֵרִית|2|that/he had given/the king of/Bavel/a remnant|Jer.40.11
-וַיֹּאמְרוּ הַשָּׂרִים אֶל בָּרוּךְ|0|and they said/the officials/to/Baruch|Jer.36.19
-הִנֵּה חֵיל פַּרְעֹה|1|there/the army of/Pharaoh|Jer.37.7
-לָקַחַת אֶת בָּרוּךְ הַסֹּפֵר|2|to seize/·/Baruch/the scribe|Jer.36.26
-וַתַּעֲשׂוּ אֶת הַיָּשָׁר בְּעֵינַי|0|and you did/·/the right/in my view|Jer.34.15
-וַיִּקְחוּ אֶת יִרְמְיָהוּ|2|and they took/·/Yirmiyahu|Jer.38.6
-וְכֶרֶם וְשָׂדֶה וָזֶרַע|0|and vineyard/and field/and seed|Jer.35.9
-כְּשָׁמְעָם אֶת כָּל הַדְּבָרִים|3|when they heard/·/all/the words|Jer.36.16
-הִנְנִי מֵבִיא אֶל יְהוּדָה|3|here I am/about to bring/to/Yehudah|Jer.35.17
-וַיָּבֹאוּ אֶל הַמֶּלֶךְ חָצֵרָה|0|and they went/to/the king/to court|Jer.36.20
-וַיֹּאמֶר צִדְקִיָּהוּ אֶל יִרְמְיָהוּ|1|and he said/Tzidkiyahu/to/Yirmiyahu|Jer.38.24
-אַחֲרֵי כְּרֹת הַמֶּלֶךְ צִדְקִיָּהוּ בְּרִית|2|after/made/the king/Tzidkiyahu/a covenant|Jer.34.8
-יוֹשֵׁב בֵּית הַחֹרֶף|2|sitting/the house of/the winter|Jer.36.22`,
-`אֲשֶׁר דִּבֶּר יִרְמְיָהוּ הַנָּבִיא|3|which/he spoke/Yirmiyahu/the prophet|Jer.45.1
-דְּבַר מִי יָקוּם|2|the word of/whom?/will it be established|Jer.44.28
-וְהֵמָּה אָמְרוּ אֶל יִרְמְיָהוּ|1|and they/they said/to/Yirmiyahu|Jer.42.5
-כִּי אָכְלָה חֶרֶב|2|for/it will devour/sword|Jer.46.14
-כִּי הַעִידֹתִי בָכֶם|1|that/I have warned/you|Jer.42.19
-וְאֵת יִרְמְיָהוּ הַנָּבִיא|2|·/Yirmiyahu/the prophet|Jer.43.6
-בַּחֶרֶב בָּרָעָב וּבַדֶּבֶר|2|by the sword/by famine/and by pestilence|Jer.42.22
-אֲשֶׁר עָשׂוּ לְהַכְעִסֵנִי|1|which/they did/to provoke to anger me|Jer.44.3
-וּבְתֹרָתוֹ וּבְחֻקֹּתָיו וּבְעֵדְוֹתָיו|0|and in his law/and in his decrees/and in his testimonies|Jer.44.23
-וְנָתַתִּי לְךָ אֶת נַפְשְׁךָ לְשָׁלָל|4|and I will give/to you/·/your life/to plunder|Jer.45.5
-וּלְמַעַן הֱיוֹתְכֶם לִקְלָלָה וּלְחֶרְפָּה|2|and so as/to become you/a curse/and a reproach|Jer.44.8
-וְהָיוּ לְאָלָה לְשַׁמָּה|1|and they will become/an curse/a horror|Jer.44.12
-כָּל עָרֵי יְהוּדָה|2|all/the cities of/Yehudah|Jer.44.2
-אֵת אַנְשֵׁי הַמִּלְחָמָה|2|·/the men of/war|Jer.41.3
-אֲשֶׁר בְּפֶתַח בֵּית פַּרְעֹה|2|which/at the entrance of/the house of/Pharaoh|Jer.43.9
-עַל כָּל הַמְּקֹמוֹת|2|at/all/the places|Jer.45.5
-וְכָל הַנָּשִׁים הָעֹמְדוֹת|0|and all/the women/who were standing by|Jer.44.15
-אֶת אֶרֶץ מִצְרָיִם|1|·/the land of/Egypt|Jer.46.13
-וַתִּתַּךְ חֲמָתִי וְאַפִּי|1|and it poured forth/my rage/and my anger|Jer.44.6
-מִפְּנֵי מֶלֶךְ בָּבֶל|2|of/the king of/Bavel|Jer.42.11`,
-`גַּם חוֹמַת בָּבֶל|1|also/the wall of/Bavel|Jer.51.44
-הָיְתָה בִּירוּשָׁלִַם וִיהוּדָה|0|it happened/in Yerushalayim/and Yehudah|Jer.52.3
-עִזְבוּ עָרִים וְשִׁכְנוּ בַּסֶּלַע|1|abandon/cities/and dwell/among the rock|Jer.48.28
-כִּי לְשַׁמָּה לְחֶרְפָּה לְחֹרֶב וְלִקְלָלָה|2|that/a waste/a reproach/a desolation/and a curse|Jer.49.13
-וְיַיִן מִיקָבִים הִשְׁבַּתִּי|1|and wine/from wine-presses/I have made to cease|Jer.48.33
-וְנִדַּחְתֶּם אִישׁ לְפָנָיו|2|and you will be driven away/everyone/before it|Jer.49.5
-אַכְזָרִי הֵמָּה וְלֹא יְרַחֵמוּ|3|cruel/they/and not/they will have mercy|Jer.50.42
-וַהֲמוֹן מִקְנֵיהֶם לְשָׁלָל|1|and the abundance of/their livestock/plunder|Jer.49.32
-עַל קֵיצֵךְ וְעַל בְּצִירֵךְ|1|on/your summer fruit/and on/your grape harvest|Jer.48.32
-וְכָל שֹׁבֵיהֶם הֶחֱזִיקוּ בָם|0|and all/their captors/they have kept hold/on them|Jer.50.33
-עֹשֵׂה אֶרֶץ בְּכֹחוֹ|1|made/earth/by his power|Jer.51.15
-חִרְבוּ כָּל פָּרֶיהָ|2|kill/all/its young bulls|Jer.50.27
-וְיָשְׁנוּ שְׁנַת עוֹלָם|1|and they will sleep/a sleep of/perpetuity|Jer.51.57
-לֹא יֵשֵׁב שָׁם אִישׁ|1|not/he will dwell/there/anyone|Jer.49.18
-אֵיךְ הִפְנָה עֹרֶף מוֹאָב|1|how/it has turned/a neck/Moav|Jer.48.39
-וְיָבֹא שֹׁדֵד אֶל כָּל עִיר|4|so he may come/a destroyer/to/every/city|Jer.48.8
-וַיְהִי בַשָּׁנָה הַתְּשִׁעִית לְמָלְכוֹ|1|and it was/in the year/ninth/of his reigning|Jer.52.4
-חֶרֶב אֶל גִּבּוֹרֶיהָ|2|a sword/against/its warriors|Jer.50.36
-כִּי יַעַן בִּטְחֵךְ בְּמַעֲשַׂיִךְ וּבְאוֹצְרוֹתַיִךְ|4|for/because/trusting you/in your deeds/and in your treasures|Jer.48.7
-נֻסוּ הָפְנוּ הֶעְמִיקוּ לָשֶׁבֶת|2|flee/be turned back/make deep/to dwell|Jer.49.8`,
-`וְשִׁלַּחְתִּי אַפִּי בָּךְ|1|and I will send forth/my anger/on you|Ezk.7.3
-וְהִשְׁלַכְתָּ אוֹתָם אֶל תּוֹךְ הָאֵשׁ|0|and you will throw/them/into/the middle of/the fire|Ezk.5.4
-וּמֵהֶם עוֹד תִּקָּח|2|and some of them/again/you will take|Ezk.5.4
-אִם לֹא אֲלֵיהֶם שְׁלַחְתִּיךָ|3|if/not/to them/I had sent you|Ezk.3.6
-כִּי סָרָבִים וְסַלּוֹנִים אוֹתָךְ|2|for/nettles/and thorns/with you|Ezk.2.6
-הִנֵּה נָתְנוּ עָלֶיךָ עֲבוֹתִים|3|there/people will put/on you/ropes|Ezk.3.25
-כִּי בֵּית מְרִי|2|for/a house of/rebellion|Ezk.2.6
-לֶךְ בֹּא אֶל בֵּית יִשְׂרָאֵל|4|go/go/to/the house of/Yisrael|Ezk.3.4
-וְלֹא הֵד הָרִים|2|and not/a shout of joy/mountains|Ezk.7.7
-וְנָשַׁמּוּ אִישׁ וְאָחִיו|1|and they will be appalled/everyone/and his brother|Ezk.4.17
-וְאֶתְּנֵךְ לְחָרְבָּה וּלְחֶרְפָּה|1|and I will make you/into a ruin/and into a reproach|Ezk.5.14
-וּנְתַתִּיו בְּיַד הַזָּרִים לָבַז|1|and I will give it/in the hand of/the strangers/to spoil|Ezk.7.21
-וְהַשְּׁלִישִׁית לְכָל רוּחַ אֱזָרֶה|2|and third/to every/wind/I will disperse|Ezk.5.12
-וְרָעָב אֹסֵף עֲלֵיכֶם|1|and famine/I will increase/on you|Ezk.5.16
-וּמַיִם בִּמְשׂוּרָה תִשְׁתֶּה|2|and water/by measure/you will drink|Ezk.4.11
+מַה תִּזְעַק עַל שִׁבְרֵךְ|3|why/you do cry out/on/your fracture|Jer.30.15
+וְיָצָא מֵהֶם תּוֹדָה|2|and it will go out/from them/thanksgiving|Jer.30.19
+וְשַׁבְתִּי אֶת שְׁבוּתְכֶם|2|and I will turn back/·/your captivity|Jer.29.14
+אֲשֶׁר הִדַּחְתִּים שָׁם|1|where/I have banished them/there|Jer.29.18
+וָאֶשְׁקֲלָה לּוֹ אֶת הַכֶּסֶף|0|and I weighed out/for him/·/the silver|Jer.32.9
+וַהֲשִׁבֹתִי אֶת שְׁבוּת יְהוּדָה|2|and I will turn back/·/the captivity of/Yehudah|Jer.33.7
+אֲשֶׁר הִדַּחְתִּי אֶתְכֶם שָׁם|1|where/I banished/you/there|Jer.29.14
+וְהָיוּ שֹׁאסַיִךְ לִמְשִׁסָּה|2|and they will become/plunder you/plunder|Jer.30.16
+הַצִּיבִי לָךְ צִיֻּנִים|2|set up/for yourself/signposts|Jer.31.21
+עַד מָתַי תִּתְחַמָּקִין|2|until/when/you will vacillate|Jer.31.22
+וְהָיְתָה נַפְשָׁם כְּגַן רָוֶה|2|and it will be/their life/like a garden/watered|Jer.31.12
+לְכֹל גָּלוּת יְהוּדָה|1|by all/the exile of/Yehudah|Jer.29.22
+אַחֲרֵי תִתִּי אֶת סֵפֶר הַמִּקְנָה|4|after/I gave/·/the document of/the purchase|Jer.32.16
+קוֹל חָתָן וְקוֹל כַּלָּה|3|the sound of/a bridegroom/and the sound of/a bride|Jer.33.11`,
+`אֲשֶׁר בַּחֲצַר הַמַּטָּרָה|2|which/in the courtyard of/the guard|Jer.38.6
+וְהָיְתָה נִבְלָתָם לְמַאֲכָל|1|and it will become/their corpse/food|Jer.34.20
+וְשָׁם בַּעַל פְּקִדֻת|2|and there/a captain of/guard|Jer.37.13
+וַיַּאַסְפוּ יַיִן וָקַיִץ|2|and they gathered/wine/and summer fruit|Jer.40.12
+וְאֶת הַמְּגִלָּה הִפְקִדוּ|1|·/the scroll/they had deposited|Jer.36.20
+לָקַחַת אֶת הַמְּגִלָּה|2|to fetch/·/the scroll|Jer.36.21
+וַיַּפְקִדוּ אֶת יִרְמְיָהוּ בַּחֲצַר הַמַּטָּרָה|4|and they deposited/·/Yirmiyahu/in the courtyard of/the guard|Jer.37.21
+אֲשֶׁר אֵצֶל לִשְׁכַּת הַשָּׂרִים|2|which/beside/the room of/the officials|Jer.35.4
+וַיַּשִּׂגוּ אֶת צִדְקִיָּהוּ בְּעַרְבוֹת יְרֵחוֹ|0|and they overtook/·/Tzidkiyahu/in the plains of/Yericho|Jer.39.5
+וַיִּשְׁאָלֵהוּ הַמֶּלֶךְ בְּבֵיתוֹ בַּסֵּתֶר|3|and he asked him/the king/in his house/in secrecy|Jer.37.17
+הָטְבְּעוּ בַבֹּץ רַגְלֶךָ|1|they are sunk/in the mire/your feet|Jer.38.22
+אֲשֶׁר עַל הָאָח|2|which/on/the fire pot|Jer.36.23
+וְאֶת עָרֵי יְהוּדָה אֶתֵּן שְׁמָמָה|4|·/the cities of/Yehudah/I will make/a waste|Jer.34.22
+וַיִּקַּח רַב טַבָּחִים|2|and he took/the chief of/bodyguards|Jer.40.2
+וַיֵּשֶׁב יִרְמְיָהוּ בַּחֲצַר הַמַּטָּרָה|3|and he remained/Yirmiyahu/in the courtyard of/the guard|Jer.38.28
+אֲנָשִׁים וְנָשִׁים וָטָף|2|men/and women/and little one|Jer.40.7
+וַיִּמְשְׁכוּ אֶת יִרְמְיָהוּ בַּחֲבָלִים|0|and they drew out/·/Yirmiyahu/with ropes|Jer.38.13
+וְאַתֶּם אִסְפוּ יַיִן וְקַיִץ וְשֶׁמֶן|3|and you/gather/wine/and summer fruit/and oil|Jer.40.10
+וְיִרְמְיָהוּ לָקַח מְגִלָּה אַחֶרֶת|2|and Yirmiyahu/he took/a scroll/another|Jer.36.32
+הָעֵגֶל אֲשֶׁר כָּרְתוּ לִשְׁנַיִם|0|the calf/which/they cut/into two|Jer.34.18`,
+`וּבְקַרְדֻּמּוֹת בָּאוּ לָהּ|0|and with axes/they will come/to it|Jer.46.22
+שַׁעֲטַת פַּרְסוֹת אַבִּירָיו|0|the stamping of/the hooves of/its mighty|Jer.47.3
+וְלֹא יִהְיֶה לָהֶם שָׂרִיד וּפָלִיט|3|and not/he will belong/to them/a survivor/and an escapee|Jer.42.17
+וַתִּהְיֶינָה לְחָרְבָּה לִשְׁמָמָה|2|and they became/a ruin/a desolation|Jer.44.6
+כַּאֲשֶׁר נִתַּךְ אַפִּי וַחֲמָתִי|1|just as/it was poured out/my anger/and my rage|Jer.42.18
+פַּרְעֹה מֶלֶךְ מִצְרַיִם שָׁאוֹן|3|Pharaoh/the king of/Egypt/a noise|Jer.46.17
+וּבָנִיתִי אֶתְכֶם וְלֹא אֶהֱרֹס|3|and I will build up/you/and not/I will tear down|Jer.42.10
+כֵּן תִּתַּךְ חֲמָתִי עֲלֵיכֶם|1|so/it will pour out/my rage/on you|Jer.42.18
+וְהִנָּם חָרְבָּה הַיּוֹם הַזֶּה|1|and they there/a ruin/the day/this|Jer.44.2
+וּטְמַנְתָּם בַּמֶּלֶט בַּמַּלְבֵּן|0|and you will hide them/in the mortar/in the brick-terrace|Jer.43.9
+יוֹם נְקָמָה לְהִנָּקֵם מִצָּרָיו|1|a day of/vengeance/to avenge himself/from his opponents|Jer.46.10
+וְנָשִׁים וְטַף וְסָרִסִים|2|and women/and little one/and court-officials|Jer.41.16
+אֲשֶׁר שָׁבָה יִשְׁמָעֵאל|1|which/he had taken captive/Yishmael|Jer.41.14
+וּמִנְחָה וּלְבוֹנָה בְּיָדָם|1|and an offering/and frankincense/in their hand|Jer.41.5
+וְאֵת אֲשֶׁר נָטַעְתִּי|2|·/which/I have planted|Jer.45.4
+שָׁם יִדְבַּק אַחֲרֵיכֶם מִצְרַיִם|1|there/it will pursue closely/behind you/Egypt|Jer.42.16
+לֹא אֶמְנַע מִכֶּם|1|not/I will withhold/from you|Jer.42.4
+וְלַלֶּחֶם לֹא נִרְעָב|2|and for bread/not/we will be hungry|Jer.42.14
+וְאֶתֵּן לָכֶם רַחֲמִים|2|so I may give/to you/compassion|Jer.42.12
+עָשִׂינוּ לָהּ כַּוָּנִים לְהַעֲצִבָה|2|we did make/for her/cakes/to form image her|Jer.44.19`,
+`אֵיךְ הָיְתָה לְשַׁמָּה בָּבֶל|2|how/it will become/a horror/Bavel|Jer.51.41
+כִּי תָפוּשׁוּ כְּעֶגְלָה דָשָׁה|2|that/you are skipping about/like a heifer/threshing|Jer.50.11
+נֻסוּ הָפְנוּ הֶעְמִיקוּ לָשֶׁבֶת|2|flee/be turned back/make deep/to dwell|Jer.49.8
+וְגִלְגַּלְתִּיךָ מִן הַסְּלָעִים|0|and I will roll you/from/the crags|Jer.51.25
+וְלֹא יִקְחוּ מִמְּךָ אֶבֶן לְפִנָּה|4|and not/they will take/from you/stone/for a corner|Jer.51.26
+אֵיךְ נִגְדַּע וַיִּשָּׁבֵר|1|how/it has been cut off/and it has been broken|Jer.50.23
+וְנִפַּצְתִּי בְךָ גּוֹיִם|0|and I smash/by you/nations|Jer.51.20
+וְהַחֲרַבְתִּי אֶת יַמָּהּ|0|and I will dry up/·/its sea|Jer.51.36
+צָרֵי צַעֲקַת שֶׁבֶר|2|the distresses of/the crys of/destruction|Jer.48.5
+חֲמָסִי וּשְׁאֵרִי עַל בָּבֶל|1|my violence/and my flesh/on/Bavel|Jer.51.35
+לָשׂוּם אֶת אֶרֶץ בָּבֶל לְשַׁמָּה|4|to make/·/the land of/Bavel/into a waste|Jer.51.29
+וְקָרְאוּ עֲלֵיהֶם מָגוֹר|2|and they will call out/to them/terror|Jer.49.29
+וְסָפַק מוֹאָב בְּקִיאוֹ|2|and it will splash/Moav/in its vomit|Jer.48.26
+קָרוֹב אֵיד מוֹאָב|1|near/the disaster of/Moav|Jer.48.16
+כִּי אִם מִלֵּאתִיךְ אָדָם כַּיֶּלֶק|4|that/except/I will fill you/person/like locust|Jer.51.14
+עַל כָּל יָדַיִם גְּדֻדֹת|3|on/all/hands/cuts|Jer.48.37
+חֶרֶב אֶל הַבַּדִּים|2|a sword/against/the empty talkers|Jer.50.36
+וְלֹא תֵשֵׁב עוֹד לָנֶצַח|3|and not/it will remain/again/to perpetuity|Jer.50.39
+אֵין עוֹד תְּהִלַּת מוֹאָב|2|there not/again/the praise of/Moav|Jer.48.2
+בֹּאוּ לָהּ מִקֵּץ פִּתְחוּ מַאֲבֻסֶיהָ|4|come/to it/from end/open/its granaries|Jer.50.26`,
+`וְאַתָּה שְׁכַב עַל צִדְּךָ הַשְּׂמָאלִי|3|and you/lie down/on/your side/left|Ezk.4.4
+וּמַאֲכָלְךָ אֲשֶׁר תֹּאכֲלֶנּוּ|0|and your food/which/you will eat it|Ezk.4.10
+וְנָתַתָּה עָלֶיהָ מָצוֹר|2|and you will make/on it/a siege|Ezk.4.2
+וְנָשִׂיא יִלְבַּשׁ שְׁמָמָה|2|and prince/he will wear/desolation|Ezk.7.27
 וְלֹא תָחוֹס עֵינִי|1|and not/it will look with compassion/my eye|Ezk.7.9
-אָבוֹת יֹאכְלוּ בָנִים בְּתוֹכֵךְ|0|parents/they will eat/children/in midst of you|Ezk.5.10
-וְהֵבֵאתִי רָעֵי גוֹיִם|2|and I will bring/evil of/nations|Ezk.7.24
-רָאִיתִי כְּמַרְאֵה אֵשׁ|1|I saw/like the appearance of/fire|Ezk.1.27
-וְאֶל מְצוֹר יְרוּשָׁלִַם תָּכִין פָּנֶיךָ|2|and to/the siege of/Yerushalayim/you will direct/your face|Ezk.4.7`,
+וְעַל דְּמוּת הַכִּסֵּא|1|and on/the likeness of/the throne|Ezk.1.26
+אֱכוֹל אֶת הַמְּגִלָּה הַזֹּאת|2|eat/·/the scroll/this|Ezk.3.1
+עַל אַרְבַּעַת רִבְעֵיהֶן|2|on/four/their sides|Ezk.1.17
+שְׁלִשִׁתֵיךְ בַּדֶּבֶר יָמוּתוּ|1|third of you/by pestilence/they will die|Ezk.5.12
+וְנָתַתִּי מִכְשׁוֹל לְפָנָיו|1|and I will put/an obstacle/before him|Ezk.3.20
+בֹּעֲרוֹת כְּמַרְאֵה הַלַּפִּדִים|2|burning/like the appearance of/torches|Ezk.1.13
+כֵּן מַרְאֵה הַנֹּגַהּ סָבִיב|2|so/the appearance of/the brightness/all around|Ezk.1.28
+וְלָקַחְתָּ לְךָ מֹאזְנֵי מִשְׁקָל|2|and you will take/yourself/the scales of/weight|Ezk.5.1
+וּנְתַתִּיו בְּיַד הַזָּרִים לָבַז|3|and I will give it/in the hand of/the strangers/to spoil|Ezk.7.21
+וְאָכְלוּ לֶחֶם בְּמִשְׁקָל|2|and they will eat/bread/by weight|Ezk.4.16
+לָרָקִיעַ אֲשֶׁר עַל רֹאשָׁם|0|the expanse/which/above/their head|Ezk.1.26
+וּבָאוּ בָהּ פָּרִיצִים|2|and they will go/in it/robbers|Ezk.7.22
+וְאֶת מִצְחֲךָ חָזָק|1|·/your forehead/hard|Ezk.3.8
+וּדְמוּת פְּנֵיהֶם פְּנֵי אָדָם|0|and the likeness of/their faces/the face of/a human|Ezk.1.10
+וְזָכְרוּ פְלִיטֵיכֶם אוֹתִי|1|and they will remember/your escapees/me|Ezk.6.9`,
 `מִמַּרְאֵה מָתְנָיו וּלְמַטָּה|1|from the appearance of/his hips/and downwards|Ezk.8.2
-לֹא תִמָּשֵׁךְ עוֹד|1|not/it will be postponed/again|Ezk.12.28
-קַח אֵשׁ מִבֵּינוֹת לַגַּלְגַּל|3|take/fire/from between/the wheel|Ezk.10.6
-כִּי הֵם לְבַדָּם|2|for/they/to alone them|Ezk.14.18
-בָּעֲלָטָה הוֹצֵאתִי עַל כָּתֵף נָשָׂאתִי|4|in the darkness/I brought out/on/a shoulder/I lifted up|Ezk.12.7
-וּרְאִיתֶם אֶת דַּרְכָּם|0|and you will see/·/their conduct|Ezk.14.22
-וְהָיוּ לִי לְעָם|0|and they will become/for me/a people|Ezk.14.11
-וַיִּמָּלֵא הַבַּיִת אֶת הֶעָנָן|1|and it was filled/the house/·/the cloud|Ezk.10.4
-שָׁוְא לֹא תֶחֱזֶינָה|2|worthlessness/not/you will see|Ezk.13.23
-כָּלָה אַתָּה עֹשֶׂה|0|complete destruction/you?/making|Ezk.11.13
-וְלֹא יִמְשְׁלוּ אֹתוֹ עוֹד|1|and not/people will use as a proverb/it/again|Ezk.12.23
-שִׂים פָּנֶיךָ אֶל בְּנוֹת עַמְּךָ|1|set/your face/against/the daughters of/your people|Ezk.13.17
-וְהִנֵּה הָאִישׁ לְבֻשׁ הַבַּדִּים|3|and there/the man/clothed of/the linen|Ezk.9.11
-לְמַעַן תְּפֹשׂ אֶת בֵּית יִשְׂרָאֵל|4|so as/to capture/·/the house of/Yisrael|Ezk.14.5
-וַתִּשָּׂא אֹתִי רוּחַ|2|and it lifted up/me/a spirit|Ezk.11.1
-כַּאֲשֶׁר עֵץ הַגֶּפֶן בְּעֵץ הַיַּעַר|2|just as/the wood of/the vine/among the tree of/the forest|Ezk.15.6
-וְנָתַתִּי אֶת פָּנַי בָּהֶם|2|and I will set/·/my face/on them|Ezk.15.7
-כִּי רוּחַ הַחַיָּה|1|for/the spirit of/the living creature|Ezk.10.17
-וְאִישׁ כְּלִי מַשְׁחֵתוֹ|2|and everyone/the weapon of/his destruction|Ezk.9.1
-וַתִּפֹּל עָלַי שָׁם|0|and it fell/on me/there|Ezk.8.1`,
-`כִּי יִהְיֶה צַדִּיק|1|for/he will be/righteous|Ezk.18.5
-אִם יִהְיֶה לָכֶם עוֹד|1|if/it will belong/to you/again|Ezk.18.3
-חַי אָנִי אִם אִדָּרֵשׁ לָכֶם|3|life/of me/if/I will let myself be consulted/by you|Ezk.20.3
-וַיָּבֵא אוֹתָם אֵלָיו|0|and he brought/them/to himself|Ezk.17.12
-נִהְיֶה כַגּוֹיִם כְּמִשְׁפְּחוֹת הָאֲרָצוֹת|2|we will be/like the nations/like the clans of/the lands|Ezk.20.32
-שֹׁחַד לָקְחוּ בָךְ|0|a bribe/they have taken/in you|Ezk.22.12
-בְּחוּקֵּי אֲבוֹתֵיכֶם אַל תֵּלֵכוּ|0|in the statutes of/your ancestors/may not/you walk|Ezk.20.18
-נֶשֶׁךְ וְתַרְבִּית לָקַחַתְּ|2|interest/and interest/you have taken|Ezk.22.12
-לָשׂוּם כָּרִים עַל שְׁעָרִים|3|to set up/battering-rams/on/gates|Ezk.21.27
-לֹא יָמוּת בַּעֲוֹן אָבִיו|2|not/he will die/for the iniquity of/his father|Ezk.18.17
-וְאַחֲרֵי גִּלּוּלֵי אֲבוֹתָם|2|and after/the idols of/their parents|Ezk.20.24
-יַעֲשֶׂה אוֹתוֹ פַרְעֹה בַּמִּלְחָמָה|3|he will do with/him/Pharaoh/in battle|Ezk.17.17
-וְאֶת אֵילֵי הָאָרֶץ|2|·/the leaders of/the land|Ezk.17.13
-וְאַתָּה שָׂא קִינָה|2|and you/take up/a lamentation|Ezk.19.1
-וְאֶת אֵשֶׁת רֵעֵהוּ|1|·/the wife of/his neighbor|Ezk.18.11
-בְּצִדְקָתוֹ אֲשֶׁר עָשָׂה|2|for his righteousness/which/he has done|Ezk.18.22
-בְּדָמֵךְ אֲשֶׁר שָׁפַכְתְּ אָשַׁמְתְּ|0|by your blood/which/you have shed/you have become guilty|Ezk.22.4
+וְאִישׁ כְּלִי מַפָּצוֹ בְּיָדוֹ|2|and everyone/the weapon of/his shattering/in his hand|Ezk.9.2
+בָּעֲלָטָה הוֹצֵאתִי עַל כָּתֵף נָשָׂאתִי|0|in the darkness/I brought out/on/a shoulder/I lifted up|Ezk.12.7
+אֲשֶׁר שָׁם מוֹשַׁב|2|where/there/the location of|Ezk.8.3
+בְּסוֹד עַמִּי לֹא יִהְיוּ|0|in the council of/my people/not/they will be|Ezk.13.9
+לֹא תָחוֹס עֵינִי|1|not/it will look with compassion/my eye|Ezk.8.18
+וּפָרַשְׂתִּי אֶת רִשְׁתִּי עָלָיו|2|and I will spread/·/my net/him over|Ezk.12.13
+וְלֹא יִמְשְׁלוּ אֹתוֹ עוֹד|1|and not/they will use as a proverb/it/again|Ezk.12.23
+לַחְמָם בִּדְאָגָה יֹאכֵלוּ|1|their food/in anxiety/they will eat|Ezk.12.19
+וּדְמוּת יְדֵי אָדָם|0|and the likeness of/the hands of/a human|Ezk.10.21
+לֹא יִסַּבּוּ הָאוֹפַנִּים גַּם הֵם|2|not/they turned/the wheels/also/they|Ezk.10.16
+כֵּלַי הוֹצֵאתִי כִּכְלֵי גוֹלָה יוֹמָם|3|my baggage/I brought out/like the baggage of/exile/by day|Ezk.12.7
+וַעֲתַר עֲנַן הַקְּטֹרֶת|0|and the fragrance of/the cloud of/incense|Ezk.8.11
+וְקָרַעְתִּי אֶת מִסְפְּחֹתֵיכֶם|2|and I will tear away/·/your long veils|Ezk.13.21
+וְגֶשֶׁם שֹׁטֵף בְּאַפִּי יִהְיֶה|0|and rain/overflowing/in my anger/it will come|Ezk.13.13
+בֵּין הָאוּלָם וּבֵין הַמִּזְבֵּחַ|1|between/the porch/and between/the altar|Ezk.8.16
+יַעַן מָעֲלוּ מַעַל|1|because/they have acted unfaithfully/unfaithfulness|Ezk.15.8
+וַהֲשִׂמֹתִיהוּ לְאוֹת וְלִמְשָׁלִים|2|and I will make him/into a sign/and into bywords|Ezk.14.8
+סֵמֶל הַקִּנְאָה הַזֶּה|1|the idol of/jealousy/this|Ezk.8.5
+וְאִישׁ כְּלִי מַשְׁחֵתוֹ|2|and everyone/the weapon of/his destruction|Ezk.9.1`,
+`וְתַרְבִּית לֹא יִקָּח|0|and interest/not/he took|Ezk.18.8
+זָבַת חָלָב וּדְבַשׁ|1|flowing of/milk/and honey|Ezk.20.15
+קֶשֶׁר נְבִיאֶיהָ בְּתוֹכָהּ|0|a conspiracy of/its prophets/in midst of it|Ezk.22.25
+בִּמְקוֹם אֲשֶׁר נִבְרֵאת בְּאֶרֶץ מְכֻרוֹתַיִךְ|4|in place/where/you were created/in the land of/your origins|Ezk.21.35
+וַיָּבֵא אֹתוֹ בְּאָלָה|2|and he made go/him/in an oath|Ezk.17.13
+לָשׂוּם כָּרִים עַל שְׁעָרִים|1|to set up/battering-rams/on/gates|Ezk.21.27
+וַיְהִי נֶשֶׁר אֶחָד גָּדוֹל|1|and it was/an eagle/one/great|Ezk.17.7
+וְעָנִי וְאֶבְיוֹן הוֹנוּ|2|and poor/and needy/they have maltreated|Ezk.22.29
+עַם הָאָרֶץ עָשְׁקוּ עֹשֶׁק|2|the people of/the land/they have oppressed/oppression|Ezk.22.29
+וְנָשָׂא עָנָף וְעָשָׂה פֶרִי|1|and it will bear/branch/and it will produce/fruit|Ezk.17.23
 מֵרִשְׁעָתוֹ אֲשֶׁר עָשָׂה|0|from his wickedness/which/he has done|Ezk.18.27
-כִּי הִיא הָיתָה בְעַמִּי|3|for/it/it has come/on my people|Ezk.21.17
-וְלֹא הָיָה בָהּ מַטֵּה עֹז|3|and not/it was/in it/a branch of/strength|Ezk.19.14`,
-`וְשָׁפַךְ עָלַיִךְ סֹלְלָה|0|and he will pour out/on you/a mound|Ezk.26.8
-כָּל רֹאשׁ מֻקְרָח|1|every/head/made bald|Ezk.29.18
-מִשְׁטַח חֲרָמִים תִּהְיֶה|0|a spreading place of/nets/you will be|Ezk.26.14
-נְבוּכַדְרֶאצַּר מֶלֶךְ בָּבֶל מִצָּפוֹן|2|Nevuchadnetzar/the king of/Bavel/from north|Ezk.26.7
-הַרְבֵּה הָעֵצִים הַדְלֵק הָאֵשׁ|1|increase/the wood/kindle/the fire|Ezk.24.10
-סָמַךְ מֶלֶךְ בָּבֶל אֶל יְרוּשָׁלִַם|2|he has leaned/the king of/Bavel/to/Yerushalayim|Ezk.24.2
-אֶל בְּנֵי עַמּוֹן|1|to/the people of/Ammon|Ezk.25.2
-יַעַן עֲשׂוֹת אֱדוֹם בִּנְקֹם נָקָם|2|because/acted/Edom/by avenging itself/vengeance|Ezk.25.12
-הִנֵּה כְּכָל הַגּוֹיִם|1|there/like all/the nations|Ezk.25.8
-מָלוּ תוֹכְךָ חָמָס|1|people filled/middle of you/violence|Ezk.28.16
-עַל פְּנֵי הַשָּׂדֶה תִּפּוֹל|1|on/the surface of/the field/you will fall|Ezk.29.5
-לֹא אֶפְרַע וְלֹא אָחוּס|3|not/I will refrain/and not/I will have compassion|Ezk.24.14
-בְּתִתִּי חַרְבִּי בְּיַד מֶלֶךְ בָּבֶל|3|when I put/my sword/in the hand of/the king of/Bavel|Ezk.30.25
-הִיא עָנָן יְכַסֶּנָּה|2|it/a cloud/it will cover it|Ezk.30.18
-וְנִבְהֲלוּ הָאִיִּים אֲשֶׁר בַּיָּם|3|and they will be terrified/the islands/which/in the sea|Ezk.26.18
-אֲשֶׁר לֹא נוֹשָׁבוּ|2|which/not/they are inhabited|Ezk.26.19
-וְהַעֲמִידֶהָ עַל גֶּחָלֶיהָ|0|and set it/on/its burning coals|Ezk.24.11
-וְשִׁלַּחְתִּי בָהּ דֶּבֶר וָדָם בְּחוּצוֹתֶיהָ|2|and I will send/on it/a pestilence/and blood/in its streets|Ezk.28.23
-לֹא תַעֲבָר בָּהּ רֶגֶל אָדָם|4|not/it will pass/in it/the foot of/human|Ezk.29.11
-וְאָמַרְתָּ לִבְנֵי עַמּוֹן|1|and you will say/to the people of/Ammon|Ezk.25.3`,
-`וַיִּכְרְתֻהוּ זָרִים עָרִיצֵי גוֹיִם|3|and they cut it down/strangers/ruthless of/nations|Ezk.31.12
-כִּי אִם בְּשׁוּב רָשָׁע מִדַּרְכּוֹ|3|that/except/when turns back/a wicked/from his way|Ezk.33.11
-בָּא אֵלַי הַפָּלִיט מִירוּשָׁלִַם לֵאמֹר|3|he came/to me/the escapee/from Yerushalayim/saying|Ezk.33.21
-וְאֶת הַנִּדַּחַת לֹא הֲשֵׁבֹתֶם|3|·/the strayed/not/you have brought back|Ezk.34.4
-לֹא תַצִּילֶנּוּ בְּיוֹם פִּשְׁעוֹ|2|not/it will deliver him/on the day of/his transgression|Ezk.33.12
-מִרְמַס רַגְלֵיכֶם תִּרְעֶינָה|0|the trampling place of/your feet/they will graze|Ezk.34.19
-וְלָקַחְתִּי אֶתְכֶם מִן הַגּוֹיִם|3|and I will take/you/from/the nations|Ezk.36.24
-וַתַּגֵּר אֶת בְּנֵי יִשְׂרָאֵל|3|and you poured/·/the people of/Yisrael|Ezk.35.5
-וּפָרַשְׂתִּי עָלֶיךָ אֶת רִשְׁתִּי|3|and I will spread/you over/·/my net|Ezk.32.3
-עַל יְדֵי חָרֶב|2|over/the hands of/sword|Ezk.35.5
+לַגֵּר עָשׂוּ בַעֹשֶׁק|2|to the stranger/they have acted/with oppression|Ezk.22.7
+טָחוּ לָהֶם תָּפֵל|2|they have plastered/for them/whitewash|Ezk.22.28
+כָּל טַרְפֵּי צִמְחָהּ תִּיבָשׁ|3|all/fresh of/its growth/it will wither|Ezk.17.9
+לָשׂוּם כָּרִים לִפְתֹּחַ פֶּה בְּרֶצַח|1|to set up/battering-rams/to open/a mouth/for shattering|Ezk.21.27
+זֹאת גִּדְּפוּ אוֹתִי אֲבוֹתֵיכֶם|1|this/they blasphemed/me/your ancestors|Ezk.20.27
+שִׂים פָּנֶיךָ דֶּרֶךְ תֵּימָנָה|3|set/your face/direction/to the south|Ezk.21.2
+וַיִּתְּנֻהוּ בַסּוּגַר בַּחַחִים|2|and they put it/in cage/with hooks|Ezk.19.9
+אַנְשֵׁי רָכִיל הָיוּ בָךְ|1|the people of/slander/they have been/in you|Ezk.22.9
+וַתָּחָס עֵינִי עֲלֵיהֶם|0|and it looked with compassion/my eye/on them|Ezk.20.17`,
+`וּבָנוּ בָתִּים וְנָטְעוּ כְרָמִים|2|and they will build/houses/and they will plant/vineyards|Ezk.28.26
+אֱסֹף נְתָחֶיהָ אֵלֶיהָ|1|gather/its pieces of meat/into it|Ezk.24.4
+בְּכָרִים וְאֵילִים וְעַתּוּדִים|2|for lambs/and rams/and goats|Ezk.27.21
+מֵרֹב כָּל הוֹן|2|from the abundance of/all/wealth|Ezk.27.18
+וְהָיִיתָ לָהֶם לְמוֹפֵת|2|and you will become/for them/a sign|Ezk.24.27
+בְּכֶסֶף בַּרְזֶל בְּדִיל וְעוֹפֶרֶת|2|for silver/iron/tin/and lead|Ezk.27.12
+בַּעֲשׂוֹתִי בָהּ שְׁפָטִים|2|when I bring about/on it/judgments|Ezk.28.22
+וְהֵסִירוּ אֶת מְעִילֵיהֶם|2|and they will remove/·/their robes|Ezk.26.16
+מַעֲרָבֵךְ וְכָל קְהָלֵךְ|0|your merchandise/and all/your company|Ezk.27.34
+שֵׁשׁ בְּרִקְמָה מִמִּצְרַיִם הָיָה מִפְרָשֵׂךְ|1|fine linen/with colorful weaving/from Egypt/it was/your sail|Ezk.27.7
+לְחָרְבוֹת חֹרֶב שְׁמָמָה|1|the ruins of/destruction/a desolation|Ezk.29.10
+וְגַם דּוּר הָעֲצָמִים|1|and also/pile up/the bones|Ezk.24.5
+וְנִתְּכָה בְתוֹכָהּ טֻמְאָתָהּ|0|and it will be melted/in midst of it/its uncleanness|Ezk.24.11
+בְּשִׁבְרִי שָׁם אֶת מֹטוֹת מִצְרַיִם|3|when I break/there/·/the yoke-bars of/Egypt|Ezk.30.18
+עַתָּה יֶחְרְדוּ הָאִיִּן|1|now/they will tremble/the islands|Ezk.26.18
+שִׁלְטֵיהֶם תִּלּוּ עַל חוֹמוֹתַיִךְ סָבִיב|1|their shields/they hung up/on/your walls/all around|Ezk.27.11
+שְׁפֹת הַסִּיר שְׁפֹת|1|put on/the pot/put on|Ezk.24.3
+בְּסוּס וּבְרֶכֶב וּבְפָרָשִׁים|2|with horse/and with chariotry/and with horsemen|Ezk.26.7
+וָאֶתֶּנְךָ לְאֵפֶר עַל הָאָרֶץ|1|and I made you/into ash/on/the ground|Ezk.28.18
+אֶת כּוּשׁ בֶּטַח|2|·/Cush/security|Ezk.30.9`,
+`מִכֹּל טֻמְאוֹתֵיכֶם וּמִכָּל גִּלּוּלֵיכֶם|3|from all/your uncleanness/and from all/your idols|Ezk.36.25
+וַתַּגֵּר אֶת בְּנֵי יִשְׂרָאֵל|0|and you poured/·/the people of/Yisrael|Ezk.35.5
+וַיִּשְׂאוּ כְלִמָּתָם אֶת יוֹרְדֵי בוֹר|1|and they have borne/their disgrace/with/go down of/pit|Ezk.32.25
+וּמַלְכֵיהֶם יִשְׂעֲרוּ עָלֶיךָ שַׂעַר|1|and their kings/they will shudder/on you/shuddering|Ezk.32.10
+וְחָרְדוּ לִרְגָעִים אִישׁ לְנַפְשׁוֹ|0|and they will tremble/to moments/everyone/for his life|Ezk.32.10
 וְלֹא יֵחָצוּ עוֹד לִשְׁתֵּי מַמְלָכוֹת|1|and not/they will be divided/again/into two/kingdoms|Ezk.37.22
-וּבְהָרֵי מְרוֹם יִשְׂרָאֵל|0|and on the mountains of/the height of/Yisrael|Ezk.34.14
+וְעַרְמֹנִים לֹא הָיוּ|0|and plane trees/not/they were|Ezk.31.8
+כִּי נָתַתִּי אֶת חִתִּיתִי|3|that/I had put/·/my terror|Ezk.32.32
 לֹא תְשַׁכְּלִי עוֹד|1|not/you will bereave/again|Ezk.36.14
-הִנְנִי שֹׁפֵט בֵּין שֶׂה לָשֶׂה|4|here I am/about to judge/between/a sheep/and a sheep|Ezk.34.17
-כֵּן אֶעֱשֶׂה לָּךְ|1|so/I will do/to you|Ezk.35.15
-וְרָאָה אֶת הַחֶרֶב|0|and he will see/·/the sword|Ezk.33.3
-וְקִבַּצְתִּי אֹתָם מִסָּבִיב|0|and I will gather/them/from round about|Ezk.37.21
-וְשָׁמַעְתָּ מִפִּי דָּבָר|0|and you will hear/from my mouth/a word|Ezk.33.7
-אוֹתָם יִרְאֶה פַרְעֹה|1|them/he will see/Pharaoh|Ezk.32.31
-וְשָׁפַטְתִּי בֵּין שֶׂה בִרְיָה|0|and I will judge/between/a sheep/fat|Ezk.34.20`,
-`אֲשֶׁר לֶחָצֵר הַחִצוֹנָה|1|which/to the courtyard/outer|Ezk.42.8
-וְרֹחַב מֵאָה אַמָּה|0|and breadth/a hundred/cubit|Ezk.40.47
-וְאֶל עַם מְאֻסָּף מִגּוֹיִם|3|and against/a people/gathered/from nations|Ezk.38.12
-כְּקוֹל מַיִם רַבִּים|1|like the sound of/waters/many|Ezk.43.2
-מִיָּמִים רַבִּים תִּפָּקֵד|2|from days/many/you will be mustered|Ezk.38.8
-אַתָּה וְכָל אֲגַפֶּיךָ|1|you/and all/your troops|Ezk.39.4
-אֶל פְּנֵי אֹרֶךְ אַמּוֹת הַמֵּאָה|2|to/the face of/length/cubits/the hundred|Ezk.42.2
-בְּרֹחַב גֶּדֶר הֶחָצֵר|2|in the breadth of/the wall of/the courtyard|Ezk.42.10
-בֶּחָצֵר הַפְּנִימִי אֲשֶׁר|0|in the courtyard/inner/which|Ezk.40.44
-וְאֶל הַכָּתֵף הָאַחֶרֶת|1|and to/the side/other|Ezk.40.40
-רֹחַב שִׁבְעִים אַמָּה|2|breadth/seventy/cubit|Ezk.41.12
-וּפְנֵי אָדָם אֶל הַתִּמֹרָה מִפּוֹ|1|and the face of/a human/to/the palm tree/from here|Ezk.41.19
-אֶת מִשְׁפָּטִי אֲשֶׁר עָשִׂיתִי|3|·/my judgment/which/I have done|Ezk.39.21
-וְאֵילָיו וְאֵלַמָּיו הָיָה|2|and its pillars/and its porches/it was|Ezk.40.21
-אֲשֶׁר שַׂמְתִּי בָהֶם|1|which/I have put/on them|Ezk.39.21
-וְלֹא אַחֵל אֶת שֵׁם קָדְשִׁי|4|and not/I will let be profaned/·/the name of/my holiness|Ezk.39.7
-וְאֵלֶּה מִדּוֹת הַמִּזְבֵּחַ בָּאַמּוֹת|3|and these/the measurements of/the altar/by cubits|Ezk.43.13
-אֶל חָצֵר הַחִצוֹנָה|1|to/a courtyard/outer|Ezk.40.31
-אֶל שַׁעַר הַצָּפוֹן|1|into/the gate of/the north|Ezk.40.35
-וָאֶשְׁמַע מִדַּבֵּר אֵלַי|0|and I heard/spoke/to me|Ezk.43.6`,
-`לְמִינָה תִּהְיֶה דְגָתָם|0|to its kind/it will be/their fish|Ezk.47.10
-שַׁעַר בִּנְיָמִן אֶחָד|1|the gate of/Binyamin/one|Ezk.48.32
-בְּתוֹךְ אֲשֶׁר לַנָּשִׂיא|2|in the middle of/which/to the prince|Ezk.48.22
-בְּשַׁעֲרֵי הֶחָצֵר הַפְּנִימִית|0|at the gates of/the courtyard/inner|Ezk.44.17
-דֶּרֶךְ שַׁעַר הַמִּקְדָּשׁ הַחִיצוֹן|1|the way of/the gate of/the sanctuary/outer|Ezk.44.1
-כִּי עֲשֶׂרֶת הַבַּתִּים|2|for/ten/the baths|Ezk.45.14
-לְכָל בֶּן נֵכָר|0|to every/son of/foreignness|Ezk.44.9
-וַחֲמִשָּׁה וְעֶשְׂרִים אֶלֶף אֹרֶךְ|3|and five/and twenty/thousand/length|Ezk.45.5
-וַיְסִבֵּנִי דֶּרֶךְ חוּץ|0|and he brought round me/the way of/outside|Ezk.47.2
-תַּעֲשֶׂה עוֹלָה לַיּוֹם|2|you will offer/a burnt offering/to the day|Ezk.46.13
-בְּאַרְבַּעַת מִקְצֹעוֹת הֶחָצֵר חֲצֵרוֹת קְטֻרוֹת|4|in four/the corners of/the courtyard/courtyards/enclosed|Ezk.46.22
-וּפְאַת יָם הַיָּם הַגָּדוֹל|0|and the side of/west/the sea/great|Ezk.47.20
-לְבִלְתִּי הוֹצִיא אֶל הֶחָצֵר הַחִיצוֹנָה|3|to not/to take out/into/the courtyard/outer|Ezk.46.20
-בַּהֲבִיאֲכֶם בְּנֵי נֵכָר|1|when you brought/sons of/foreignness|Ezk.44.7
-לְשֹׁמְרֵי מִשְׁמַרְתִּי בְּמִקְדָּשִׁי|2|to keepers of/my charge/in my sanctuary|Ezk.44.8
-וְהָיוּ בְמִקְדָּשִׁי מְשָׁרְתִים|1|and they will be/in my sanctuary/serving|Ezk.44.11
-עַל פְּנֵי חֲמִשָּׁה וְעֶשְׂרִים אֶלֶף|1|on/the face of/five/and twenty/thousand|Ezk.48.15
-אֶל הֶחָצֵר הַפְּנִימִית|1|into/the courtyard/inner|Ezk.44.21
-חֲמֵשׁ מֵאוֹת וְאַרְבַּעַת אֲלָפִים מִדָּה|4|five/hundred/and four/thousand/measurement|Ezk.48.33
-חֲמִשָּׁה וְעֶשְׂרִים אֶלֶף אֹרֶךְ|3|five/and twenty/thousand/length|Ezk.45.1`,
-`וְנִשְׁמְדוּ בָּמוֹת אָוֶן|0|and they will be destroyed/the high places of/wickedness|Hos.10.8
-כֻּלָּם יֵחַמּוּ כַּתַּנּוּר|1|all of them/they are hot/like oven|Hos.7.7
-גַּם שֵׂיבָה זָרְקָה בּוֹ|1|also/gray hair/it has sneaked in/on him|Hos.7.9
-אֶפְרַיִם לְשַׁמָּה תִהְיֶה|2|Efrayim/a waste/it will become|Hos.5.9
-כִּי רוּחַ יִזְרָעוּ|1|for/a wind/they sow|Hos.8.7
-בָּשְׁנָה אֶפְרַיִם יִקָּח|0|shame/Efrayim/it will seize|Hos.10.6
-וּבַל יֹאמְרוּ לִלְבָבָם|2|and not/they say/to their heart|Hos.7.2
-קָמָה אֵין לוֹ|1|standing grain/not/to it|Hos.8.7
-עַל בְּנֵי עַלְוָה|1|on/sons of/injustice|Hos.10.9
+תַּחַת אֲשֶׁר הָיְתָה שְׁמָמָה|3|the in place of/that/it was/a desolation|Ezk.36.34
+וְקָרַמְתִּי עֲלֵיכֶם עוֹר|0|and I will cover/you over/skin|Ezk.37.6
+חֲבֹל יָשִׁיב רָשָׁע גְּזֵלָה יְשַׁלֵּם|0|a pledge/he will return/a wicked/robbery/he will repay|Ezk.33.15
+וּבְהָרֵי מְרוֹם יִשְׂרָאֵל|1|and on the mountains of/the height of/Yisrael|Ezk.34.14
+וַהֲקִמֹתִי לָהֶם מַטָּע|2|and I will establish/for them/a planting place|Ezk.34.29
+אֲשֶׁר הָיוּ לְבַז וּלְלַעַג|2|which/they have become/spoil/and mockery|Ezk.36.4
+וַיְהִי קוֹל כְּהִנָּבְאִי וְהִנֵּה רַעַשׁ|4|and it came/a sound/when I prophesied/and there/a rattling|Ezk.37.7
+וַיְקַנְאֻהוּ כָּל עֲצֵי עֵדֶן|0|and they envied it/all/the trees of/Eden|Ezk.31.9
+וַיִּקְרַם עֲלֵיהֶם עוֹר|0|and it covered/them over/skin|Ezk.37.8
+שִׁמְמוֹת עוֹלָם אֶתֶּנְךָ|0|the desolations of/perpetuity/I will make you|Ezk.35.9
+אֲשֶׁר נָתְנוּ חִתִּיתָם בְּאֶרֶץ חַיִּים|2|who/they had put/their terror/in the land of/living|Ezk.32.24`,
+`וַיָּמָד אֶת אָרְכּוֹ עֶשְׂרִים אַמָּה|0|and he measured/·/its length/twenty/cubit|Ezk.41.4
+וְחַלּוֹנוֹת לוֹ וּלְאֵלַמָּיו|0|and windows/to it/and to its porches|Ezk.40.29
+וּמִחוּצָה לַשַּׁעַר הַפְּנִימִי לִשְׁכוֹת שָׁרִים|3|and from outside/of the gate/inner/the rooms of/singers|Ezk.40.44
+וּבְמַעֲלוֹת שֶׁבַע יַעֲלוּ בוֹ|0|and by steps/seven/people go up/in it|Ezk.40.22
+וְאַרְבָּעָה שֻׁלְחָנוֹת לָעוֹלָה אַבְנֵי גָזִית|4|and four/tables/for the burnt offering/the stones of/hewn|Ezk.40.42
+אַתָּה וְכָל אֲגַפֶּיךָ|2|you/and all/your troops|Ezk.39.4
+וּבְקִנְאָתִי בְאֵשׁ עֶבְרָתִי|0|and in my jealousy/in the fire of/my wrath|Ezk.38.19
+וְחֵיק הָאַמָּה וְאַמָּה רֹחַב|0|and a gutter/the cubit/and a cubit/breadth|Ezk.43.13
+תַּעֲשֶׂה שְׂעִיר חַטָּאת|1|you will offer/a male goat of/a sin offering|Ezk.43.25
+וְחַלּוֹנוֹת סָבִיב סָבִיב לִפְנִימָה|0|and windows/all around/all around/to within|Ezk.40.16
+וְעָלָיו כְּמִבְנֵה עִיר|1|and on it/like the structure of/a city|Ezk.40.2
+וְהִנֵּה לְשָׁכוֹת וְרִצְפָה|1|and there/rooms/and a pavement|Ezk.40.17
+וְאֵילָיו וְאֵלַמָּיו הָיָה|1|and its pillars/and its porches/it was|Ezk.40.21
+וְאֶת כָּל אֲגַפָּיו|2|·/all/its troops|Ezk.38.6
+וְחַלּוֹנוֹת לוֹ וּלְאֵלַמָּיו|2|and windows/to it/and to its porches|Ezk.40.33
+אֲשֶׁר לְאֻלָם הַשַּׁעַר|1|which/to the porch of/the gate|Ezk.40.40
+וְלֹא יַחְטְבוּ מִן הַיְּעָרִים|3|and not/they will cut/from/the forests|Ezk.39.10
+יָדִיחוּ אֶת הָעֹלָה|0|people rinse/·/the burnt offering|Ezk.40.38
+אֲשֶׁר פָּנֶיהָ דֶּרֶךְ הַדָּרוֹם|3|which/its face/direction/the south|Ezk.40.45
+קָהָל רָב צִנָּה וּמָגֵן|2|a company/great/body shield/and shield|Ezk.38.4`,
+`לְכָל בֶּן נֵכָר|2|to every/son of/foreignness|Ezk.44.9
+אֲשֶׁר יְבַשְּׁלוּ שָׁם הַכֹּהֲנִים|1|where/they will boil/there/the kohanim|Ezk.46.20
+וְכִי יִתֵּן מַתָּנָה מִנַּחֲלָתוֹ|2|and if/he will give/a gift/from his inheritance|Ezk.46.17
+וּמִנְחָה אֵיפָה לָאַיִל|1|and a flour offering/an ephah/for the ram|Ezk.46.5
+וְלֹא יָמֵר וְלֹא יַעֲבִיר|1|and not/anyone will exchange/and not/one will make pass over|Ezk.48.14
+בִּצֹּאתָיו וּגְבָאָיו וְלֹא יֵרָפְאוּ|1|its swamps/and its marshes/and not/they will be healed|Ezk.47.11
+דֶּרֶךְ אוּלָם הַשַּׁעַר יָבוֹא|1|the way of/the porch of/the gate/he will come|Ezk.46.8
+וְהָאַלְמָנָה אֲשֶׁר תִּהְיֶה אַלְמָנָה|3|and the widow/who/she will be/a widow|Ezk.44.22
+מַעְשַׂר הַבַּת מִן הַכֹּר|3|the tenth part of/the bath/from/the cor|Ezk.45.14
+יִפְשְׁטוּ אֶת בִּגְדֵיהֶם|0|they will take off/·/their clothes|Ezk.44.19
+הָרִימוּ גְרֻשֹׁתֵיכֶם מֵעַל עַמִּי|1|remove/your eviction/from on/my people|Ezk.45.9
+כָּל נְבֵלָה וּטְרֵפָה|1|any/carcass/and torn flesh|Ezk.44.31
+לָרֹס אֶת הַסֹּלֶת|2|to moisten/·/the fine flour|Ezk.46.14
+אֲשֶׁר לֹא תָעוּ|2|who/not/they went astray|Ezk.48.11
+אֲשֶׁר רָחֲקוּ מֵעָלַי|1|who/they became distant/from with me|Ezk.44.10
+וְהִנֵּה חָצֵר בְּמִקְצֹעַ הֶחָצֵר|2|and there/a courtyard/in the corner of/the courtyard|Ezk.46.21
+כִּדְגַת הַיָּם הַגָּדוֹל|0|like the fish of/the sea/great|Ezk.47.10
+פַּאֲרֵי פִשְׁתִּים יִהְיוּ עַל רֹאשָׁם|1|the head-dresses of/linen/they will be/on/their head|Ezk.44.18
+מִדֶּרֶךְ אֻלָם הַשַּׁעַר יָבוֹא|1|from the way of/the porch of/the gate/he will come|Ezk.44.3
+וְטוּר סָבִיב בָּהֶם סָבִיב|0|and a row of stones/all around/in them/around|Ezk.46.23`,
+`וְאֶפְרַיִם עֶגְלָה מְלֻמָּדָה אֹהַבְתִּי לָדוּשׁ|1|and Efrayim/a heifer/trained/loved/to thresh|Hos.10.11
+כָּל גָּרְנוֹת דָּגָן|2|all/the threshing floors of/grain|Hos.9.1
+וּכְחַכֵּי אִישׁ גְּדוּדִים|2|and as wait for/a person/marauding bands|Hos.6.9
+אֶהְיֶה כַטַּל לְיִשְׂרָאֵל|1|I will be/like the dew/to Yisrael|Hos.14.6
+בָּאוּ יְמֵי הַפְּקֻדָּה|2|they have come/the days of/punishment|Hos.9.7
+וְנִשְׁמְדוּ בָּמוֹת אָוֶן|2|and they will be destroyed/the high places of/wickedness|Hos.10.8
+הוּא יַעֲרֹף מִזְבְּחוֹתָם|1|he/he will break/their altars|Hos.10.2
+בָּאוּ יְמֵי הַשִׁלֻּם|2|they have come/the days of/retribution|Hos.9.7
+כָּל כְּלִי חֶמְדָּה|2|every/the article of/preciousness|Hos.13.15
+הָיוּ כְּקֶשֶׁת רְמִיָּה|2|they have become/like a bow of/slackness|Hos.7.16
+חֲרַשְׁתֶּם רֶשַׁע עַוְלָתָה קְצַרְתֶּם|1|you have plowed/wickedness/injustice/you have reaped|Hos.10.13
+כְּבִכּוּרָה בִתְאֵנָה בְּרֵאשִׁיתָהּ|0|like early fig/on a fig tree/at its beginning|Hos.9.10
+עָשׂוּ לָהֶם עֲצַבִּים|2|they have made/for themselves/idols|Hos.8.4
+וְכָל מִבְצָרֶיךָ יוּשַּׁד|1|and all/your fortresses/it will be devastated|Hos.10.14
 וְאֹכְלֵם שָׁם כְּלָבִיא|2|and I will devour them/there/like a lion|Hos.13.8
-וַיֵּלֶךְ אֶפְרַיִם אֶל אַשּׁוּר|1|and he went/Efrayim/to/Ashur|Hos.5.13
-אֶפְרַיִם רֹעֶה רוּחַ וְרֹדֵף קָדִים|4|Efrayim/feeding/wind/and pursuing/an east wind|Hos.12.2
-וַיַּרְא אֶפְרַיִם אֶת חָלְיוֹ|3|and he saw/Efrayim/·/his sickness|Hos.5.13
-בָּאוּ יְמֵי הַפְּקֻדָּה|0|they have come/the days of/punishment|Hos.9.7
-כִּי הִנֵּה הָלְכוּ מִשֹּׁד|3|for/there/they have gone/from devastation|Hos.9.6
-יִפְּלוּ בַחֶרֶב שָׂרֵיהֶם|0|they will fall/by the sword/their leaders|Hos.7.16
-וּבְרִית עִם אַשּׁוּר יִכְרֹתוּ|2|and a covenant/with/Ashur/they are making|Hos.12.2
-לֹא יִמְצְאוּ לִי|1|not/people will find/to me|Hos.12.9
-מַה יַּעֲשֶׂה לָּנוּ|1|what?/will he do/for us|Hos.10.3
-לֹא אוֹסֵף אַהֲבָתָם|1|not/I will repeat/to love them|Hos.9.15`,
-`וּבְנֵי יְהוּדָה וּבְנֵי יְרוּשָׁלִַם|1|and the people of/Yehudah/and the people of/Yerushalayim|Jol.4.6
-כְּקוֹל לַהַב אֵשׁ|1|like the sound of/a flame of/fire|Jol.2.5
-וְהִדַּחְתִּיו אֶל אֶרֶץ צִיָּה וּשְׁמָמָה|0|and I will drive it away/into/a land/dry/and desolation|Jol.2.20
-לָמָּה יֹאמְרוּ בָעַמִּים|2|why?/will people say/among the peoples|Jol.2.17
-שֶׁמֶשׁ וְיָרֵחַ קָדָרוּ|0|sun/and moon/they become dark|Jol.2.10
-מַה נֶּאֶנְחָה בְהֵמָה|2|how/it has groaned/livestock|Jol.1.18
-תִּקְעוּ שׁוֹפָר בְּצִיּוֹן|2|give a blast on/a ram’s horn/in Tziyon|Jol.2.1
-כִּי רַב מְאֹד מַחֲנֵהוּ|3|for/great/very/his camp|Jol.2.11
-וְהִשְׁאִיר אַחֲרָיו בְּרָכָה|0|and he will leave/behind him/a blessing|Jol.2.14
-שִׁנָּיו שִׁנֵּי אַרְיֵה|1|its teeth/the teeth of/a lion|Jol.1.6
-כְּגַן עֵדֶן הָאָרֶץ לְפָנָיו|0|like the garden of/Eden/the land/before it|Jol.2.3
-בְּצִיּוֹן הַר קָדְשִׁי|2|in Tziyon/the mountain of/my holiness|Jol.4.17
+גַּם מִזְבְּחוֹתָם כְּגַלִּים|2|also/their altars/like heaps of stones|Hos.12.12
+גַּם אוֹתוֹ לְאַשּׁוּר יוּבָל|3|also/it/to Ashur/it will be carried|Hos.10.6
+לֹא נִכְחַד מִמֶּנִּי|1|not/it is hidden/from me|Hos.5.3
+כְּמֹץ יְסֹעֵר מִגֹּרֶן|0|like chaff/it is storm-driven/from a threshing floor|Hos.13.3
+וְעָנָה גְאוֹן יִשְׂרָאֵל|1|and it testifies/the pride of/Yisrael|Hos.7.10`,
+`יֵצֵא חָתָן מֵחֶדְרוֹ|1|let him go out/bridegroom/from his room|Jol.2.16
+וְהָרִיעוּ בְּהַר קָדְשִׁי|0|and sound a battle signal/on the mountain of/my holiness|Jol.2.1
+בְּעַד הַחַלּוֹנִים יָבֹאוּ|1|through/the windows/they go|Jol.2.9
+כֹּתּוּ אִתֵּיכֶם לַחֲרָבוֹת|0|beat/your plowshares/into swords|Jol.4.10
+וְאֶת הַצְּפוֹנִי אַרְחִיק מֵעֲלֵיכֶם|2|·/the northerner/I will remove far away/from with you|Jol.2.20
+אֲשֶׁר אָכַל הָאַרְבֶּה|2|which/it has eaten/the locust|Jol.2.25
 לְפָנָיו רָגְזָה אֶרֶץ|1|before it/it trembles/earth|Jol.2.10
-מֵחֲמַס בְּנֵי יְהוּדָה|1|from the violence of/the people of/Yehudah|Jol.4.19
-יֵעוֹרוּ וְיַעֲלוּ הַגּוֹיִם|2|let them be roused/and they may go up/the nations|Jol.4.12
-וּבְעַד הַשֶּׁלַח יִפֹּלוּ|1|and through/the weapon/they fall|Jol.2.8
-בֹּאוּ רְדוּ כִּי מָלְאָה גַּת|1|come/tread/for/it is full/winepress|Jol.4.13
-יֵצֵא חָתָן מֵחֶדְרוֹ|2|let him go out/bridegroom/from his room|Jol.2.16
-פָּרֻשׂ עַל הֶהָרִים|2|spread out/over/the mountains|Jol.2.2
-וְקִרְעוּ לְבַבְכֶם וְאַל בִּגְדֵיכֶם|0|and tear/your heart/and may not/your garments|Jol.2.13`,
-`אֶל אֶרֶץ יְהוּדָה|2|to/the land of/Yehudah|Amo.7.12
-הוֹי הַשַּׁאֲנַנִּים בְּצִיּוֹן|2|woe to/the at ease/in Tziyon|Amo.6.1
-מִי לֹא יִירָא|2|who?/not/will he be afraid|Amo.3.8
+יוֹם חֹשֶׁךְ וַאֲפֵלָה|2|a day of/darkness/and gloom|Jol.2.2
+וְהַיַּלְדָּה מָכְרוּ בַיַּיִן|0|and the girl/they have sold/for wine|Jol.4.3
+שֶׁמֶשׁ וְיָרֵחַ קָדָרוּ|2|sun/and moon/they become dark|Jol.2.10
+דָּמָם לֹא נִקֵּיתִי|2|their blood/not/I left unpunished|Jol.4.21
+עַל בַּעַל נְעוּרֶיהָ|2|on/the husband of/her youth|Jol.1.8
+שִׁנָּיו שִׁנֵּי אַרְיֵה|0|its teeth/the teeth of/a lion|Jol.1.6
+זִקְנֵיכֶם חֲלֹמוֹת יַחֲלֹמוּן|2|your old/dreams/they will dream|Jol.3.1
+אֲשֶׁר אָשִׁיב אֶת שְׁבוּת יְהוּדָה|3|when/I will cause to turn back/·/the captivity of/Yehudah|Jol.4.1
+מַה נֶּאֶנְחָה בְהֵמָה|1|how/it has groaned/livestock|Jol.1.18
+בֹּאוּ לִינוּ בַשַּׂקִּים|2|come/spend night/in sackcloth|Jol.1.13
+כְּגַן עֵדֶן הָאָרֶץ לְפָנָיו|1|like the garden of/Eden/the land/before it|Jol.2.3
+יֶתֶר הַגָּזָם אָכַל הָאַרְבֶּה|1|the remainder of/the locust/it has eaten/the locust|Jol.1.4
+וּבְעַד הַשֶּׁלַח יִפֹּלוּ|1|and through/the weapon/they fall|Jol.2.8`,
+`וְסָמַךְ יָדוֹ עַל הַקִּיר|0|and he leans/his hand/on/the wall|Amo.5.19
 עַל מִבְצָר יָבוֹא|1|on/a fortress/it will come|Amo.5.9
-וְלֹא יִנָּתְשׁוּ עוֹד|1|and not/they will be plucked up/again|Amo.9.15
-כִּי אֶעֱבֹר בְּקִרְבְּךָ|2|for/I will pass/in your midst|Amo.5.17
-הִכֵּיתִי אֶתְכֶם בַּשִּׁדָּפוֹן וּבַיֵּרָקוֹן|3|I struck/you/with blight/and with mildew|Amo.4.9
-עַל שְׁלֹשָׁה פִּשְׁעֵי עַזָּה|2|on/three/the transgressions of/Azzah|Amo.1.6
-לְהוֹצִיא עֲצָמִים מִן הַבַּיִת|3|to bring out/bones/from/the house|Amo.6.10
-וְשַׁבְתִּי אֶת שְׁבוּת עַמִּי יִשְׂרָאֵל|3|and I will turn back/·/the captivity of/my people/Yisrael|Amo.9.14
-וּמֵת בְּשָׁאוֹן מוֹאָב|1|and it will die/in uproar/Moav|Amo.2.2
-אוֹ בְדַל אֹזֶן|1|or/a piece of/an ear|Amo.3.12
-וְכָל שָׂרֶיהָ אֶהֱרוֹג עִמּוֹ|2|and all/its officials/I will kill/with him|Amo.2.3
-מֵעַל אַדְמָתָם אֲשֶׁר נָתַתִּי לָהֶם|1|from on/their land/which/I have given/to them|Amo.9.15
-עַל שְׁלֹשָׁה פִּשְׁעֵי יִשְׂרָאֵל|2|on/three/the transgressions of/Yisrael|Amo.2.6
+קָשַׁר עָלֶיךָ עָמוֹס|0|he has conspired/on you/Amos|Amo.7.10
+וְהִכֵּיתִי בֵית הַחֹרֶף|2|and I will strike/the house of/the winter|Amo.3.15
+כַּרְמֵי חֶמֶד נְטַעְתֶּם|1|the vineyards of/delight/you have planted|Amo.5.11
+בְּעוֹד שְׁלֹשָׁה חֳדָשִׁים לַקָּצִיר|3|in yet/three/months/to the harvest|Amo.4.7
+עַל הַגְלוֹתָם גָּלוּת שְׁלֵמָה|2|because/they carried away into exile/exile/complete|Amo.1.6
+וְהִמְטַרְתִּי עַל עִיר אֶחָת|0|and I sent rain/on/a city/one|Amo.4.7
 כַּאֲשֶׁר תָּעִיק הָעֲגָלָה|1|just as/it totters/the cart|Amo.2.13
-וְהִמְטַרְתִּי עַל עִיר אֶחָת|2|and I sent rain/on/a city/one|Amo.4.7
-שִׁמְעוּ אֶת הַדָּבָר הַזֶּה|2|hear/·/the word/this|Amo.5.1
-וְקַמְתִּי עַל בֵּית יָרָבְעָם|2|and I will arise/on/the house of/Yeravam|Amo.7.9
-לֹא אוֹסִיף עוֹד|1|not/I will repeat/again|Amo.8.2`,
-`וַתַּשְׁלִיכֵנִי מְצוּלָה בִּלְבַב יַמִּים|2|and you have thrown me/deep/in the heart of/seas|Jon.2.4
-לְהָשִׁיב אֶל הַיַּבָּשָׁה|2|to return/to/the dry land|Jon.1.13
-וְאַל תִּשְׁלַחְנָה בְחֵילוֹ|1|and may not/you stretch out/on his wealth|Oba.1.13
-זְדוֹן לִבְּךָ הִשִּׁיאֶךָ|0|the presumption of/your heart/it has deceived you|Oba.1.3
-וַיֹּאמְרוּ אִישׁ אֶל רֵעֵהוּ|1|and they said/each/to/his neighbor|Jon.1.7
-עַד אֲשֶׁר יִרְאֶה|2|until/that/he will see|Jon.4.5
-וַיִּשְׂאוּ אֶת יוֹנָה|2|and they picked up/·/Yonah|Jon.1.15
-הָאָרֶץ בְּרִחֶיהָ בַעֲדִי|1|the earth/its bars/behind me|Jon.2.7
-וַיֹּאמְרוּ אֵלָיו מַה נַּעֲשֶׂה לָּךְ|0|and they said/to him/what?/will we do/to you|Jon.1.11
+בְּכָל רְחֹבוֹת מִסְפֵּד|1|in all/open places/wailing|Amo.5.16
+וְיֵין עֲנוּשִׁים יִשְׁתּוּ|1|and the wine of/fines/they drink|Amo.2.8
+עַל שְׁלֹשָׁה פִּשְׁעֵי עַזָּה|3|on/three/the transgressions of/Azzah|Amo.1.6
+וְאִם יֵלְכוּ בַשְּׁבִי לִפְנֵי אֹיבֵיהֶם|2|and if/they will go/in captivity/before/their enemies|Amo.9.4
+וַהֲנִעוֹתִי בְכָל הַגּוֹיִם|0|and I will shake/among all/the nations|Amo.9.9
+מִשָּׁם אֲצַוֶּה אֶת הַנָּחָשׁ|3|from there/I will command/·/the snake|Amo.9.3
+בָּתֵּי גָזִית בְּנִיתֶם|1|the houses of/hewn/you have built|Amo.5.11
+הַנּוֹגֵעַ בָּאָרֶץ וַתָּמוֹג|2|who touches/the earth/and it melted|Amo.9.5
+וַתֹּאכַל אֶת תְּהוֹם רַבָּה|2|and it consumed/·/deep/great|Amo.7.4
+חֶלְקָה אַחַת תִּמָּטֵר|0|a portion of ground/one/it was rained on|Amo.4.7
+וְשַׂמְתִּיהָ כְּאֵבֶל יָחִיד|1|and I will make it/like the mourning of/an only|Amo.8.10`,
+`וְשָׁב מֵחֲרוֹן אַפּוֹ|1|and he will turn back/from the burning of/his anger|Jon.3.9
+יָשִׂימוּ מָזוֹר תַּחְתֶּיךָ|1|they will set/a trap/under you|Oba.1.7
+וַיִּשְׂמַח יוֹנָה עַל הַקִּיקָיוֹן|1|and he rejoiced/Yonah/on/the plant|Jon.4.6
+וַיִּקְרְאוּ צוֹם וַיִּלְבְּשׁוּ שַׂקִּים|1|and they proclaimed/a fast/and they wore/sackcloth|Jon.3.5
+מִטַּעַם הַמֶּלֶךְ וּגְדֹלָיו|0|from the decree of/the king/and his great|Jon.3.7
 וּבְהַר צִיּוֹן תִּהְיֶה פְלֵיטָה|3|and on the mountain of/Tziyon/it will be/deliverance|Oba.1.17
-כַּאֲשֶׁר עָשִׂיתָ יֵעָשֶׂה לָּךְ|1|just as/you have done/it will be done/to you|Oba.1.15
-יָרַד אֶל יַרְכְּתֵי הַסְּפִינָה|2|he had gone down/into/the innermost parts of/the ship|Jon.1.5
-וְנָכְרִים בָּאוּ שְׁעָרָיו|1|and foreigners/they came/his gates|Oba.1.11
-וַיִּקְרַב אֵלָיו רַב הַחֹבֵל|3|and he drew near/to him/the chief of/the sailor|Jon.1.6
+אֵיךְ נֶחְפְּשׂוּ עֵשָׂו|1|how/they will be plundered/Esav|Oba.1.6
+יָרַד אֶל יַרְכְּתֵי הַסְּפִינָה|3|he had gone down/into/the innermost parts of/the ship|Jon.1.5
+מִבֶּטֶן שְׁאוֹל שִׁוַּעְתִּי|2|from the belly of/the grave/I cried for help|Jon.2.3
+וְלֹא יִהְיֶה שָׂרִיד לְבֵית עֵשָׂו|2|and not/he will belong/a survivor/to the house of/Esav|Oba.1.18
+וַיָּחֶל יוֹנָה לָבוֹא בָעִיר|1|and he began/Yonah/to go/in the city|Jon.3.4
+וִּקְרָא אֵלֶיהָ אֶת הַקְּרִיאָה|3|and call out/against it/·/the proclamation|Jon.3.2
+וַיַּעַשׂ לוֹ שָׁם סֻכָּה|3|and he made/for himself/there/a shelter|Jon.4.5
+וְעַל יְרוּשָׁלִַם יַדּוּ גוֹרָל|2|and on/Yerushalayim/they cast/a lot|Oba.1.11
+וַתַּךְ הַשֶּׁמֶשׁ עַל רֹאשׁ יוֹנָה|4|and it struck/the sun/on/the head of/Yonah|Jon.4.8
+וַיִּירְאוּ הָאֲנָשִׁים יִרְאָה גְדוֹלָה|2|and they feared/the men/a fear/great|Jon.1.10
+וַתַּךְ אֶת הַקִּיקָיוֹן|2|and it attacked/·/the plant|Jon.4.7
 לְקִצְבֵי הָרִים יָרַדְתִּי|0|to the extremities of/mountains/I went down|Jon.2.7
-עַד הַגְּבוּל שִׁלְּחוּךָ|2|to/the border/they will send you away|Oba.1.7
-אֵיךְ נֶחְפְּשׂוּ עֵשָׂו|2|how/they will be plundered/Esav|Oba.1.6
-הַסַּעַר הַגָּדוֹל הַזֶּה|0|the storm/great/this|Jon.1.12
-אִם תַּגְבִּיהַּ כַּנֶּשֶׁר|1|if/you will make high/like eagle|Oba.1.4
-וְאַל תִּתֵּן עָלֵינוּ|1|and may not/you put/on us|Jon.1.14`,
-`כְּאַרְיֵה בְּבַהֲמוֹת יַעַר|0|like a lion/among the animals of/forest|Mic.5.7
-בְּקֶרֶב עַמִּים רַבִּים|1|in the midst of/peoples/many|Mic.5.7
-בַּיּוֹם הַהוּא יִשָּׂא עֲלֵיכֶם מָשָׁל|4|on the day/that/someone will lift up/on you/a saying|Mic.2.4
-וּמִי בָּמוֹת יְהוּדָה|2|and who?/the high places of/Yehudah|Mic.1.5
-כִּי בָאָה עַד יְהוּדָה|3|for/it has come/to/Yehudah|Mic.1.9
-וְלֹא תִשְׁתֶּה יָּיִן|1|and not/you will drink/wine|Mic.6.15
-בְּפֶשַׁע יַעֲקֹב כָּל זֹאת|1|for the transgression of/Yaakov/all/this|Mic.1.5
-לָכֵן תִּתְּנִי שִׁלּוּחִים|1|therefore/you will give/parting gifts|Mic.1.14
-כִּי יָבוֹא בְאַרְצֵנוּ|2|if/it will come/in our land|Mic.5.5
-וְעַתָּה נֶאֶסְפוּ עָלַיִךְ|1|and now/they have gathered/on you|Mic.4.11
-עַל בָּמֳתֵי אָרֶץ|2|on/the high places of/earth|Mic.1.3
-בְּאוֹר הַבֹּקֶר יַעֲשׂוּהָ|2|at light/the morning/they do it|Mic.2.1
-כְּעֵדֶר בְּתוֹךְ הַדָּבְרוֹ|1|like a flock/in the midst of/its pasture|Mic.2.12
-וְכִתְּתוּ חַרְבֹתֵיהֶם לְאִתִּים|0|and they will beat/their swords/into plowshares|Mic.4.3
-צָעִיר לִהְיוֹת בְּאַלְפֵי יְהוּדָה|3|insignificant/to be/among the families of/Yehudah|Mic.5.1
-כִּי אֵשֵׁב בַּחֹשֶׁךְ|1|for/I sit/in darkness|Mic.7.8
-וְכָל פְּסִילֶיהָ יֻכַּתּוּ|2|and all/its images/they will be crushed|Mic.1.7
-רֵאשִׁית חַטָּאת הִיא לְבַת צִיּוֹן|4|the beginning of/sin/it/for the daughter of/Tziyon|Mic.1.13
-וְהָלְכוּ גּוֹיִם רַבִּים|0|and they will come/nations/many|Mic.4.2
-כִּי מִצִּיּוֹן תֵּצֵא תוֹרָה|1|for/from Tziyon/it will go out/instruction|Mic.4.2`,
-`כִּי עַד סִירִים סְבֻכִים|2|for/to/thorns/interwoven|Nam.1.10
-וְעַל בְּנֵי הַמֶּלֶךְ|1|and on/sons of/the king|Zep.1.8
-לֹא תָקוּם פַּעֲמַיִם|1|not/it will arise/two times|Nam.1.9
-כִּי אֶתֵּן אֶתְכֶם לְשֵׁם וְלִתְהִלָּה|3|for/I will make/you/a name/and praise|Zep.3.20
-וְנָטִיתִי יָדִי עַל יְהוּדָה|0|and I will stretch out/my hand/on/Yehudah|Zep.1.4
-וְלֹא יִמָּצֵא בְּפִיהֶם|2|and not/it will be found/in their mouth|Zep.3.13
-מִמְשַׁק חָרוּל וּמִכְרֵה מֶלַח וּשְׁמָמָה|2|a place possessed of/nettle/and a pit of/salt/and a waste|Zep.2.9
-כֻּלֹּה בְּחַכָּה הֵעֲלָה|1|all of it/with a fish hook/he brings up|Hab.1.15
-וַיְמַלֵּא טֶרֶף חֹרָיו|2|and it filled/prey/its hole|Nam.2.13
-וְיֵט יָדוֹ עַל צָפוֹן|3|and he may stretch out/his hand/on/north|Zep.2.13
-בְּסוּפָה וּבִשְׂעָרָה דַּרְכּוֹ|1|in storm-wind/and in storm/his way|Nam.1.3
-כִּי רָשָׁע מַכְתִּיר אֶת הַצַּדִּיק|1|for/wicked/surrounding/·/the righteous|Hab.1.4
-וְתָמִיד לַהֲרֹג גּוֹיִם|0|and continually/to kill/nations|Hab.1.17
-אִם יִתְמַהְמָהּ חַכֵּה לוֹ|1|if/it will delay/wait/for it|Hab.2.3
-מֵעַל פְּנֵי הָאֲדָמָה|1|from on/the surface of/the ground|Zep.1.2
-וְלֵב נָמֵס וּפִק בִּרְכַּיִם|0|and heart/melting/and tottering/knees|Nam.2.11
+וַאֲנִי לֹא אָחוּס|2|and I/not/I will have compassion|Jon.4.11
+אַתָּה חַסְתָּ עַל הַקִּיקָיוֹן|1|you/you had compassion/on/the plant|Jon.4.10`,
+`הַנֹּשְׁכִים בְּשִׁנֵּיהֶם וְקָרְאוּ שָׁלוֹם|1|who bite/with their teeth/and they proclaim/peace|Mic.3.5
+וִירוּשָׁלִַם עִיִּין תִּהְיֶה|1|and Yerushalayim/heaps of ruins/it will be|Mic.3.12
+רְתֹם הַמֶּרְכָּבָה לָרֶכֶשׁ|0|harness/the chariot/to the steed|Mic.1.13
+אֲשֶׁר חָזָה עַל שֹׁמְרוֹן|1|which/he saw/on/Shomron|Mic.1.1
+וְעָשִׂיתִי בְּאַף וּבְחֵמָה נָקָם|3|and I will do/in anger/and in rage/vengeance|Mic.5.14
+וְהוֹכִיחַ לְגוֹיִם עֲצֻמִים|0|and he will decide/for nations/mighty|Mic.4.3
+כֻּלָּם לְדָמִים יֶאֱרֹבוּ|2|all of them/for blood/they lie in wait|Mic.7.2
+וְכֹהֲנֶיהָ בִּמְחִיר יוֹרוּ|1|and its kohanim/for a price/they teach|Mic.3.11
+בַּשֵּׁבֶט יַכּוּ עַל הַלְּחִי|3|with rod/they will strike/on/the cheek|Mic.4.14
+אֵין אֶשְׁכּוֹל לֶאֱכוֹל|1|there not/a cluster of grapes/to eat|Mic.7.1
+לָכֵן לַיְלָה לָכֶם מֵחָזוֹן|3|therefore/night/to you/from vision|Mic.3.6
+לְמַעַן תִּתִּי אֹתְךָ לְשַׁמָּה|3|so as/I to make/you/into a horror|Mic.6.16
+וְהִגַּרְתִּי לַגַּי אֲבָנֶיהָ|0|and I will pour down/to the valley/its stones|Mic.1.6
+וְהִכְרַתִּי פְסִילֶיךָ וּמַצֵּבוֹתֶיךָ|1|and I will cut off/your images/and your sacred pillars|Mic.5.12
+אֵיךְ יָמִישׁ לִי|1|how/he removes/for me|Mic.2.4
+כִּי הֶחֱזִיקֵךְ חִיל|2|that/it has taken hold of you/anguish|Mic.4.9
+אֶעֱשֶׂה מִסְפֵּד כַּתַּנִּים|1|I will make/a lament/like jackals|Mic.1.8
+דֹּבֵר הַוַּת נַפְשׁוֹ הוּא|1|speaking/the craving of/his self/he|Mic.7.3
+וְעָטוּ עַל שָׂפָם|2|and they will cover/over/a moustache|Mic.3.7
+וְהָיְתָה הָאָרֶץ לִשְׁמָמָה|2|and it will become/the earth/a desolation|Mic.7.13`,
+`וְהוּא בַּמְּלָכִים יִתְקַלָּס|2|and it/kings/it derides|Hab.1.10
+גּוֹעֵר בַּיָּם וַיַּבְּשֵׁהוּ|2|rebuking/the sea/and he made dry it|Nam.1.4
 שָׁמַעְתִּי וַתִּרְגַּז בִּטְנִי|1|I heard/and it trembled/my belly|Hab.3.16
-וְלֹא יֵצֵא לָנֶצַח|2|and not/it comes forth/to perpetuity|Hab.1.4
-לֹא עָשָׂה אֹכֶל|1|not/it produces/food|Hab.3.17
-וְקַלּוּ מִנְּמֵרִים סוּסָיו|1|and they are swift/more than leopards/its horses|Hab.1.8`,
-`בְּיוֹם עֶשְׂרִים וְאַרְבָּעָה לַחֹדֶשׁ|3|on day/twenty/and four/of the month|Hag.1.15
-כַּאֲשֶׁר יַחְמֹל אִישׁ|2|just as/he has compassion/everyone|Mal.3.17
-וְלֹא תְשַׁכֵּל לָכֶם הַגֶּפֶן בַּשָּׂדֶה|1|and not/it will prove barren/of you/the vine/in the field|Mal.3.11
-שִׂימוּ נָא לְבַבְכֶם|0|set/please/your heart|Hag.2.18
-וּמִלֵּאתִי אֶת הַבַּיִת הַזֶּה כָּבוֹד|2|and I will fill/·/the house/this/splendor|Hag.2.7
-כִּי גָדוֹל שְׁמִי בַּגּוֹיִם|3|for/great/my name/among the nations|Mal.1.11
-כִּי שָׁמַרְנוּ מִשְׁמַרְתּוֹ|2|that/we have kept/his charge|Mal.3.14
+וַיְמַלֵּא טֶרֶף חֹרָיו|1|and it filled/prey/its hole|Nam.2.13
+וַיָּשֶׂם רַגְלַי כָּאַיָּלוֹת|2|and he makes/my feet/like does|Hab.3.19
+יוֹם חֹשֶׁךְ וַאֲפֵלָה|2|a day of/darkness/and gloom|Zep.1.15
+רָאָה וַיַּתֵּר גּוֹיִם|1|he has seen/and he has made jump/nations|Hab.3.6
+נָתַן תְּהוֹם קוֹלוֹ|1|it has given forth/deep/its voice|Hab.3.10
+מָחַצְתָּ רֹּאשׁ מִבֵּית רָשָׁע|0|you have shattered/chief/from the house of/wicked|Hab.3.13
+לָשׂוּם בַּמָּרוֹם קִנּוֹ|2|to set/on the high places/his nest|Hab.2.9
+וְלֵב נָמֵס וּפִק בִּרְכַּיִם|2|and heart/melting/and tottering/knees|Nam.2.11
+בְּשׁוּבִי אֶת שְׁבוּתֵיכֶם לְעֵינֵיכֶם|2|when I turn back/·/your captiviti/to your eyes|Zep.3.20
+הַמַּשָּׂא אֲשֶׁר חָזָה|2|the oracle/which/he saw|Hab.1.1
+וְנֹגַהּ כָּאוֹר תִּהְיֶה|0|and brightness/like the light/it is|Hab.3.4
+שְׁאֵרִית עַמִּי יְבָזּוּם|2|the remnant of/my people/they will plunder them|Zep.2.9
+וְיָשֵׂם אֶת נִינְוֵה לִשְׁמָמָה|3|and he may make/·/Nineveh/a waste|Zep.2.13
+חֲמָתוֹ נִתְּכָה כָאֵשׁ|1|his rage/it is poured out/like fire|Nam.1.6
+אֲשֶׁר חֵרְפוּ אֶת עַמִּי|1|who/they have reproached/·/my people|Zep.2.8
+קוֹל צְעָקָה מִשַּׁעַר הַדָּגִים|1|the sound of/a cry of distress/from the gate of/the fish|Zep.1.10
+לִפְנֵי זַעְמוֹ מִי יַעֲמוֹד|1|before/his indignation/who/he will stand|Nam.1.6`,
+`וַיַּעַן חַגַּי וַיֹּאמֶר|1|and he answered/Chaggai/and he said|Hag.2.14
+אֵין לִי חֵפֶץ בָּכֶם|2|not/to me/pleasure/in you|Mal.1.10
+לֹא אֶרְצֶה מִיֶּדְכֶם|1|not/I will accept/from your hand|Mal.1.10
+נִבְגַּד אִישׁ בְּאָחִיו|0|we do deal treacherously/each/with his brother|Mal.2.10
+וְיֵשׁ בְּעֶדְרוֹ זָכָר|1|and there/among his flock/a male|Mal.1.14
+וָאֶתְּנֵם לוֹ מוֹרָא|2|and I gave them/to him/fear|Mal.2.5
 וִיהִי טֶרֶף בְּבֵיתִי|1|so it may be/food/in my house|Mal.3.10
-מִיֶּדְכֶם הָיְתָה זֹּאת|1|from your hand/it was/this|Mal.1.9
-מִן הַיּוֹם הַזֶּה|1|from/the day/this|Hag.2.18
+הִכֵּיתִי אֶתְכֶם בַּשִּׁדָּפוֹן וּבַיֵּרָקוֹן וּבַבָּרָד|2|I struck/you/with blight/and with mildew/and with hail|Hag.2.17
+לַחְשֹׂף חֲמִשִּׁים פּוּרָה|2|to draw/fifty/a winepress|Hag.2.16
+כַּאֲשֶׁר יַחְמֹל אִישׁ|1|just as/he has compassion/everyone|Mal.3.17
 וָאָשִׂים אֶת הָרָיו שְׁמָמָה|3|and I have made/·/his mountains/a waste|Mal.1.3
-מִיּוֹם עֶשְׂרִים וְאַרְבָּעָה לַתְּשִׁיעִי|0|from day/twenty/and four/of the ninth|Hag.2.18
-מִן הַיּוֹם הַזֶּה|1|from/the day/this|Hag.2.19
-כִּי בְךָ בָחַרְתִּי|2|for/you/I have chosen|Hag.2.23
-בְּיַד חַגַּי הַנָּבִיא|2|by the hand of/Chaggai/the prophet|Hag.1.3
-תּוֹרַת אֱמֶת הָיְתָה בְּפִיהוּ|0|the instruction of/truth/it was/in his mouth|Mal.2.6
-כִּי הוּא כְּאֵשׁ מְצָרֵף|2|for/he/like the fire of/a refiner|Mal.3.2
-כָּל מַעֲשֵׂה יְדֵיהֶם|2|all/the work of/their hands|Hag.2.14
-וּבְחָנוּנִי נָא בָּזֹאת|0|and test me/please/by this|Mal.3.10
-אֲשֶׁר רָאָה אֶת הַבַּיִת הַזֶּה|1|who/he saw/·/the house/this|Hag.2.3`,
-`הָסִירוּ הַבְּגָדִים הַצֹּאִים|1|remove/the garments/filthy|Zec.3.4
-בְּאַרְבָּעָה לַחֹדֶשׁ הַתְּשִׁעִי|0|on four/of the month/ninth|Zec.7.1
-וְגַם אַתָּה תָּדִין אֶת בֵּיתִי|4|and also/you/you will govern/·/my house|Zec.3.7
-אֶת יְהוֹשֻׁעַ הַכֹּהֵן הַגָּדוֹל|1|·/Yehoshua/the kohen/great|Zec.3.1
-שְׁנֵי צַנְתְּרוֹת הַזָּהָב|2|two/the pipes of/gold|Zec.4.12
-עַל אֶבֶן אַחַת|2|on/a stone/one|Zec.3.9
-אֲשֶׁר יֵעוֹר מִשְּׁנָתוֹ|1|who/he is roused/from his sleep|Zec.4.1
-וְאָמַרְתָּ אֵלָיו לֵאמֹר|0|and you will say/to him/saying|Zec.6.12
-רְאֵה הֶעֱבַרְתִּי מֵעָלֶיךָ עֲוֹנֶךָ|0|see/I have taken away/from on you/your iniquity|Zec.3.4
-וְאַלְמָנָה וְיָתוֹם גֵּר וְעָנִי|1|and widow/and fatherless/stranger/and poor|Zec.7.10
-וַיְהִי בִּשְׁנַת אַרְבַּע|2|and it was/in year/four|Zec.7.1
-וְהִנֵּה אַרְבַּע מַרְכָּבוֹת יֹצְאוֹת|1|and there/four/chariots/coming forth|Zec.6.1
-כִּי הִנֵּה הָאֶבֶן|2|for/there/the stone|Zec.3.9
-וָאֶשָּׂא אֶת עֵינַי|2|and I lifted up/·/my eyes|Zec.2.1
-כִּי הִנְנִי מֵבִיא אֶת עַבְדִּי|4|for/here I am/about to bring/·/my servant|Zec.3.8
-לָמֹד אֶת יְרוּשָׁלִַם|2|to measure/·/Yerushalayim|Zec.2.6
-וְלָנֶה בְּתוֹךְ בֵּיתוֹ|1|and it will lodge/in the midst of/his house|Zec.5.4
-וָאֶשָּׂא עֵינַי וָאֵרֶא|0|and I lifted up/my eyes/and I saw|Zec.2.5
-אֲשֶׁר בָּהּ הַסּוּסִים הַשְּׁחֹרִים|2|which/with it/the horses/black|Zec.6.6
-בֵּיתִי יִבָּנֶה בָּהּ|0|my house/it will be rebuilt/in it|Zec.1.16`,
-`וְכָבְשׁוּ אַבְנֵי קֶלַע|1|and they will subdue/the stones of/a sling|Zec.9.15
-וְעֵינָיו תִּמַּקְנָה בְחֹרֵיהֶן|2|and its eyes/they will rot/in their sockets|Zec.14.12
-יִהְיֶה לְבֵית יְהוּדָה לְשָׂשׂוֹן וּלְשִׂמְחָה|3|it will become/for the house of/Yehudah/joy/and gladness|Zec.8.19
-וְנִשְׁאַר גַּם הוּא|0|and it will be left/also/it|Zec.9.7
+וַהֲרִיקֹתִי לָכֶם בְּרָכָה|0|and I will pour out/for you/blessing|Mal.3.10
+וְהִרְעַשְׁתִּי אֶת כָּל הַגּוֹיִם|0|and I will shake/·/all/the nations|Hag.2.7
+וַאֲמַרְתֶּם הִנֵּה מַתְּלָאָה וְהִפַּחְתֶּם אוֹתוֹ|3|and you say/there/what weariness/and you sniff at/it|Mal.1.13
+אֲשֶׁר אַתָּה בָּגַדְתָּה בָּהּ|2|whom/you/you have dealt treacherously/with her|Mal.2.14
+וְלֹא תְשַׁכֵּל לָכֶם הַגֶּפֶן בַּשָּׂדֶה|1|and not/it will prove barren/of you/the vine/in the field|Mal.3.11
+וְקָרְאוּ לָהֶם גְּבוּל רִשְׁעָה|3|and they will call/them/a territory of/wickedness|Mal.1.4
+בַּמְּאֵרָה אַתֶּם נֵאָרִים|0|with curse/you/cursed|Mal.3.9
+וְלֹא תָאִירוּ מִזְבְּחִי|1|and not/you will set light to/my altar|Mal.1.10
+וְשִׁלַּחְתִּי בָכֶם אֶת הַמְּאֵרָה|3|and I will send/on you/·/the curse|Mal.2.2`,
+`עַל יְמִין הַמְּנוֹרָה|2|at/the right of/the lampstand|Zec.4.11
+שִׁבְעָה וְשִׁבְעָה מוּצָקוֹת|2|seven/and seven/pipes|Zec.4.2
+מַה שְּׁנֵי הַזֵּיתִים הָאֵלֶה|2|what/two/the olive trees/these|Zec.4.11
+מִזֶּה כָּמוֹהָ נִקָּה|2|from this/according to it/he will be purged|Zec.5.3
+וּבָאָה אֶל בֵּית הַגַּנָּב|3|and it will go/into/the house of/the thief|Zec.5.4
+זֹאת הָאֵיפָה הַיּוֹצֵאת|1|this/the ephah/which is going forth|Zec.5.6
+וַיֹּאמֶר זֹאת הָרִשְׁעָה|2|and he said/this/wickedness|Zec.5.8
+אֶחָד מִימִין הַגֻּלָּה|2|one/from the right of/the bowl|Zec.4.3
+וְהִנֵּה כִּכַּר עֹפֶרֶת|2|and there/a round cover of/lead|Zec.5.7
+אֲשֶׁר יֵעוֹר מִשְּׁנָתוֹ|2|who/he is roused/from his sleep|Zec.4.1
+קִנֵּאתִי לִירוּשָׁלִַם וּלְצִיּוֹן|0|I am jealous/for Yerushalayim/and for Tziyon|Zec.1.14
+פְּרָזוֹת תֵּשֵׁב יְרוּשָׁלִַם|0|open regions/it will remain/Yerushalayim|Zec.2.8
+וַתִּשֶּׂאנָה אֶת הָאֵיפָה|2|and they lifted up/·/the ephah|Zec.5.9
+וְנָתַתִּי לְךָ מַהְלְכִים|2|and I will give/to you/goings|Zec.3.7
+וְגַם אַתָּה תָּדִין אֶת בֵּיתִי|2|and also/you/you will govern/·/my house|Zec.3.7
+שַׁבְתִּי לִירוּשָׁלִַם בְּרַחֲמִים|2|I have returned/to Yerushalayim/with compassion|Zec.1.16
+אֶל תּוֹךְ הָאֵיפָה|2|into/the midst of/the ephah|Zec.5.8
+וְאַלְמָנָה וְיָתוֹם גֵּר וְעָנִי|0|and widow/and fatherless/stranger/and poor|Zec.7.10
+שְׁנֵי בְנֵי הַיִּצְהָר|2|two/sons of/the fresh oil|Zec.4.14
+וַיְהִי קֶצֶף גָּדוֹל|1|and it was/wrath/great|Zec.7.12`,
+`וְכֵן תִּהְיֶה מַגֵּפַת הַסּוּס|2|and thus/it will be/the plague of/the horse|Zec.14.15
+אִם טוֹב בְּעֵינֵיכֶם הָבוּ שְׂכָרִי|3|if/it is good/in your view/give/my wage|Zec.11.12
+כְּמִסְפֵּד עַל הַיָּחִיד|0|like mourning/on/only|Zec.12.10
 וַיִּשְׁקְלוּ אֶת שְׂכָרִי|0|and they weighed out/·/my wage|Zec.11.12
-דַּבְּרוּ אֱמֶת אִישׁ אֶת רֵעֵהוּ|2|speak/truth/each/with/his neighbor|Zec.8.16
-אִישׁ בְּיַד רֵעֵהוּ וּבְיַד מַלְכּוֹ|0|each/in the hand of/his neighbor/and in the hand of/his king|Zec.11.6
-לֹא יִהְיֶה עוֹד|1|not/it will be/again|Zec.14.11
-הוּא יִקְרָא בִשְׁמִי|1|it/it will call/on my name|Zec.13.9
-וְיֹצֵר רוּחַ אָדָם|2|and formed/the spirit of/a human|Zec.12.1
-וְהִכָּה בַיָּם גַּלִּים|2|and he will strike/in the sea/waves|Zec.10.11
-אַל תַּחְשְׁבוּ בִּלְבַבְכֶם|2|may not/you plan/in your heart|Zec.8.17
-וַהֲסִרֹתִי דָמָיו מִפִּיו|2|and I will remove/its blood/from its mouth|Zec.9.7
-וְהַקּוֹסְמִים חָזוּ שֶׁקֶר|2|and the diviners/they see/falsehood|Zec.10.2
-וָאֶקְחָה שְׁלֹשִׁים הַכֶּסֶף|1|and I took/thirty/the silver|Zec.11.13
-אֶת כָּל הָעַמִּים|2|with/all/the peoples|Zec.11.10
-וְעָבַר בַּיָּם צָרָה|2|and he will pass/in the sea/trouble|Zec.10.11
-וַאֲשַׁלַּח אֶת כָּל הָאָדָם|3|so I may send/·/every/person|Zec.8.10
-הִנְנִי מוֹשִׁיעַ אֶת עַמִּי|3|here I am/about to save/·/my people|Zec.8.7
-עַל כָּל הָאָרֶץ|2|over/all/the earth|Zec.14.9`
+וְגִבַּרְתִּי אֶת בֵּית יְהוּדָה|0|and I will make strong/·/the house of/Yehudah|Zec.10.6
+וְיָצָא חֲצִי הָעִיר בַּגּוֹלָה|3|and it will go out/half of/the city/in exile|Zec.14.2
+וְזֹאת תִּהְיֶה הַמַּגֵּפָה|2|and this/it will be/the plague|Zec.14.12
+וַחֲלֹמוֹת הַשָּׁוא יְדַבֵּרוּ|1|and the dreams of/worthlessness/they speak|Zec.10.2
+וָאֶקַּח לִי שְׁנֵי מַקְלוֹת|3|and I took/for myself/two/staffs|Zec.11.7
+וְהַקּוֹסְמִים חָזוּ שֶׁקֶר|1|and the diviners/they see/falsehood|Zec.10.2
+וְכִתְּתוּ אֶת הָאָרֶץ|0|and they will crush/·/the land|Zec.11.6
+לְהָפֵר אֶת הָאַחֲוָה|2|to break/·/the brotherhood|Zec.11.14
+יִהְיֶה עַל מְצִלּוֹת הַסּוּס|2|it will be/on/the bells of/the horse|Zec.14.20
+רוּחַ חֵן וְתַחֲנוּנִים|2|a spirit of/favor/and supplications|Zec.12.10
+וָאֶגְדַּע אֶת מַקְלִי הַשֵּׁנִי|0|and I cut up/·/my staff/second|Zec.11.14
+וְהָיָה כָּל סִיר בִּירוּשָׁלִַם וּבִיהוּדָה|2|and it will be/every/pot/in Yerushalayim/and in Yehudah|Zec.14.21
+וָאֶרְעֶה אֶת צֹאן הַהֲרֵגָה|3|and I shepherded/·/the flock of/slaughter|Zec.11.7
+וַתִּבֶן צֹר מָצוֹר|2|and it built/Tzor/a fortification|Zec.9.3
+וְכָבְשׁוּ אַבְנֵי קֶלַע|2|and they will subdue/the stones of/a sling|Zec.9.15
+אַכֶּה כָל סוּס בַּתִּמָּהוֹן|3|I will strike/every/horse/with bewilderment|Zec.12.4`
 ];

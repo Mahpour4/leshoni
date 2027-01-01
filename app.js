@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update and add a row to VERSIONS.md, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.29";
+const APP_VERSION = "1.30";
 const APP_UPDATED = "December 31, 2026";
 const courseText = [
   {
@@ -19,7 +19,7 @@ const courseText = [
     levels: dikdukLevels, makeLesson: makeDikdukQuestions
   },
   {
-    id: "chumash", title: "{Chumash||Humash|Humash}, Navi & Rashi", subtitle: "Pick a parasha, a sefer of Navi, or Rashi", icon: "📜", tone: "blue",
+    id: "chumash", title: "{Tanach|||Tanakh} & Rashi", subtitle: "Pick from {Chumash||Humash|Humash}, Navi, {Ketuvim|Kesuvim||Kethuvim} or Rashi", icon: "📜", tone: "blue",
     levels: tanachLevels.map(() => ({})), makeLesson: makeTanachQuestions, pick: openTanach, passAt: 3
   },
   {
@@ -51,7 +51,7 @@ const wordText = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema {minah|minoh||minnoh}", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, gemaraSeen: {}, tanachSeen: {}, onkelosSefer: "", tanachPick: {}, typesOff: [], raceBest: {}, reportButton: true, side: "lashon", modernStart: 0, dictionarySeen: {}, linesSeen: {}, verbSeen: [], typing: {}, typingFrom: 0, typingHints: true, tznius: "", tzniusWords: "", teacherCode: "" };
+const defaultState = { completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, gemaraSeen: {}, tanachSeen: {}, onkelosSefer: "", tanachPick: {}, typesOff: [], raceBest: {}, tanachWords: 1, reportButton: true, side: "lashon", modernStart: 0, dictionarySeen: {}, linesSeen: {}, verbSeen: [], typing: {}, typingFrom: 0, typingHints: true, tznius: "", tzniusWords: "", teacherCode: "" };
 let state = loadState();
 // The order here is the order of the choices inside {a|b|c|d}.
 const pronunciations = ["standard", "ashkenaz", "sephardi", "teimani"];
@@ -143,6 +143,8 @@ function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem("leshoni-progress"));
     if (saved) delete saved.age; // An exact age was saved for a short time; only the range is needed.
+    // The Tanach words changed in version 1.30, so which ones have come up starts over. Finished lessons stay finished.
+    if (saved && saved.tanachWords !== 1) { saved.tanachSeen = {}; saved.tanachWords = 1; }
     return saved ? { ...defaultState, ...saved } : { ...defaultState };
   } catch {
     return { ...defaultState };

@@ -193,6 +193,12 @@
 @media print { .sidebar, .mobile-nav, .topbar, .plan-grades, .plans-view .check-button, .plans-view .teacher-button { display: none !important; } .plan { break-inside: avoid-page; border: 0; box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { .city-node, .step { transition: none; } }
 .plan-title small { margin-left: 6px; color: #5f6e74; font-size: 15px; font-weight: 500; }
+.talk.chat { margin-bottom: 16px; }
+.talk.chat li { grid-template-columns: auto auto; column-gap: 12px; }
+.talk.chat li > :not(.say-button) { grid-column: 1; }
+.talk.chat .say-button { grid-column: 2; grid-row: 1 / 4; align-self: center; margin: 0; }
+.talk .waiting { min-width: 96px; border: 2px dashed #8fbdd9; }
+.talk .waiting span { color: #155a80; font-size: 26px; font-weight: 800; line-height: .9; letter-spacing: 3px; }
 .talk.aloud li { justify-self: stretch; max-width: none; border-radius: 14px; }
 .talk.aloud .talk-cover { width: 100%; }
 .talk.aloud b { font-size: 25px; }

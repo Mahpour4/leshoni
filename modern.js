@@ -302,27 +302,37 @@ function sentencesLesson(grade, unit, n, bank) {
     passive("learn", { cue: "More sentences", prompt: unit.title, explain: "Read each one out loud. What does it say?", lines: second }), ...ask(second, again), ...(odd ? [{ correct: 0, ...odd }] : [])
   ];
 }
-// Two of the part's three conversations. Every line of them is asked about once at most. Then sentences from the part before.
+// Two of the part's three conversations. The learner is the second person, and every reply is a question: put its words in order, or
+// choose it. The conversation so far is on the screen, and the reply goes into it. Then two of the other person's lines are asked about,
+// and sentences from the part before.
 function talkLesson(grade, unit, n) {
   const { units } = modernCourses[grade];
   const pool = linesOf([...units, ...(grade ? modernCourses[grade - 1].units : [])]);
   const talks = nextTurn(`t-${grade}-${n}`, unit.talks, 2), asked = new Set();
   const once = ([he]) => { const plain = tokensOf(plainHebrew(he)).join(" "); return !asked.has(plain) && asked.add(plain); };
+  let turn = Math.round(Math.random());
   const rounds = talks.map(({ people, talk }) => {
-    const pairs = talk.slice(0, -1).map((line, i) => [line, talk[i + 1]]).filter(([a, b]) => a.who === "A" && b.who === "B");
-    const replies = typeOn("reply") ? shuffled(pairs).slice(0, talk.length > 4 ? 2 : 1) : [];
-    replies.flat().forEach((line) => once([line.he]));
-    const reply = ([a, b]) => ({ correct: 0, cue: "Choose the reply", prompt: `${escapeText(plainName(people[0]))} says this. What do you answer? <small>${b.en}</small>`, term: heLine(a.he), options: [[b.he, b.en], ...unlike(pool, [b.he, b.en], 3)].map((item) => item[0]), letters: true, small: true, note: sentenceNote([b.he, b.en]) });
-    const rest = shuffled(talk.map(({ he, en }) => [he, en])).filter(once).slice(0, 2);
+    const replies = talk.flatMap((line, i) => {
+      if (line.who !== "B") return [];
+      const long = tokensOf(line.he).length, fits = long >= 3 && long <= 8;
+      turn += 1;
+      const order = fits && typeOn("order") && (turn % 2 || !typeOn("reply"));
+      return [replyQuestion(order, [line.he, line.en], { people, before: talk.slice(0, i), line, after: talk.slice(i + 1).every(({ who }) => who === "A") ? talk.slice(i + 1) : [] }, pool)];
+    });
+    talk.filter(({ who }) => who === "B").forEach(({ he }) => once([he]));
+    const rest = shuffled(talk.filter(({ who }) => who === "A").map(({ he, en }) => [he, en])).filter(once).slice(0, 2);
     const kinds = shuffled(["choice", "phrase", "order", "find"]);
-    return [passive("talk", { cue: "Read the conversation", prompt: unit.title, people, talk }), ...replies.map(reply), ...rest.map((line, i) => lineQuestion(kinds[i], line, pool))];
+    return [...replies, ...rest.map((line, i) => lineQuestion(kinds[i], line, pool))];
   });
   const before = n ? [grade, n - 1] : grade ? [grade - 1, 4] : [grade, n];
   const review = nextTurn(`r-${grade}-${n}`, modernCourses[before[0]].units[before[1]].lines, 3).filter(once).map((line, i) => lineQuestion(["find", "order", "choice"][i], line, pool));
-  const [mine] = shuffled(talks);
-  return [...rounds.flat(), ...review, passive("say", { cue: "Your turn to speak", prompt: "Say your lines out loud", people: mine.people, talk: mine.talk })];
+  return [...rounds.flat(), ...review];
 }
-const plainName = (name) => name;
+function replyQuestion(order, line, chat, pool) {
+  const prompt = `Tell ${chat.people[0]}: “${line[1]}”`;
+  const made = order ? sentenceTypes.order(line, pool) : { options: [line, ...unlike(pool, line, 3)].map((item) => item[0]), letters: true, small: true };
+  return { correct: 0, ...made, cue: order ? "Put your answer in order" : "Choose your answer", prompt, term: "", chat, note: `${sentenceNote(line)}<br>Now say it out loud!` };
+}
 function checkLesson(grade) {
   const { units } = modernCourses[grade];
   const words = units.flatMap((unit) => unit.words).filter(allowedWord), pool = linesOf(units);
@@ -395,11 +405,10 @@ function tenseTable(entry, tenses) {
 
 /* ---------- The boards of the new kinds: reading, listening and speaking ---------- */
 const wordCardModern = (word) => `<li>${word[5] ? `<span class="meet-picture" aria-hidden="true">${word[5]}</span>` : ""}<b lang="he" dir="rtl">${word[0]}</b>${word[4] ? `<i>${word[4]}</i>` : ""}<span>${meaningOf(word)}</span>${sayButton(word[0])}</li>`;
-function talkLines(question, hide) {
-  return `<ol class="talk">${question.talk.map((line, i) => {
-    const mine = line.who === "B", covered = hide && mine && !game.said?.includes(i);
-    return `<li class="${mine ? "mine" : ""}"><small>${question.people[mine ? 1 : 0]}${hide && mine ? " (you)" : ""}</small>${covered ? `<button class="talk-cover" data-game="y${i}">Say: “${line.en}”<em>Then tap to check</em></button>` : `<b lang="he" dir="rtl">${line.he}</b><span>${line.en}</span>${sayButton(line.he)}`}</li>`;
-  }).join("")}</ol>`;
+// The conversation up to the question: the last three lines (one on a phone), and the place of the learner's own line, which is filled in when it is answered.
+function talkSoFar({ people, before, line, after }) {
+  const bubble = ({ who, he, en }) => `<li class="${who === "B" ? "mine" : ""}"><small>${people[who === "B" ? 1 : 0]}${who === "B" ? " (you)" : ""}</small><b lang="he" dir="rtl">${he}</b><span>${en}</span>${sayButton(he)}</li>`;
+  return `<ol class="talk chat">${before.slice(onPhone() ? -1 : -3).map(bubble).join("")}${answered ? [line, ...after].map(bubble).join("") : `<li class="mine waiting"><small>${people[1]} (you)</small><span aria-label="Your answer goes here">…</span></li>`}</ol>`;
 }
 function modernBoard(question) {
   const lineList = (lines) => `<ul class="learn-lines">${lines.map(([he, en]) => `<li><b lang="he" dir="rtl">${he}</b><span>${en}</span>${sayButton(he)}</li>`).join("")}</ul>`;
@@ -407,9 +416,9 @@ function modernBoard(question) {
   if (question.kind === "learn") return `<p class="learn-text">${question.explain}</p><ul class="learn-lines">${question.lines.map(([he, en]) => `<li><b lang="he" dir="rtl">${he}</b><span>${en}</span>${sayButton(he)}</li>`).join("")}</ul>`;
   if (question.kind === "aloud") return aloudBoard(question);
   if (question.kind === "tenses") return tenseTable(question.entry, question.tenses);
-  return talkLines(question, question.kind === "say");
+  return "";
 }
-const passiveReady = (question) => question.kind === "aloud" ? question.lines.every((_, i) => game.said?.includes(i)) : question.kind !== "say" || question.talk.every((line, i) => line.who === "A" || game.said?.includes(i));
+const passiveReady = (question) => question.kind === "aloud" ? question.lines.every((_, i) => game.said?.includes(i)) : true;
 
 /* ---------- Pages ---------- */
 function applySide() {
@@ -442,10 +451,10 @@ function renderModernHome() {
       }).join("")}
     </div></div>${collegeCard()}`;
 }
-// On a phone the map is wider than the screen, so it opens on the country and slides sideways.
+// On a screen of a middle size the map is wider than the page, so it opens on the country and slides sideways. On a phone it is already cropped to the country.
 function centerMap(picture) {
   const frame = picture.closest(".land-map"), sheet = picture.parentElement;
-  if (sheet.offsetWidth > frame.clientWidth) frame.scrollLeft = sheet.offsetWidth * .33;
+  if (!onPhone() && sheet.offsetWidth > frame.clientWidth) frame.scrollLeft = sheet.offsetWidth * .33;
 }
 function collegeCard() {
   const course = modernCourses[COLLEGE], open = modernOpen(COLLEGE), done = state.completed.includes(course.id), count = levelsDone(course).filter((level) => level <= CHECK_LEVEL).length;
@@ -480,6 +489,9 @@ function renderModernGrade() {
     <section class="part-card gate" style="${cityPlace(modernGrade < COLLEGE ? modernGrade + 1 : modernGrade)}"><div class="gate-land" aria-hidden="true"></div><div class="gate-words"><span class="part-ribbon">Final check</span><h3>${after ? (modernGrade + 1 === COLLEGE ? "The road to College" : `The road to ${after[0]}`) : "The end of the road"} ${after ? `<b lang="he" dir="rtl">${after[1]}</b>` : ""}</h3><p>${after ? "Pass the check and the next stop opens." : "Show everything you know."}</p></div>${stop(CHECK_LEVEL, "Final check", "🏁")}</section>
     <section class="part-card practice"><header><div><span class="part-ribbon">Any time</span><h3>Keep growing</h3><p>Something new every time you play.</p></div></header><div class="practice-stops">${stop(BANK_LEVEL, "New words", "📖")}${modernGrade >= 3 ? stop(TENSE_LEVEL, "Verbs in time", "⏳") + stop(READ_LEVEL, "Without nekudos", "👓") : ""}</div></section>`;
 }
+// A phone shows one part of a plan at a time (modern-phone.css). Printing always shows them all.
+const onPhone = () => window.matchMedia("(max-width: 760px)").matches;
+window.addEventListener("beforeprint", () => document.querySelectorAll("details.plan").forEach((part) => { part.open = true; }));
 let planOpen = null;
 const planTimes = (i) => (i < 3 ? [5, 7, 8, 5] : i < 6 ? [5, 10, 12, 8] : [5, 12, 15, 10]);
 function renderPlans() {
@@ -491,14 +503,14 @@ function renderPlans() {
     <h2 class="plan-title">${gradeTitle(i)} <small>${schoolLevel(i)}</small>${units.length === 1 ? ` <button class="teacher-button" data-plan="${i}--1">All 5 parts</button>` : ""}</h2>
     ${units.map((unit) => {
       const words = unit.words.filter(allowedWord);
-      return `<article class="simple-card plan"><h3>${course.units.indexOf(unit) + 1}. ${unit.title} <b lang="he" dir="rtl">${unit.he}</b></h3>
+      return `<details class="simple-card plan" ${onPhone() && units.length > 1 ? "" : "open"}><summary><h3>${course.units.indexOf(unit) + 1}. ${unit.title} <b lang="he" dir="rtl">${unit.he}</b></h3></summary>
       <p><strong>Goal:</strong> students can ${unit.goal[0].toLowerCase()}${unit.goal.slice(1)}.</p>
       <h4>1. Open (${times[0]} minutes)</h4><p>Greet the class in Hebrew. ${course.units.indexOf(unit) ? `Ask two or three questions from the last part, “${course.units[course.units.indexOf(unit) - 1].title}.”` : i ? "Ask what they remember from the lesson before." : "Say שָׁלוֹם to each child and wait for an answer."}</p>
       <h4>2. New words (${times[1]} minutes) · app lesson “Words”</h4><p>${i < 3 ? "Say each word, show the picture or the real thing, and have everyone repeat it." : "Say each word in a short sentence. Students repeat, then use it themselves."}</p><table class="plan-words">${words.map((word) => `<tr><td lang="he" dir="rtl">${word[0]}</td><td>${word[4]}</td><td>${meaningOf(word)}</td></tr>`).join("")}</table>
       <h4>3. How it works (${times[2]} minutes) · app lesson “Sentences”</h4><p><strong>${unit.point}.</strong> ${unit.explain}</p><ul>${unit.lines.map(([hebrew, en]) => `<li><b lang="he" dir="rtl">${hebrew}</b> ${en}</li>`).join("")}</ul>
       <h4>4. Conversations (${times[3]} minutes) · app lesson “Talk”</h4><p>Pick one, or do all three on different days. Read it to the class, read it together, then have pairs act it out and switch parts.</p>${unit.talks.map(({ people, talk }) => `<ol class="plan-talk">${talk.map((line) => `<li><small>${people[line.who === "A" ? 0 : 1]}</small> <b lang="he" dir="rtl">${line.he}</b> <span>${line.en}</span></li>`).join("")}</ol>`).join("")}
       <h4>5. Do it together</h4><p>${unit.activity}</p>
-      <h4>6. Check</h4><p>Each student ${i < 3 ? "says three of the words and one sentence" : i < 7 ? "says one of the sentences with a change of their own" : "talks for half a minute on the topic, with at least three of the new words"} before leaving.</p></article>`;
+      <h4>6. Check</h4><p>Each student ${i < 3 ? "says three of the words and one sentence" : i < 7 ? "says one of the sentences with a change of their own" : "talks for half a minute on the topic, with at least three of the new words"} before leaving.</p></details>`;
     }).join("")}`;
 }
 

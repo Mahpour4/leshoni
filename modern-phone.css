@@ -1,0 +1,134 @@
+/* The Modern Hebrew program on a phone. Everything here is for narrow screens only; computers and tablets keep modern.css. */
+.phone-note { display: none; }
+.plan > summary { list-style: none; cursor: pointer; }
+.plan > summary::-webkit-details-marker { display: none; }
+.plan > summary:focus-visible { outline: 3px solid #f0a92b; outline-offset: 4px; border-radius: 8px; }
+@media (max-width: 760px) {
+  /* ---------- A lesson fills the screen: no top bar or menu, the question at the top, the button always in reach ---------- */
+  body[data-side="modern"]:has(.lesson-content, .keyboard.phone) :is(.topbar, .mobile-nav) { display: none; }
+  body[data-side="modern"] .lesson-view:has(.lesson-content) { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 8px 14px 104px; }
+  body[data-side="modern"] .lesson-view:has(.feedback) { padding-bottom: 250px; }
+  body[data-side="modern"] .lesson-view .lesson-top { gap: 10px; margin-bottom: 6px; }
+  body[data-side="modern"] .close-lesson { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -10px; font-size: 28px; }
+  body[data-side="modern"] .lesson-content:has(.question-card) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 10px; padding-bottom: 0; }
+  body[data-side="modern"] .lesson-content:has(.question-card) > * { grid-column: 1 / -1; }
+  body[data-side="modern"] .lesson-content:has(.question-card) > .lesson-label { margin: 0 0 4px; font-size: 11px; }
+  body[data-side="modern"] .lesson-content:has(.question-card) > .ayil-tip { grid-column: 1; display: block; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+  body[data-side="modern"] .ayil-tip > div:last-child:not(.ayil-head) { display: none; }
+  body[data-side="modern"] .ayil-tip .ayil-head { width: 64px; height: 56px; margin: 0; }
+  body[data-side="modern"] .lesson-content:has(.question-card) > h1 { grid-column: 2; margin: 0; padding: 10px 14px; border: 2px solid #dbe4e6; border-radius: 4px 16px 16px; background: #fff; font-size: 19px; line-height: 1.3; letter-spacing: -.01em; }
+  body[data-side="modern"] .lesson-view .question-card { margin-top: 12px; padding: 0; border: 0; background: none; box-shadow: none; }
+  body[data-side="modern"] .lesson-view .question-prompt { margin: 0 0 6px; font-size: 14px; }
+  body[data-side="modern"] .lesson-view .question-prompt .say-button { width: 44px; height: 44px; margin-left: 4px; font-size: 20px; vertical-align: middle; }
+  body[data-side="modern"] .lesson-view .question-term { margin-bottom: 12px; font-size: 42px; }
+  body[data-side="modern"] .lesson-view .question-term .phrase-term { font-size: 27px; line-height: 1.4; }
+  body[data-side="modern"] .lesson-view .answer-list { gap: 10px; }
+  body[data-side="modern"] .lesson-view .answer-option { min-height: 56px; padding: 10px 16px; font-size: 17px; }
+  /* Single Hebrew words are short, so they go two by two. */
+  body[data-side="modern"] .lesson-view .letter-answers:not(.small-answers) { grid-template-columns: 1fr 1fr; }
+  body[data-side="modern"] .lesson-view .letter-answers:not(.small-answers) .answer-option { min-height: 78px; padding: 8px; font-size: 31px; text-align: center; overflow-wrap: anywhere; }
+  body[data-side="modern"] .lesson-view .small-answers .answer-option { font-size: 21px; text-align: right; }
+  /* The button, and what Ayil says about the answer, stay at the bottom of the screen. */
+  body[data-side="modern"] .answer-bar { position: fixed; z-index: 6; inset: auto 0 0; display: grid; gap: 8px; max-height: 62vh; overflow-y: auto; padding: 10px 14px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid #e8dfd0; background: #fffdfa; box-shadow: 0 -6px 18px rgba(60,50,20,.08); }
+  body[data-side="modern"] .answer-bar .feedback { margin: 0; font-size: 15px; }
+  body[data-side="modern"] .answer-bar .check-row { display: flex; align-items: center; gap: 12px; margin: 0; }
+  body[data-side="modern"] .answer-bar .check-button { flex: 1; min-height: 52px; margin: 0 0 4px; font-size: 17px; }
+  body[data-side="modern"] .phone-note { display: inline; }
+  body[data-side="modern"] .lesson-age { display: none; }
+  /* Words to meet: a row for each, so that six or more are on the screen together. */
+  body[data-side="modern"] .meet { grid-template-columns: 1fr; gap: 7px; }
+  body[data-side="modern"] .meet li { grid-template-columns: 42px minmax(0, 1fr) minmax(0, 1fr) 44px; align-items: center; justify-items: start; gap: 0 10px; min-height: 58px; padding: 5px 10px; text-align: left; }
+  body[data-side="modern"] .meet-picture { grid-column: 1; grid-row: 1 / 3; justify-self: center; font-size: 29px; }
+  body[data-side="modern"] .meet b { grid-column: 2; grid-row: 1; font-size: 25px; line-height: 1.3; }
+  body[data-side="modern"] .meet i { grid-column: 2; grid-row: 2; font-size: 13px; }
+  body[data-side="modern"] .meet b:not(:has(+ i)) { grid-row: 1 / 3; }
+  body[data-side="modern"] .meet li > span:not(.meet-picture) { grid-column: 3; grid-row: 1 / 3; line-height: 1.3; }
+  body[data-side="modern"] .meet li:not(:has(.meet-picture)) { grid-template-columns: 0 minmax(0, 1fr) minmax(0, 1.2fr) 44px; }
+  body[data-side="modern"] :is(.meet, .learn-lines, .talk) .say-button { width: 44px; height: 44px; font-size: 19px; }
+  body[data-side="modern"] .meet .say-button { grid-column: 4; grid-row: 1 / 3; }
+  body[data-side="modern"] .learn-text { margin-bottom: 10px; font-size: 16px; line-height: 1.5; }
+  body[data-side="modern"] .talk.chat { gap: 7px; margin-bottom: 12px; }
+  body[data-side="modern"] .talk.chat li { max-width: 92%; padding: 6px 12px 7px; }
+  body[data-side="modern"] .talk.chat b { font-size: 20px; line-height: 1.4; }
+  body[data-side="modern"] .talk.chat span { font-size: 14px; line-height: 1.3; }
+  body[data-side="modern"] .say-button.big { width: 88px; height: 88px; }
+
+  /* ---------- Typing: the text on top, and a phone keyboard at the bottom ---------- */
+  body[data-side="modern"] .typing-view:has(.keyboard.phone) { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 440px; box-sizing: border-box; padding: 6px 0 0; }
+  body[data-side="modern"] .typing-view:has(.keyboard.phone) .lesson-top { width: 100%; box-sizing: border-box; gap: 6px; margin: 0; padding: 0 14px; }
+  body[data-side="modern"] .typing-view:has(.keyboard.phone) .typing-title { font-size: 17px; line-height: 1.25; }
+  body[data-side="modern"] .typing-view:has(.keyboard.phone) .typing-goal { margin: 0; font-size: 12px; }
+  #typing-body:has(.keyboard.phone) { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  #typing-body:has(.keyboard.phone) .typing-top { padding: 0 14px; }
+  #typing-body:has(.keyboard.phone) .typing-stats { gap: 4px 14px; margin: 4px 0 8px; font-size: 13px; }
+  #typing-body:has(.keyboard.phone) .typing-stats b { font-size: 18px; }
+  #typing-body:has(.keyboard.phone) .typing-text { flex: 1; min-height: 0; overflow-y: auto; margin: 0 14px; font-size: 29px; }
+  #typing-body:has(.keyboard.phone) .typing-hint { margin: 6px 0; font-size: 16px; }
+  .keyboard.phone { gap: 8px; padding: 10px 4px max(12px, env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; -webkit-user-select: none; user-select: none; }
+  .keyboard.phone .key-row { gap: 4px; }
+  .keyboard.phone .key { width: min(56px, calc((100cqw - 44px) / 10)); height: clamp(42px, 7.2vh, 56px); --key: #fff; border-bottom-width: 3px; border-radius: 8px; }
+  .keyboard.phone .key b { font-size: 24px; font-weight: 600; }
+  .keyboard.phone .key.space { flex: 1; width: auto; max-width: 62%; font-size: 15px; }
+  .keyboard.phone .key.sign { width: 48px; }
+
+  /* ---------- The map and a lesson’s page ---------- */
+  body[data-side="modern"] .modern-head { display: grid; gap: 10px; margin-bottom: 14px; }
+  body[data-side="modern"] .modern-head h1 { margin: 0 0 3px; font-size: 24px; line-height: 1.2; }
+  body[data-side="modern"] .modern-head p:last-child { font-size: 15px; }
+  body[data-side="modern"] .modern-head .check-button { width: 100%; min-height: 50px; margin: 0; font-size: 16px; }
+  /* The country fills the map, with every city in view and no sliding sideways. */
+  body[data-side="modern"] .land-map { overflow: hidden; }
+  body[data-side="modern"] .land-sheet { width: 181%; min-width: 0; margin-left: -60%; }
+  body[data-side="modern"] .city { --pin: 38px; gap: 3px; }
+  body[data-side="modern"] .city.now { --pin: 48px; }
+  body[data-side="modern"] .city.now .ayil-head { width: 40px; height: 35px; }
+  body[data-side="modern"] .city-label { padding: 2px 6px 3px; }
+  body[data-side="modern"] .city-label span { font-size: 14px; }
+  body[data-side="modern"] .city-hero { min-height: 0; }
+  body[data-side="modern"] .hero-land { height: 108px; }
+  body[data-side="modern"] .hero-land i { width: 54px; height: 54px; }
+  body[data-side="modern"] .hero-land .ayil-head { width: 46px; height: 40px; }
+  body[data-side="modern"] .hero-words { padding: 116px 18px 18px; }
+  body[data-side="modern"] .hero-words h2 { margin-bottom: 8px; }
+  body[data-side="modern"] .hero-words h2 b { display: inline; margin: 0 8px 0 0; font-size: 31px; }
+  body[data-side="modern"] .hero-buttons { flex-wrap: nowrap; gap: 10px; }
+  body[data-side="modern"] .hero-buttons .check-button { min-width: 0; min-height: 50px; margin: 0; padding-inline: 12px; font-size: 15px; }
+  body[data-side="modern"] .hero-buttons .check-button:first-child { flex: 1; }
+  body[data-side="modern"] .part-card { margin-top: 20px; padding: 14px 14px 12px; }
+  body[data-side="modern"] .part-card::before { top: -19px; height: 16px; }
+  body[data-side="modern"] .part-card header { flex-wrap: nowrap; }
+  body[data-side="modern"] .part-card header > div { flex: 1 1 0; }
+  body[data-side="modern"] .part-card .teacher-button { top: 8px; right: 8px; min-height: 36px; padding: 4px 12px; font-size: 13px; }
+  body[data-side="modern"] .part-card header p { font-size: 15px; }
+  body[data-side="modern"] .part-words { flex-wrap: nowrap; justify-content: flex-start; gap: 6px; margin: 10px -14px 0; padding: 0 14px 2px; overflow-x: auto; scrollbar-width: none; }
+  body[data-side="modern"] .part-words::-webkit-scrollbar { display: none; }
+  body[data-side="modern"] .part-words li { flex: none; }
+  body[data-side="modern"] .trail { margin-top: 10px; }
+
+  /* ---------- Plans, dictionary, settings and the menu ---------- */
+  body[data-side="modern"] .plans-view .grid-top { flex-direction: row; align-items: flex-start; }
+  body[data-side="modern"] .plans-view .grid-top .check-button { min-width: 0; min-height: 44px; }
+  body[data-side="modern"] .plan-grades { flex-wrap: nowrap; margin: 12px -14px; padding: 3px 14px; overflow-x: auto; scrollbar-width: none; }
+  body[data-side="modern"] .plan-grades .teacher-button { flex: none; min-width: 48px; min-height: 44px; font-size: 15px; }
+  body[data-side="modern"] .plan { margin-bottom: 10px; padding: 14px 16px; }
+  body[data-side="modern"] .plan > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; }
+  body[data-side="modern"] .plan > summary h3 { margin: 0; font-size: 19px; }
+  body[data-side="modern"] .plan > summary::after { content: "▾"; color: #155a80; font-size: 20px; transition: rotate .15s; }
+  body[data-side="modern"] .plan[open] > summary { margin-bottom: 10px; }
+  body[data-side="modern"] .plan[open] > summary::after { rotate: 180deg; }
+  body[data-side="modern"] .dictionary-search { position: sticky; z-index: 3; top: 0; margin: 10px -14px 8px; padding: 8px 14px; background: #fff8ec; }
+  body[data-side="modern"] .entry-top { grid-template-columns: minmax(0, 1fr) minmax(90px, 42%); gap: 10px; min-height: 58px; padding: 9px 15px; }
+  body[data-side="modern"] .entry-top > b { order: 2; font-size: 23px; line-height: 1.3; text-align: right; }
+  body[data-side="modern"] .entry-more { padding: 0 15px 14px; }
+  body[data-side="modern"] .typing-summary { gap: 4px 16px; margin: 8px 0; font-size: 14px; }
+  body[data-side="modern"] .typing-summary b { font-size: 19px; }
+  body[data-side="modern"] .typing-buttons.start .check-button { width: 100%; min-height: 50px; margin: 0; font-size: 15px; }
+  body[data-side="modern"] .typing-part .typing-levels { grid-template-columns: 1fr 1fr; padding: 2px 10px 12px; }
+  body[data-side="modern"] .mobile-nav { padding-inline: 4px; }
+  body[data-side="modern"] .mobile-nav .nav-item { min-width: 62px; min-height: 48px; padding: 4px 6px; font-size: 11px; }
+  :is(.language-option, .sound-switch, .sound-test) { min-height: 44px; }
+}
+@media (max-width: 345px) {
+  body[data-side="modern"] .lesson-view .question-term { font-size: 36px; }
+  body[data-side="modern"] .lesson-view .letter-answers:not(.small-answers) .answer-option { min-height: 66px; font-size: 26px; }
+}

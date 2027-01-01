@@ -194,7 +194,15 @@ function handsPicture(finger) {
   const hand = (from) => [0, 1, 2, 3].map((n) => { const i = from + n, x = (from ? 158 : 12) + n * 23; return `<rect x="${x}" y="${62 - all[i]}" width="18" height="${all[i] + 14}" rx="9" class="finger f${i} ${finger === i ? "on" : ""}"/>`; }).join("");
   return `<svg class="hands" viewBox="0 0 262 122" aria-hidden="true"><path d="M12 66h87v26a24 24 0 0 1-24 24H36a24 24 0 0 1-24-24z" class="palm"/><path d="M158 66h87v26a24 24 0 0 1-24 24h-39a24 24 0 0 1-24-24z" class="palm"/><rect x="92" y="74" width="34" height="17" rx="8" transform="rotate(24 92 74)" class="finger f8 ${finger === 8 ? "on" : ""}"/><rect x="131" y="88" width="34" height="17" rx="8" transform="rotate(-24 165 88)" class="finger f8 ${finger === 8 ? "on" : ""}"/>${hand(0)}${hand(4)}</svg>`;
 }
+// On a phone: the letters in their places, like the keyboard of the phone itself, and the signs beside the space bar. The keys are wider that way.
+function phoneKeyboard(next) {
+  const learned = typing.level.known;
+  const button = (key, kind = "") => `<button class="key ${kind} ${key === next ? "next" : ""} ${key === typing.wrong ? "wrong" : ""} ${key === " " || learned.includes(key) ? "" : "later"}" data-key="${escapeText(key)}" tabindex="-1" aria-label="${key === " " ? "space" : escapeText(key)}">${key === " " ? "space" : `<b>${escapeText(key)}</b>`}</button>`;
+  const signs = keyRows.flat().map(([, key]) => key).filter((key) => !/[א-ת]/.test(key) && typing.text.includes(key));
+  return `<div class="keyboard phone" dir="ltr">${keyRows.map((row) => `<div class="key-row">${row.filter(([, key]) => /[א-ת]/.test(key)).map(([, key]) => button(key)).join("")}</div>`).join("")}<div class="key-row">${button(" ", "space")}${signs.map((key) => button(key, "sign")).join("")}</div></div>`;
+}
 function keyboardPicture(next) {
+  if (onPhone()) return phoneKeyboard(next);
   const learned = typing.level.known;
   return `<div class="keyboard" dir="ltr">${keyRows.map((row, r) => `<div class="key-row r${r}">${row.map(([code, key]) => `<button class="key f${fingerOf[key]} ${key === next ? "next" : ""} ${key === typing.wrong ? "wrong" : ""} ${learned.includes(key) ? "" : "later"} ${code === "KeyF" || code === "KeyJ" ? "bump" : ""}" data-key="${escapeText(key)}" tabindex="-1" aria-label="${escapeText(key)}"><b>${escapeText(key)}</b><small>${latinOf[key]}</small></button>`).join("")}</div>`).join("")}<div class="key-row"><button class="key space f8 ${next === " " ? "next" : ""} ${typing.wrong === " " ? "wrong" : ""}" data-key=" " tabindex="-1" aria-label="space">space</button></div></div>`;
 }
@@ -231,7 +239,7 @@ function typingBody() {
   }
   const next = typing.text[typing.at], finger = fingerOf[next], hinted = typing.words.some(({ en, end }) => en || end);
   return `<div class="typing-top"><div id="typing-stats" class="typing-stats">${statsLine()}</div>${hinted ? `<button class="teacher-button" data-typing="hints" aria-pressed="${state.typingHints !== false}">English ${state.typingHints !== false ? "on" : "off"}</button>` : ""}</div><div class="typing-text ${hinted && state.typingHints !== false ? "hinted" : ""}" lang="he" dir="rtl" aria-label="Type this">${typingLines()}</div>
-    <p class="typing-hint" aria-live="off">${next === " " ? "Press the <b>space bar</b> with your thumb" : `<b lang="he">${escapeText(next)}</b> with your <b>${fingerNames[finger]}</b>`}</p>${keyboardPicture(next)}${handsPicture(finger)}`;
+    <p class="typing-hint" aria-live="off">${onPhone() ? `Tap ${next === " " ? "<b>space</b>" : `<b lang="he">${escapeText(next)}</b>`}` : next === " " ? "Press the <b>space bar</b> with your thumb" : `<b lang="he">${escapeText(next)}</b> with your <b>${fingerNames[finger]}</b>`}</p>${keyboardPicture(next)}${onPhone() ? "" : handsPicture(finger)}`;
 }
 function drawTyping() { const body = document.getElementById("typing-body"); if (body) body.innerHTML = typingBody(); showXp(); }
 function renderTyping() {
@@ -241,7 +249,7 @@ function renderTyping() {
   const saved = Object.values(state.typing), best = Math.max(0, ...saved.map((item) => item.wpm)), stars = saved.reduce((sum, item) => sum + item.stars, 0);
   const now = typingLevels.findIndex((_, i) => i >= (state.typingFrom || 0) && typingDone(i) < 2);
   const parts = [...new Set(typingLevels.map((level) => level.part))];
-  return `<div class="grid-top"><div><p class="eyebrow">TYPING · ${typingLevels.length} LEVELS</p><h1>Type in Hebrew</h1><p>From your first two keys to college words and stories. Rest your pointer fingers on <b lang="he">כ</b> and <b lang="he">ח</b>, the keys with the little bumps (F and J), and try not to look down.</p></div></div>
+  return `<div class="grid-top"><div><p class="eyebrow">TYPING · ${typingLevels.length} LEVELS</p><h1>Type in Hebrew</h1><p>From your first two keys to college words and stories. ${onPhone() ? "Tap the letters on the screen." : `Rest your pointer fingers on <b lang="he">כ</b> and <b lang="he">ח</b>, the keys with the little bumps (F and J), and try not to look down.`}</p></div></div>
     <div class="typing-summary"><span><b>${stars}</b> stars</span><span><b>${best}</b> best words a minute</span><span><b>${typingLevels.filter((_, i) => typingDone(i) >= 2).length}</b> of ${typingLevels.length} levels</span></div>
     <div class="typing-buttons start">${now >= 0 ? `<button class="check-button" data-typing="${now}">${now || stars ? "Keep going" : "Start"}: level ${now + 1}</button>` : ""}${now >= 0 && now < KEY_LEVELS ? `<button class="check-button quiet" data-typing="test">I already type in Hebrew: test me</button>` : ""}</div>
     ${parts.map((part) => {

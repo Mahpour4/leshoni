@@ -79,19 +79,8 @@ function shuffleGrid() {
   gridOrder = deck;
 }
 
-// A face from the side. The part that makes the sound is lit up.
-function mouthPicture(place) {
-  const lit = (id) => place === id ? "lit" : "";
-  return `<svg class="mouth" viewBox="0 0 120 104" aria-hidden="true">
-    <path class="face" d="M42 4Q28 8 27 24Q26 32 16 40Q13 44 20 46Q24 48 22 53L18 58Q24 62 18 68L22 72Q18 82 28 87Q40 92 56 90L60 102H112V4Z"/>
-    <path class="inside" d="M25 60Q34 46 58 45Q84 45 88 66V102H76V84Q62 86 44 81Q30 76 25 66Z"/>
-    <path class="throat ${lit("throat")}" d="M82 62Q90 70 88 102H76V80Q78 70 82 62Z"/>
-    <path class="roof ${lit("palate")}" d="M38 51Q58 41 78 50" />
-    <path class="tongue ${lit("tongue")}" d="M37 66Q42 57 58 58Q74 60 76 76Q74 84 60 82Q42 79 37 66Z"/>
-    <g class="tooth ${lit("teeth")}"><path d="M28 54L35 50.500L35 60.500Q31 62 29 60Z"/><path d="M29 67L35 66L36 74Q31 74 29 71Z"/></g>
-    <g class="lip ${lit("lips")}"><path d="M22 53Q13 52 14 58Q18 62 26 60Z"/><path d="M26 64Q14 63 14 69Q17 74 25 72Z"/></g>
-  </svg>`;
-}
+// A face from the side. The part that makes the sound glows. The drawings are in the mouth folder, one for each place.
+function mouthPicture(place) { return `<img class="mouth" src="mouth/${place}.webp?v=${APP_VERSION}" width="256" height="256" alt="" />`; }
 // The sub-levels on the Learn page path: the Reading grid after Aleph-Beis, the Nikud grid after Nikud. Always open, for every age.
 function gridSubLevel(kind) {
   const grid = gridKinds[kind];

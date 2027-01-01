@@ -29,7 +29,8 @@ Times are New York time.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
-| **1.38** | Jan 1, 2027 | this commit | Dictionary: 26 words of the Zohar (`zohar-words.js`), from the owner’s page of the Idra Rabba. “Zohar” in the list of kinds shows them all. They do not come up in lessons. |
+| **1.39** | Jan 1, 2027 | this commit | Chumash: “Questions on Noach,” next to the words of Noach. 81 questions on the story from `questions/noach_questions.csv`, without the 4 open-ended ones, with wrong answers, the place in the pesukim or Rashi, and harder ones for older students (`parsha-questions.js`). Other parshiyos can be added there. A lesson now opens at the top of the page. |
+| 1.38 | Jan 1, 2027, 03:13 | `fc6f7bd` | Dictionary: 26 words of the Zohar (`zohar-words.js`), from the owner’s page of the Idra Rabba. “Zohar” in the list of kinds shows them all. They do not come up in lessons. |
 | 1.37 | Jan 1, 2027, 02:14 | `38ac27d` | Modern Hebrew: a Conversations page, opened from the map, with 1,008 conversations of six or eight lines. 798 are new (`modern-talk-bank.js`: 121 scripts, each with several sets of words) and 210 are the ones of the lessons. 18 subjects, three degrees of difficulty and “Surprise me.” A conversation does not come back until the others of its subject are done. |
 | 1.36 | Jan 1, 2027, 02:09 | `9f9b5be` | Rashi & Gemara phrases, daf by daf: the page with all the lines to read is gone. Every line is now a question of its own: read it, tap a word to see what it means, and choose what the line says. Five mixed questions follow. The dapim to pick from run from right to left. On a phone these lessons fill the screen, as on the Modern side. |
 | 1.35 | Jan 1, 2027, 01:54 | `d926660` | Partly right answers, on both sides: one word of a sentence out of place counts, and an answer that is at least half right costs nothing and comes back later. The tiles and pairs that are right are green. In Modern Hebrew a word such as גם can stand in another place. In conversations, what the other person says fits what the learner said, and choosing an answer is never wrong. |
@@ -78,7 +79,7 @@ The app's question log (Settings, Question log) gives a list of questions with "
 | Nikud | `nikud.js` (questions), `grid.js` (the vowels and their sounds, and both grids) |
 | Keriah | `keriah-words.js`, `keriah.js` |
 | Dikduk | `dikduk-words.js` (words), `dikduk.js` (questions) |
-| Chumash, Navi, Ketuvim | `chumash-bank.js`, `navi-bank.js`, `ketuvim-bank.js` (words and meanings), `tanach.js` (questions) |
+| Chumash, Navi, Ketuvim | `chumash-bank.js`, `navi-bank.js`, `ketuvim-bank.js` (words and meanings), `tanach.js` (questions); questions on the story of a parasha: `parsha-questions.js`, from the `questions` folder |
 | Rashi | `rashi-bank.js` |
 | Onkelos | `onkelos-bank.js` (words and meanings), `tanach.js` (questions) |
 | Gemara | `gemara-bank.js` (words), `gemara-games.js` (questions) |

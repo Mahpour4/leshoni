@@ -57,6 +57,7 @@ const tanachLevels = (() => {
   add("rashi", rashiParts.map(() => ""));
   add("onkelos", parshiyos);
   add("ketuvim", ketuvimParts.map(([name]) => name)); // New ones go last: finished lessons are saved by their place in this list.
+  Object.keys(parshaQuestions).map(Number).forEach((part) => levels.push({ source: "chumash", sefer: parshiyos[part], mix: "", parts: [part], ask: true })); // Questions on the story of a parasha
   return levels;
 })();
 const englishNames = () => communityStyle().id === "conservative";
@@ -70,7 +71,8 @@ function tanachRef(ref) {
   return `${shortName(short)} ${versePlace(perek, pasuk)}`;
 }
 const sourceName = (source) => (englishNames() ? tanachSources[source].english : inBase(tanachSources[source].label));
-function tanachTitle({ source, sefer, mix, parts: [part] }) {
+function tanachTitle({ source, sefer, mix, ask, parts: [part] }) {
+  if (ask) return `Questions on ${inWording(chumashParts[part].replace("*", ""))}`;
   if (mix === "all") return `Mix of all ${sourceName(source)}`;
   if (mix === "sefer") return `Mix of ${seferName(sefer)}`;
   if (source === "rashi") return rashiParts[part];
@@ -136,6 +138,7 @@ const onkelosTypes = {
 function makeTanachQuestions(index) {
   const level = tanachLevels[index];
   const { source, parts } = level;
+  if (level.ask) return makeParshaQuestions(index, parts[0]);
   const words = parts.flatMap((part) => partWords(source, part));
   const bank = tanachSources[source].bank;
   // Wrong options come from the same part and from others around the sefarim, so that there are names and actions to choose from.
@@ -164,6 +167,10 @@ function openTanach(id = "chumash") {
 function tanachCard(level) {
   const index = tanachLevels.indexOf(level);
   const done = levelsDone(openUnit).includes(index);
+  if (level.ask) {
+    const all = parshaList(level.parts[0]), seen = (state.parshaSeen[index] || []).filter((n) => all.some((item) => item.n === n)).length;
+    return `<button class="tanach-card ask" data-start="${openUnit.id}" data-level="${index}"><strong>❓ ${tanachTitle(level)}</strong><span>${seen ? `${seen} of ${all.length} questions done${seen === all.length ? " ✓" : ""}` : `${all.length} questions, with the pesukim and Rashi`}</span></button>`;
+  }
   const count = level.parts.reduce((sum, part) => sum + partWords(level.source, part).length, 0);
   const sample = level.mix ? "" : `<em lang="he" dir="rtl">${partWords(level.source, level.parts[0]).filter(([word]) => !word.includes(" ") && clusters(word).length > 3).slice(0, 3).map(([word]) => word).join(" · ")}</em>`;
   return `<button class="tanach-card ${level.mix ? "mix" : ""} ${done ? "done" : ""}" data-start="${openUnit.id}" data-level="${index}"><strong>${tanachTitle(level)}</strong><span>${count.toLocaleString("en")} words${done ? " · ✓ done" : ""}</span>${sample}</button>`;
@@ -178,7 +185,7 @@ function renderTanach() {
     <div class="unit-heading levels-heading"><div><span class="unit-kicker">PICK WHAT TO LEARN</span><h2>${openUnit.title}</h2><p>${source === "onkelos" ? `${total(source).toLocaleString("en")} words of Onkelos, by parasha. ` : ""}Every lesson has new words and different kinds of questions.</p></div><button class="guide-button" data-action="home">Back</button></div>
     ${source === "onkelos" ? "" : `<div class="tanach-tabs" role="group" aria-label="What to learn">${unitSources.chumash.map(tab).join("")}</div>`}
     ${sefers.length ? `<div class="tanach-sefers" role="group" aria-label="Sefer">${sefers.map((name) => `<button class="tanach-sefer" data-sefer="${name}" aria-pressed="${name === sefer}">${seferName(name)}</button>`).join("")}</div>` : ""}
-    <div class="tanach-cards">${levels.filter((level) => !sefer || level.sefer === sefer).sort((a, b) => (b.mix ? 1 : 0) - (a.mix ? 1 : 0)).map(tanachCard).join("")}</div>
+    <div class="tanach-cards">${levels.filter((level) => !sefer || level.sefer === sefer).sort((a, b) => (b.mix ? 1 : 0) - (a.mix ? 1 : 0) || (a.mix ? 0 : a.parts[0] - b.parts[0])).map(tanachCard).join("")}</div>
     ${sefer ? `<div class="tanach-cards">${tanachCard(levels.find((level) => level.mix === "all"))}</div>` : ""}
     ${source === "rashi" ? "" : `<p class="word-credit">${source === "onkelos" ? `Text of Onkelos from <a href="https://www.sefaria.org" target="_blank" rel="noopener">Sefaria.org</a> (Metsudah, 2009), CC BY-SA. Word meanings` : "Words and meanings"} from <a href="https://STEPBible.github.io/STEPBible-Data" target="_blank" rel="noopener">STEPBible.org</a>, based on work at Tyndale House, Cambridge, CC BY 4.0</p>`}
   </section>`;

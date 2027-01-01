@@ -21,3 +21,4 @@
 .tanach button:focus-visible { outline: 3px solid #f0a92b; outline-offset: 2px; }
 .lesson-view .phrase-term { font-size: .78em; }
 .word-credit a { color: inherit; }
+.tanach-card.ask { background: #eef7fb; border-color: #b9d6e4; box-shadow: 0 3px 0 #cfe2ec; }

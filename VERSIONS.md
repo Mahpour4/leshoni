@@ -29,7 +29,8 @@ Times are New York time.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
-| **1.33** | Jan 1, 2027 | this commit | Modern Hebrew on a phone (`modern-phone.css`): a lesson fills the screen, with the button always at the bottom; typing has a phone keyboard; the map, lesson page, plans and dictionary are tighter. Conversations: every reply is now a question, to put in order or to choose, in place of reading the whole conversation. Hebrew options show a question mark on the right side. |
+| **1.34** | Jan 1, 2027 | this commit | Modern conversations: all 210 have six lines, and the whole conversation stays on the screen. The learner can answer freely (`modern-talks.js`): no answer is wrong, the other person answers even a surprising one, and the conversation comes back. “Without nekudos” is now sentences and paragraphs in Hebrew with some of the words in English: the learner picks the Hebrew word from a list. The website opens a new version by itself, on the main page. |
+| 1.33 | Jan 1, 2027, 01:18 | `53b579a` | Modern Hebrew on a phone (`modern-phone.css`): a lesson fills the screen, with the button always at the bottom; typing has a phone keyboard; the map, lesson page, plans and dictionary are tighter. Conversations: every reply is now a question, to put in order or to choose, in place of reading the whole conversation. Hebrew options show a question mark on the right side. |
 | 1.32 | Jan 1, 2027, 00:52 | `9fd3a17` | Reading grid and Nikud grid: new drawings of the five parts of the mouth, from the owner's picture (`mouth/`). |
 | 1.31 | Dec 31, 2026, 20:35 | `2a71665` | Pick a Gemara (`shas.js`, `gemara/`): any of the 37 masechtos of the Bavli and a perek of it. Keriah reads the words of the perek, Gemara words teaches them, and the phrases unit goes daf by daf: read the lines, then answer questions, 45,000 lines in all. The meanings were matched by computer and a teacher should check them. Typed answers: another word that means the same is right too, such as yard for courtyard (`synonyms.js`). Modern voice: it gets the everyday spelling without nekudos, because some voices read תּוֹדָה and דָּנִי wrong. |
 | 1.30 | Dec 31, 2026, 19:52 | `d4877be` | Ketuvim: 8,000 words in 41 parts (`ketuvim-bank.js`), without Shir HaShirim. Common words, famous names and numbers are out of Chumash, Navi and Ketuvim, with harder words in their place: Chumash 5,780, Navi 8,000. Onkelos still has its common words. The unit is called Tanach & Rashi. Three mixed-up names fixed (Noa, Haran, Avel). |
@@ -83,6 +84,7 @@ The app's question log (Settings, Question log) gives a list of questions with "
 | Modern Hebrew lesson plans (words, sentences, conversations) | `modern-plans-1.js` (K to 5), `modern-plans-2.js` (6 to 12), `modern-plans-3.js` (college), `modern-more.js` (more sentences and conversations) |
 | Modern Hebrew dictionary and verb forms | `dictionary.js` |
 | Modern Hebrew questions, map and pages | `modern.js` |
+| Modern Hebrew conversations | `modern-talks.js` (free answers, drawing), `modern-plans-1.js` to `-3.js` and `modern-more.js` (the lines) |
 | Modern Hebrew on a phone | `modern-phone.css` |
 | Reading without nekudos | `modern-reading.js` |
 | Typing course | `typing.js` (levels), `typing-stories.js` (stories and college words) |

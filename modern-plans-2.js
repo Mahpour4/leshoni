@@ -45,6 +45,7 @@ B כֵּן, מָה לַעֲשׂוֹת?|Yes, what should I do?
 A לִשְׁטֹף אֶת הַכֵּלִים, בְּבַקָּשָׁה|Wash the dishes, please
 B כְּבָר שָׁטַפְתִּי! אֲנִי אֲסַדֵּר אֶת הַחֶדֶר|I already washed them! I’ll tidy the room
 A אַתְּ נֶהֱדֶרֶת|You’re wonderful
+B תּוֹדָה, אִמָּא, זֶה כֵּיף לַעֲזֹר|Thank you, Mother, it’s fun to help
 T Write a chore chart in Hebrew for a family of five. Ask classmates to take jobs with “tuchal…?” or “tuchli…?”
 # Sports and health|סְפּוֹרְט וּבְרִיאוּת|Talk about sports and healthy habits
 G More and less|יוֹתֵר is more and פָּחוֹת is less: הוּא מָהִיר יוֹתֵר מִמֶּנִּי, “he is faster than me.”
@@ -67,6 +68,7 @@ B הִפְסַדְנוּ, אֲבָל שִׂחַקְנוּ טוֹב|We lost, but 
 A אַתֶּם מִתְאַמְּנִים הַרְבֵּה?|Do you train a lot?
 B פַּעֲמַיִם בְּשָׁבוּעַ|Twice a week
 A בַּפַּעַם הַבָּאָה תְּנַצְּחוּ!|Next time you’ll win!
+B תּוֹדָה, נִתְאַמֵּן עוֹד יוֹתֵר|Thank you, we’ll practice even more
 T Compare two athletes, animals or cars with “yoter” and “pachot.” Make six sentences in pairs.
 # Nature|טֶבַע|Describe a place in nature and give a rule
 G Don’t = אַל, אָסוּר|אָסוּר means “it is forbidden” and מֻתָּר means “it is allowed”: אָסוּר לִקְטֹף פְּרָחִים.
@@ -89,6 +91,7 @@ B מֻתָּר לִקְטֹף פְּרָחִים?|Is it allowed to pick flowers?
 A לֹא, אָסוּר. אֲנַחְנוּ שׁוֹמְרִים עֲלֵיהֶם|No, it’s forbidden. We take care of them
 B וְאֵיפֹה אֶפְשָׁר לָשֶׁבֶת?|And where can we sit?
 A שָׁם, מִתַּחַת לָעֵץ הַגָּדוֹל|There, under the big tree
+B תּוֹדָה, נֵשֵׁב שָׁם וְנֹאכַל|Thank you, we’ll sit there and eat
 T Make a sign for a nature reserve with three things that are allowed and three that are forbidden.
 # My people, my home|הַסִּפּוּר שֶׁלִּי|Tell where your family comes from
 G To be born, to move|נוֹלַדְתִּי בְּ… I was born in…, עָבַרְנוּ לְ… we moved to…, גָּר בְּ… lives in…
@@ -136,6 +139,7 @@ B אוּלַי נִסַּע לַגָּלִיל|Maybe we’ll travel to the Galil
 A יִהְיֶה שָׁם יָפֶה עַכְשָׁו|It will be beautiful there now
 B וּמָה הַתָּכְנִית שֶׁלָּךְ?|And what is your plan?
 A אֲנִי אֶשָּׁאֵר בַּבַּיִת וְאֶקְרָא|I’ll stay home and read
+B גַּם זֶה נִשְׁמָע נֶחְמָד מְאוֹד|That sounds very nice too
 T Plan the perfect Sunday with a partner. Tell the class what you will do, hour by hour.
 # Technology|טֶכְנוֹלוֹגְיָה|Explain a computer problem and ask for help
 G It doesn’t work = זֶה לֹא עוֹבֵד|עוֹבֵד means “works,” for a person at a job and for a machine: הַמַּחְשֵׁב לֹא עוֹבֵד.
@@ -227,6 +231,7 @@ B בְּשִׂמְחָה! מָה לְהָבִיא?|Gladly! What should I bring?
 A אוּלַי סָלָט אוֹ עוּגָה|Maybe a salad or a cake
 B אָבִיא עוּגָה. מָתַי לְהַגִּיעַ?|I’ll bring a cake. When should I arrive?
 A שָׁעָה לִפְנֵי הַדְלָקַת נֵרוֹת|An hour before candle lighting
+B מְצֻיָּן, אָבוֹא בַּזְּמַן|Excellent, I’ll come on time
 T Every student invites two classmates. One must say yes gladly, and one must turn it down politely with a reason.
 `,
 8: `
@@ -251,6 +256,7 @@ B אֲנִי לֹא מַסְכִּים|I don’t agree
 A לָמָּה לֹא?|Why not?
 B כִּי הֵם עוֹזְרִים לִזְכֹּר|Because they help you remember
 A אוּלַי אַתָּה צוֹדֵק, אֲבָל לֹא בְּשַׁבָּת!|Maybe you’re right, but not on Shabbat!
+B בְּסֵדֶר, עַל שַׁבָּת אֲנִי מַסְכִּים|All right, about Shabbat I agree
 T Four corners: agree, disagree, strongly agree, strongly disagree. Go to a corner and explain why in Hebrew.
 # In Jerusalem|בִּירוּשָׁלַיִם|Plan a visit and ask a guide questions
 G If = אִם|אִם is for something that may happen: אִם יִהְיֶה זְמַן, נֵלֵךְ, “if there is time, we will go.”
@@ -273,6 +279,7 @@ B מָתַי בָּנוּ אֶת הַחוֹמָה?|When did they build the wall?
 A לִפְנֵי כְּאַרְבַּע מֵאוֹת וּשְׁמוֹנִים שָׁנָה|About four hundred and eighty years ago
 B וְאִם יִהְיֶה זְמַן, נֵלֵךְ לַשּׁוּק?|And if there’s time, will we go to the market?
 A בְּוַדַּאי! אַחֲרֵי הַכֹּתֶל|Certainly! After the Kotel
+B נֶהֱדָר, אֲנִי רוֹצָה לִקְנוֹת מַתָּנָה|Wonderful, I want to buy a present
 T Be the guide: prepare a two-minute stop about one place in Jerusalem, and answer two questions.
 # Jobs|מִקְצוֹעוֹת|Talk about work and what you want to be
 G I want to be = לִהְיוֹת|אֲנִי רוֹצֶה לִהְיוֹת רוֹפֵא. Job words have a feminine form: מוֹרָה, רוֹפְאָה, מְהַנְדֶּסֶת.
@@ -295,6 +302,7 @@ B אוּלַי מְהַנְדֵּס, אוּלַי מוֹרֶה|Maybe an engineer
 A מָה מְעַנְיֵן אוֹתְךָ בָּזֶה?|What interests you about that?
 B אֲנִי אוֹהֵב לִבְנוֹת וְגַם לְהַסְבִּיר|I like to build and also to explain
 A אָז אוּלַי מוֹרֶה לְהַנְדָּסָה!|Then maybe an engineering teacher!
+B זֶה רַעְיוֹן מְצֻיָּן, אַבָּא!|That is an excellent idea, Father!
 T Job riddles: describe a job in four Hebrew sentences without naming it. The class guesses.
 # Money|כֶּסֶף|Make a budget and talk about saving
 G Need and enough|מַסְפִּיק is enough, חָסֵר לִי means “I am short of”: חֲסֵרִים לִי עֲשָׂרָה שְׁקָלִים.
@@ -317,6 +325,7 @@ B מֵאָה שֶׁקֶל, אֲבָל חָסֵר לִי עוֹד|A hundred sheke
 A אֵיךְ תַּרְוִיחַ אֶת הַשְּׁאָר?|How will you earn the rest?
 B אֲנִי עוֹזֵר לַשָּׁכֵן בַּגִּנָּה|I help the neighbor in the garden
 A רַעְיוֹן מְצֻיָּן|Excellent idea
+B בְּעוֹד חֹדֶשׁ אוּכַל לִקְנוֹת אוֹפַנַּיִם|In a month I’ll be able to buy a bicycle
 T Make a monthly budget for 300 shekels: saving, spending and tzedakah. Explain it to a partner.
 # Rules and rights|כְּלָלִים|Talk about what one must and may do
 G Must, may, better to|חַיָּב must, אֶפְשָׁר it is possible, כְּדַאי it is worthwhile. They come before the “to” form.
@@ -339,6 +348,7 @@ B הָיִיתִי מַאֲרִיכָה אֶת הַהַפְסָקָה|I would ma
 A וּמִי צָרִיךְ לְהַחְלִיט?|And who should decide?
 B הַמּוֹרוֹת וְהַתַּלְמִידוֹת בְּיַחַד|The teachers and the students together
 A זֶה נִשְׁמָע הוֹגֵן|That sounds fair
+B כֵּן, וְאָז כֻּלָּם יִשְׁמְרוּ עַל הַכְּלָל|Yes, and then everyone will keep the rule
 T Write ten class rules in Hebrew together, and vote on them.
 `,
 9: `
@@ -363,6 +373,7 @@ B כֵּן, נִפְתַּח גַּן חָדָשׁ בָּעִיר|Yes, a new par
 A אֵיפֹה קָרָאתָ אֶת זֶה?|Where did you read that?
 B בָּעִתּוֹן הַמְּקוֹמִי|In the local newspaper
 A אָז כְּדַאי לִבְדֹּק אִם זֶה פָּתוּחַ|Then it’s worth checking if it’s open
+B צוֹדֵק, אֲנִי אֶתְקַשֵּׁר וְאֶבְדֹּק|You’re right, I’ll call and check
 T Make a one-page class newspaper in Hebrew: a headline, a short report and a weather box.
 # The environment|אֵיכוּת הַסְּבִיבָה|Explain a problem and suggest a solution
 G Instead of, in order to|בִּמְקוֹם instead of, כְּדֵי in order to: הוֹלְכִים בָּרֶגֶל כְּדֵי לִשְׁמֹר עַל הָאֲוִיר.
@@ -385,6 +396,7 @@ B אֶפְשָׁר לְמַחְזֵר וְלַחְסֹךְ בְּמַיִם|We c
 A וּבְבֵית הַסֵּפֶר?|And at school?
 B לְהִשְׁתַּמֵּשׁ בְּבַקְבּוּק רַב־פַּעֲמִי|Use a reusable bottle
 A בּוֹאִי נַצִּיעַ אֶת זֶה לַמְּנַהֶלֶת|Let’s suggest it to the principal
+B כֵּן, נִכְתֹּב לָהּ מִכְתָּב יַחַד|Yes, we’ll write her a letter together
 T Choose one problem at school. In groups, write a proposal of six sentences with “kedei” and “bimkom.”
 # Healthy living|אֹרַח חַיִּים בָּרִיא|Give advice
 G Advice|כְּדַאי לְךָ it’s worthwhile for you, מֻמְלָץ it is recommended, תְּנַסֶּה try (masculine), תְּנַסִּי (feminine).
@@ -407,6 +419,7 @@ B כְּדַאי לְךָ לִלְמֹד קְצָת כָּל יוֹם|You should
 A קָשֶׁה לִי לְהִתְרַכֵּז|It’s hard for me to concentrate
 B תְּנַסֶּה לִסְגֹּר אֶת הַטֶּלֶפוֹן|Try turning off the phone
 A עֵצָה טוֹבָה. אֲנַסֶּה הַיּוֹם|Good advice. I’ll try today
+B בְּהַצְלָחָה, אֲנִי בָּטוּחַ שֶׁתַּצְלִיחַ|Good luck, I’m sure you’ll succeed
 T Advice column: write a problem without your name. Trade papers and answer in Hebrew with three pieces of advice.
 # People who changed things|אֲנָשִׁים שֶׁשִּׁנּוּ|Tell the life story of a person
 G He who, that which = שֶׁ|שֶׁ also means “who”: אֱלִיעֶזֶר בֶּן־יְהוּדָה הוּא הָאִישׁ שֶׁהֶחֱיָה אֶת הָעִבְרִית.
@@ -477,6 +490,7 @@ B הִנֵּה. הַטִּיסָה יוֹצֵאת בִּזְמַן?|Here. Is the
 A לְצַעֲרִי יֵשׁ אִחוּר שֶׁל שָׁעָה|Unfortunately there’s a delay of an hour
 B אֶפְשָׁר לָשֶׁבֶת לְיַד הַחַלּוֹן?|Is it possible to sit by the window?
 A כֵּן, מָצָאתִי לָךְ מָקוֹם|Yes, I found you a seat
+B תּוֹדָה רַבָּה, עָזַרְתְּ לִי מְאוֹד|Thank you very much, you helped me a lot
 T Airport role-play with stations: check-in, security and lost luggage.
 # An apartment|לִשְׂכֹּר דִּירָה|Ask about an apartment and describe one
 G My, your in one word|Careful Hebrew adds the owner to the end: דִּירָתִי my apartment, דִּירָתְךָ your apartment. In speech people say הַדִּירָה שֶׁלִּי.
@@ -522,6 +536,7 @@ B אֲנִי רוֹצָה לִתְרֹם לַקְּהִלָּה|I want to contri
 A כַּמָּה זְמַן יֵשׁ לָךְ בְּשָׁבוּעַ?|How much time do you have each week?
 B שְׁעָתַיִם, בִּימֵי שְׁלִישִׁי|Two hours, on Tuesdays
 A נֶהֱדָר, נַתְחִיל בַּשָּׁבוּעַ הַבָּא|Wonderful, we’ll start next week
+B תּוֹדָה, אֲנִי מְחַכָּה לְהַתְחִיל|Thank you, I’m looking forward to starting
 T Plan a real chesed project for the class: what the need is, who does what and when. Do it all in Hebrew.
 # Formal letters|מִכְתָּבִים רִשְׁמִיִּים|Write a polite formal message
 G Formal words|Open with לִכְבוֹד (to the honorable) and שָׁלוֹם רַב. Close with בְּכָבוֹד רַב or בִּבְרָכָה.
@@ -544,6 +559,7 @@ B שָׁלַחְתִּי פְּנִיָּה בְּנוֹגֵעַ לַקּוּר�
 A מִלֵּאתָ אֶת הַטֹּפֶס?|Did you fill in the form?
 B כֵּן, הוּא מְצֹרָף לַמִּכְתָּב|Yes, it’s attached to the letter
 A תּוֹדָה, נְאַשֵּׁר בַּדֹּאַר|Thank you, we’ll confirm by mail
+B תּוֹדָה, מָתַי אֲקַבֵּל אֶת הָאִשּׁוּר?|Thank you, when will I get the confirmation?
 T Write a formal letter in Hebrew to a museum or school asking for information.
 # What if|מָה הָיָה קוֹרֶה אִם|Imagine something different
 G If I had, I would|For something unreal, use אִלּוּ or אִם הָיָה: אִם הָיָה לִי זְמַן, הָיִיתִי לוֹמֵד לְנַגֵּן.
@@ -566,6 +582,7 @@ B הָיִיתִי קוֹנֶה דִּירָה לַהוֹרִים|I would buy an
 A וּלְעַצְמְךָ?|And for yourself?
 B הָיִיתִי לוֹמֵד לְנַגֵּן בִּפְסַנְתֵּר|I would learn to play the piano
 A אֶת זֶה אֶפְשָׁר גַּם עַכְשָׁו!|That you can do now too!
+B נָכוֹן, אוּלַי אַתְחִיל הַשָּׁבוּעַ!|True, maybe I’ll start this week!
 T Write three “what if” questions. Ask them around the room, and collect the most surprising answers.
 `,
 11: `
@@ -590,6 +607,7 @@ B אֲנִי מֵבִין, אוּלָם הֵם גַּם כְּלִי לְלִמ�
 A מָה הַהוֹכָחָה שֶׁלְּךָ?|What is your proof?
 B אֲנִי מְחַפֵּשׂ בָּהֶם מִלִּים בַּמִּלּוֹן|I look up words in the dictionary with them
 A וּבְכָל זֹאת, הֵם מַפְרִיעִים לְהִתְרַכֵּז|And still, they make it hard to concentrate
+B אָז נִקְבַּע מָתַי מֻתָּר וּמָתַי אָסוּר|So let’s set when it’s allowed and when not
 T Hold a class debate in Hebrew: two teams, two minutes each, and a judge who sums up both sides.
 # Books|סִפְרוּת|Review a book
 G On the subject of|הַסֵּפֶר עוֹסֵק בְּ… deals with, הַדְּמוּת הָרָאשִׁית the main character, הַמְּסַפֵּר the narrator.
@@ -635,6 +653,7 @@ B עַל הַפָּנִים. לֹא יָשַׁנְתִּי|Awful. I didn’t sle
 A וְהַטִּיּוּל?|And the trip?
 B חֲבָל עַל הַזְּמַן! הָיָה מַדְהִים|Out of this world! It was amazing
 A אָז בְּסַךְ הַכֹּל שָׁבוּעַ טוֹב|So all in all, a good week
+B כֵּן, וּבְסוֹף הַכֹּל הִסְתַּדֵּר|Yes, and in the end everything worked out
 T Draw a saying the way its words sound, then explain in Hebrew what it really means.
 # A job interview|רֵאָיוֹן עֲבוֹדָה|Present yourself in an interview
 G Telling about yourself|Use the past for what you did and the future for what you hope: עָבַדְתִּי בְּ…, אֲנִי מְקַוֶּה לִלְמֹד…
@@ -705,6 +724,7 @@ B כֵּן, לִפְתֹּחַ חֶשְׁבּוֹן חָדָשׁ|Yes, to open a 
 A הֵבֵאתָ תְּעוּדַת זֶהוּת?|Did you bring an identity card?
 B כֵּן, וְגַם הֶעְתֵּק. מָה הָעַמְלָה?|Yes, and a copy too. What is the fee?
 A לִצְעִירִים אֵין עַמְלָה. חֲתֹם כָּאן|There’s no fee for young people. Sign here
+B תּוֹדָה, מָתַי יַגִּיעַ הַכַּרְטִיס?|Thank you, when will the card arrive?
 T Set up an office with numbers and a waiting line. Clerks and customers must finish three kinds of business.
 # Studying in Israel|לִלְמֹד בָּאָרֶץ|Talk about your plans after school
 G On condition that|בִּתְנַאי שֶׁ on condition that, עַד שֶׁ until, מֵאָז שֶׁ ever since.
@@ -727,6 +747,7 @@ B נִרְשַׁמְתִּי לְסֵמִינָר בִּירוּשָׁלַיִם
 A אַתְּ מִתְרַגֶּשֶׁת?|Are you excited?
 B מְאוֹד, וְגַם קְצָת חוֹשֶׁשֶׁת|Very, and also a little worried
 A תִּסְתַּדְּרִי מְצֻיָּן, הָעִבְרִית שֶׁלָּךְ נֶהֱדֶרֶת|You’ll manage very well, your Hebrew is wonderful
+B תּוֹדָה, אַתְּ מַרְגִּיעָה אוֹתִי|Thank you, you calm me down
 T Write and present a one-minute talk: “In five years…” Use “bitnai she,” “ad she” and “me’az she.”
 # Culture and media|תַּרְבּוּת|Discuss an article and ask good questions
 G Reported speech|To repeat what someone said, use שֶׁ and keep the time he used: הוּא אָמַר שֶׁהוּא עָיֵף, “he said that he was tired.”
@@ -749,6 +770,7 @@ B הַכּוֹתֵב אָמַר שֶׁהַמָּסֹרֶת מְחַזֶּקֶת 
 A וּמָה נְקֻדַּת הַמַּבָּט שֶׁלְּךָ?|And what is your point of view?
 B אֲנִי מַסְכִּים, אֲבָל זֶה מֻרְכָּב יוֹתֵר|I agree, but it’s more complex
 A תֵּן דֻּגְמָה, בְּבַקָּשָׁה|Give an example, please
+B אֶצְלֵנוּ מְשַׁלְּבִים מִנְהָגִים יְשָׁנִים וַחֲדָשִׁים|In our home we combine old and new customs
 T Read a short article. Summarize it in four sentences, then lead a discussion with three open questions.
 # Speaking to a crowd|לִנְאֹם|Give a speech
 G Holding a speech together|רֵאשִׁית firstly, שֵׁנִית secondly, לְסִיּוּם in closing, אֲנִי רוֹצֶה לְהוֹדוֹת לְ I want to thank.
@@ -771,6 +793,7 @@ B כִּמְעַט. אֲנִי קְצָת מִתְרַגֶּשֶׁת|Almost. I�
 A עַל מָה תְּדַבְּרִי?|What will you speak about?
 B עַל הַכָּרַת הַטּוֹב לַמּוֹרוֹת|About gratitude to the teachers
 A הַקָּהָל יִתְרַגֵּשׁ, אֲנִי בְּטוּחָה|The audience will be moved, I’m sure
+B תּוֹדָה, תֵּשְׁבִי בַּשּׁוּרָה הָרִאשׁוֹנָה|Thank you, sit in the first row
 T Everyone gives a two-minute speech in Hebrew. The audience writes one thing they loved.
 # My Hebrew story|הָעִבְרִית שֶׁלִּי|Look back on what you learned and plan how to keep it
 G Everything together|Use past, present and future in one story: לֹא יָדַעְתִּי, אֲנִי מְדַבֵּר, אַמְשִׁיךְ לִלְמֹד.

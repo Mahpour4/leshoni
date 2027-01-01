@@ -46,32 +46,63 @@ const readingLookalikes = `אני קורא ספר מעניין|ספר|I am readi
   const [sentence, word, meaning, ...readings] = line.split("|");
   return { sentence, word, meaning, readings: readings.map((item) => item.split("=")) };
 });
+// Sentences and paragraphs in everyday Hebrew, with some of the words in English. The learner picks the Hebrew word from a list, and it
+// goes into the text. The sentences are the ones above. The paragraphs are the stories of typing-stories.js, which have the meaning of every
+// word: four for each lesson, from the first stories to college level, two each time.
+const bareWord = (he) => he.replace(/[^א-ת״׳'"]/g, "");
+const bareMeaning = (en) => en.replace(/[.,;:?!]+$/, "").trim();
+const littleWords = new Set("i he she it we they you the a an and or but of to in on at is are was were be not no this that these those with for from as by there here who what which his her its my our your their him them me us one so if then than also only very more all into out up had has have did do does will would can could".split(" "));
 function readingLesson(grade) {
-  const units = modernCourses.slice(Math.max(0, grade - 2), grade + 1).flatMap((course) => course.units);
-  const words = units.flatMap((unit) => unit.words).filter((word) => allowedWord(word) && !word[0].includes(" ") && clusters(word[0]).length >= 3);
-  const lines = linesOf(units).filter(([he]) => tokensOf(he).length >= 3);
-  // Lookalikes come up in turn, and start again after all of them have.
-  let seen = state.dictionarySeen.reading || [];
-  if (readingLookalikes.length - seen.length < 5) seen = [];
-  const picked = shuffled(readingLookalikes.map((_, i) => i).filter((i) => !seen.includes(i))).slice(0, 5);
-  state.dictionarySeen = { ...state.dictionarySeen, reading: [...seen, ...picked] };
-  const lookalike = ({ sentence, word, meaning, readings }) => ({
-    cue: "Let the sentence help", prompt: `Here, how do you read <b lang="he" dir="rtl">${word}</b>?`, term: heLine(sentence.split(" ").map((item) => (item.replace(/[,?]/g, "") === word ? `<u class="asked">${item}</u>` : item)).join(" ")),
-    options: readings.map(([reading, says]) => `${hebrewKey(reading)} ${says}`), note: `${hebrewKey(readings[0][0])} ${readings[0][1]}. ${meaning}.`
+  const step = grade - 3;
+  const stories = nextTurn(`read-${grade}`, typingStories.slice(Math.min(step * 4, typingStories.length - 5), step * 4 + 5), 2);
+  const near = typingStories.slice(Math.max(0, step * 4 - 6), step * 4 + 10).flatMap((story) => story.words).map(([he, en]) => [bareWord(he), bareMeaning(en)]).filter(wholeWord);
+  const sentences = nextTurn("read-sentences", readingLookalikes.filter(({ readings }) => !/[(!]/.test(readings[0][1])), 4);
+  const tip = shuffled(readingTips)[0];
+  const made = sentences.map(({ sentence, word, meaning, readings }, i) => {
+    const [reading, says] = readings[0], english = says.replace(/, (feminine|masculine)$/, ""), words = sentence.split(" "), spot = words.findIndex((item) => item.replace(/[,?]/g, "") === word);
+    return gapQuestion({ words: words.map((item) => [item, ""]), gaps: [spot], at: 0, english, answer: word, near, cue: "A sentence", note: `${hebrewKey(reading)} ${english} · ${meaning}.${i ? "" : `<span class="whole-english"><strong>${tip[0]}.</strong> ${tip[1]}</span>`}` });
   });
-  const near = (word) => shuffled(words.filter((other, i) => other[0] !== word[0] && !tooClose(other[1], word[1]) && words.findIndex((same) => same[0] === other[0]) === i)).sort((a, b) => Math.abs(everyday(a[0]).length - everyday(word[0]).length) - Math.abs(everyday(b[0]).length - everyday(word[0]).length)).slice(0, 3);
-  const dealt = shuffled(words);
-  const pair = (word) => ({ cue: "Find it with nekudos", prompt: "Which one is the same word?", term: everyday(word[0]), options: [word, ...near(word)].map((item) => item[0]), letters: true, note: wordNote(word) });
-  const mean = (word) => ({ cue: "Read it without nekudos", prompt: "What does this word mean?", term: everyday(word[0]), options: [word, ...near(word)].map(meaningOf), note: wordNote(word) });
-  const line = (item) => ({ ...sentenceTypes.choice(item, lines), cue: "Read it without nekudos", term: heLine(everydayLine(item[0])) });
-  const read = shuffled(lines), [title, explain] = readingTips[(levelsDone(modernCourses[grade]).includes(READ_LEVEL) ? Math.floor(Math.random() * readingTips.length) : grade - 3) % readingTips.length];
-  const made = [pair(dealt[0]), mean(dealt[1]), lookalike(readingLookalikes[picked[0]]), line(read[0]), lookalike(readingLookalikes[picked[1]]), pair(dealt[2]), lookalike(readingLookalikes[picked[2]]), mean(dealt[3]), line(read[1]), lookalike(readingLookalikes[picked[3]]), line(read[2]), lookalike(readingLookalikes[picked[4]])];
-  return [
-    passive("learn", { cue: "Reading without nekudos", prompt: title, explain, lines: dealt.slice(4, 7).map((word) => [`${everyday(word[0])} ← ${word[0]}`, meaningOf(word)]) }),
-    ...made.map((question) => ({ correct: 0, ...question })),
-    passive("aloud", { cue: "Read out loud", prompt: "Read each line, then tap it to check", lines: read.slice(3, 7) })
-  ];
+  stories.forEach((story) => {
+    const gaps = pickGaps(story, grade < 7 ? 5 : 6);
+    gaps.forEach((spot, at) => {
+      const [he, en] = story.words[spot], answer = bareWord(he), english = bareMeaning(en);
+      made.push(gapQuestion({ words: story.words, gaps, at, english, answer, near, cue: `${story.title} · ${at + 1} of ${gaps.length}`, note: `${hebrewKey(answer)} ${english}${at === gaps.length - 1 ? `<span class="whole-english"><strong>${story.title}.</strong> ${story.english}</span>` : ""}` }));
+    });
+  });
+  return made;
+}
+// A word that can be asked about: not a small word, and with a clear meaning.
+const wholeWord = ([he, en]) => he.length > 2 && !/[()]/.test(en) && en.split(" ").some((word) => word.length > 2 && !littleWords.has(word.toLowerCase())) && !/^[A-Z]/.test(en) && allowedMeaning(en, he);
+// The words that are in English, spread over the whole story.
+function pickGaps({ words }, count) {
+  const plain = words.map(([he, en]) => [bareWord(he), bareMeaning(en)]);
+  const once = plain.map((word, i) => i).filter((i) => wholeWord(plain[i]) && plain.filter(([he]) => he === plain[i][0]).length === 1);
+  const gaps = [];
+  for (let n = 0; n < count; n += 1) {
+    const part = once.filter((i) => i >= (words.length * n) / count && i < (words.length * (n + 1)) / count && gaps.every((other) => Math.abs(other - i) > 1 && !tooClose(plain[other][1], plain[i][1])));
+    if (part.length) gaps.push(shuffled(part)[0]);
+  }
+  return gaps;
+}
+// The wrong words are of the same sort when there are some: the same small word in front (“in the,” “and”), and about the same length.
+function gapQuestion({ words, gaps, at, english, answer, near, cue, note }) {
+  const front = (en) => (littleWords.has(en.split(" ")[0].toLowerCase()) ? en.split(" ").slice(0, -1).join(" ") : "");
+  const inText = new Set(words.map(([he]) => bareWord(he)));
+  const far = ([he, en]) => (front(en) === front(english) ? 0 : 4) + (he.slice(-1) === answer.slice(-1) ? 0 : 1) + Math.min(3, Math.abs(he.length - answer.length));
+  const options = [answer], says = [english];
+  shuffled(near).map((word) => [far(word), word]).sort((a, b) => a[0] - b[0]).forEach(([, [he, en]]) => {
+    if (options.length < 4 && !options.includes(he) && !inText.has(he) && says.every((other) => !tooClose(other, en) && other !== en)) { options.push(he); says.push(en); }
+  });
+  return { correct: 0, cue, prompt: `Which Hebrew word is “${english}”?`, term: "", options, letters: true, text: { words, gaps, at, english }, note };
+}
+// The text with its English words. The one that is asked about is lit, and the ones before it are in Hebrew already.
+function textWithGaps({ words, gaps, at, english }) {
+  return `<p class="in-hebrew fit-box" lang="he" dir="rtl">${words.map(([he, en], i) => {
+    const gap = gaps.indexOf(i), marks = he.replace(/^[^.,;:?!]*/, "");
+    if (gap < 0) return escapeText(he);
+    if (gap < at || (gap === at && answered)) return `<b class="filled ${gap === at ? "now" : ""}">${escapeText(he)}</b>`;
+    return `<bdi class="gap ${gap === at ? "now" : ""}" lang="en" dir="ltr">${en ? bareMeaning(en) : english}</bdi>${marks}`;
+  }).join(" ")}</p>`;
 }
 // A whole line in everyday spelling, with its marks.
 const everydayLine = (text) => text.split(" ").map((word) => word.replace(/[\u05d0-\u05ea][\u0591-\u05c7\u05d0-\u05ea]*/g, everyday)).join(" ");
-const aloudBoard = (question) => `<ol class="talk aloud">${question.lines.map(([he, en], i) => (game.said?.includes(i) ? `<li><b lang="he" dir="rtl">${he}</b><span>${en}</span>${sayButton(he)}</li>` : `<li><button class="talk-cover" data-game="y${i}"><b lang="he" dir="rtl">${everydayLine(he)}</b><em>Read it, then tap to check</em></button></li>`)).join("")}</ol>`;

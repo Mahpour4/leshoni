@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update and add a row to VERSIONS.md, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.33";
+const APP_VERSION = "1.34";
 const APP_UPDATED = "January 1, 2027";
 const courseText = [
   {
@@ -475,10 +475,10 @@ function renderLesson() {
   const count = lesson.length;
   return `<div class="lesson-top"><button class="close-lesson" data-action="exit" aria-label="Exit lesson">×</button><div class="lesson-progress"><span style="width:${Math.round((correctCount / count) * 100)}%"></span></div><span class="lesson-counter">${count - queue.length + 1}/${count}</span></div>
     <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}${activeLevel === null ? "" : ` · ${lessonName()}`}${missed.includes(questionIndex) && !(answered && selectedAnswer !== question.correct) ? ' <span class="retry-tag">Second look</span>' : ""}</p><div class="ayil-tip">${ayilHead(!answered ? "" : selectedAnswer === question.correct ? "cheering" : "worried")}<div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. We’ll come back to this one." + costNote()) : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
-      <div class="question-card"><p class="question-prompt">${question.cue ? `<span class="question-cue">${question.cue}</span>` : "Choose the best answer"}${question.term && isModern(activeCourse) && !question.hear && /^[\u0591-\u05ea ]+$/.test(plainText(question.term)) ? ` ${sayButton(plainText(question.term))}` : ""}</p>${question.chat ? talkSoFar(question.chat) : ""}${question.term ? `<div class="question-term" lang="he" dir="rtl">${question.term}</div>` : ""}
+      <div class="question-card"><p class="question-prompt">${question.cue ? `<span class="question-cue">${question.cue}</span>` : "Choose the best answer"}${question.term && isModern(activeCourse) && !question.hear && /^[\u0591-\u05ea ]+$/.test(plainText(question.term)) ? ` ${sayButton(plainText(question.term))}` : ""}</p>${question.chat ? talkSoFar(question.chat) : ""}${question.text ? textWithGaps(question.text) : ""}${question.term ? `<div class="question-term" lang="he" dir="rtl">${question.term}</div>` : ""}
         ${question.kind ? gameBoard(question) : `<div class="answer-list ${question.letters ? "letter-answers" : ""} ${question.small ? "small-answers" : ""}">${optionOrder.map((i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${question.letters ? `<bdi>${question.options[i]}</bdi>` : question.options[i]}${celebrateNow && i === question.correct ? celebration(ANSWER_COINS) : ""}</button>`).join("")}</div>`}
-        <div class="answer-bar">${answered ? `<div class="feedback ${selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? "Correct! " : "Not quite. "}${question.note}${selectedAnswer === question.correct ? "" : `<span class="phone-note">${costNote()}</span>`}</div>` : ""}
-        <div class="check-row">${lessonXp || coinChange < 0 ? coinStack(lessonXp, coinChange > 0 ? 1 : 0, celebrateNow ? 2.4 : .1, coinChange < 0) : ""}<button class="check-button" data-action="${answered ? "next" : "check"}" ${!answered && selectedAnswer === null ? "disabled" : ""}>${answered ? (queue.length === 1 && selectedAnswer === question.correct ? "Finish lesson" : "Continue") : question.passive ? (question.kind === "aloud" ? "I read it all" : "Got it") : "Check answer"}</button></div></div>
+        <div class="answer-bar">${answered ? `<div class="feedback ${selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? question.praise || "Correct! " : "Not quite. "}${question.note}${selectedAnswer === question.correct ? "" : `<span class="phone-note">${costNote()}</span>`}</div>` : ""}
+        <div class="check-row">${lessonXp || coinChange < 0 ? coinStack(lessonXp, coinChange > 0 ? 1 : 0, celebrateNow ? 2.4 : .1, coinChange < 0) : ""}<button class="check-button" data-action="${answered ? "next" : "check"}" ${!answered && selectedAnswer === null ? "disabled" : ""}>${answered ? (queue.length === 1 && selectedAnswer === question.correct ? "Finish lesson" : "Continue") : question.passive ? "Got it" : "Check answer"}</button></div></div>
       </div>
       ${question.passive ? "" : markRow()}
       <div class="lesson-age">${ageChip()}</div>
@@ -544,7 +544,22 @@ function renderComplete() {
   const firstTry = count - missed.length;
   return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : activeCourse.pick || isShas(activeLevel) || isModern(activeCourse) ? `: ${lessonName()}` : activeCourse.levels[activeLevel].challenge ? `, challenge: ${activeCourse.levels[activeLevel].title}` : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="xp-math"><span>Right answers <b>+${lessonXp - BONUS_COINS + lostCoins}</b></span>${lostCoins ? `<span class="lost">${lostCoins === 1 ? "Mistake" : "Mistakes"} <b>−${lostCoins}</b></span>` : ""}<span>Finishing bonus <b>+${BONUS_COINS}</b></span></div><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><p class="total-line">${lostTotal ? `<b>−${lostTotal} XP</b> taken from your total for mistakes. ` : ""}Your total is now <strong>${state.xp} XP</strong>.</p>${isModern(activeCourse) ? `${activeLevel < CHECK_LEVEL ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next step</button> ` : activeLevel === CHECK_LEVEL && modernCourses[activeCourse.gradeIndex + 1] ? `<button class="check-button" data-modern-grade="${activeCourse.gradeIndex + 1}">On to ${gradeTitle(activeCourse.gradeIndex + 1)}</button> ` : `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel}">More</button> `}<button class="check-button quiet" data-modern-grade="${activeCourse.gradeIndex}">Back to ${activeCourse.title}</button>` : isShas(activeLevel) ? shasNextButtons() : activeCourse.pick ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel}">Play again</button> <button class="check-button quiet" data-start="${activeCourse.id}">Pick another</button>` : activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : isHistory(activeCourse) ? `<button class="check-button" data-view="history">Back to the map</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
 }
+// A page can stay open for days, so it looks for a new version by itself: when it comes back to the front, and when a lesson is over. It opens
+// the new version on the main page only, never in the middle of a lesson. Progress is saved on the device and stays.
+let newVersion = "", lastLook = 0;
+function lookForUpdate() {
+  if (!location.protocol.startsWith("http") || newVersion || Date.now() - lastLook < 60000) return;
+  lastLook = Date.now();
+  fetch(`index.html?look=${lastLook}`, { cache: "no-store" }).then((answer) => (answer.ok ? answer.text() : "")).then((page) => {
+    const [, found = ""] = page.match(/app\.js\?v=([\d.]+)/) || [];
+    if (found && found !== APP_VERSION && new URLSearchParams(location.search).get("v") !== found) { newVersion = found; openNewVersion(); }
+  }).catch(() => {});
+}
+function openNewVersion() { if (newVersion && !activeCourse && activeView === "home" && !document.querySelector("dialog[open]")) location.replace(`${location.pathname}?v=${newVersion}`); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) lookForUpdate(); });
 function render() {
+  lookForUpdate();
+  if (newVersion) openNewVersion();
   refreshDay();
   if (!activeCourse) pendingCoins = 0;
   const root = document.getElementById("app-view");
@@ -569,6 +584,7 @@ function render() {
   else if (activeView === "log") root.innerHTML = renderLog();
   else if (activeView === "settings") root.innerHTML = renderSettings();
   else root.innerHTML = renderHome();
+  fitTalk();
   showXp();
   document.getElementById("streak-count").textContent = state.streak;
   if (activeView === "history" && !activeCourse) afterHistory();
@@ -641,6 +657,7 @@ function checkAnswer() {
   if (selectedAnswer === null || answered) return;
   if (lesson[questionIndex].passive) { answered = true; correctCount += 1; nextQuestion(); window.scrollTo(0, 0); return; } // Something to read or say, not a question.
   answered = true;
+  if (lesson[questionIndex].chat) sayInTalk(lesson[questionIndex]);
   if (selectedAnswer === lesson[questionIndex].correct) {
     correctCount += 1;
     coinChange = missed.includes(questionIndex) ? ageRule().retry : ANSWER_COINS;

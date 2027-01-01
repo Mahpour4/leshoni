@@ -91,8 +91,6 @@
 .talk b { font-size: 21px; line-height: 1.5; }
 .talk span { color: #4f6168; font-size: 15px; }
 .talk .say-button { justify-self: start; margin-top: 4px; }
-.talk-cover { display: grid; gap: 3px; padding: 6px 2px; border: 0; background: none; color: #154f70; font-size: 17px; font-weight: 700; text-align: left; cursor: pointer; }
-.talk-cover em { color: #6b7a80; font-size: 13px; font-style: normal; font-weight: 500; }
 .lesson-view .letter-answers.small-answers .answer-option { font-size: 22px; line-height: 1.5; }
 .phrase-term small, .lesson-content h1 small { display: block; margin-top: 4px; color: #5f6e74; font-size: 17px; font-weight: 500; }
 .game-build.wide-tiles .game-tile, .game-build.wide-tiles .game-slot { width: auto; min-width: 62px; height: 52px; }
@@ -176,7 +174,7 @@
 .typing-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
 .rule-words { width: 100%; box-sizing: border-box; margin-top: 10px; }
 .teacher-card label.rule { display: block; margin-top: 12px; color: #40585f; font-size: 14px; }
-:is(.city-node, .step, .say-button, .talk-cover, .entry-top, .typing-level, .key):focus-visible { outline: 3px solid #f0a92b; outline-offset: 2px; }
+:is(.city-node, .step, .say-button, .entry-top, .typing-level, .key):focus-visible { outline: 3px solid #f0a92b; outline-offset: 2px; }
 @media (max-width: 640px) {
   .city-hero { display: block; } .hero-land { inset: 6px 6px auto; height: 176px; background-size: 230% auto; background-position: calc((var(--fx) * 2.3 - .5) / 1.3 * 100%) calc((var(--fy) * 6 - .5) / 5 * 100%); }
   .hero-land::after { background: linear-gradient(180deg, rgba(255,250,238,0) 62%, #fffaee); } .hero-land i { left: 50%; }
@@ -193,15 +191,36 @@
 @media print { .sidebar, .mobile-nav, .topbar, .plan-grades, .plans-view .check-button, .plans-view .teacher-button { display: none !important; } .plan { break-inside: avoid-page; border: 0; box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { .city-node, .step { transition: none; } }
 .plan-title small { margin-left: 6px; color: #5f6e74; font-size: 15px; font-weight: 500; }
-.talk.chat { margin-bottom: 16px; }
-.talk.chat li { grid-template-columns: auto auto; column-gap: 12px; }
-.talk.chat li > :not(.say-button) { grid-column: 1; }
-.talk.chat .say-button { grid-column: 2; grid-row: 1 / 4; align-self: center; margin: 0; }
-.talk .waiting { min-width: 96px; border: 2px dashed #8fbdd9; }
+.talk.chat { gap: 7px; margin-bottom: 14px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.talk.chat.cut { -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.25) 0, #000 26px); mask-image: linear-gradient(180deg, rgba(0,0,0,.25) 0, #000 26px); }
+.talk.chat li { grid-template-columns: auto auto; align-items: center; column-gap: 12px; padding: 7px 14px 8px; }
+.talk.chat .say-button { margin: 0; }
+.talk-line { display: grid; gap: 1px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.talk-line b { text-align: right; }
+@media (min-width: 761px) {
+  .talk.chat { gap: 6px; }
+  .talk.chat li { padding: 3px 14px 4px; }
+  .talk-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+  .talk-line small { min-width: 52px; }
+  .talk.chat b { font-size: 20px; line-height: 1.45; }
+  .talk.chat .say-button { width: 32px; height: 32px; font-size: 15px; }
+  .talk.chat .waiting { display: flex; align-items: center; gap: 12px; }
+  .lesson-content:has(.fit-box) .ayil-tip { margin: 4px 0 10px; padding: 3px 14px; }
+  .lesson-content:has(.fit-box) .ayil-tip .ayil-head { width: 62px; }
+  .lesson-content:has(.fit-box) .ayil-tip > div:last-child { padding: 0; }
+  .lesson-content:has(.fit-box) > h1 { margin-block: 8px; font-size: 24px; }
+  .lesson-content:has(.fit-box) .question-card { margin-top: 8px; padding-block: 14px; }
+  .lesson-content:has(.fit-box) .answer-option { min-height: 44px; padding-block: 5px; }
+}
+.talk-line:focus-visible { outline: 3px solid #f0a92b; outline-offset: 3px; border-radius: 8px; }
+.talk.chat .waiting { display: block; min-width: 96px; border: 2px dashed #8fbdd9; }
 .talk .waiting span { color: #155a80; font-size: 26px; font-weight: 800; line-height: .9; letter-spacing: 3px; }
-.talk.aloud li { justify-self: stretch; max-width: none; border-radius: 14px; }
-.talk.aloud .talk-cover { width: 100%; }
-.talk.aloud b { font-size: 25px; }
+/* Without nekudos: a Hebrew sentence or paragraph with some of its words in English. */
+.in-hebrew { margin: 4px 0 16px; padding: 14px 18px; overflow-y: auto; border: 1px solid #e6dcc4; border-radius: 16px; background: #fffdf6; color: #1c2f3a; font-family: var(--hebrew-font, system-ui), system-ui, "Noto Sans Hebrew", Arial, sans-serif; font-size: 25px; line-height: 1.75; text-align: right; }
+.in-hebrew .gap { padding: 1px 8px 2px; border-radius: 8px; background: #e6f2f9; color: #155a80; font-family: Inter, system-ui, sans-serif; font-size: .76em; font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.in-hebrew .gap.now { background: #ffe08a; color: #5a3d00; box-shadow: 0 0 0 2px #e0a72e; }
+.in-hebrew .filled { color: #1b7a38; font-weight: 700; }
+.whole-english { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(40,90,60,.2); }
 /* Typing: words with their meaning, sentences, and the list of 350 levels. */
 .typing-text.hinted .typed-word { display: inline-flex; flex-direction: column; align-items: center; margin: 0 0 8px; vertical-align: top; }
 .typed-word .letters { min-width: 0; color: inherit; }

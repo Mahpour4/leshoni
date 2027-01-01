@@ -26,6 +26,8 @@ A שָׁלוֹם!|Hello!
 B שָׁלוֹם! אֲנִי יוֹסִי|Hello! I am Yossi
 A אֲנִי דָּנִי|I am Danny
 B טוֹב מְאוֹד!|Very good!
+A מָה שְׁלוֹמְךָ, יוֹסִי?|How are you, Yossi?
+B אֲנִי בְּסֵדֶר, תּוֹדָה|I am fine, thank you
 T Sit in a circle. Roll a ball to a friend and say: “Shalom, ani…” and your name.
 # My family|הַמִּשְׁפָּחָה שֶׁלִּי|Say who is in your family
 G This is = זֶה, זֹאת|Use זֶה for he-words and זֹאת for she-words: זֶה אַבָּא, זֹאת אִמָּא.
@@ -45,6 +47,8 @@ A מִי זֶה?|Who is this?
 B זֶה סַבָּא|This is Grandfather
 A וּמִי זֹאת?|And who is this?
 B זֹאת סַבְתָּא|This is Grandmother
+A וְאֵיפֹה הַתִּינוֹק?|And where is the baby?
+B הַתִּינוֹק פֹּה, אִמָּא|The baby is here, Mother
 T Bring a drawing of your family. Point and say “zeh” or “zot” for each person.
 # Colors|צְבָעִים|Name the colors around you
 G The color comes after|In Hebrew you say “ball red”: כַּדּוּר אָדֹם. The thing comes first and the color after it.
@@ -64,6 +68,8 @@ A מָה זֶה?|What is this?
 B זֶה כַּדּוּר|This is a ball
 A אֵיזֶה צֶבַע?|What color?
 B כַּדּוּר אָדֹם|A red ball
+A וּמָה זֶה?|And what is this?
+B זֶה פֶּרַח צָהֹב|This is a yellow flower
 T Color hunt: the teacher calls a color in Hebrew and everyone touches something of that color.
 # Numbers|מִסְפָּרִים|Count to five and say how many
 G Counting|When you just count, say אַחַת, שְׁתַּיִם, שָׁלֹשׁ. כַּמָּה means “how many.”
@@ -83,6 +89,8 @@ A כַּמָּה אֶצְבָּעוֹת?|How many fingers?
 B אַחַת, שְׁתַּיִם, שָׁלֹשׁ|One, two, three
 A טוֹב מְאוֹד! וְעַכְשָׁו?|Very good! And now?
 B חָמֵשׁ!|Five!
+A וְכַמָּה זֶה?|And how many is this?
+B זֶה אַרְבַּע, אִמָּא|This is four, Mother
 T Clap and count: the teacher claps one to five times, and the children call out the number.
 # Animals|חַיּוֹת|Name animals and say what is big or small
 G Big and small|גָּדוֹל is big and קָטָן is small. The describing word comes after the animal: כֶּלֶב גָּדוֹל.
@@ -102,6 +110,8 @@ A מָה זֶה? כֶּלֶב?|What is this? A dog?
 B לֹא, זֶה חָתוּל|No, this is a cat
 A חָתוּל גָּדוֹל?|A big cat?
 B לֹא, חָתוּל קָטָן|No, a small cat
+A מָה הַשֵּׁם שֶׁל הֶחָתוּל?|What is the cat’s name?
+B הַשֵּׁם שֶׁלּוֹ שׁוֹקוֹ|His name is Shoko
 T Animal charades: one child acts out an animal and the others say its name in Hebrew.
 `,
 1: `
@@ -124,6 +134,7 @@ B כֵּן, יֵשׁ לִי|Yes, I have one
 A וְיֵשׁ לְךָ מַחְבֶּרֶת?|And do you have a notebook?
 B לֹא, אֵין לִי מַחְבֶּרֶת|No, I don’t have a notebook
 A בְּבַקָּשָׁה, הִנֵּה מַחְבֶּרֶת|Here you are, here is a notebook
+B תּוֹדָה רַבָּה, נֹעַם!|Thank you very much, Noam!
 T What’s in the bag? Pull things out of a bag. The class says “yesh li…” or “ein li…”
 # My body|הַגּוּף שֶׁלִּי|Name parts of the body and say what hurts
 G It hurts me = כּוֹאֵב לִי|Say כּוֹאֵב לִי and then the part: כּוֹאֵב לִי הָרֹאשׁ means “my head hurts.”
@@ -144,6 +155,7 @@ B כּוֹאֵב לִי הָרֹאשׁ|My head hurts
 A גַּם הָאַף?|Your nose too?
 B לֹא, רַק הָרֹאשׁ|No, only my head
 A בּוֹאִי, תִּשְׁתִּי מַיִם|Come, drink some water
+B תּוֹדָה, אֲנִי רוֹצָה מַיִם|Thank you, I want water
 T “Ayil says”: play Simon Says with parts of the body in Hebrew.
 # Food|אֹכֶל|Ask for food and say what you want
 G I want = אֲנִי רוֹצֶה, אֲנִי רוֹצָה|“He” says אֲנִי רוֹצֶה (rotzeh) and “she” says אֲנִי רוֹצָה (rotzah). The letters are the same.
@@ -164,6 +176,7 @@ B אֲנִי רוֹצֶה תַּפּוּחַ|I want an apple
 A וּמָה לִשְׁתּוֹת?|And what to drink?
 B מַיִם, בְּבַקָּשָׁה|Water, please
 A בְּתֵאָבוֹן!|Enjoy your meal!
+B תּוֹדָה אַבָּא, זֶה טָעִים!|Thank you, Father, it is tasty!
 T Play store: one child is the seller and the others ask “ani rotzeh…” or “ani rotzah…”
 # At home|בַּבַּיִת|Say where people and things are
 G In the = בַּ|Add בַּ to the front of the word: מִטְבָּח is a kitchen and בַּמִּטְבָּח is “in the kitchen.” אֵיפֹה means “where.”
@@ -184,6 +197,7 @@ B אִמָּא בַּמִּטְבָּח|Mother is in the kitchen
 A וְאֵיפֹה הַחָתוּל?|And where is the cat?
 B הַחָתוּל עַל הַמִּטָּה!|The cat is on the bed!
 A אוֹי, חָתוּל!|Oh no, cat!
+B הוּא אוֹהֵב אֶת הַמִּטָּה!|He likes the bed!
 T Hide a toy in the room. The class asks “eifo…?” and the hider answers “ba…”
 # How do you feel?|מָה שְׁלוֹמְךָ|Ask how someone is and answer
 G He-words and she-words|Describing words change for “she,” usually with ה at the end: שָׂמֵחַ, שְׂמֵחָה. עָיֵף, עֲיֵפָה.
@@ -204,6 +218,7 @@ B אֲנִי קְצָת עָיֵף|I am a little tired
 A אַתָּה רָעֵב?|Are you hungry?
 B כֵּן, וְגַם צָמֵא|Yes, and also thirsty
 A בּוֹא, יֵשׁ תַּפּוּחַ וּמַיִם|Come, there is an apple and water
+B תּוֹדָה, אַתָּה חָבֵר טוֹב|Thank you, you are a good friend
 T Feelings faces: make a face, and the class says how you feel in Hebrew.
 `,
 2: `
@@ -249,6 +264,7 @@ B קַר וְיֵשׁ גֶּשֶׁם|It’s cold and there is rain
 A אֵיפֹה הַמִּטְרִיָּה?|Where is the umbrella?
 B הִיא פֹּה, בַּתִּיק|It’s here, in the bag
 A יֹפִי, בּוֹא נֵצֵא|Great, let’s go out
+B חַכֵּה, הַמְּעִיל שֶׁלִּי בַּחֶדֶר|Wait, my coat is in the room
 T Weather reporter: each day one child stands at the window and tells the class the weather in Hebrew.
 # Clothes|בְּגָדִים|Say what you are wearing
 G He wears, she wears|“He” says אֲנִי לוֹבֵשׁ and “she” says אֲנִי לוֹבֶשֶׁת. Many action words change this way.
@@ -270,6 +286,7 @@ B אֲנִי לוֹבֶשֶׁת שִׂמְלָה וּמְעִיל|I’m wearing 
 A וְאֵיפֹה הַנַּעֲלַיִם?|And where are the shoes?
 B הַנַּעֲלַיִם לְיַד הַדֶּלֶת|The shoes are next to the door
 A מְצֻיָּן!|Excellent!
+B תּוֹדָה אִמָּא, אֲנִי מוּכָנָה|Thank you, Mother, I am ready
 T Dress a paper doll or a felt board: the class tells you in Hebrew what to put on.
 # Let’s play|בּוֹאוּ נְשַׂחֵק|Invite a friend to play
 G I play, I run|Say אֲנִי and the action word: אֲנִי רָץ, אֲנִי קוֹפֵץ. The same word means “I run” and “I am running.”
@@ -291,6 +308,7 @@ B כֵּן! בְּמָה נְשַׂחֵק?|Yes! What will we play?
 A בְּכַדּוּר, בַּגִּנָּה|Ball, in the garden
 B יֹפִי, אֲנִי רָץ מַהֵר!|Great, I run fast!
 A גַּם אֲנִי!|Me too!
+B יֹפִי, בּוֹא נִקְרָא גַּם לְדָנִי|Great, let’s call Danny too
 T Action game: the teacher calls out an action in Hebrew and everyone does it until she says “dai!” (stop).
 # Shabbat and holidays|שַׁבָּת וְחַגִּים|Talk about Shabbat and wish someone a good holiday
 G The = הַ|Add הַ to the front of a word: נֵר is a candle and הַנֵּר is “the candle.”
@@ -360,6 +378,7 @@ B הַשָּׁעָה אַרְבַּע וָרֶבַע|It’s a quarter past four
 A מָתַי מַתְחִיל הַחוּג?|When does the club begin?
 B הַחוּג מַתְחִיל בְּאַרְבַּע וָחֵצִי|The club begins at half past four
 A יֹפִי, יֵשׁ לָנוּ זְמַן|Great, we have time
+B אָז בּוֹאִי נֵלֵךְ לְאַט|So let’s walk slowly
 T Human clock: two children are the hands. The class says the time they make.
 # My neighborhood|הַשְּׁכוּנָה שֶׁלִּי|Ask for directions and give them
 G Turn! Go!|To tell someone what to do, masculine: לֵךְ, פְּנֵה. Feminine: לְכִי, פְּנִי.
@@ -382,6 +401,7 @@ B לֵךְ יָשָׁר, וְאָז שְׂמֹאלָה|Go straight, and then lef
 A זֶה רָחוֹק?|Is it far?
 B לֹא, זֶה קָרוֹב. חָמֵשׁ דַּקּוֹת|No, it’s near. Five minutes
 A תּוֹדָה רַבָּה!|Thank you very much!
+B אֵין בְּעַד מָה, שַׁבָּת שָׁלוֹם!|You’re welcome, Shabbat shalom!
 T Make a town from desks. One student gives directions and a partner follows them.
 # My friend|הֶחָבֵר שֶׁלִּי|Describe a person
 G Matching words|A describing word matches its person: חָבֵר טוֹב, חֲבֵרָה טוֹבָה, חֲבֵרִים טוֹבִים, חֲבֵרוֹת טוֹבוֹת.
@@ -475,6 +495,7 @@ B אֲנִי הוֹלֶכֶת לַמַּאֲפִיָּה|I’m going to the bake
 A הִיא פְּתוּחָה עַכְשָׁו?|Is it open now?
 B כֵּן, הִיא פְּתוּחָה עַד שֵׁשׁ|Yes, it’s open until six
 A אֲנִי בָּאָה אִתָּךְ|I’m coming with you
+B מְצֻיָּן, בּוֹאִי נֵלֵךְ יַחַד|Excellent, let’s go together
 T Draw a map of your own city with eight places labeled in Hebrew, and explain it to a partner.
 # Getting around|תַּחְבּוּרָה|Take a bus and ask where to get off
 G From … to … = מִ… לְ|מִתֵּל אָבִיב לִירוּשָׁלַיִם is “from Tel Aviv to Jerusalem.”
@@ -543,6 +564,7 @@ B לֹא כָּל כָּךְ. אֶפְשָׁר לַחֲזֹר?|Not really. Can y
 A בֶּטַח. מָתַי הַמִּבְחָן?|Of course. When is the test?
 B הַמִּבְחָן בְּיוֹם חֲמִישִׁי|The test is on Thursday
 A תְּשׁוּבָה נְכוֹנָה!|Correct answer!
+B תּוֹדָה, עַכְשָׁו אֲנִי מְבִינָה|Thank you, now I understand
 T Write a class schedule in Hebrew and ask each other when each lesson is.
 `,
 5: `
@@ -567,6 +589,7 @@ B לָמַדְתִּי וְאַחַר כָּךְ שִׂחַקְתִּי|I learne
 A כָּתַבְתָּ אֶת הַשִּׁעוּרִים?|Did you write your homework?
 B כֵּן, כְּבָר כָּתַבְתִּי הַכֹּל|Yes, I already wrote everything
 A אֵיזֶה יֹפִי!|How nice!
+B עַכְשָׁו אֶפְשָׁר לָצֵאת הַחוּצָה?|Now may I go outside?
 T Two truths and one made-up story: say three things you did yesterday, and the class finds the one that didn’t happen.
 # A trip|טִיּוּל|Tell about a trip
 G We did = נוּ|For “we” in the past add נוּ: הָלַכְנוּ, רָאִינוּ, אָכַלְנוּ.
@@ -635,6 +658,7 @@ B כֵּן! מָתַי הַמְּסִבָּה?|Yes! When is the party?
 A בְּיוֹם רִאשׁוֹן בְּחָמֵשׁ|On Sunday at five
 B אֲנִי בָּאָה! מָה לְהָבִיא?|I’m coming! What should I bring?
 A רַק חִיּוּךְ!|Only a smile!
+B אָבִיא חִיּוּךְ וְגַם עוּגָה|I’ll bring a smile and also a cake
 T Write an invitation in Hebrew to a classmate and answer the one you get.
 # At the restaurant|בַּמִּסְעָדָה|Order a meal
 G I would like = הָיִיתִי רוֹצֶה|A polite way to ask. “He” says הָיִיתִי רוֹצֶה and “she” says הָיִיתִי רוֹצָה.

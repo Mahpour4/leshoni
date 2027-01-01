@@ -302,23 +302,15 @@ function sentencesLesson(grade, unit, n, bank) {
     passive("learn", { cue: "More sentences", prompt: unit.title, explain: "Read each one out loud. What does it say?", lines: second }), ...ask(second, again), ...(odd ? [{ correct: 0, ...odd }] : [])
   ];
 }
-// Two of the part's three conversations. The learner is the second person, and every reply is a question: put its words in order, or
-// choose it. The conversation so far is on the screen, and the reply goes into it. Then two of the other person's lines are asked about,
-// and sentences from the part before.
+// Two of the part's three conversations, where the learner is the second person (modern-talks.js). After each one, two of the other person's
+// lines are asked about, and at the end come sentences from the part before.
 function talkLesson(grade, unit, n) {
   const { units } = modernCourses[grade];
   const pool = linesOf([...units, ...(grade ? modernCourses[grade - 1].units : [])]);
   const talks = nextTurn(`t-${grade}-${n}`, unit.talks, 2), asked = new Set();
   const once = ([he]) => { const plain = tokensOf(plainHebrew(he)).join(" "); return !asked.has(plain) && asked.add(plain); };
-  let turn = Math.round(Math.random());
   const rounds = talks.map(({ people, talk }) => {
-    const replies = talk.flatMap((line, i) => {
-      if (line.who !== "B") return [];
-      const long = tokensOf(line.he).length, fits = long >= 3 && long <= 8;
-      turn += 1;
-      const order = fits && typeOn("order") && (turn % 2 || !typeOn("reply"));
-      return [replyQuestion(order, [line.he, line.en], { people, before: talk.slice(0, i), line, after: talk.slice(i + 1).every(({ who }) => who === "A") ? talk.slice(i + 1) : [] }, pool)];
-    });
+    const replies = talkQuestions(people, talk, `${grade}.${n}.${unit.talks.findIndex((item) => item.talk === talk)}`, grade, pool);
     talk.filter(({ who }) => who === "B").forEach(({ he }) => once([he]));
     const rest = shuffled(talk.filter(({ who }) => who === "A").map(({ he, en }) => [he, en])).filter(once).slice(0, 2);
     const kinds = shuffled(["choice", "phrase", "order", "find"]);
@@ -327,11 +319,6 @@ function talkLesson(grade, unit, n) {
   const before = n ? [grade, n - 1] : grade ? [grade - 1, 4] : [grade, n];
   const review = nextTurn(`r-${grade}-${n}`, modernCourses[before[0]].units[before[1]].lines, 3).filter(once).map((line, i) => lineQuestion(["find", "order", "choice"][i], line, pool));
   return [...rounds.flat(), ...review];
-}
-function replyQuestion(order, line, chat, pool) {
-  const prompt = `Tell ${chat.people[0]}: “${line[1]}”`;
-  const made = order ? sentenceTypes.order(line, pool) : { options: [line, ...unlike(pool, line, 3)].map((item) => item[0]), letters: true, small: true };
-  return { correct: 0, ...made, cue: order ? "Put your answer in order" : "Choose your answer", prompt, term: "", chat, note: `${sentenceNote(line)}<br>Now say it out loud!` };
 }
 function checkLesson(grade) {
   const { units } = modernCourses[grade];
@@ -405,20 +392,29 @@ function tenseTable(entry, tenses) {
 
 /* ---------- The boards of the new kinds: reading, listening and speaking ---------- */
 const wordCardModern = (word) => `<li>${word[5] ? `<span class="meet-picture" aria-hidden="true">${word[5]}</span>` : ""}<b lang="he" dir="rtl">${word[0]}</b>${word[4] ? `<i>${word[4]}</i>` : ""}<span>${meaningOf(word)}</span>${sayButton(word[0])}</li>`;
-// The conversation up to the question: the last three lines (one on a phone), and the place of the learner's own line, which is filled in when it is answered.
-function talkSoFar({ people, before, line, after }) {
-  const bubble = ({ who, he, en }) => `<li class="${who === "B" ? "mine" : ""}"><small>${people[who === "B" ? 1 : 0]}${who === "B" ? " (you)" : ""}</small><b lang="he" dir="rtl">${he}</b><span>${en}</span>${sayButton(he)}</li>`;
-  return `<ol class="talk chat">${before.slice(onPhone() ? -1 : -3).map(bubble).join("")}${answered ? [line, ...after].map(bubble).join("") : `<li class="mine waiting"><small>${people[1]} (you)</small><span aria-label="Your answer goes here">…</span></li>`}</ol>`;
+// Gives the conversation, or the text of a lesson without nekudos, the room that the answers leave. When it is longer than that, it slides up and down, and opens at the last line.
+function fitTalk() {
+  const chat = document.querySelector(".fit-box");
+  if (!chat) return;
+  chat.style.maxHeight = "";
+  const bottom = (selector) => [...document.querySelectorAll(selector)].pop()?.getBoundingClientRect().bottom ?? 0;
+  const bar = document.querySelector(".answer-bar"), pinned = getComputedStyle(bar).position === "fixed";
+  const top = chat.getBoundingClientRect().top + window.scrollY, tall = chat.offsetHeight;
+  const room = pinned && answered ? bar.getBoundingClientRect().top - top - 90 : pinned ? tall - (bottom(".game-tile, .answer-option") + window.scrollY - bar.getBoundingClientRect().top + 8) : tall - (bottom(".check-button") + window.scrollY - window.innerHeight + 14);
+  if (room < tall) chat.style.maxHeight = `${Math.max(pinned ? 130 : 230, room)}px`;
+  const now = chat.querySelector(".gap.now, .filled.now");
+  chat.scrollTop = chat.matches(".talk") ? chat.scrollHeight : now ? now.offsetTop - chat.offsetTop - chat.clientHeight / 2 : 0;
+  chat.classList.toggle("cut", chat.matches(".talk") && chat.scrollHeight > chat.clientHeight + 4);
 }
+window.addEventListener("resize", fitTalk);
 function modernBoard(question) {
   const lineList = (lines) => `<ul class="learn-lines">${lines.map(([he, en]) => `<li><b lang="he" dir="rtl">${he}</b><span>${en}</span>${sayButton(he)}</li>`).join("")}</ul>`;
   if (question.kind === "meet") return `<ul class="meet">${question.words.map(wordCardModern).join("")}</ul>${question.lines?.length ? `<h4 class="meet-lines">In a sentence</h4>${lineList(question.lines)}` : ""}`;
   if (question.kind === "learn") return `<p class="learn-text">${question.explain}</p><ul class="learn-lines">${question.lines.map(([he, en]) => `<li><b lang="he" dir="rtl">${he}</b><span>${en}</span>${sayButton(he)}</li>`).join("")}</ul>`;
-  if (question.kind === "aloud") return aloudBoard(question);
   if (question.kind === "tenses") return tenseTable(question.entry, question.tenses);
   return "";
 }
-const passiveReady = (question) => question.kind === "aloud" ? question.lines.every((_, i) => game.said?.includes(i)) : true;
+const passiveReady = () => true;
 
 /* ---------- Pages ---------- */
 function applySide() {
@@ -614,6 +610,7 @@ document.addEventListener("input", (event) => {
 function handleModernClick(target) {
   const { say: text, modernGrade: grade, plan, modern, entryOpen, side } = target.dataset;
   if (text) { say(text); return true; }
+  if (target.dataset.talkLine) { if (target.parentElement.classList.toggle("open")) say(target.dataset.talkLine); return true; }
   if (side) {
     if (side === state.side) return true;
     leaveQuestion();

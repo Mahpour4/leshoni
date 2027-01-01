@@ -223,7 +223,7 @@ function makeGemaraQuestions(level) {
 let game = {}; // what the learner has done on this question
 function startGame() {
   const question = lesson[questionIndex];
-  if (question.passive && !["say", "aloud"].includes(question.kind)) selectedAnswer = 0;
+  if (question.passive) selectedAnswer = 0;
   game = { said: [], pairs: {}, held: null, order: question.order?.slice(), built: [], sorted: {}, typed: "", picked: [] };
 }
 const tidy = (text) => tokens(text).filter((word) => !["a", "an", "the"].includes(word)).join(" ");

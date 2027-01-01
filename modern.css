@@ -255,3 +255,12 @@
 .college-card.locked { opacity: .7; }
 .meet-lines { margin: 20px 0 8px; font-size: 15px; color: #155a80; }
 @media (max-width: 370px) { .part-card .part-picture { width: 48px; height: 48px; font-size: 25px; } .part-card header { gap: 9px; } .part-ribbon { padding: 3px 8px; gap: 5px; font-size: 12px; } .part-card .teacher-button { right: 10px; padding: 4px 8px; font-size: 11px; } }
+/* The Conversations page */
+.talks-card { margin: 0 0 16px; }
+.talks-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.talks-head h1 { margin: 0; font-size: 28px; }
+.talk-bands { display: flex; gap: 8px; margin-bottom: 14px; }
+.talk-bands .teacher-button { min-width: 92px; min-height: 44px; }
+.talk-card i { font-style: normal; font-size: 28px; line-height: 1.2; }
+.talk-card em { text-align: left; white-space: normal; font-size: 17px; line-height: 1.4; }
+@media (max-width: 760px) { .talks-card { margin-bottom: 10px; padding: 10px 14px; } .talks-card > span:first-child { font-size: 27px; } .talks-head h1 { font-size: 22px; line-height: 1.2; } .talk-bands .teacher-button { flex: 1; min-width: 0; } }

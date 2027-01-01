@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update and add a row to VERSIONS.md, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.36";
+const APP_VERSION = "1.37";
 const APP_UPDATED = "January 1, 2027";
 const courseText = [
   {
@@ -47,7 +47,7 @@ const wordText = [
   { hebrew: "שְׁמַע מִינָּה", transliteration: "shema {minah|minoh||minnoh}", meaning: "infer from this · Gemara" }
 ];
 
-const defaultState = { shasSeen: {}, shasLast: {}, completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, gemaraSeen: {}, tanachSeen: {}, onkelosSefer: "", tanachPick: {}, typesOff: [], raceBest: {}, tanachWords: 1, reportButton: true, side: "lashon", modernStart: 0, dictionarySeen: {}, linesSeen: {}, verbSeen: [], typing: {}, typingFrom: 0, typingHints: true, tznius: "", tzniusWords: "", teacherCode: "" };
+const defaultState = { talksDone: [], shasSeen: {}, shasLast: {}, completed: [], xp: 0, streak: 0, todayXp: 0, todayExercises: 0, todayDate: "", lastVisit: "", unlockedThrough: 0, skipBasics: false, levelsDone: {}, ageGroup: "", grade: "", wording: "standard", sound: true, buttonSound: true, laughSound: true, historyPrompt: -1, unlockAll: false, gridsPassed: [], nikudPassed: [], dikdukSeen: {}, gemaraSeen: {}, tanachSeen: {}, onkelosSefer: "", tanachPick: {}, typesOff: [], raceBest: {}, tanachWords: 1, reportButton: true, side: "lashon", modernStart: 0, dictionarySeen: {}, linesSeen: {}, verbSeen: [], typing: {}, typingFrom: 0, typingHints: true, tznius: "", tzniusWords: "", teacherCode: "" };
 let state = loadState();
 // The order here is the order of the choices inside {a|b|c|d}.
 const pronunciations = ["standard", "ashkenaz", "sephardi", "teimani"];
@@ -542,7 +542,7 @@ function renderComplete() {
   document.getElementById("app-view").className = "view-wrap";
   const count = lesson.length;
   const firstTry = count - missed.length;
-  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : activeCourse.pick || isShas(activeLevel) || isModern(activeCourse) ? `: ${lessonName()}` : activeCourse.levels[activeLevel].challenge ? `, challenge: ${activeCourse.levels[activeLevel].title}` : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="xp-math"><span>Right answers <b>+${lessonXp - BONUS_COINS + lostCoins}</b></span>${lostCoins ? `<span class="lost">${lostCoins === 1 ? "Mistake" : "Mistakes"} <b>−${lostCoins}</b></span>` : ""}<span>Finishing bonus <b>+${BONUS_COINS}</b></span></div><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><p class="total-line">${lostTotal ? `<b>−${lostTotal} XP</b> taken from your total for mistakes. ` : ""}Your total is now <strong>${state.xp} XP</strong>.</p>${isModern(activeCourse) ? `${activeLevel < CHECK_LEVEL ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next step</button> ` : activeLevel === CHECK_LEVEL && modernCourses[activeCourse.gradeIndex + 1] ? `<button class="check-button" data-modern-grade="${activeCourse.gradeIndex + 1}">On to ${gradeTitle(activeCourse.gradeIndex + 1)}</button> ` : `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel}">More</button> `}<button class="check-button quiet" data-modern-grade="${activeCourse.gradeIndex}">Back to ${activeCourse.title}</button>` : isShas(activeLevel) ? shasNextButtons() : activeCourse.pick ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel}">Play again</button> <button class="check-button quiet" data-start="${activeCourse.id}">Pick another</button>` : activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : isHistory(activeCourse) ? `<button class="check-button" data-view="history">Back to the map</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
+  return `<div class="lesson-content simple-card complete-card"><div class="complete-top">${ayilHead("cheering complete-ayil")}${coinStack(lessonXp, BONUS_COINS, .3)}</div><p class="lesson-label">LESSON COMPLETE</p><h1>Look at you, learning!</h1><p>You finished ${activeCourse.title}${activeLevel === null ? "" : activeCourse.pick || isShas(activeLevel) || isModern(activeCourse) ? `: ${lessonName()}` : activeCourse.levels[activeLevel].challenge ? `, challenge: ${activeCourse.levels[activeLevel].title}` : `, level ${activeLevel + 1}`}. ${missed.length ? `You got ${firstTry} of ${count} right the first time, and came back for the rest.` : `You got all ${count} right the first time!`}</p><div class="xp-math"><span>Right answers <b>+${lessonXp - BONUS_COINS + lostCoins}</b></span>${lostCoins ? `<span class="lost">${lostCoins === 1 ? "Mistake" : "Mistakes"} <b>−${lostCoins}</b></span>` : ""}<span>Finishing bonus <b>+${BONUS_COINS}</b></span></div><div class="earned-xp">✦ <span id="coin-tally">+${lessonXp} XP</span></div><p class="total-line">${lostTotal ? `<b>−${lostTotal} XP</b> taken from your total for mistakes. ` : ""}Your total is now <strong>${state.xp} XP</strong>.</p>${activeCourse === talkCourse ? `<button class="check-button" data-talk-topic="${talkAt.topic}">Another conversation</button> <button class="check-button quiet" data-talks="open">Pick a subject</button>` : isModern(activeCourse) ? `${activeLevel < CHECK_LEVEL ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next step</button> ` : activeLevel === CHECK_LEVEL && modernCourses[activeCourse.gradeIndex + 1] ? `<button class="check-button" data-modern-grade="${activeCourse.gradeIndex + 1}">On to ${gradeTitle(activeCourse.gradeIndex + 1)}</button> ` : `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel}">More</button> `}<button class="check-button quiet" data-modern-grade="${activeCourse.gradeIndex}">Back to ${activeCourse.title}</button>` : isShas(activeLevel) ? shasNextButtons() : activeCourse.pick ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel}">Play again</button> <button class="check-button quiet" data-start="${activeCourse.id}">Pick another</button>` : activeLevel !== null && activeLevel + 1 < activeCourse.levels.length ? `<button class="check-button" data-start="${activeCourse.id}" data-level="${activeLevel + 1}">Next level</button> <button class="check-button quiet" data-action="home">Back to learning</button>` : isHistory(activeCourse) ? `<button class="check-button" data-view="history">Back to the map</button>` : `<button class="check-button" data-action="home">Back to learning</button>`}</div>`;
 }
 // A page can stay open for days, so it looks for a new version by itself: when it comes back to the front, and when a lesson is over. It opens
 // the new version on the main page only, never in the middle of a lesson. Progress is saved on the device and stays.
@@ -579,6 +579,7 @@ function render() {
   else if (activeView === "leagues") root.innerHTML = renderLeagues();
   else if (activeView === "profile") root.innerHTML = renderProfile();
   else if (activeView === "modern-grade") root.innerHTML = renderModernGrade();
+  else if (activeView === "talks") root.innerHTML = renderTalks();
   else if (activeView === "plans") root.innerHTML = renderPlans();
   else if (activeView === "dictionary") root.innerHTML = renderDictionary();
   else if (activeView === "typing") root.innerHTML = renderTyping();
@@ -593,7 +594,7 @@ function render() {
   startPoses();
 }
 function startLesson(id, level = null) {
-  const course = [...courses, ...historyUnits, ...modernCourses].find((item) => item.id === id);
+  const course = [...courses, ...historyUnits, ...modernCourses, talkCourse].find((item) => item.id === id);
   if (!course) return;
   document.getElementById("history-dialog").close();
   const index = courses.indexOf(course);
@@ -611,6 +612,7 @@ function startLesson(id, level = null) {
     return;
   }
   if (isShas(level) && level !== "common" && !gemaraShas[shasPlace(level).id]) { loadShas(shasPlace(level).id, () => startLesson(id, level)); return; }
+  if (course === talkCourse && !talkBank) { loadTalks(() => startLesson(id, level)); return; }
   if (isModern(course) && !dictionary) { loadDictionary(() => startLesson(id, level)); return; }
   if (isModern(course) && (level === null || !levelOpen(course, level))) { modernGrade = course.gradeIndex; setActiveView("modern-grade"); return; }
   if (course.levels && (level === null || !levelOpen(course, level))) {
@@ -625,7 +627,7 @@ function startLesson(id, level = null) {
   if (id === "keriah") { openKeriahLevel(level); return; }
   if (id === "dikduk" && !dikdukReady) { openDikduk(level); return; }
   if (isModern(course)) modernGrade = course.gradeIndex;
-  activeView = isModern(course) ? "modern-grade" : isHistory(course) ? "history" : isShas(level) ? "shas" : course.pick ? "tanach" : course.levels ? "levels" : "home";
+  activeView = course === talkCourse ? "talks" : isModern(course) ? "modern-grade" : isHistory(course) ? "history" : isShas(level) ? "shas" : course.pick ? "tanach" : course.levels ? "levels" : "home";
   openUnit = course;
   activeCourse = course;
   activeLevel = level;
@@ -710,6 +712,7 @@ function nextQuestion() {
       if (courses.includes(activeCourse) && courses.indexOf(activeCourse) <= state.unlockedThrough) state.unlockedThrough = Math.max(state.unlockedThrough, courses.indexOf(activeCourse) + 1);
     }
     if (isShas(activeLevel)) finishShas();
+    if (activeCourse === talkCourse) finishTalk();
     earnXp(BONUS_COINS);
     recordLessonDay();
     saveState();

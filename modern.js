@@ -302,6 +302,14 @@ function sentencesLesson(grade, unit, n, bank) {
     passive("learn", { cue: "More sentences", prompt: unit.title, explain: "Read each one out loud. What does it say?", lines: second }), ...ask(second, again), ...(odd ? [{ correct: 0, ...odd }] : [])
   ];
 }
+// One conversation: the learner's replies, and then two of the other person's lines.
+function talkRound({ people, talk }, id, grade, pool, once) {
+  const replies = talkQuestions(people, talk, id, grade, pool);
+  talk.filter(({ who }) => who === "B").forEach(({ he }) => once([he]));
+  const rest = shuffled(talk.filter(({ who }) => who === "A").map(({ he, en }) => [he, en])).filter(once).slice(0, 2);
+  const kinds = shuffled(["choice", "phrase", "order", "find"]);
+  return [...replies, ...rest.map((line, i) => lineQuestion(kinds[i], line, pool))];
+}
 // Two of the part's three conversations, where the learner is the second person (modern-talks.js). After each one, two of the other person's
 // lines are asked about, and at the end come sentences from the part before.
 function talkLesson(grade, unit, n) {
@@ -309,13 +317,7 @@ function talkLesson(grade, unit, n) {
   const pool = linesOf([...units, ...(grade ? modernCourses[grade - 1].units : [])]);
   const talks = nextTurn(`t-${grade}-${n}`, unit.talks, 2), asked = new Set();
   const once = ([he]) => { const plain = tokensOf(plainHebrew(he)).join(" "); return !asked.has(plain) && asked.add(plain); };
-  const rounds = talks.map(({ people, talk }) => {
-    const replies = talkQuestions(people, talk, `${grade}.${n}.${unit.talks.findIndex((item) => item.talk === talk)}`, grade, pool);
-    talk.filter(({ who }) => who === "B").forEach(({ he }) => once([he]));
-    const rest = shuffled(talk.filter(({ who }) => who === "A").map(({ he, en }) => [he, en])).filter(once).slice(0, 2);
-    const kinds = shuffled(["choice", "phrase", "order", "find"]);
-    return [...replies, ...rest.map((line, i) => lineQuestion(kinds[i], line, pool))];
-  });
+  const rounds = talks.map((item) => talkRound(item, `${grade}.${n}.${unit.talks.indexOf(item)}`, grade, pool, once));
   const before = n ? [grade, n - 1] : grade ? [grade - 1, 4] : [grade, n];
   const review = nextTurn(`r-${grade}-${n}`, modernCourses[before[0]].units[before[1]].lines, 3).filter(once).map((line, i) => lineQuestion(["find", "order", "choice"][i], line, pool));
   return [...rounds.flat(), ...review];
@@ -437,7 +439,7 @@ function renderModernHome() {
     const [x0, y0] = route[i].split(" ").map(Number), [x1, y1] = point.split(" ").map(Number);
     return `${path} C${x0} ${(y0 + y1) / 2} ${x1} ${(y0 + y1) / 2} ${x1} ${y1}`;
   }, `M${route[0]}`);
-  return `<section class="modern-head"><div><p class="eyebrow">MODERN HEBREW · עִבְרִית</p><h1>Speak your way through Israel</h1><p>Every lesson is a city. Learn the words, build sentences, talk, and travel on.</p></div><button class="check-button" data-modern-grade="${now}">${levelsDone(modernCourses[now]).length ? "Keep going" : "Start"}: ${gradeTitle(now)}</button></section>
+  return `<section class="modern-head"><div><p class="eyebrow">MODERN HEBREW · עִבְרִית</p><h1>Speak your way through Israel</h1><p>Every lesson is a city. Learn the words, build sentences, talk, and travel on.</p></div><button class="check-button" data-modern-grade="${now}">${levelsDone(modernCourses[now]).length ? "Keep going" : "Start"}: ${gradeTitle(now)}</button></section>${talksCard()}
     <div class="land-map"><div class="land-sheet">
       <img src="israel-map.png" width="${MAP_SIZE[0]}" height="${MAP_SIZE[1]}" alt="Illustrated map of Israel" onload="centerMap(this)" />
       <svg viewBox="0 0 ${MAP_SIZE.join(" ")}" aria-hidden="true"><path d="${curve}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/><path d="${curve}" fill="none" stroke="#155a80" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round"/></svg>
@@ -609,6 +611,7 @@ document.addEventListener("input", (event) => {
 /* ---------- Clicks ---------- */
 function handleModernClick(target) {
   const { say: text, modernGrade: grade, plan, modern, entryOpen, side } = target.dataset;
+  if (handleTalksClick(target)) return true;
   if (text) { say(text); return true; }
   if (target.dataset.talkLine) { if (target.parentElement.classList.toggle("open")) say(target.dataset.talkLine); return true; }
   if (side) {

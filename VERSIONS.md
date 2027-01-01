@@ -29,7 +29,8 @@ Times are New York time.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
-| **1.36** | Jan 1, 2027 | this commit | Rashi & Gemara phrases, daf by daf: the page with all the lines to read is gone. Every line is now a question of its own: read it, tap a word to see what it means, and choose what the line says. Five mixed questions follow. The dapim to pick from run from right to left. On a phone these lessons fill the screen, as on the Modern side. |
+| **1.37** | Jan 1, 2027 | this commit | Modern Hebrew: a Conversations page, opened from the map, with 1,008 conversations of six or eight lines. 798 are new (`modern-talk-bank.js`: 121 scripts, each with several sets of words) and 210 are the ones of the lessons. 18 subjects, three degrees of difficulty and “Surprise me.” A conversation does not come back until the others of its subject are done. |
+| 1.36 | Jan 1, 2027, 02:09 | `9f9b5be` | Rashi & Gemara phrases, daf by daf: the page with all the lines to read is gone. Every line is now a question of its own: read it, tap a word to see what it means, and choose what the line says. Five mixed questions follow. The dapim to pick from run from right to left. On a phone these lessons fill the screen, as on the Modern side. |
 | 1.35 | Jan 1, 2027, 01:54 | `d926660` | Partly right answers, on both sides: one word of a sentence out of place counts, and an answer that is at least half right costs nothing and comes back later. The tiles and pairs that are right are green. In Modern Hebrew a word such as גם can stand in another place. In conversations, what the other person says fits what the learner said, and choosing an answer is never wrong. |
 | 1.34 | Jan 1, 2027, 01:46 | `6504930` | Modern conversations: all 210 have six lines, and the whole conversation stays on the screen. The learner can answer freely (`modern-talks.js`): no answer is wrong, the other person answers even a surprising one, and the conversation comes back. “Without nekudos” is now sentences and paragraphs in Hebrew with some of the words in English: the learner picks the Hebrew word from a list. The website opens a new version by itself, on the main page. |
 | 1.33 | Jan 1, 2027, 01:18 | `53b579a` | Modern Hebrew on a phone (`modern-phone.css`): a lesson fills the screen, with the button always at the bottom; typing has a phone keyboard; the map, lesson page, plans and dictionary are tighter. Conversations: every reply is now a question, to put in order or to choose, in place of reading the whole conversation. Hebrew options show a question mark on the right side. |
@@ -86,7 +87,7 @@ The app's question log (Settings, Question log) gives a list of questions with "
 | Modern Hebrew lesson plans (words, sentences, conversations) | `modern-plans-1.js` (K to 5), `modern-plans-2.js` (6 to 12), `modern-plans-3.js` (college), `modern-more.js` (more sentences and conversations) |
 | Modern Hebrew dictionary and verb forms | `dictionary.js` |
 | Modern Hebrew questions, map and pages | `modern.js` |
-| Modern Hebrew conversations | `modern-talks.js` (free answers, drawing), `modern-plans-1.js` to `-3.js` and `modern-more.js` (the lines) |
+| Modern Hebrew conversations | `modern-talks.js` (free answers, drawing), `modern-plans-1.js` to `-3.js` and `modern-more.js` (the lines of the lessons), `modern-talk-bank.js` (the Conversations page; add new ones at the end) |
 | Modern Hebrew on a phone | `modern-phone.css` |
 | Reading without nekudos | `modern-reading.js` |
 | Typing course | `typing.js` (levels), `typing-stories.js` (stories and college words) |

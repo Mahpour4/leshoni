@@ -213,7 +213,7 @@ const otherAnswers = new Map(`0.0.0|שָׁלוֹם! מָה שְׁלוֹמְךָ?
 13.4.1|אֲנִי תָּמִיד מִתְבַּלְבֵּל בֵּינֵיהֶם|I always confuse them|חַפֵּשׂ אֶת הַמִּלָּה כְּמוֹ. מָה הִיא עוֹשָׂה?|Look for the word “like.” What does it do?
 13.4.2|הוּא הִשְׁאִיר אוֹתִי עִם שְׁאֵלוֹת|It left me with questions|גַּם אוֹתִי! הִיא סָלְחָה לָהּ אוֹ לֹא?|Me too! Did she forgive her or not?`.split("\n").map((line) => { const [id, ...parts] = line.split("|"); return [id, parts]; }));
 
-const womenInTalks = ["נוֹעָה", "מִרְיָם", "רִבְקָה", "חַנָּה", "שָׂרָה", "רוּת", "אִמָּא", "סַבְתָּא", "הַמּוֹרָה", "הַפְּקִידָה", "הַפָּקִידָה", "הַמַּדְרִיכָה", "הַסַּפְרָנִית", "הַמּוֹכֶרֶת", "הַמֶּלְצָרִית", "הָרַכֶּזֶת", "הַמְּנַהֶלֶת", "אִמָּא שֶׁל אֲרִי"];
+const womenInTalks = ["נוֹעָה", "מִרְיָם", "רִבְקָה", "חַנָּה", "שָׂרָה", "רוּת", "אִמָּא", "סַבְתָּא", "הַמּוֹרָה", "הַפְּקִידָה", "הַפָּקִידָה", "הַמַּדְרִיכָה", "הַסַּפְרָנִית", "הַמּוֹכֶרֶת", "הַמֶּלְצָרִית", "הָרַכֶּזֶת", "הַמְּנַהֶלֶת", "הַשְּׁכֵנָה", "דִּינָה", "לֵאָה", "אֶסְתֵּר", "תָּמָר", "הַמַּרְצָה", "הַמְּרַאֲיֶנֶת", "הַמּוֹקְדָנִית", "הָאִשָּׁה", "אִמָּא שֶׁל אֲרִי"];
 const isWoman = (name) => womenInTalks.includes(name);
 // Answers that fit anywhere, each with what the other person says: to a question, and to something that is not a question.
 function anyAnswer([them, you], said) {
@@ -319,4 +319,78 @@ function talkSoFar(chat) {
   const bubble = ({ who, he, en }, past) => `<li class="${who === "B" ? "mine" : ""} ${past ? "past" : ""}"><button class="talk-line" data-talk-line="${escapeText(he)}"><small>${people[who === "B" ? 1 : 0]}${who === "B" ? " (you)" : ""}</small><b lang="he" dir="rtl">${he}</b><span>${en}</span></button>${sayButton(he)}</li>`;
   const now = answered ? chat.said : [], last = chat.before.length - 1;
   return `<ol class="talk chat fit-box">${chat.before.map((line, i) => bubble(line, answered || i < last)).join("")}${now.map((line) => bubble(line, false)).join("")}${answered ? "" : `<li class="mine waiting"><small>${people[1]} (you)</small><span aria-label="Your answer goes here">…</span></li>`}</ol>`;
+}
+
+/* ---------- The Conversations page: the whole bank (modern-talk-bank.js) and the conversations of the lessons ---------- */
+const talkBands = [["Easy", 3], ["Middle", 6], ["Hard", 14]]; // the name, and the last level of it
+const bandOf = (level) => talkBands.findIndex(([, last]) => level <= last);
+const LESSON_TALKS = "lessons", TALKS_IN_ALL = 1008;
+let talkBank = null; // scripts: { id, topic, level, title, talks: [{ id, people, talk }] }
+let talkAt = { band: -1, topic: "", now: null };
+function loadTalks(then) {
+  if (talkBank) { then(); return; }
+  const script = document.createElement("script");
+  script.src = `modern-talk-bank.js?v=${APP_VERSION}`;
+  script.onload = () => { talkBank ||= readTalks(); then(); };
+  script.onerror = () => showToast("The conversations did not load. Check the internet connection and try again.");
+  document.head.append(script);
+}
+function readTalks() {
+  const scripts = talkBankText.split(/^#/m).filter(Boolean).map((block, s) => {
+    const [head, ...lines] = block.trim().split("\n"), [topic, level, title] = head.split("|");
+    const body = lines.filter((line) => line[0] !== "*");
+    const talks = lines.filter((line) => line[0] === "*").map((line, v) => {
+      const words = line.slice(1).split("|");
+      const [people, ...said] = body.map((item) => [item[0], item.slice(2).replace(/\{(\d+)\}/g, (_, i) => words[i]).split("|")]);
+      const id = `b${s}.${v}`, line_ = (who) => said.find((item) => item[0] === who)[1];
+      otherAnswers.set(id, [...line_("O"), ...line_("R")]);
+      return { id, people: people[1], talk: said.filter(([who]) => who === "A" || who === "B").map(([who, [he, en]]) => ({ who, he, en })) };
+    });
+    return { id: `b${s}`, topic, level: Number(level), title, talks };
+  });
+  modernCourses.forEach((course, g) => course.units.forEach((unit, n) => scripts.push({ id: `${g}.${n}`, topic: LESSON_TALKS, level: g + 1, title: unit.title, talks: unit.talks.map(({ people, talk }, k) => ({ id: `${g}.${n}.${k}`, people, talk })) })));
+  return scripts;
+}
+const talkHeard = (id) => state.talksDone.includes(id);
+const talkScripts = (topic = "") => talkBank.filter((script) => bandOf(script.level) === talkAt.band && (!topic || script.topic === topic));
+// The next conversation: a script that did not come up lately and still has something new in it, and the next conversation of that script.
+function nextTalk(topic) {
+  const scripts = talkScripts(topic), fresh = scripts.filter((script) => script.talks.some(({ id }) => !talkHeard(id)));
+  const from = fresh.length ? fresh : scripts, turns = state.linesSeen.talks || [];
+  const script = shuffled(from).sort((a, b) => turns.indexOf(a.id) - turns.indexOf(b.id))[0];
+  state.linesSeen = { ...state.linesSeen, talks: [...turns.filter((id) => id !== script.id), script.id] };
+  const talks = script.talks.filter(({ id }) => !talkHeard(id));
+  return { script, talk: shuffled(talks.length ? talks : script.talks)[0] };
+}
+const talkCourse = {
+  id: "talks", modern: true, title: "Conversations", icon: "💬", units: [], get gradeIndex() { return modernCurrent(); },
+  levels: [{ get title() { return talkAt.now?.script.title || ""; } }],
+  makeLesson() {
+    talkAt.now = nextTalk(talkAt.topic);
+    const { script, talk } = talkAt.now, asked = new Set();
+    const pool = talkBank.filter((other) => Math.abs(other.level - script.level) < 2).flatMap((other) => other.talks.slice(0, 2).flatMap((item) => item.talk.map(({ he, en }) => [he, en])));
+    return talkRound(talk, talk.id, script.level - 1, pool, ([he]) => { const plain = plainHebrew(he); return !asked.has(plain) && asked.add(plain); });
+  }
+};
+function finishTalk() { const { id } = talkAt.now.talk; if (!talkHeard(id)) state.talksDone = [...state.talksDone, id]; }
+// On the map page.
+function talksCard() { return `<button class="simple-card college-card talks-card" data-talks="open"><span aria-hidden="true">💬</span><span><strong>Conversations</strong><small>${TALKS_IN_ALL.toLocaleString("en-US")} to choose from${state.talksDone.length ? ` · ${state.talksDone.length} done` : ", on every subject"}</small></span><b lang="he" dir="rtl">שִׂיחוֹת</b></button>`; }
+function renderTalks() {
+  document.getElementById("app-view").className = "view-wrap talks-view";
+  const head = (body) => `<section class="talks-head"><div><p class="eyebrow">CONVERSATIONS · שִׂיחוֹת</p><h1>What shall we talk about?</h1></div><button class="guide-button" data-view="home">Map</button></section>${body}`;
+  if (!talkBank) { loadTalks(() => { if (activeView === "talks" && !activeCourse) render(); }); return head("<p>Opening…</p>"); }
+  if (talkAt.band < 0) talkAt.band = bandOf(modernCurrent() + 1);
+  const card = (topic, picture, name, he) => {
+    const ids = talkScripts(topic).flatMap(({ talks }) => talks.map(({ id }) => id)), heard = ids.filter(talkHeard).length;
+    return ids.length ? `<button class="tanach-card talk-card ${heard === ids.length ? "done" : ""}" data-talk-topic="${topic}"><i aria-hidden="true">${picture}</i><strong>${name}</strong><em lang="he" dir="rtl">${he}</em><span>${heard ? `${heard} of ${ids.length} done${heard === ids.length ? " ✓" : ""}` : `${ids.length} conversations`}</span></button>` : "";
+  };
+  return head(`<div class="talk-bands" role="group" aria-label="How hard">${talkBands.map(([name], i) => `<button class="teacher-button ${i === talkAt.band ? "selected" : ""}" data-talk-band="${i}" aria-pressed="${i === talkAt.band}">${name}</button>`).join("")}</div>
+    <div class="tanach-cards"><button class="tanach-card mix talk-any" data-talk-topic=""><strong>🎲 Surprise me</strong><span>A conversation about anything</span></button>${talkTopics.map(([picture, name, he], i) => card(String(i), picture, name, he)).join("")}${card(LESSON_TALKS, "🗺️", "From the lessons", "מֵהַשִּׁעוּרִים")}</div>`);
+}
+function handleTalksClick(target) {
+  const { talks, talkTopic, talkBand } = target.dataset;
+  if (talks === "open") { activeCourse = null; setActiveView("talks"); window.scrollTo(0, 0); return true; }
+  if (talkBand !== undefined) { talkAt.band = Number(talkBand); render(); document.querySelector(`[data-talk-band="${talkBand}"]`).focus({ preventScroll: true }); return true; }
+  if (talkTopic !== undefined) { talkAt.topic = talkTopic; startLesson("talks", 0); window.scrollTo(0, 0); return true; }
+  return false;
 }

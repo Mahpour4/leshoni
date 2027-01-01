@@ -117,8 +117,15 @@ function makeShasLesson(level) {
   // A daf goes in the order of the page. Two or three that would be left over join the last lesson.
   const now = fresh.length <= PART + 3 ? fresh.slice() : fresh.slice(0, PART);
   for (const phrase of shuffled(phrases)) { if (now.length >= 4) break; if (!now.includes(phrase)) now.push(phrase); }
-  const page = { correct: 0, passive: true, kind: "daf", cue: level === "common" ? "Read the phrases" : "Read the Gemara", prompt: level === "common" ? "Common phrases" : `Daf ${dafName(daf)}`, term: "", options: [], lines: now, shas: fresh.length === phrases.length && seen.length ? [] : seen, note: "" };
-  return [page, ...makePhraseQuestions(now, near)];
+  const shas = fresh.length === phrases.length && seen.length ? [] : seen; // what came up before this lesson
+  if (level === "common") return [{ correct: 0, passive: true, kind: "daf", cue: "First, learn them", prompt: "Read these phrases out loud. The questions come next.", term: "", options: [], lines: now, shas, note: "" }, ...makePhraseQuestions(now, near)];
+  // Every line of the daf is a question by itself, in the order of the page, and a tap on a word tells what it means. Then mixed practice.
+  const lines = now.map((phrase, i) => ({ correct: 0, line: phrase, shown: [], shas, cue: `Line ${i + 1} of ${now.length}`, prompt: "What does this line of Gemara say?", term: phraseTerm(phrase), options: [phrase, ...otherPhrases(near, phrase, 2)].map(phraseMeaning), note: `The line says: ${phraseMeaning(phrase)}` }));
+  return [...lines, ...makePhraseQuestions(now, near, Math.min(5, now.length + 1))];
+}
+// The line, word by word. The meaning of a word shows after a tap.
+function lineWords(question) {
+  return `<p class="line-help"><span>Read it out loud.</span> ${question.line.parts.length > 1 ? "Tap a word" : "Tap it"} to see what it means.</p><div class="line-words" lang="he" dir="rtl">${question.line.parts.map(([word, meaning], i) => `<button class="line-word ${question.shown.includes(i) || answered ? "shown" : ""}" data-line-word="${i}" aria-label="${question.shown.includes(i) || answered ? "" : "Show the meaning of "}${word}"><b>${word}</b><small lang="en" dir="ltr">${question.shown.includes(i) || answered ? styleNames(meaning) : "?"}</small></button>`).join("")}</div>`;
 }
 const phraseMeaning = (phrase) => styleNames(phrase.meaning);
 const partLine = (phrase) => phrase.parts.map(([word, meaning]) => `<span class="phrase-part">${hebrewKey(word)} ${styleNames(meaning)}</span>`).join(" ");
@@ -130,16 +137,17 @@ function alikePhrases(a, b) {
   const known = plainText(a.hebrew).replace(/[\u0591-\u05c7]/g, "") === plainText(b.hebrew).replace(/[\u0591-\u05c7]/g, "");
   return known || both / Math.min(one.size, two.size) > .74;
 }
-function makePhraseQuestions(now, near) {
-  const others = (phrase, count) => {
-    const picked = [];
-    const sizes = (other) => Math.abs(other.words.length - phrase.words.length);
-    for (const other of shuffled(near).sort((a, b) => Math.min(2, sizes(a)) - Math.min(2, sizes(b)))) {
-      if (picked.length === count) break;
-      if ([phrase, ...picked].every((item) => item !== other && !alikePhrases(item, other))) picked.push(other);
-    }
-    return picked;
-  };
+function otherPhrases(near, phrase, count) {
+  const picked = [];
+  const sizes = (other) => Math.abs(other.words.length - phrase.words.length);
+  for (const other of shuffled(near).sort((a, b) => Math.min(2, sizes(a)) - Math.min(2, sizes(b)))) {
+    if (picked.length === count) break;
+    if ([phrase, ...picked].every((item) => item !== other && !alikePhrases(item, other))) picked.push(other);
+  }
+  return picked;
+}
+function makePhraseQuestions(now, near, count = now.length < 4 ? now.length * 2 : Math.max(8, Math.min(10, now.length + 2))) {
+  const others = (phrase, count) => otherPhrases(near, phrase, count);
   const turns = shuffled(now);
   let turn = 0;
   // The next phrase that fits. Each one has its turn before any comes up again.
@@ -196,17 +204,17 @@ function makePhraseQuestions(now, near) {
       return { kind: "match", lines: true, cue: "Matching", prompt: "Match the words of the Gemara to what they say.", term: "", options: [], items: set.map((phrase) => ({ word: phrase.hebrew, answer: phraseMeaning(phrase) })), left: shuffled(set.map((_, i) => i)), right: shuffled(set.map((_, i) => i)), note: set.map((phrase) => `${hebrewKey(phrase.hebrew)} ${phraseMeaning(phrase)}`).join("<br />") };
     }
   };
-  return planTypes(Object.keys(types), now.length < 4 ? now.length * 2 : Math.max(8, Math.min(10, now.length + 2))).map((type) => ({ correct: 0, ...types[type]() }));
+  return planTypes(Object.keys(types), count).map((type) => ({ correct: 0, ...types[type]() }));
 }
 const phraseTerm = (phrase) => `<span class="phrase-term">${phrase.hebrew}</span>`;
-// The lines of the daf, to read before the questions. A tap shows what each word means.
+// The common phrases, to read before the questions.
 function dafBoard(question) {
-  return `<p class="learn-text">Read each line out loud. Tap it to see every word.</p><div class="daf-lines">${question.lines.map((phrase, i) => `<button class="daf-line" data-game="y${i}" aria-expanded="${game.said.includes(i)}"><b lang="he" dir="rtl">${phrase.hebrew}</b><span>${phraseMeaning(phrase)}</span>${game.said.includes(i) && phrase.parts.length > 1 ? `<small class="phrase-parts">${partLine(phrase)}</small>` : ""}</button>`).join("")}</div>`;
+  return `<div class="daf-lines">${question.lines.map((phrase, i) => `<button class="daf-line" data-game="y${i}" aria-expanded="${game.said.includes(i)}"><b lang="he" dir="rtl">${phrase.hebrew}</b><span>${phraseMeaning(phrase)}</span>${game.said.includes(i) && phrase.parts.length > 1 ? `<small class="phrase-parts">${partLine(phrase)}</small>` : ""}</button>`).join("")}</div>`;
 }
 // Called when a lesson is finished: the lines of this lesson do not come up again until the whole daf has.
 function finishShas() {
-  const page = lesson.find((question) => question.kind === "daf");
-  if (page) state.shasSeen = { ...state.shasSeen, [activeLevel]: [...new Set([...page.shas, ...page.lines.map((phrase) => phrase.id)])] };
+  const first = lesson.find((question) => question.shas);
+  if (first) state.shasSeen = { ...state.shasSeen, [activeLevel]: [...new Set([...first.shas, ...(first.lines || lesson.filter((question) => question.line).map((question) => question.line)).map((phrase) => phrase.id)])] };
 }
 
 /* ---------- Keriah from a perek: the words on the reading page ---------- */
@@ -262,13 +270,20 @@ function renderShas() {
     const how = !left ? "✓" : left < all ? `${all - left}/${all}` : "";
     return `<button class="daf-button ${!left ? "done" : left < all ? "part" : ""}" data-start="phrases" data-level="${level}" aria-label="Daf ${dafName(daf)}${!left ? ", done" : left < all ? `, ${all - left} of ${all} lines` : ""}"><b lang="he">${dafName(daf)}</b>${how ? `<small>${how}</small>` : ""}</button>`;
   };
-  return page(title, "Pick a daf. First you read its lines, and then you answer questions about them.", `${next ? `<div class="tanach-cards"><button class="tanach-card mix" data-start="phrases" data-level="${next}"><strong>${started ? "Keep going" : "Start"}: daf ${dafName(shasPlace(next).daf)}</strong><span>${started ? "From where you stopped" : "From the beginning of the masechta"}</span></button></div>` : ""}${perakim(masechta).map((perek, i) => {
+  return page(title, "Pick a daf. You learn it line by line: read a line, tap the words you do not know, and choose what it says.", `${next ? `<div class="tanach-cards"><button class="tanach-card mix" data-start="phrases" data-level="${next}"><strong>${started ? "Keep going" : "Start"}: daf ${dafName(shasPlace(next).daf)}</strong><span>${started ? "From where you stopped" : "From the beginning of the masechta"}</span></button></div>` : ""}${perakim(masechta).map((perek, i) => {
     const mine = dapim.filter((level) => shasPlace(level).perek === i);
     return mine.length ? `<section class="shas-dapim"><h3>${heading(perek, i)}</h3><div>${mine.map(button).join("")}</div></section>` : "";
   }).join("")}`);
 }
 function handleShasClick(target) {
-  const { shasUnit, masechta, perek, shasBack } = target.dataset;
+  const { shasUnit, masechta, perek, shasBack, lineWord } = target.dataset;
+  if (lineWord !== undefined) {
+    const question = lesson[questionIndex], i = Number(lineWord);
+    if (!question?.line || answered) return true;
+    question.shown = question.shown.includes(i) ? question.shown.filter((item) => item !== i) : [...question.shown, i];
+    render();
+    return true;
+  }
   if (shasUnit) openShas(shasUnit);
   else if (masechta) { state.shasLast = { ...state.shasLast, [openUnit.id]: masechta }; saveState(); openShas(openUnit.id, masechta); }
   else if (perek) { if (openUnit.id === "keriah") openKeriahPick(perek); else startLesson(openUnit.id, perek); }

@@ -156,6 +156,7 @@ h1 { margin: 0; color: var(--ink); font-size: clamp(24px, 3vw, 31px); letter-spa
 .check-button:disabled { background: #dce5dc; color: #99a59a; cursor: not-allowed; }
 .feedback { margin-top: 13px; padding: 12px 14px; border-radius: 9px; font-size: 12px; line-height: 1.5; }
 .feedback.good { color: #356e43; background: #edf7ee; }
+.feedback.almost { color: #7a5200; background: #fff3d2; }
 .feedback.try-again { color: #9c554b; background: #fff0ed; }
 .support-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
 .support-card { padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: white; }

@@ -224,6 +224,7 @@ let game = {}; // what the learner has done on this question
 function startGame() {
   const question = lesson[questionIndex];
   if (question.passive) selectedAnswer = 0;
+  if (question.partly) question.partly = question.praise = null;
   game = { said: [], pairs: {}, held: null, order: question.order?.slice(), built: [], sorted: {}, typed: "", picked: [] };
 }
 const tidy = (text) => tokens(text).filter((word) => !["a", "an", "the"].includes(word)).join(" ");
@@ -297,12 +298,43 @@ function meansSame(mine, answer) {
   return a.length === b.length && a.every((word, i) => sameWords(word, b[i]));
 }
 // 0 when the answer is right, 1 when it is wrong, null when it is not finished.
+/* ---------- Partly right answers ---------- */
+// Words that can stand in more than one place of a modern sentence: גם הם and הם גם.
+const freeWords = new Set("גם היום מחר אתמול עכשיו אולי בבקשה כבר תמיד לפעמים פה בבוקר בערב בלילה באמת".split(" "));
+// The places of the tiles that are in the right order with each other: the longest row that goes up.
+function tilesInOrder(question) {
+  const want = question.wide ? question.answerText.split(" ") : clusters(question.answer), used = new Set();
+  const at = game.built.map((i) => { const k = want.findIndex((text, n) => text === question.tiles[i] && !used.has(n)); used.add(k); return k; });
+  const best = at.map(() => 1), from = at.map(() => -1);
+  at.forEach((_, i) => { for (let j = 0; j < i; j += 1) if (at[j] < at[i] && best[j] + 1 > best[i]) { best[i] = best[j] + 1; from[i] = j; } });
+  const row = [];
+  for (let i = best.indexOf(Math.max(...best)); i >= 0; i = from[i]) row.unshift(i);
+  return { at, row };
+}
+// True when the sentence is right with one free word in another place.
+function freeOrder(question) {
+  if (question.kind !== "build" || !question.wide || !isModern(activeCourse) || game.built.length < question.tiles.length) return false;
+  const { at } = tilesInOrder(question);
+  return at.some((_, i) => freeWords.has(plainHebrew(question.tiles[game.built[i]])) && at.filter((_, j) => j !== i).every((place, j, rest) => !j || rest[j - 1] < place));
+}
+// What was right in a wrong answer. “almost”: one word of a sentence is out of place, and it counts. Otherwise at least half is right: it costs
+// nothing, and the question comes back later.
+function partlyRight(question) {
+  const some = (done, all, what) => (done * 2 >= all ? { done, all, what } : null);
+  if (question.kind === "build") {
+    const all = question.tiles.length, done = tilesInOrder(question).row.length;
+    return question.wide && all >= 4 && all - done === 1 ? { almost: true, done, all, what: "words in place" } : all >= 3 ? some(done, all, question.wide ? "words in place" : "letters in place") : null;
+  }
+  if (question.kind === "match") return some(question.items.filter((_, i) => game.pairs[i] === i).length, question.items.length, "matches right");
+  if (question.kind === "sort") return some(question.items.filter((item, i) => game.sorted[i] === item.group).length, question.items.length, "right");
+  return null;
+}
 function gameAnswer(question) {
   if (question.passive) return passiveReady(question) ? 0 : null;
   if (isLetterBoard(question)) return letterAnswer(question);
   if (question.kind === "match") return Object.keys(game.pairs).length < question.items.length ? null : question.items.every((_, i) => game.pairs[i] === i) ? 0 : 1;
   if (question.kind === "swap") return game.order.every((item, i) => item === question.order[i]) ? null : game.order.every((item, i) => item === i) ? 0 : 1;
-  if (question.kind === "build") return game.built.length < question.tiles.length ? null : game.built.map((i) => question.tiles[i]).join("") === question.answer ? 0 : 1;
+  if (question.kind === "build") return game.built.length < question.tiles.length ? null : game.built.map((i) => question.tiles[i]).join("") === question.answer || freeOrder(question) ? 0 : 1;
   if (question.kind === "sort") return Object.keys(game.sorted).length < question.items.length ? null : question.items.every((item, i) => game.sorted[i] === item.group) ? 0 : 1;
   return tidy(game.typed) ? (typedRight(question) ? 0 : 1) : null;
 }
@@ -323,9 +355,10 @@ function gameBoard(question) {
   } else if (question.kind === "sort") {
     board = `<div class="game-sort">${question.items.map((item, i) => `<div><b lang="he" dir="rtl">${item.word}</b><div role="group" aria-label="Group">${question.groups.map((group, n) => `<button class="answer-option ${game.sorted[i] === n ? "selected" : ""} ${answered && (n === item.group || game.sorted[i] === n) ? mark(n === item.group) : ""}" data-game="g${i * 10 + n}" aria-pressed="${game.sorted[i] === n}" ${off}>${group}</button>`).join("")}</div></div>`).join("")}</div>`;
   } else if (question.kind === "build") {
-    const tile = (i, name) => `<button class="game-tile ${name === "u" ? mark(selectedAnswer === 0) : ""}" data-game="${name}${i}" lang="he" ${off}>${question.tiles[i]}</button>`;
-    board = `<div class="game-build ${question.wide ? "wide-tiles" : ""}" dir="rtl"><div class="game-slots" aria-label="Your word">${question.tiles.map((_, place) => (place < game.built.length ? tile(game.built[place], "u") : `<span class="game-slot"></span>`)).join("")}</div>
-      <div class="game-tiles" aria-label="Letters">${question.tiles.map((_, i) => (game.built.includes(i) ? `<span class="game-slot used"></span>` : tile(i, "t"))).join("")}</div></div>`;
+    const good = answered && selectedAnswer !== 0 ? tilesInOrder(question).row : [];
+    const tile = (i, name, place) => `<button class="game-tile ${name === "u" ? mark(selectedAnswer === 0 || good.includes(place)) : ""}" data-game="${name}${i}" lang="he" ${off}>${question.tiles[i]}</button>`;
+    board = `<div class="game-build ${question.wide ? "wide-tiles" : ""}" dir="rtl"><div class="game-slots" aria-label="Your word">${question.tiles.map((_, place) => (place < game.built.length ? tile(game.built[place], "u", place) : `<span class="game-slot"></span>`)).join("")}</div>
+      ${answered ? "" : `<div class="game-tiles" aria-label="Letters">${question.tiles.map((_, i) => (game.built.includes(i) ? `<span class="game-slot used"></span>` : tile(i, "t"))).join("")}</div>`}</div>`;
   } else if (isLetterBoard(question)) board = letterBoard(question);
   else {
     board = `<input id="game-typed" class="game-input ${mark(selectedAnswer === 0)}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Type the meaning" aria-label="The meaning in English" value="${game.typed.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}" ${off} />`;

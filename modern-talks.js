@@ -274,7 +274,8 @@ function replyQuestion(chat, pool) {
 // Called when a question of a conversation is answered: what was said goes into the conversation. After a detour comes the reply of the plan.
 function sayInTalk(question) {
   const { chat } = question, [them] = chat.people;
-  const pick = question.free ? question.picks[selectedAnswer] : { said: [chat.line.he, chat.line.en] };
+  chat.before ||= [...chat.log, ...chat.lead];
+  const pick = question.free ? question.picks[selectedAnswer] : { said: [freeOrder(question) ? game.built.map((i) => question.tiles[i]).join(" ") : chat.line.he, chat.line.en] };
   const spoken = (who, [he, en]) => ({ who, he, en });
   chat.said = [spoken("B", pick.said), ...(pick.back ? [spoken("A", pick.back)] : [])];
   if (question.free) {

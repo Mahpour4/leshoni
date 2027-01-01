@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update and add a row to VERSIONS.md, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.34";
+const APP_VERSION = "1.35";
 const APP_UPDATED = "January 1, 2027";
 const courseText = [
   {
@@ -477,7 +477,7 @@ function renderLesson() {
     <section class="lesson-content"><p class="lesson-label">${activeCourse.icon} &nbsp; ${activeCourse.title}${activeLevel === null ? "" : ` · ${lessonName()}`}${missed.includes(questionIndex) && !(answered && selectedAnswer !== question.correct) ? ' <span class="retry-tag">Second look</span>' : ""}</p><div class="ayil-tip">${ayilHead(!answered ? "" : selectedAnswer === question.correct ? "cheering" : "worried")}<div><strong>Ayil says</strong><p>${answered ? (selectedAnswer === question.correct ? "Beautiful work! Every word you learn brings the page closer." : "No worries! Learning is one step at a time. We’ll come back to this one." + costNote()) : "Take your time. Read it aloud, and trust what you know!"}</p></div></div><h1>${question.prompt}</h1>
       <div class="question-card"><p class="question-prompt">${question.cue ? `<span class="question-cue">${question.cue}</span>` : "Choose the best answer"}${question.term && isModern(activeCourse) && !question.hear && /^[\u0591-\u05ea ]+$/.test(plainText(question.term)) ? ` ${sayButton(plainText(question.term))}` : ""}</p>${question.chat ? talkSoFar(question.chat) : ""}${question.text ? textWithGaps(question.text) : ""}${question.term ? `<div class="question-term" lang="he" dir="rtl">${question.term}</div>` : ""}
         ${question.kind ? gameBoard(question) : `<div class="answer-list ${question.letters ? "letter-answers" : ""} ${question.small ? "small-answers" : ""}">${optionOrder.map((i) => `<button class="answer-option ${selectedAnswer === i ? "selected" : ""} ${answered && i === question.correct ? "correct" : ""} ${answered && selectedAnswer === i && i !== question.correct ? "incorrect" : ""}" data-answer="${i}" ${answered ? "disabled" : ""}>${question.letters ? `<bdi>${question.options[i]}</bdi>` : question.options[i]}${celebrateNow && i === question.correct ? celebration(ANSWER_COINS) : ""}</button>`).join("")}</div>`}
-        <div class="answer-bar">${answered ? `<div class="feedback ${selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? question.praise || "Correct! " : "Not quite. "}${question.note}${selectedAnswer === question.correct ? "" : `<span class="phone-note">${costNote()}</span>`}</div>` : ""}
+        <div class="answer-bar">${answered ? `<div class="feedback ${question.partly ? "almost" : selectedAnswer === question.correct ? "good" : "try-again"}">${selectedAnswer === question.correct ? question.praise || "Correct! " : question.praise || "Not quite. "}${question.note}${selectedAnswer === question.correct ? "" : `<span class="phone-note">${costNote()}</span>`}</div>` : ""}
         <div class="check-row">${lessonXp || coinChange < 0 ? coinStack(lessonXp, coinChange > 0 ? 1 : 0, celebrateNow ? 2.4 : .1, coinChange < 0) : ""}<button class="check-button" data-action="${answered ? "next" : "check"}" ${!answered && selectedAnswer === null ? "disabled" : ""}>${answered ? (queue.length === 1 && selectedAnswer === question.correct ? "Finish lesson" : "Continue") : question.passive ? "Got it" : "Check answer"}</button></div></div>
       </div>
       ${question.passive ? "" : markRow()}
@@ -658,19 +658,24 @@ function checkAnswer() {
   if (lesson[questionIndex].passive) { answered = true; correctCount += 1; nextQuestion(); window.scrollTo(0, 0); return; } // Something to read or say, not a question.
   answered = true;
   if (lesson[questionIndex].chat) sayInTalk(lesson[questionIndex]);
-  if (selectedAnswer === lesson[questionIndex].correct) {
+  const question = lesson[questionIndex], right = selectedAnswer === question.correct;
+  if (right && question.kind === "build" && question.wide && game.built.map((i) => question.tiles[i]).join("") !== question.answer) question.praise = "Right! You can say it that way too. ";
+  if (!right && question.kind) question.partly = partlyRight(question);
+  if (question.partly) question.praise = question.partly.almost ? "Almost! One word is out of place. " : `Partly right: ${question.partly.done} of ${question.partly.all} ${question.partly.what}. `;
+  if (question.partly?.almost) question.correct = selectedAnswer; // It counts, and does not come back.
+  if (selectedAnswer === question.correct) {
     correctCount += 1;
     coinChange = missed.includes(questionIndex) ? ageRule().retry : ANSWER_COINS;
     if (coinChange) earnXp(coinChange);
-    celebrateNow = coinChange > 0 && !celebrated;
+    celebrateNow = coinChange > 0 && !celebrated && !question.partly;
     if (celebrateNow) celebrated = true;
     state.todayExercises += 1;
   } else {
     if (!missed.includes(questionIndex)) missed.push(questionIndex);
     logMissed();
-    coinChange = -Math.min(ageRule().take, lessonXp);
+    coinChange = question.partly ? 0 : -Math.min(ageRule().take, lessonXp);
     if (coinChange) loseCoins(-coinChange);
-    totalChange = Math.min(ageRule().takeTotal, Math.max(0, state.xp - lessonXp));
+    totalChange = question.partly ? 0 : Math.min(ageRule().takeTotal, Math.max(0, state.xp - lessonXp));
     state.xp -= totalChange;
     lostTotal += totalChange;
   }

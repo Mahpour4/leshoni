@@ -237,7 +237,64 @@ function oneOff(a, b) {
 function typedRight(question) {
   const mine = tidy(game.typed);
   const right = question.accept.flatMap((meaning) => [meaning, ...meaning.split(/[,()]/)]).map(tidy).filter(Boolean);
-  return right.some((answer) => mine === answer || (answer.length >= 5 && oneOff(mine, answer)));
+  return right.some((answer) => mine === answer || meansSame(mine, answer));
+}
+// The other words that are right as well, from synonyms.js, read the first time they are needed.
+let sameTable = null;
+function readSame() {
+  if (sameTable) return sameTable;
+  const same = new Map();
+  const add = (a, b) => same.set(a, (same.get(a) || new Set()).add(b));
+  sameMeaning.trim().split("\n").forEach((line) => { const [word, ...others] = line.split(" "); others.forEach((other) => { add(word, other); add(other, word); }); });
+  const odd = new Map();
+  oddForms.trim().split("\n").forEach((line) => { const [word, ...forms] = line.split(" "); forms.forEach((form) => odd.set(form, [...(odd.get(form) || []), word])); });
+  // Every English word the app knows. A slip in spelling is forgiven only when it does not make another word, such as dream for dread.
+  const known = new Set([...same.keys(), ...odd.keys()]);
+  [chumashBank, naviBank, ketuvimBank, onkelosBank, rashiBank].flat().forEach((text) => text.split("\n").forEach((line) => tokens(line.split("|")[1] || "").forEach((word) => known.add(word))));
+  gemaraBank.forEach(([, meaning]) => tokens(meaning).forEach((word) => known.add(word)));
+  sameTable = { same, odd, known };
+  return sameTable;
+}
+// The ways to read a word: [the plain word, its ending]. “tossed” is toss + ed, and so is “threw” (throw + ed).
+function wordReadings(word) {
+  const list = [[word, ""]];
+  const add = (stem, ending) => { if (stem.length >= 2) list.push([stem, ending]); };
+  (readSame().odd.get(word) || []).forEach((stem) => { add(stem, "ed"); add(stem, "s"); });
+  const cut = (ending, name) => {
+    if (!word.endsWith(ending)) return;
+    const stem = word.slice(0, -ending.length);
+    add(stem, name);
+    if (ending !== "s") add(`${stem}e`, name);
+    if (/([b-df-hj-np-tv-z])\1$/.test(stem)) add(stem.slice(0, -1), name);
+  };
+  cut("s", "s"); cut("es", "s"); cut("ed", "ed"); cut("ing", "ing");
+  if (word.endsWith("ies")) add(`${word.slice(0, -3)}y`, "s");
+  if (word.endsWith("ied")) add(`${word.slice(0, -3)}y`, "ed");
+  // Put, set, cut and the like do not change in the past.
+  if (/^(put|set|cut|shut|hit|cast|hurt|spread|split|let|burst|shed|bid|rid|beat)$/.test(word)) add(word, "ed");
+  return list;
+}
+// Hebrew has one word for “he” or “she” and “it.”
+const samePairs = new Set(["he it", "it he", "she it", "it she", "him it", "it him", "her it", "it her", "his its", "its his", "her its", "its her"]);
+// Two letters next to each other that switched places.
+function mixedUp(a, b) {
+  if (a.length !== b.length) return false;
+  const i = [...a].findIndex((letter, n) => letter !== b[n]);
+  return i >= 0 && a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
+}
+// One and many count as the same: “yard” for “courtyards.”
+function sameWords(a, b) {
+  if (a === b || samePairs.has(`${a} ${b}`) || (b.length >= 5 && !readSame().known.has(a) && (oneOff(a, b) || mixedUp(a, b)))) return true;
+  const { same } = readSame();
+  if (same.get(a)?.has(b)) return true;
+  return wordReadings(a).some(([x, end]) => wordReadings(b).some(([y, other]) => (end === other || (end !== "ed" && end !== "ing" && other !== "ed" && other !== "ing")) && (x === y || same.get(x)?.has(y))));
+}
+function meansSame(mine, answer) {
+  // “The words of” and “the words” are the same here.
+  const words = (text) => { const list = text.split(" "); while (list.length > 1 && list.at(-1) === "of") list.pop(); return list; };
+  const a = words(mine);
+  const b = words(answer);
+  return a.length === b.length && a.every((word, i) => sameWords(word, b[i]));
 }
 // 0 when the answer is right, 1 when it is wrong, null when it is not finished.
 function gameAnswer(question) {

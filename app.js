@@ -1,6 +1,6 @@
 // Shown in the sidebar and in Settings. Raise it with every update and add a row to VERSIONS.md, together with the ?v= numbers in index.html,
 // which make browsers load the new files instead of saved old ones.
-const APP_VERSION = "1.30";
+const APP_VERSION = "1.31";
 const APP_UPDATED = "December 31, 2026";
 const courseText = [
   {

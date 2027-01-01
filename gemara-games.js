@@ -18,7 +18,7 @@ const questionTypes = [
   { id: "torah", label: "Onkelos and the Torah", where: "Onkelos" },
   { id: "hunt", label: "Letter hunt", where: "Aleph-Beis" },
   { id: "lineup", label: "Letters in order", where: "Aleph-Beis" },
-  { id: "order", label: "Put it in order", where: "Sentences", modern: true },
+  { id: "order", label: "Put it in order", where: "Gemara phrases and Modern sentences" },
   { id: "reply", label: "Choose the reply", where: "Conversations", modern: true },
   { id: "listen", label: "Listen and choose", where: "Needs a Hebrew voice on the device", modern: true }
 ];
@@ -307,6 +307,7 @@ function gameAnswer(question) {
   return tidy(game.typed) ? (typedRight(question) ? 0 : 1) : null;
 }
 function gameBoard(question) {
+  if (question.kind === "daf") return dafBoard(question);
   if (question.passive) return modernBoard(question);
   const off = answered ? "disabled" : "";
   const mark = (right) => (answered ? (right ? "correct" : "incorrect") : "");
@@ -315,7 +316,7 @@ function gameBoard(question) {
     const pairNumber = (i) => Object.keys(game.pairs).indexOf(String(i)) + 1;
     const badge = (n) => (n ? `<i class="game-badge n${n}">${n}</i>` : "");
     const ownerOf = (i) => Object.keys(game.pairs).find((key) => game.pairs[key] === i);
-    board = `<div class="game-match"><div>${question.right.map((i) => { const owner = ownerOf(i); return `<button class="answer-option ${game.held === `e${i}` ? "selected" : ""} ${mark(Number(owner) === i)}" data-game="e${i}" ${off}>${badge(owner === undefined ? 0 : pairNumber(owner))}<span>${question.items[i].answer}</span></button>`; }).join("")}</div>
+    board = `<div class="game-match ${question.lines ? "match-lines" : ""}"><div>${question.right.map((i) => { const owner = ownerOf(i); return `<button class="answer-option ${game.held === `e${i}` ? "selected" : ""} ${mark(Number(owner) === i)}" data-game="e${i}" ${off}>${badge(owner === undefined ? 0 : pairNumber(owner))}<span>${question.items[i].answer}</span></button>`; }).join("")}</div>
       <div>${question.left.map((i) => `<button class="answer-option game-hebrew ${game.held === `h${i}` ? "selected" : ""} ${mark(game.pairs[i] === i)}" data-game="h${i}" ${off}>${badge(i in game.pairs ? pairNumber(i) : 0)}<span lang="he" dir="rtl">${question.items[i].word}</span></button>`).join("")}</div></div>`;
   } else if (question.kind === "swap") {
     board = `<div class="game-swap">${game.order.map((item, i) => `<div><button class="answer-option ${game.held === `s${i}` ? "selected" : ""} ${mark(item === i)}" data-game="s${i}" aria-pressed="${game.held === `s${i}`}" ${off}>${question.items[item].answer}</button><b lang="he" dir="rtl">${question.items[i].word}</b></div>`).join("")}</div>`;
@@ -336,7 +337,7 @@ function handleGameClick(target) {
   if (!move || answered || !activeCourse) return false;
   const question = lesson[questionIndex];
   const i = Number(move.slice(1));
-  if (question.passive) game.said.push(i);
+  if (question.passive) { if (question.kind === "daf" && game.said.includes(i)) game.said = game.said.filter((item) => item !== i); else game.said.push(i); }
   else if (isLetterBoard(question)) tapLetter(question, i);
   else if (question.kind === "match") {
     const hebrew = move[0] === "h";

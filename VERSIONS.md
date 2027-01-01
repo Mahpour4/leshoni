@@ -29,7 +29,8 @@ Times are New York time.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
-| **1.30** | Dec 31, 2026 | this commit | Ketuvim: 8,000 words in 41 parts (`ketuvim-bank.js`), without Shir HaShirim. Common words, famous names and numbers are out of Chumash, Navi and Ketuvim, with harder words in their place: Chumash 5,780, Navi 8,000. Onkelos still has its common words. The unit is called Tanach & Rashi. Three mixed-up names fixed (Noa, Haran, Avel). |
+| **1.31** | Dec 31, 2026 | this commit | Pick a Gemara (`shas.js`, `gemara/`): any of the 37 masechtos of the Bavli and a perek of it. Keriah reads the words of the perek, Gemara words teaches them, and the phrases unit goes daf by daf: read the lines, then answer questions, 45,000 lines in all. The meanings were matched by computer and a teacher should check them. Typed answers: another word that means the same is right too, such as yard for courtyard (`synonyms.js`). Modern voice: it gets the everyday spelling without nekudos, because some voices read תּוֹדָה and דָּנִי wrong. |
+| 1.30 | Dec 31, 2026, 19:52 | `d4877be` | Ketuvim: 8,000 words in 41 parts (`ketuvim-bank.js`), without Shir HaShirim. Common words, famous names and numbers are out of Chumash, Navi and Ketuvim, with harder words in their place: Chumash 5,780, Navi 8,000. Onkelos still has its common words. The unit is called Tanach & Rashi. Three mixed-up names fixed (Noa, Haran, Avel). |
 | 1.29 | Dec 31, 2026, 17:58 | `d87c365` | Aleph-Beis: many more question types in the five levels (letter hunt, odd one out, what comes next, put in order, matching, swap, true or false), 8, 12 or 16 questions by age, and eight extra challenges after level 5, ending with a race against your own best time (`letter-games.js`). The challenges are not needed for the next unit. |
 | 1.28 | Dec 31, 2026, 17:26 | `4f57c27` | Onkelos: 8,000 words by parasha (`onkelos-bank.js`), with every question type of Chumash and a new one, “Onkelos and the Torah,” that asks for the Torah word or the Onkelos word. Nikud lesson: questions by age, 8 under 8, 12 for 8 to 12 and 16 for 13 or older, made fresh every time (`nikud.js`). Reading grid: “Mix nekudos” mixes any vowels that are picked, or all 8, and Shuffle deals a new mix. The blue box that phones paint over a tapped button is gone. |
 | 1.27 | Dec 31, 2026 | `3c2d3ca` | A much bigger gold halo around the forest buttons when the pointer is over them, and a wider one after a press. A new lesson page on the Modern side: the city of the lesson from the owner’s map on top, a parchment card with a picture, a color and some words for every part, and the steps as green and gold stops on a trail. |
@@ -74,6 +75,8 @@ The app's question log (Settings, Question log) gives a list of questions with "
 | Rashi | `rashi-bank.js` |
 | Onkelos | `onkelos-bank.js` (words and meanings), `tanach.js` (questions) |
 | Gemara | `gemara-bank.js` (words), `gemara-games.js` (questions) |
+| Pick a Gemara (Keriah, Gemara words, phrases) | `shas.js` (pages and questions), `gemara/` (one file for each masechta) |
+| Typed answers that mean the same | `synonyms.js` |
 | Jewish History | `history.js` |
 | Modern Hebrew lesson plans (words, sentences, conversations) | `modern-plans-1.js` (K to 5), `modern-plans-2.js` (6 to 12), `modern-plans-3.js` (college), `modern-more.js` (more sentences and conversations) |
 | Modern Hebrew dictionary and verb forms | `dictionary.js` |

@@ -35,7 +35,7 @@ let keriahOrder = []; // the words on the page, by their place in the level's ba
 let keriahRead = new Set();
 let keriahSeen = new Set(); // already dealt, so that Shuffle gets through the whole bank before repeating
 function dealKeriah() {
-  const all = openUnit.levels[activeLevel].words.map((_, i) => i);
+  const all = keriahPage().words.map((_, i) => i);
   const fresh = shuffled(all.filter((i) => !keriahSeen.has(i))).slice(0, KERIAH_PAGE);
   if (fresh.length < KERIAH_PAGE) {
     // The bank is used up: start it again, without the words that are on the page now.
@@ -48,11 +48,21 @@ function dealKeriah() {
   keriahOrder = fresh;
   keriahRead = new Set();
 }
+// The level that is open, or the perek that was picked (shas.js).
+function keriahPage() { return keriahPick ? shasReading() : openUnit.levels[activeLevel]; }
+function openKeriahPick(perek) {
+  keriahPick = perek;
+  openKeriahPage(perek);
+}
 function openKeriahLevel(index) {
+  keriahPick = "";
+  openKeriahPage(index);
+}
+function openKeriahPage(index) {
   openUnit = keriahCourse();
   activeLevel = index;
   activeView = "reading";
-  keriahOrder = openUnit.levels[index].words.map((_, i) => i).slice(0, KERIAH_PAGE);
+  keriahOrder = keriahPage().words.map((_, i) => i).slice(0, KERIAH_PAGE);
   keriahSeen = new Set(keriahOrder);
   keriahRead = new Set();
   render();
@@ -71,7 +81,7 @@ function renderGrade() {
 }
 function gradeChip() { return `<button class="age-chip" data-action="change-grade">Grade ${state.grade} · <b>Change</b></button>`; }
 function wordCard(i) {
-  const word = openUnit.levels[activeLevel].words[i];
+  const word = keriahPage().words[i];
   const read = keriahRead.has(i);
   const from = word.from && word.from !== "Gemara" ? parashaTitle(word.from) : ""; // Gemara words show no source.
   // How many letters the longest word has, so that the type can be as big as fits the card.
@@ -82,15 +92,15 @@ function wordCard(i) {
 }
 function renderReading() {
   document.getElementById("app-view").className = "view-wrap reading-view";
-  const level = openUnit.levels[activeLevel];
+  const level = keriahPage();
   const done = keriahRead.size === keriahOrder.length;
-  const next = activeLevel + 1 < openUnit.levels.length;
+  const next = keriahPick ? nextShas(keriahPick) : activeLevel + 1 < openUnit.levels.length;
   return `<section class="reading">
-    <div class="unit-heading levels-heading"><div><span class="unit-kicker">KERIAH · GRADE ${state.grade} · LEVEL ${activeLevel + 1}</span><h2>${level.title}</h2><p>${level.focus}</p></div><button class="guide-button" data-action="reading-back">Back</button></div>
-    <div class="reading-tools"><span>${done ? "<b>Level passed!</b>" : `Read each word out loud, then tap it · <b>${keriahRead.size} of ${keriahOrder.length}</b>`}</span><button class="teacher-button" data-action="shuffle-words">Shuffle</button></div>
+    <div class="unit-heading levels-heading"><div><span class="unit-kicker">KERIAH · ${keriahPick ? "GEMARA" : `GRADE ${state.grade} · LEVEL ${activeLevel + 1}`}</span><h2>${level.title}</h2><p>${level.focus}</p></div><button class="guide-button" data-action="reading-back">Back</button></div>
+    <div class="reading-tools"><span>${done ? `<b>${keriahPick ? "You read them all!" : "Level passed!"}</b>` : `Read each word out loud, then tap it · <b>${keriahRead.size} of ${keriahOrder.length}</b>`}</span><button class="teacher-button" data-action="shuffle-words">Shuffle</button></div>
     <div class="word-boxes" dir="rtl">${keriahOrder.map(wordCard).join("")}</div>
-    ${level.title === "Gemara words" ? `<p class="word-credit">Gemara text vocalized by Dicta: The Israel Center for Text Analysis (www.dicta.org.il), CC BY-SA</p>` : ""}
-    ${done ? `<button class="primary-button" data-action="${next ? "next-reading" : "reading-back"}">${next ? "Next level" : "Back to the trail"}</button>` : ""}
+    ${keriahPick || level.title === "Gemara words" ? `<p class="word-credit">Gemara text vocalized by Dicta: The Israel Center for Text Analysis (www.dicta.org.il), CC BY-SA</p>` : ""}
+    ${done ? `<button class="primary-button" data-action="${next ? "next-reading" : "reading-back"}">${keriahPick ? (next ? `Next ${perekWord().toLowerCase()}` : "Pick another") : next ? "Next level" : "Back to the trail"}</button>` : ""}
   </section>`;
 }
 // The first time every word on a level has been read, the level counts, and pays the same bonus as a finished lesson.
@@ -107,7 +117,7 @@ function passKeriahLevel() {
   recordLessonDay();
   saveState();
   playStillCoin("hit");
-  showToast(`Level passed! +${BONUS_COINS} XP`);
+  showToast(`${keriahPick ? "Well read!" : "Level passed!"} +${BONUS_COINS} XP`);
 }
 function handleKeriahClick(target) {
   if (target.dataset.grade) {
@@ -128,8 +138,8 @@ function handleKeriahClick(target) {
     dealKeriah();
     render();
   } else if (target.dataset.action === "change-grade") openGrade();
-  else if (target.dataset.action === "reading-back") { activeView = "levels"; render(); window.scrollTo(0, 0); }
-  else if (target.dataset.action === "next-reading") openKeriahLevel(activeLevel + 1);
+  else if (target.dataset.action === "reading-back") { if (keriahPick) openShas("keriah"); else { activeView = "levels"; render(); window.scrollTo(0, 0); } }
+  else if (target.dataset.action === "next-reading") { if (keriahPick) openKeriahPick(nextShas(keriahPick)); else openKeriahLevel(activeLevel + 1); }
   else return false;
   return true;
 }

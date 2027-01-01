@@ -272,7 +272,7 @@ function renderShas() {
   };
   return page(title, "Pick a daf. You learn it line by line: read a line, tap the words you do not know, and choose what it says.", `${next ? `<div class="tanach-cards"><button class="tanach-card mix" data-start="phrases" data-level="${next}"><strong>${started ? "Keep going" : "Start"}: daf ${dafName(shasPlace(next).daf)}</strong><span>${started ? "From where you stopped" : "From the beginning of the masechta"}</span></button></div>` : ""}${perakim(masechta).map((perek, i) => {
     const mine = dapim.filter((level) => shasPlace(level).perek === i);
-    return mine.length ? `<section class="shas-dapim"><h3>${heading(perek, i)}</h3><div>${mine.map(button).join("")}</div></section>` : "";
+    return mine.length ? `<section class="shas-dapim"><h3>${heading(perek, i)}</h3><div dir="${communityStyle().id === "conservative" ? "ltr" : "rtl"}">${mine.map(button).join("")}</div></section>` : "";
   }).join("")}`);
 }
 function handleShasClick(target) {

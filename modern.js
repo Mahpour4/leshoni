@@ -89,6 +89,7 @@ function loadDictionary(then = () => {}) {
       return { p, v: v || (r ? "" : p), r, k, g: parseInt(g, 36), m, f: verb || !x ? [] : x.split(","), t: verb ? Number(x) : -1 };
     });
     addOwnWords();
+    addZoharWords();
     const waiting = dictionaryWaiting;
     dictionaryWaiting = [];
     waiting.forEach((run) => run());
@@ -108,6 +109,10 @@ function addOwnWords() {
   };
   modernCourses.forEach((course, i) => course.units.forEach((unit) => unit.words.forEach(([he, en, , kind, sound]) => add(he, en, kind, sound, i))));
   collegeWords.forEach(([he, en]) => add(he, en, "m", "", COLLEGE));
+}
+// The words of zohar-words.js, which are only for looking up.
+function addZoharWords() {
+  zoharWords.split("\n").forEach((line) => { const [v, r, m] = line.split("|"); dictionary.push({ p: plainHebrew(v), v, r, k: "z", g: COLLEGE, m, f: [], t: -1, own: true }); });
 }
 let verbLines = null;
 function verbTable(entry) {
@@ -515,10 +520,10 @@ function renderPlans() {
 /* ---------- Dictionary page ---------- */
 let search = { text: "", kind: "", grade: "", shown: 30, open: "" };
 let formIndex = null; // where each verb form belongs
-const dictionaryKinds = { n: "Noun", v: "Verb", a: "Adjective", d: "Adverb", x: "Phrase", p: "Small word", u: "Number", g: "Place or date" };
+const dictionaryKinds = { n: "Noun", v: "Verb", a: "Adjective", d: "Adverb", x: "Phrase", p: "Small word", u: "Number", g: "Place or date", z: "Zohar" };
 function findWords() {
   const text = search.text.trim().toLowerCase(), hebrew = /[\u05d0-\u05ea]/.test(text), key = plainHebrew(text);
-  let found = dictionary.map((entry, i) => [entry, i]).filter(([entry]) => (!search.kind || entry.k === search.kind) && (search.grade === "" || entry.g === Number(search.grade)) && allowedMeaning(entry.m));
+  let found = dictionary.map((entry, i) => [entry, i]).filter(([entry]) => (!search.kind || entry.k === search.kind) && (search.grade === "" || (entry.k !== "z" && entry.g === Number(search.grade))) && allowedMeaning(entry.m));
   if (!text) return found;
   if (hebrew) {
     if (!formIndex) {
@@ -578,7 +583,7 @@ function dictionaryEntry([entry, i]) {
   const open = search.open === i, shown = entry.v ? entry.v.split("/").join(" / ") : entry.p, verb = entry.t >= 0;
   const labels = entry.k === "a" ? ["feminine", "plural", "feminine plural"] : ["plural"];
   const lines = open ? sentencesWith(entry) : [];
-  return `<li class="simple-card entry ${open ? "open" : ""}"><button class="entry-top" data-entry-open="${i}" aria-expanded="${open}"><b lang="he" dir="rtl">${shown}</b><span><strong>${styleMeaning(entry.m.split("; ").join(" · "))}</strong><small>${dictionaryKinds[entry.k]}${entry.r ? ` · ${escapeText(entry.r)}` : ""} · ${gradeTitle(entry.g)}${verb ? " · all tenses" : ""}</small></span></button>${open ? `<div class="entry-more">${sayButton(entry.v.split("/")[0] || entry.p)}
+  return `<li class="simple-card entry ${open ? "open" : ""}"><button class="entry-top" data-entry-open="${i}" aria-expanded="${open}"><b lang="he" dir="rtl">${shown}</b><span><strong>${styleMeaning(entry.m.split("; ").join(" · "))}</strong><small>${dictionaryKinds[entry.k]}${entry.r ? ` · ${escapeText(entry.r)}` : ""}${entry.k === "z" ? "" : ` · ${gradeTitle(entry.g)}`}${verb ? " · all tenses" : ""}</small></span></button>${open ? `<div class="entry-more">${sayButton(entry.v.split("/")[0] || entry.p)}${entry.k === "z" ? "<p>From the Zohar, Idra Rabba.</p>" : ""}
     ${entry.v && plainHebrew(entry.v) !== entry.p ? `<p>Written without nekudos: <b lang="he" dir="rtl">${entry.p}</b></p>` : ""}${entry.v.includes("/") ? "<p>This spelling can be read in more than one way.</p>" : ""}
     ${entry.f.some(Boolean) ? `<p>${entry.f.map((form, n) => (form ? `${labels[n] || "form"}: <b lang="he" dir="rtl">${form}</b>` : "")).filter(Boolean).join(" · ")}</p>` : ""}
     ${verb ? `${verbTable(entry).INF ? `<p>To: <b lang="he" dir="rtl">${verbTable(entry).INF}</b></p>` : ""}${tenseTable(entry, ["PST", "PRS", "FUT", "IMP"])}` : ""}
